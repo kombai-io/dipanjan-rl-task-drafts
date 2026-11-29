@@ -1,0 +1,452 @@
+.office-record-nav,
+.office-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.office-record-nav a[aria-current='page'],
+.office-record-nav a[aria-selected='true'] {
+  font-weight: 650;
+}
+
+.office-record-list {
+  display: grid;
+  gap: 16px;
+}
+
+.office-record-list > .form-field {
+  max-width: 28rem;
+}
+
+.office-record-list table th,
+.office-record-list table td {
+  padding: 8px 12px;
+  vertical-align: top;
+}
+
+.office-record-scroll {
+  overflow-x: auto;
+}
+
+.office-record-scroll table {
+  min-width: 34rem;
+}
+
+.office-record-list a {
+  overflow-wrap: anywhere;
+}
+
+.office-record-editor {
+  max-width: 63rem;
+}
+
+.office-record-editor fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.office-record-fields,
+.office-record-grid,
+.office-record-group {
+  display: grid;
+  align-items: start;
+  gap: 16px;
+}
+
+.office-record-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shell .office-record-editor .office-record-grid > legend,
+.shell .office-record-editor .office-record-group > legend {
+  grid-column: 1 / -1;
+  margin: 8px 0 4px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.office-record-grid > .form-field,
+.office-record-group > .form-field {
+  min-width: 0;
+}
+
+.shell
+  .staff-main
+  .office-record-editor
+  .office-record-fields
+  .form-field:has(> input, > select, > textarea) {
+  max-width: none;
+}
+
+.office-record-editor .form-field input:not([type='checkbox'], [type='radio']),
+.office-record-editor .form-field select,
+.office-record-editor .form-field textarea {
+  width: 100%;
+}
+
+.office-record-fields > fieldset + fieldset,
+.office-record-fields > fieldset + div,
+.office-record-fields > div + fieldset {
+  margin-top: 12px;
+}
+
+.office-record-actions {
+  margin-block: 16px 0;
+}
+
+.office-record-swatch {
+  display: inline-block;
+  border: 1px solid var(--hair);
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 6px;
+  vertical-align: -1px;
+}
+
+.office-record-thumbnail {
+  display: block;
+  object-fit: cover;
+  width: 36px;
+  height: 48px;
+}
+
+.office-editor-preview {
+  display: block;
+  width: 120px;
+  height: 160px;
+  object-fit: cover;
+}
+
+.office-record-members {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--hair);
+}
+
+.office-record-members li {
+  padding: 6px 12px;
+}
+
+.office-record-members li + li {
+  border-top: 1px solid var(--hair);
+}
+
+.office-record-gallery-image {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+@media (max-width: 650px) {
+  .office-record-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The media library picker. */
+.office-media-picker {
+  display: grid;
+  gap: 16px;
+  width: min(880px, 86vw);
+}
+.office-media-picker-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.office-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 12px;
+  max-height: 60vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.office-media-grid button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  background: var(--bg);
+  text-align: left;
+  cursor: pointer;
+}
+.office-media-grid button:hover,
+.office-media-grid button:focus-visible {
+  border-color: var(--ink);
+}
+.office-media-grid img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--surface);
+}
+.office-media-grid span {
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.office-media-grid small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.office-media-picker-pages {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.office-cell-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.office-swatch-cell {
+  white-space: nowrap;
+}
+
+/* Toolbars: filters or edits on the left, file actions on the right. */
+.shell .office-toolbar {
+  justify-content: space-between;
+}
+.office-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+.office-toolbar-note {
+  margin: -6px 0 16px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.office-quick-filter {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--ink-rule);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.office-quick-filter:hover {
+  background: var(--field);
+}
+.office-quick-filter[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+/* CSV imports sit above the table they change. */
+.office-csv-import {
+  margin-block: 0 16px;
+}
+
+/* Lists of pieces under an editor. */
+.shell .office-piece-list {
+  max-width: 64rem;
+  margin-block: 24px 0;
+}
+.office-piece-list h2 {
+  margin-bottom: 12px;
+}
+.office-count {
+  margin-left: 4px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.office-piece-scroll {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+}
+.shell .staff-main .office-piece-scroll thead th {
+  position: sticky;
+  top: 0;
+  border-top: 0;
+}
+
+.shell .office-record-group > [role='alert'] {
+  color: var(--wine);
+  font-size: 13px;
+}
+.office-check-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+/* The product editor: a thumbnail by the title, Save at the foot of the window. */
+.office-page-image {
+  flex: none;
+  width: 45px;
+  height: 60px;
+  border: 1px solid var(--hair);
+  border-radius: 2px;
+  object-fit: cover;
+}
+.shell .office-product-editor .office-record-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  /* The bar runs past the fields, so its rule never reads as a field's edge. */
+  margin-inline: -20px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--ink-rule);
+  background: var(--bg);
+  box-shadow: 0 -8px 12px -10px var(--ink-rule);
+}
+.office-path-field {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  grid-column: 1 / -1;
+  align-items: end;
+  gap: 8px 12px;
+  max-width: 48rem;
+}
+.office-path-field > img {
+  width: 60px;
+  height: 80px;
+  margin-bottom: 18px;
+  border: 1px solid var(--hair);
+  object-fit: cover;
+}
+.shell .office-path-field > .btn-outline,
+.shell .office-size-add > .btn-outline {
+  margin-bottom: 18px;
+}
+.office-size-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.office-size-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+  padding: 0 4px 0 12px;
+  border: 1px solid var(--ink-rule);
+  border-radius: 17px;
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+}
+.office-size-list li > span {
+  margin-right: 6px;
+}
+.office-size-list button {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--ink-2);
+}
+.office-size-list button:hover:not(:disabled) {
+  background: var(--field);
+  color: var(--ink);
+}
+.office-size-list button:disabled {
+  color: var(--hair);
+  cursor: not-allowed;
+}
+.office-size-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+.office-size-add > .form-field {
+  width: 220px;
+}
+
+/* The media library's photograph editor. */
+.office-photo-editor,
+.office-record-editor.panel {
+  scroll-margin-top: 72px;
+}
+.office-photo-editor:focus,
+.office-record-editor.panel:focus {
+  outline: 0;
+}
+.office-photo-editor > header {
+  margin-bottom: 16px;
+}
+.office-photo-editor > header p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.office-photo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 28px;
+}
+.shell .staff-main .office-photo-layout form {
+  max-width: none;
+}
+.shell .staff-main .office-photo-layout .form-field {
+  max-width: none;
+}
+.office-photo-layout .form-field select,
+.office-photo-layout .form-field textarea {
+  width: 100%;
+  min-width: 0;
+}
+.office-photo-editor .office-photo-preview {
+  max-width: 100%;
+  margin-block: 0 16px;
+}
+.office-photo-editor h3 {
+  margin-bottom: 6px;
+}
+/* Line-list fields keep one line per entry. */
+.office-copy-lines {
+  white-space: pre-line;
+}
+.office-photo-uses {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 0;
+  font-size: 13.5px;
+}
+
+@media (max-width: 900px) {
+  .office-check-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .office-photo-layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Receipt {{receipt}}",
+  "back": "Back to in-shop purchases",
+  "missing": "We couldn’t find this receipt. Check the mobile number on your profile.",
+  "receiptError": "We couldn’t load this receipt.",
+  "returnsTitle": "Returns and exchanges",
+  "returnsError": "We couldn’t load the returns for this receipt.",
+  "returnsEmpty": "No pieces on this receipt have been returned or exchanged.",
+  "returnPolicy": "Read about returns",
+  "outcomeType": "Return outcome",
+  "allOutcomes": "All outcomes",
+  "outcome": {
+    "refund": "Refund",
+    "exchange": "Exchange",
+    "credit": "Shop credit"
+  },
+  "condition": {
+    "as-new": "As new",
+    "worn": "Worn",
+    "damaged": "Damaged"
+  },
+  "replacement": "Exchanged for",
+  "creditEnding": "Credit issued as a gift card ending {{ending}}.",
+  "payments": "Paid with",
+  "payment": {
+    "cash": "Cash",
+    "card": "Card",
+    "apple-pay": "Apple Pay",
+    "gift-card": "Gift card"
+  },
+  "pieces": "Receipt pieces"
+}

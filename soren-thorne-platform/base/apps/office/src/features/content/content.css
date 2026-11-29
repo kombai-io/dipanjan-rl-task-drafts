@@ -1,0 +1,259 @@
+/* The header status: a pill and, when something is waiting, a note beside it. */
+.content-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.content-created {
+  margin: -8px 0 16px;
+  color: var(--ink-2);
+}
+
+/* The publication row: the date field and the buttons share one baseline. */
+.content-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.shell .staff-main .office-record-editor .content-actions .form-field {
+  padding-bottom: 0;
+}
+.shell .staff-main .office-record-editor .content-actions .form-field > [role='alert'] {
+  top: 100%;
+  bottom: auto;
+  margin-top: 2px;
+}
+.content-actions > p {
+  align-self: center;
+  margin: 0;
+  font-size: 13px;
+}
+.content-actions > p[role='status'] {
+  color: var(--ink-2);
+}
+.shell .staff-main .office-record-editor .office-record-actions:has(.content-actions) {
+  margin-block: 24px 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+
+/* A help line sits in its field's message line, unless a message needs it. */
+.shell .form-field textarea.content-short {
+  min-height: 60px;
+}
+.content-field {
+  display: grid;
+  min-width: 0;
+}
+.content-hint {
+  margin: -16px 0 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.content-field:has(> .form-field > [role='alert']) > .content-hint {
+  margin-top: 0;
+}
+
+/* The image: a preview, then the path with the library beside it. */
+.content-image {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.content-image .office-editor-preview {
+  flex: none;
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+}
+.content-image-empty {
+  background: var(--field);
+}
+.content-image-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+.content-image-path > .form-field {
+  flex: 1 1 280px;
+}
+.shell .staff-main .office-record-editor .content-image-path > .btn-outline {
+  margin-bottom: 18px;
+}
+
+/* Lookbook panels. */
+.shell .staff-main .content-book .content-section-title {
+  margin-top: 12px;
+}
+.shell .staff-main .office-record-editor fieldset.content-panel {
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px 14px;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+}
+.shell .staff-main .office-record-editor fieldset.content-panel > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.content-panel-tools,
+.content-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.shell .staff-main .content-panel-tools .btn-outline {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+.content-confirm p {
+  margin: 0;
+  font-size: 13px;
+}
+.content-quiet {
+  padding: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-rule);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.content-quiet:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+.content-panel-tools > .content-quiet,
+.content-panel-tools > .content-confirm {
+  margin-left: auto;
+}
+
+/* Versions sit in their own panel under the editor. */
+.shell .staff-main .panel.content-versions {
+  max-width: 64rem;
+  margin-top: 8px;
+}
+.shell .staff-main .content-versions > h2 {
+  margin-bottom: 12px;
+}
+.content-versions .content-actions {
+  margin-top: 12px;
+}
+
+/* The preview shows an edition the way readers see it. */
+.content-preview {
+  display: grid;
+  gap: 12px;
+  width: min(640px, 80vw);
+}
+.content-preview img {
+  max-width: 100%;
+  height: auto;
+}
+.content-preview-panels {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.content-preview-panels img {
+  width: 240px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* The events list: upcoming or past. */
+.content-when {
+  display: inline-flex;
+}
+.shell .content-when .btn-outline:first-child {
+  border-radius: 3px 0 0 3px;
+}
+.shell .content-when .btn-outline:last-child {
+  margin-left: -1px;
+  border-radius: 0 3px 3px 0;
+}
+.shell .content-when .btn-outline[aria-pressed='true'] {
+  position: relative;
+  background: var(--field);
+  border-color: var(--muted);
+  font-weight: 600;
+}
+
+/* Attendance: the figures in one strip, the room capacity beside them. */
+.content-seats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.content-figures {
+  display: grid;
+  flex: 1 1 520px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.content-figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 18px 16px;
+}
+.content-figures > div + div {
+  border-left: 1px solid var(--hair);
+}
+.content-figures dt {
+  color: var(--ink-2);
+}
+.content-figures dd {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.shell .staff-main .content-seats form.content-capacity {
+  flex: 0 1 auto;
+  align-items: flex-end;
+  margin: 0;
+  padding: 14px 18px 16px;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+}
+.shell .staff-main .content-seats form.content-capacity .form-field:has(> input) {
+  width: 140px;
+  min-width: 0;
+}
+
+@media (max-width: 650px) {
+  .content-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .content-image {
+    flex-direction: column;
+  }
+}

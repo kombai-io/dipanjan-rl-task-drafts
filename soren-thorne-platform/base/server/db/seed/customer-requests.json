@@ -1,0 +1,110 @@
+[
+  {
+    "id": "CR-401",
+    "shopId": "red-hook",
+    "at": "2026-11-10T16:52:00Z",
+    "customer": "Mila Laurent",
+    "phone": "718-555-0164",
+    "piece": "Double-faced coat",
+    "size": "M",
+    "owner": "maya@sorenandthorne.com",
+    "due": "2026-11-15",
+    "note": "Could we call after lunch about the sleeve length?"
+  },
+  {
+    "id": "CR-402",
+    "shopId": "red-hook",
+    "at": "2026-11-11T21:05:00Z",
+    "customer": "Cal Finch",
+    "phone": "347-555-0126",
+    "piece": "Ribbed roll neck",
+    "size": "L",
+    "owner": "edda@sorenandthorne.com",
+    "due": "2026-11-16",
+    "note": "Prefers charcoal and a close collar."
+  },
+  {
+    "id": "CR-403",
+    "shopId": "red-hook",
+    "at": "2026-11-12T18:27:00Z",
+    "customer": "Lucy Shaw",
+    "phone": "917-555-0182",
+    "piece": "Leather card holder",
+    "size": "",
+    "owner": "leila@sorenandthorne.com",
+    "due": "2026-11-17",
+    "note": "Asked about the slim shape in brown."
+  },
+  {
+    "id": "CR-404",
+    "shopId": "fort-greene",
+    "at": "2026-11-10T15:38:00Z",
+    "customer": "Omar Vale",
+    "phone": "718-555-0137",
+    "piece": "Selvedge jeans",
+    "size": "32",
+    "owner": "jonas@sorenandthorne.com",
+    "due": "2026-11-18",
+    "note": "Would like to discuss a straight leg."
+  },
+  {
+    "id": "CR-405",
+    "shopId": "fort-greene",
+    "at": "2026-11-11T19:46:00Z",
+    "customer": "Eva Lind",
+    "phone": "646-555-0195",
+    "piece": "Double-breasted jacket",
+    "size": "S",
+    "owner": "nora@sorenandthorne.com",
+    "due": "2026-11-15",
+    "note": "Asked for the jacket measurements."
+  },
+  {
+    "id": "CR-406",
+    "shopId": "fort-greene",
+    "at": "2026-11-12T22:12:00Z",
+    "customer": "Milo Chen",
+    "phone": "929-555-0143",
+    "piece": "Canvas tote",
+    "size": "",
+    "owner": "eli@sorenandthorne.com",
+    "due": "2026-11-16",
+    "note": "Would like the strap drop before visiting."
+  },
+  {
+    "id": "CR-407",
+    "shopId": "greenpoint",
+    "at": "2026-11-10T20:03:00Z",
+    "customer": "Rina Ellis",
+    "phone": "718-555-0171",
+    "piece": "Merino cardigan",
+    "size": "XS",
+    "owner": "ines@sorenandthorne.com",
+    "due": "2026-11-17",
+    "note": "Wants a closer fit through the shoulders."
+  },
+  {
+    "id": "CR-408",
+    "shopId": "greenpoint",
+    "at": "2026-11-11T17:24:00Z",
+    "customer": "Ada Bell",
+    "phone": "347-555-0108",
+    "piece": "Cotton shirt",
+    "size": "M",
+    "owner": "oona@sorenandthorne.com",
+    "due": "2026-11-18",
+    "note": "Requested a call about the collar shape."
+  },
+  {
+    "id": "CR-409",
+    "shopId": "greenpoint",
+    "at": "2026-11-12T23:41:00Z",
+    "customer": "Eli Stone",
+    "phone": "917-555-0156",
+    "piece": "Wool scarf",
+    "size": "",
+    "owner": "miriam@sorenandthorne.com",
+    "due": "2026-11-15",
+    "note": "Interested in a gift and unsure of the colour."
+  }
+]

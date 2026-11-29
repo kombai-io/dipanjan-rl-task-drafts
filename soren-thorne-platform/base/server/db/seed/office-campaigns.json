@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "letter-2024-05-02",
+    "version": 1,
+    "state": "sent",
+    "title": "Three weights of wool",
+    "segment": "all",
+    "en": {
+      "subject": "Three weights of wool",
+      "body": "The new knits have a close stitch and a short body. We have hung the three weights together so you can feel the difference."
+    },
+    "es": {
+      "subject": "La selección de lana",
+      "body": "Los nuevos jerséis tienen un punto tupido y un corte corto. Hemos reunido los tres grosores para que puedas compararlos."
+    },
+    "sendAt": "2024-05-02T15:00:00.000Z",
+    "delivered": 12,
+    "failed": 0,
+    "audience": 12,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-05-16",
+    "version": 1,
+    "state": "sent",
+    "title": "Notes from the bar",
+    "segment": "all",
+    "en": {
+      "subject": "Notes from the bar",
+      "body": "A light red from the Loire is open at the bar this week. Stop by for a glass after the shop floor has quietened down."
+    },
+    "es": {
+      "subject": "Notas de la barra",
+      "body": "Esta semana abrimos un tinto ligero del Loira en la barra. Pásate a tomar una copa cuando la tienda esté más tranquila."
+    },
+    "sendAt": "2024-05-16T15:00:00.000Z",
+    "delivered": 18,
+    "failed": 0,
+    "audience": 18,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-06-06",
+    "version": 1,
+    "state": "sent",
+    "title": "Washed and raw denim",
+    "segment": "all",
+    "en": {
+      "subject": "Washed and raw denim",
+      "body": "We washed a pair of the straight jeans and put them beside the raw denim. Ask at the counter to see how the cloth settles."
+    },
+    "es": {
+      "subject": "Denim lavado y crudo",
+      "body": "Hemos lavado unos vaqueros rectos y los hemos puesto junto al denim crudo. Pregunta en el mostrador para ver cómo cambia el tejido."
+    },
+    "sendAt": "2024-06-06T15:00:00.000Z",
+    "delivered": 28,
+    "failed": 0,
+    "audience": 28,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-06-20",
+    "version": 1,
+    "state": "sent",
+    "title": "Around the cutting table",
+    "segment": "all",
+    "en": {
+      "subject": "Around the cutting table",
+      "body": "The studio sent us the offcuts from this delivery. Come in to compare the seams and feel the cloth before you try a piece."
+    },
+    "es": {
+      "subject": "En la mesa de corte",
+      "body": "El estudio nos ha enviado recortes de esta entrega. Ven a comparar las costuras y tocar el tejido antes de probarte una pieza."
+    },
+    "sendAt": "2024-06-20T15:00:00.000Z",
+    "delivered": 35,
+    "failed": 0,
+    "audience": 35,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-07-04",
+    "version": 1,
+    "state": "sent",
+    "title": "Linen for the heat",
+    "segment": "all",
+    "en": {
+      "subject": "Linen for the heat",
+      "body": "The linen shirts are in, washed once so they’re soft from the first wear. They run long, so bring the trousers you’d wear them with."
+    },
+    "es": {
+      "subject": "Lino para el calor",
+      "body": "Ya llegaron las camisas de lino, lavadas una vez para que estén suaves desde el primer día. Son largas, así que trae los pantalones con los que te las pondrías."
+    },
+    "sendAt": "2024-07-04T15:00:00.000Z",
+    "delivered": 42,
+    "failed": 0,
+    "audience": 42,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-07-18",
+    "version": 1,
+    "state": "sent",
+    "title": "Rosé on Fridays",
+    "segment": "all",
+    "en": {
+      "subject": "Rosé on Fridays",
+      "body": "Until the end of August the bar pours a dry Languedoc rosé on Friday evenings. Cold, pale and not sweet."
+    },
+    "es": {
+      "subject": "Rosado los viernes",
+      "body": "Hasta finales de agosto, la barra sirve los viernes por la tarde un rosado seco del Languedoc. Frío, pálido y nada dulce."
+    },
+    "sendAt": "2024-07-18T15:00:00.000Z",
+    "delivered": 48,
+    "failed": 0,
+    "audience": 48,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-08-01",
+    "version": 1,
+    "state": "sent",
+    "title": "The last sandals",
+    "segment": "all",
+    "en": {
+      "subject": "The last sandals",
+      "body": "We’re down to the last pairs of the summer sandals, mostly in 38 and 39. They’re on the shelf by the window."
+    },
+    "es": {
+      "subject": "Las últimas sandalias",
+      "body": "Quedan los últimos pares de sandalias de verano, sobre todo en 38 y 39. Están en la balda junto al escaparate."
+    },
+    "sendAt": "2024-08-01T15:00:00.000Z",
+    "delivered": 55,
+    "failed": 0,
+    "audience": 55,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-08-15",
+    "version": 1,
+    "state": "sent",
+    "title": "The first autumn boxes",
+    "segment": "all",
+    "en": {
+      "subject": "The first autumn boxes",
+      "body": "The first autumn boxes came in this week: heavier cottons, a few wool skirts and a brushed overshirt. Most of it is on the back rail while we steam it."
+    },
+    "es": {
+      "subject": "Las primeras cajas de otoño",
+      "body": "Esta semana llegaron las primeras cajas de otoño: algodones más gruesos, algunas faldas de lana y una sobrecamisa cepillada. Casi todo está en el perchero del fondo mientras lo planchamos al vapor."
+    },
+    "sendAt": "2024-08-15T15:00:00.000Z",
+    "delivered": 61,
+    "failed": 0,
+    "audience": 61,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-09-05",
+    "version": 1,
+    "state": "sent",
+    "title": "Merino in five weights",
+    "segment": "all",
+    "en": {
+      "subject": "Merino in five weights",
+      "body": "Merino is back on the tables, from a fine crew neck to a ribbed roll neck. Lay them side by side before you choose."
+    },
+    "es": {
+      "subject": "Merino en cinco grosores",
+      "body": "La lana merino vuelve a las mesas, desde un jersey fino de cuello redondo hasta uno de cuello alto acanalado. Ponlos uno al lado del otro antes de elegir."
+    },
+    "sendAt": "2024-09-05T15:00:00.000Z",
+    "delivered": 71,
+    "failed": 0,
+    "audience": 71,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-09-19",
+    "version": 1,
+    "state": "sent",
+    "title": "A white from the Jura",
+    "segment": "all",
+    "en": {
+      "subject": "A white from the Jura",
+      "body": "New at the bar: a savagnin from the Jura, nutty and a little salty. We pour it by the glass until the bottle runs out."
+    },
+    "es": {
+      "subject": "Un blanco del Jura",
+      "body": "Novedad en la barra: un savagnin del Jura, con notas de fruto seco y un punto salino. Lo servimos por copas hasta que se acabe la botella."
+    },
+    "sendAt": "2024-09-19T15:00:00.000Z",
+    "delivered": 78,
+    "failed": 0,
+    "audience": 78,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-10-03",
+    "version": 1,
+    "state": "sent",
+    "title": "Three early coats",
+    "segment": "all",
+    "en": {
+      "subject": "Three early coats",
+      "body": "Three coats arrived early: a double-faced wool in camel, a navy duffle and a short charcoal jacket. Try them over a jumper, not a T-shirt."
+    },
+    "es": {
+      "subject": "Tres abrigos antes de tiempo",
+      "body": "Llegaron antes de tiempo tres abrigos: uno de lana de doble faz en camel, una trenca azul marino y una chaqueta corta gris marengo. Pruébatelos con un jersey, no con una camiseta."
+    },
+    "sendAt": "2024-10-03T15:00:00.000Z",
+    "delivered": 84,
+    "failed": 0,
+    "audience": 84,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-10-17",
+    "version": 1,
+    "state": "sent",
+    "title": "Looking after wool",
+    "segment": "all",
+    "en": {
+      "subject": "Looking after wool",
+      "body": "Wool needs less washing than you’d think. Air it overnight, brush it along the grain and fold it rather than hang it."
+    },
+    "es": {
+      "subject": "Cómo cuidar la lana",
+      "body": "La lana necesita menos lavados de lo que parece. Déjala airear una noche, cepíllala en el sentido del tejido y guárdala doblada, no colgada."
+    },
+    "sendAt": "2024-10-17T15:00:00.000Z",
+    "delivered": 91,
+    "failed": 0,
+    "audience": 91,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-11-07",
+    "version": 1,
+    "state": "sent",
+    "title": "Scarves and gloves",
+    "segment": "all",
+    "en": {
+      "subject": "Scarves and gloves",
+      "body": "The accessories table is full again: lambswool scarves in six colours, leather gloves and a few knitted hats."
+    },
+    "es": {
+      "subject": "Bufandas y guantes",
+      "body": "La mesa de accesorios vuelve a estar llena: bufandas de lana de cordero en seis colores, guantes de piel y algunos gorros de punto."
+    },
+    "sendAt": "2024-11-07T16:00:00.000Z",
+    "delivered": 101,
+    "failed": 0,
+    "audience": 101,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-11-21",
+    "version": 1,
+    "state": "sent",
+    "title": "Mulled wine at the bar",
+    "segment": "all",
+    "en": {
+      "subject": "Mulled wine at the bar",
+      "body": "From next week the bar keeps a pot of mulled wine going on weekend afternoons. It’s made with the red we pour by the glass."
+    },
+    "es": {
+      "subject": "Vino caliente en la barra",
+      "body": "Desde la semana que viene, la barra tendrá vino caliente los fines de semana por la tarde. Lo hacemos con el tinto que servimos por copas."
+    },
+    "sendAt": "2024-11-21T16:00:00.000Z",
+    "delivered": 108,
+    "failed": 0,
+    "audience": 108,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2024-12-05",
+    "version": 1,
+    "state": "sent",
+    "title": "For the parties",
+    "segment": "all",
+    "en": {
+      "subject": "For the parties",
+      "body": "A few silk and satin pieces came in for the parties: a bias-cut skirt, a black shirt and a slip top."
+    },
+    "es": {
+      "subject": "Para las fiestas",
+      "body": "Llegaron algunas prendas de seda y raso para las fiestas: una falda al bies, una camisa negra y un top lencero."
+    },
+    "sendAt": "2024-12-05T16:00:00.000Z",
+    "delivered": 114,
+    "failed": 0,
+    "audience": 114,
+    "unsubscribed": 1
+  },
+  {
+    "id": "letter-2024-12-19",
+    "version": 1,
+    "state": "sent",
+    "title": "The last letter of the year",
+    "segment": "all",
+    "en": {
+      "subject": "The last letter of the year",
+      "body": "Thanks for coming in during our first winter. The next letter arrives in January, along with the spring knits."
+    },
+    "es": {
+      "subject": "La última carta del año",
+      "body": "Gracias por venir a vernos en nuestro primer invierno. La próxima carta llegará en enero, junto con el punto de primavera."
+    },
+    "sendAt": "2024-12-19T16:00:00.000Z",
+    "delivered": 120,
+    "failed": 0,
+    "audience": 120,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-01-02",
+    "version": 1,
+    "state": "sent",
+    "title": "January markdowns",
+    "segment": "all",
+    "en": {
+      "subject": "January markdowns",
+      "body": "A few winter pieces are marked down on the rail by the door, mostly single sizes. Nothing else changes price."
+    },
+    "es": {
+      "subject": "Rebajas de enero",
+      "body": "Hay algunas prendas de invierno rebajadas en el perchero junto a la puerta, casi todas en tallas sueltas. El resto mantiene su precio."
+    },
+    "sendAt": "2025-01-02T16:00:00.000Z",
+    "delivered": 126,
+    "failed": 0,
+    "audience": 126,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-01-16",
+    "version": 1,
+    "state": "sent",
+    "title": "Orange wine",
+    "segment": "all",
+    "en": {
+      "subject": "Orange wine",
+      "body": "The bar has an orange wine from Slovenia this month, made with skin contact and quite dry. Ask for a taste before you order a glass."
+    },
+    "es": {
+      "subject": "Vino naranja",
+      "body": "Este mes la barra tiene un vino naranja de Eslovenia, con maceración y bastante seco. Pide probarlo antes de pedir una copa."
+    },
+    "sendAt": "2025-01-16T16:00:00.000Z",
+    "delivered": 133,
+    "failed": 0,
+    "audience": 133,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-02-06",
+    "version": 1,
+    "state": "sent",
+    "title": "Heavier shirts",
+    "segment": "all",
+    "en": {
+      "subject": "Heavier shirts",
+      "body": "Flannel and oxford shirts are in for the end of winter. The flannel is brushed on both sides, so it’s warm without a layer underneath."
+    },
+    "es": {
+      "subject": "Camisas más gruesas",
+      "body": "Ya tenemos camisas de franela y oxford para el final del invierno. La franela está perchada por las dos caras, así que abriga sin nada debajo."
+    },
+    "sendAt": "2025-02-06T16:00:00.000Z",
+    "delivered": 143,
+    "failed": 0,
+    "audience": 143,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-02-20",
+    "version": 1,
+    "state": "sent",
+    "title": "Spring shoes",
+    "segment": "all",
+    "en": {
+      "subject": "Spring shoes",
+      "body": "Loafers and low boots for spring are on the shelf, in leather and suede, from 36 to 41."
+    },
+    "es": {
+      "subject": "Zapatos de primavera",
+      "body": "Ya están en la balda los mocasines y los botines de primavera, en piel y ante, de la 36 a la 41."
+    },
+    "sendAt": "2025-02-20T16:00:00.000Z",
+    "delivered": 149,
+    "failed": 0,
+    "audience": 149,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-03-06",
+    "version": 1,
+    "state": "sent",
+    "title": "How we fold",
+    "segment": "all",
+    "en": {
+      "subject": "How we fold",
+      "body": "The journal has a short post on how we fold the cashmere: with a sheet of tissue, so the elbows don’t leave a ridge in the stack."
+    },
+    "es": {
+      "subject": "Cómo doblamos",
+      "body": "En el diario hay un texto breve sobre cómo doblamos el cachemir: con una hoja de papel de seda, para que los codos no marquen la pila."
+    },
+    "sendAt": "2025-03-06T16:00:00.000Z",
+    "delivered": 156,
+    "failed": 0,
+    "audience": 156,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-03-20",
+    "version": 1,
+    "state": "sent",
+    "title": "The Loire red, a little cool",
+    "segment": "all",
+    "en": {
+      "subject": "The Loire red, a little cool",
+      "body": "We’ve started chilling the Loire red a little before we pour it. It tastes lighter that way."
+    },
+    "es": {
+      "subject": "El tinto del Loira, algo fresco",
+      "body": "Ahora enfriamos un poco el tinto del Loira antes de servirlo. Así resulta más ligero."
+    },
+    "sendAt": "2025-03-20T15:00:00.000Z",
+    "delivered": 163,
+    "failed": 0,
+    "audience": 163,
+    "unsubscribed": 1
+  },
+  {
+    "id": "letter-2025-04-03",
+    "version": 1,
+    "state": "sent",
+    "title": "Linen trousers",
+    "segment": "all",
+    "en": {
+      "subject": "Linen trousers",
+      "body": "The wide linen trousers are back in natural and black. They crease, and that’s part of the point."
+    },
+    "es": {
+      "subject": "Pantalones de lino",
+      "body": "Vuelven los pantalones anchos de lino, en crudo y en negro. Se arrugan, y esa es parte de la gracia."
+    },
+    "sendAt": "2025-04-03T15:00:00.000Z",
+    "delivered": 168,
+    "failed": 0,
+    "audience": 168,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-04-17",
+    "version": 1,
+    "state": "sent",
+    "title": "Light jackets",
+    "segment": "all",
+    "en": {
+      "subject": "Light jackets",
+      "body": "A cotton chore jacket and an unlined blazer came in this week. Both are cut to wear over a knit."
+    },
+    "es": {
+      "subject": "Chaquetas ligeras",
+      "body": "Esta semana llegaron una chaqueta de trabajo de algodón y una americana sin forro. Las dos están cortadas para llevarlas encima de un jersey."
+    },
+    "sendAt": "2025-04-17T15:00:00.000Z",
+    "delivered": 175,
+    "failed": 0,
+    "audience": 175,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-05-01",
+    "version": 1,
+    "state": "sent",
+    "title": "A year in",
+    "segment": "all",
+    "en": {
+      "subject": "A year in",
+      "body": "We opened a year ago this month. Thank you for the visits, the glasses at the bar and the honest notes on fit."
+    },
+    "es": {
+      "subject": "Un año",
+      "body": "Abrimos hace un año este mes. Gracias por las visitas, las copas en la barra y los comentarios sinceros sobre las tallas."
+    },
+    "sendAt": "2025-05-01T15:00:00.000Z",
+    "delivered": 182,
+    "failed": 0,
+    "audience": 182,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-05-15",
+    "version": 1,
+    "state": "sent",
+    "title": "A summer knit from Sølvi",
+    "segment": "all",
+    "en": {
+      "subject": "A summer knit from Sølvi",
+      "body": "Sølvi sent a loose cotton knit for summer, open at the neck. It’s the lightest jumper we carry."
+    },
+    "es": {
+      "subject": "Un jersey de verano de Sølvi",
+      "body": "Sølvi nos ha enviado un jersey de algodón holgado para el verano, con el cuello abierto. Es el jersey más ligero que tenemos."
+    },
+    "sendAt": "2025-05-15T15:00:00.000Z",
+    "delivered": 188,
+    "failed": 0,
+    "audience": 188,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-06-05",
+    "version": 1,
+    "state": "sent",
+    "title": "Dresses for June",
+    "segment": "all",
+    "en": {
+      "subject": "Dresses for June",
+      "body": "Two cotton dresses and a silk slip dress arrived, all midi length. The slip dress is cut on the bias and moves well."
+    },
+    "es": {
+      "subject": "Vestidos para junio",
+      "body": "Llegaron dos vestidos de algodón y un vestido lencero de seda, todos de largo midi. El de seda está cortado al bies y cae muy bien."
+    },
+    "sendAt": "2025-06-05T15:00:00.000Z",
+    "delivered": 198,
+    "failed": 0,
+    "audience": 198,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-06-19",
+    "version": 1,
+    "state": "sent",
+    "title": "The Friday rosé",
+    "segment": "all",
+    "en": {
+      "subject": "The Friday rosé",
+      "body": "Rosé is back at the bar on Fridays, from a different grower this year and a little drier."
+    },
+    "es": {
+      "subject": "El rosado de los viernes",
+      "body": "Vuelve el rosado de los viernes a la barra, de otro productor este año y algo más seco."
+    },
+    "sendAt": "2025-06-19T15:00:00.000Z",
+    "delivered": 205,
+    "failed": 0,
+    "audience": 205,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-07-03",
+    "version": 1,
+    "state": "sent",
+    "title": "Canvas totes",
+    "segment": "all",
+    "en": {
+      "subject": "Canvas totes",
+      "body": "The canvas totes are restocked in natural and olive. They fold flat into a coat pocket."
+    },
+    "es": {
+      "subject": "Bolsas de lona",
+      "body": "Hemos repuesto las bolsas de lona en crudo y verde oliva. Se pliegan y caben en el bolsillo de un abrigo."
+    },
+    "sendAt": "2025-07-03T15:00:00.000Z",
+    "delivered": 211,
+    "failed": 0,
+    "audience": 211,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-07-17",
+    "version": 1,
+    "state": "sent",
+    "title": "Washing linen",
+    "segment": "all",
+    "en": {
+      "subject": "Washing linen",
+      "body": "Linen does best washed cool and dried flat. Iron it damp, or don’t iron it at all."
+    },
+    "es": {
+      "subject": "Cómo lavar el lino",
+      "body": "El lino se lava mejor en frío y se seca en plano. Plánchalo húmedo, o no lo planches."
+    },
+    "sendAt": "2025-07-17T15:00:00.000Z",
+    "delivered": 218,
+    "failed": 0,
+    "audience": 218,
+    "unsubscribed": 1
+  },
+  {
+    "id": "letter-2025-08-07",
+    "version": 1,
+    "state": "sent",
+    "title": "End of summer",
+    "segment": "all",
+    "en": {
+      "subject": "End of summer",
+      "body": "The summer pieces move to the back next week to make room for autumn. Until then, the last sizes are marked down."
+    },
+    "es": {
+      "subject": "Fin del verano",
+      "body": "La semana que viene las prendas de verano pasan al fondo para dejar sitio al otoño. Hasta entonces, las últimas tallas están rebajadas."
+    },
+    "sendAt": "2025-08-07T15:00:00.000Z",
+    "delivered": 227,
+    "failed": 0,
+    "audience": 227,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-08-21",
+    "version": 1,
+    "state": "sent",
+    "title": "Autumn denim",
+    "segment": "all",
+    "en": {
+      "subject": "Autumn denim",
+      "body": "New straight and wide jeans in a heavy raw denim. They start stiff and soften after a few weeks of wear."
+    },
+    "es": {
+      "subject": "Denim de otoño",
+      "body": "Llegan vaqueros rectos y anchos en denim crudo grueso. Al principio son rígidos y se suavizan tras unas semanas de uso."
+    },
+    "sendAt": "2025-08-21T15:00:00.000Z",
+    "delivered": 233,
+    "failed": 0,
+    "audience": 233,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-09-04",
+    "version": 1,
+    "state": "sent",
+    "title": "Back to wool",
+    "segment": "all",
+    "en": {
+      "subject": "Back to wool",
+      "body": "The heavier knits are out of storage: lambswool crews, a cable cardigan and a ribbed vest. Try the vest over a shirt."
+    },
+    "es": {
+      "subject": "Vuelve la lana",
+      "body": "Hemos sacado el punto grueso: jerséis de lana de cordero, una chaqueta de ochos y un chaleco acanalado. Prueba el chaleco sobre una camisa."
+    },
+    "sendAt": "2025-09-04T15:00:00.000Z",
+    "delivered": 240,
+    "failed": 0,
+    "audience": 240,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-09-18",
+    "version": 1,
+    "state": "sent",
+    "title": "Fjeld, on the journal",
+    "segment": "all",
+    "en": {
+      "subject": "Fjeld, on the journal",
+      "body": "The journal has a short history of Fjeld, from a garage in Oslo to the alpaca crewneck that always sells out first in M."
+    },
+    "es": {
+      "subject": "Fjeld, en el diario",
+      "body": "En el diario contamos la breve historia de Fjeld, desde un garaje en Oslo hasta el jersey de alpaca que siempre se agota primero en la talla M."
+    },
+    "sendAt": "2025-09-18T15:00:00.000Z",
+    "delivered": 247,
+    "failed": 0,
+    "audience": 247,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-10-02",
+    "version": 1,
+    "state": "sent",
+    "title": "Cider at the bar",
+    "segment": "all",
+    "en": {
+      "subject": "Cider at the bar",
+      "body": "For October the bar has a dry Normandy cider. It’s cloudy, not sweet, and right for the first cool evenings."
+    },
+    "es": {
+      "subject": "Sidra en la barra",
+      "body": "En octubre la barra tiene una sidra seca de Normandía. Es turbia, nada dulce y perfecta para las primeras tardes frescas."
+    },
+    "sendAt": "2025-10-02T15:00:00.000Z",
+    "delivered": 253,
+    "failed": 0,
+    "audience": 253,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-10-16",
+    "version": 1,
+    "state": "sent",
+    "title": "Trying on a coat",
+    "segment": "all",
+    "en": {
+      "subject": "Trying on a coat",
+      "body": "If you’re thinking about a coat this year, come in on a weekday morning. It’s quieter and we can bring out every size."
+    },
+    "es": {
+      "subject": "Probarse un abrigo",
+      "body": "Si este año piensas en un abrigo, ven una mañana entre semana. Hay menos gente y podemos sacar todas las tallas."
+    },
+    "sendAt": "2025-10-16T15:00:00.000Z",
+    "delivered": 260,
+    "failed": 0,
+    "audience": 260,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-11-06",
+    "version": 1,
+    "state": "sent",
+    "title": "Leather gloves",
+    "segment": "all",
+    "en": {
+      "subject": "Leather gloves",
+      "body": "The lined leather gloves are back in black and tan. They run small, so try a size up."
+    },
+    "es": {
+      "subject": "Guantes de piel",
+      "body": "Vuelven los guantes de piel forrados, en negro y en marrón claro. Tallan pequeño, así que prueba una talla más."
+    },
+    "sendAt": "2025-11-06T16:00:00.000Z",
+    "delivered": 270,
+    "failed": 0,
+    "audience": 270,
+    "unsubscribed": 1
+  },
+  {
+    "id": "letter-2025-11-20",
+    "version": 1,
+    "state": "sent",
+    "title": "Before dinner",
+    "segment": "all",
+    "en": {
+      "subject": "Before dinner",
+      "body": "On the journal: the chilled Gamay we’ve put on the list, and why Friday at four is the time to find two stools together."
+    },
+    "es": {
+      "subject": "Antes de cenar",
+      "body": "En el diario: el gamay fresco que hemos puesto en la carta, y por qué el viernes a las cuatro es el momento de encontrar dos taburetes juntos."
+    },
+    "sendAt": "2025-11-20T16:00:00.000Z",
+    "delivered": 275,
+    "failed": 0,
+    "audience": 275,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-12-04",
+    "version": 1,
+    "state": "sent",
+    "title": "Small presents",
+    "segment": "all",
+    "en": {
+      "subject": "Small presents",
+      "body": "There’s a table of small presents by the till: wool socks, leather card holders and the canvas tote."
+    },
+    "es": {
+      "subject": "Regalos pequeños",
+      "body": "Junto a la caja hay una mesa de regalos pequeños: calcetines de lana, tarjeteros de piel y la bolsa de lona."
+    },
+    "sendAt": "2025-12-04T16:00:00.000Z",
+    "delivered": 282,
+    "failed": 0,
+    "audience": 282,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2025-12-18",
+    "version": 1,
+    "state": "sent",
+    "title": "See you in January",
+    "segment": "all",
+    "en": {
+      "subject": "See you in January",
+      "body": "This is the last letter of the year. Thank you for coming in, and for telling us what you’d like to see next."
+    },
+    "es": {
+      "subject": "Hasta enero",
+      "body": "Esta es la última carta del año. Gracias por venir y por contarnos qué te gustaría ver la próxima vez."
+    },
+    "sendAt": "2025-12-18T16:00:00.000Z",
+    "delivered": 288,
+    "failed": 0,
+    "audience": 288,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-01-01",
+    "version": 1,
+    "state": "sent",
+    "title": "Coat repairs",
+    "segment": "all",
+    "en": {
+      "subject": "Coat repairs",
+      "body": "January is when a coat earns its keep. If yours needs a repair, bring it in and we’ll recommend someone."
+    },
+    "es": {
+      "subject": "Arreglos de abrigos",
+      "body": "En enero un abrigo demuestra lo que vale. Si el tuyo necesita un arreglo, tráelo y te recomendaremos a alguien."
+    },
+    "sendAt": "2026-01-01T16:00:00.000Z",
+    "delivered": 295,
+    "failed": 0,
+    "audience": 295,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-01-15",
+    "version": 1,
+    "state": "sent",
+    "title": "A red from the Jura",
+    "segment": "all",
+    "en": {
+      "subject": "A red from the Jura",
+      "body": "The bar has a poulsard from the Jura this month, light enough to pass for a rosé."
+    },
+    "es": {
+      "subject": "Un tinto del Jura",
+      "body": "Este mes la barra tiene un poulsard del Jura, tan ligero que parece un rosado."
+    },
+    "sendAt": "2026-01-15T16:00:00.000Z",
+    "delivered": 302,
+    "failed": 0,
+    "audience": 302,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-02-05",
+    "version": 1,
+    "state": "sent",
+    "title": "The first wash",
+    "segment": "all",
+    "en": {
+      "subject": "The first wash",
+      "body": "On the journal: how we wash a new wool jumper for the first time. Cold water, two towels and a flat dry."
+    },
+    "es": {
+      "subject": "El primer lavado",
+      "body": "En el diario: cómo lavamos por primera vez un jersey de lana nuevo. Agua fría, dos toallas y secado en plano."
+    },
+    "sendAt": "2026-02-05T16:00:00.000Z",
+    "delivered": 312,
+    "failed": 0,
+    "audience": 312,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-02-19",
+    "version": 1,
+    "state": "sent",
+    "title": "Oxford shirts",
+    "segment": "all",
+    "en": {
+      "subject": "Oxford shirts",
+      "body": "A new run of oxford shirts in blue, white and a fine stripe. The collar is soft and sits well open."
+    },
+    "es": {
+      "subject": "Camisas oxford",
+      "body": "Llega una nueva tanda de camisas oxford en azul, blanco y raya fina. El cuello es suave y queda bien abierto."
+    },
+    "sendAt": "2026-02-19T16:00:00.000Z",
+    "delivered": 318,
+    "failed": 0,
+    "audience": 318,
+    "unsubscribed": 1
+  },
+  {
+    "id": "letter-2026-03-05",
+    "version": 1,
+    "state": "sent",
+    "title": "Spring knits",
+    "segment": "all",
+    "en": {
+      "subject": "Spring knits",
+      "body": "Cotton and linen knits for spring, lighter than anything on the winter tables. Try the cream crew neck first."
+    },
+    "es": {
+      "subject": "Punto de primavera",
+      "body": "Llega el punto de algodón y lino para la primavera, más ligero que todo lo de invierno. Prueba primero el jersey crudo de cuello redondo."
+    },
+    "sendAt": "2026-03-05T16:00:00.000Z",
+    "delivered": 324,
+    "failed": 0,
+    "audience": 324,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-03-19",
+    "version": 1,
+    "state": "sent",
+    "title": "The spring wine list",
+    "segment": "all",
+    "en": {
+      "subject": "The spring wine list",
+      "body": "The bar’s spring list is short: a Loire white, a light red and a pét-nat. Ask which one we’re drinking ourselves."
+    },
+    "es": {
+      "subject": "La carta de primavera",
+      "body": "La carta de primavera de la barra es corta: un blanco del Loira, un tinto ligero y un pét-nat. Pregúntanos cuál bebemos nosotros."
+    },
+    "sendAt": "2026-03-19T15:00:00.000Z",
+    "delivered": 330,
+    "failed": 0,
+    "audience": 330,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-04-02",
+    "version": 1,
+    "state": "sent",
+    "title": "Kaare, on the journal",
+    "segment": "all",
+    "en": {
+      "subject": "Kaare, on the journal",
+      "body": "The journal takes a close look at the Kaare tote: one pocket, stitched high enough to reach with the bag on your shoulder. The bags are on the shelf."
+    },
+    "es": {
+      "subject": "Kaare, en el diario",
+      "body": "En el diario miramos de cerca el tote de Kaare: un solo bolsillo, cosido lo bastante alto para alcanzarlo con el bolso al hombro. Los bolsos están en la balda."
+    },
+    "sendAt": "2026-04-02T15:00:00.000Z",
+    "delivered": 337,
+    "failed": 0,
+    "audience": 337,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-04-16",
+    "version": 1,
+    "state": "sent",
+    "title": "For the rain",
+    "segment": "all",
+    "en": {
+      "subject": "For the rain",
+      "body": "A waxed cotton jacket came in for the wet weeks. It’s light, it packs small and it smells faintly of wax for the first month."
+    },
+    "es": {
+      "subject": "Para la lluvia",
+      "body": "Llegó una chaqueta de algodón encerado para las semanas de lluvia. Es ligera, ocupa poco y huele un poco a cera el primer mes."
+    },
+    "sendAt": "2026-04-16T15:00:00.000Z",
+    "delivered": 344,
+    "failed": 0,
+    "audience": 344,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-05-07",
+    "version": 1,
+    "state": "sent",
+    "title": "Linen is back",
+    "segment": "all",
+    "en": {
+      "subject": "Linen is back",
+      "body": "Linen shirts and trousers are on the tables again, and this year they come in sand as well."
+    },
+    "es": {
+      "subject": "Vuelve el lino",
+      "body": "Las camisas y los pantalones de lino vuelven a las mesas, y este año también en color arena."
+    },
+    "sendAt": "2026-05-07T15:00:00.000Z",
+    "delivered": 354,
+    "failed": 0,
+    "audience": 354,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-05-21",
+    "version": 1,
+    "state": "sent",
+    "title": "Two years on Van Brunt",
+    "segment": "all",
+    "en": {
+      "subject": "Two years on Van Brunt",
+      "body": "We turned two this month. The journal has a short post about the counter, the floorboards and what two years of glasses do to oak."
+    },
+    "es": {
+      "subject": "Dos años en Van Brunt",
+      "body": "Este mes cumplimos dos años. En el diario hay un texto breve sobre el mostrador, el suelo y lo que dos años de copas le hacen al roble."
+    },
+    "sendAt": "2026-05-21T15:00:00.000Z",
+    "delivered": 360,
+    "failed": 0,
+    "audience": 360,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-06-04",
+    "version": 1,
+    "state": "sent",
+    "title": "Summer dresses",
+    "segment": "all",
+    "en": {
+      "subject": "Summer dresses",
+      "body": "The summer dresses are in: a striped cotton shirt dress and a linen dress with deep pockets."
+    },
+    "es": {
+      "subject": "Vestidos de verano",
+      "body": "Ya están aquí los vestidos de verano: un vestido camisero de algodón a rayas y otro de lino con bolsillos hondos."
+    },
+    "sendAt": "2026-06-04T15:00:00.000Z",
+    "delivered": 367,
+    "failed": 0,
+    "audience": 367,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-06-18",
+    "version": 1,
+    "state": "sent",
+    "title": "Linen on the journal",
+    "segment": "all",
+    "en": {
+      "subject": "Linen on the journal",
+      "body": "Oda Linnea’s linen overshirt is on the journal this month: a wide cuff, a deep back pleat, and best worn open on hot days."
+    },
+    "es": {
+      "subject": "Lino en el diario",
+      "body": "La sobrecamisa de lino de Oda Linnea está este mes en el diario: puño ancho, pliegue hondo en la espalda y mejor abierta los días de calor."
+    },
+    "sendAt": "2026-06-18T15:00:00.000Z",
+    "delivered": 373,
+    "failed": 0,
+    "audience": 373,
+    "unsubscribed": 1
+  },
+  {
+    "id": "letter-2026-07-02",
+    "version": 1,
+    "state": "sent",
+    "title": "Summer at the bar",
+    "segment": "all",
+    "en": {
+      "subject": "Summer at the bar",
+      "body": "The bar keeps its doors open in July. There’s a cold Gamay on the list, and the Friday rosé is back."
+    },
+    "es": {
+      "subject": "Verano en la barra",
+      "body": "En julio la barra deja las puertas abiertas. Hay un gamay frío en la carta y vuelve el rosado de los viernes."
+    },
+    "sendAt": "2026-07-02T15:00:00.000Z",
+    "delivered": 379,
+    "failed": 0,
+    "audience": 379,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-07-16",
+    "version": 1,
+    "state": "sent",
+    "title": "An evening of mending",
+    "segment": "all",
+    "en": {
+      "subject": "An evening of mending",
+      "body": "On the journal: Ingrid’s mending evening, from matching threads to sleeves to the last bit of orange yarn."
+    },
+    "es": {
+      "subject": "Una tarde de arreglos",
+      "body": "En el diario: la tarde de arreglos con Ingrid, desde buscar hilos a juego con las mangas hasta el último trozo de lana naranja."
+    },
+    "sendAt": "2026-07-16T15:00:00.000Z",
+    "delivered": 386,
+    "failed": 0,
+    "audience": 386,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-08-06",
+    "version": 1,
+    "state": "sent",
+    "title": "The last of summer",
+    "segment": "all",
+    "en": {
+      "subject": "The last of summer",
+      "body": "Summer sizes are thinning out. What’s left is on one rail, with the prices marked."
+    },
+    "es": {
+      "subject": "Lo último del verano",
+      "body": "Quedan pocas tallas de verano. Lo que queda está en un solo perchero, con el precio marcado."
+    },
+    "sendAt": "2026-08-06T15:00:00.000Z",
+    "delivered": 393,
+    "failed": 0,
+    "audience": 393,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-08-20",
+    "version": 1,
+    "state": "sent",
+    "title": "Silk in late summer",
+    "segment": "all",
+    "en": {
+      "subject": "Silk in late summer",
+      "body": "Sølvi’s bias-cut silk skirts are in, in ink and butter. We’ve been wearing them with the heavy jersey tee."
+    },
+    "es": {
+      "subject": "Seda a finales de verano",
+      "body": "Ya llegaron las faldas de seda al bies de Sølvi, en azul tinta y amarillo mantequilla. Las llevamos con la camiseta de punto grueso."
+    },
+    "sendAt": "2026-08-20T15:00:00.000Z",
+    "delivered": 393,
+    "failed": 0,
+    "audience": 393,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-09-03",
+    "version": 1,
+    "state": "sent",
+    "title": "Fjeld’s autumn knits",
+    "segment": "all",
+    "en": {
+      "subject": "Fjeld’s autumn knits",
+      "body": "Fjeld’s autumn knits have arrived, heavier this year and in a new moss green."
+    },
+    "es": {
+      "subject": "El punto de otoño de Fjeld",
+      "body": "Ya llegó el punto de otoño de Fjeld, más grueso este año y en un nuevo verde musgo."
+    },
+    "sendAt": "2026-09-03T15:00:00.000Z",
+    "delivered": 393,
+    "failed": 0,
+    "audience": 393,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-09-17",
+    "version": 1,
+    "state": "sent",
+    "title": "A white for September",
+    "segment": "all",
+    "en": {
+      "subject": "A white for September",
+      "body": "The bar has a Muscadet for the last warm weeks. It’s dry and a little salty, and best very cold."
+    },
+    "es": {
+      "subject": "Un blanco para septiembre",
+      "body": "La barra tiene un muscadet para las últimas semanas de calor. Es seco, un poco salino y está mejor muy frío."
+    },
+    "sendAt": "2026-09-17T15:00:00.000Z",
+    "delivered": 393,
+    "failed": 0,
+    "audience": 393,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-10-01",
+    "version": 1,
+    "state": "sent",
+    "title": "A year in raw denim",
+    "segment": "all",
+    "en": {
+      "subject": "A year in raw denim",
+      "body": "Jonas wore the same Halden jeans for a year and brought them in for the journal. The fading is worth a look."
+    },
+    "es": {
+      "subject": "Un año de denim crudo",
+      "body": "Jonas llevó los mismos vaqueros de Halden durante un año y los trajo para el diario. Merece la pena ver cómo se han desgastado."
+    },
+    "sendAt": "2026-10-01T15:00:00.000Z",
+    "delivered": 393,
+    "failed": 1,
+    "audience": 394,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-10-15",
+    "version": 1,
+    "state": "sent",
+    "title": "Liner jackets",
+    "segment": "all",
+    "en": {
+      "subject": "Liner jackets",
+      "body": "The quilted liner jackets are in, in navy and olive. Wear one on its own now and under a coat later."
+    },
+    "es": {
+      "subject": "Chaquetas acolchadas",
+      "body": "Ya tenemos las chaquetas acolchadas, en azul marino y verde oliva. Llévala sola ahora y debajo de un abrigo más adelante."
+    },
+    "sendAt": "2026-10-15T15:00:00.000Z",
+    "delivered": 393,
+    "failed": 1,
+    "audience": 394,
+    "unsubscribed": 1
+  },
+  {
+    "id": "letter-2026-11-05",
+    "version": 1,
+    "state": "sent",
+    "title": "Hats and scarves",
+    "segment": "all",
+    "en": {
+      "subject": "Hats and scarves",
+      "body": "Ribbed hats and the lambswool scarves are back for the cold. The scarves come in rust this year."
+    },
+    "es": {
+      "subject": "Gorros y bufandas",
+      "body": "Vuelven los gorros acanalados y las bufandas de lana de cordero para el frío. Este año las bufandas también vienen en color teja."
+    },
+    "sendAt": "2026-11-05T16:00:00.000Z",
+    "delivered": 392,
+    "failed": 1,
+    "audience": 393,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-11-19",
+    "version": 1,
+    "state": "sent",
+    "title": "Maren’s coats",
+    "segment": "all",
+    "en": {
+      "subject": "Maren’s coats",
+      "body": "Maren Aas’s unlined coats are on the journal this month, with a note on where the sleeve should land."
+    },
+    "es": {
+      "subject": "Los abrigos de Maren",
+      "body": "Este mes, los abrigos sin forro de Maren Aas están en el diario, con una nota sobre dónde debe caer la manga."
+    },
+    "sendAt": "2026-11-19T16:00:00.000Z",
+    "delivered": 392,
+    "failed": 1,
+    "audience": 393,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-12-03",
+    "version": 1,
+    "state": "sent",
+    "title": "The winter wine list",
+    "segment": "all",
+    "en": {
+      "subject": "The winter wine list",
+      "body": "The bar’s winter list leans red: a Jura, a Beaujolais and something heavier from the Rhône."
+    },
+    "es": {
+      "subject": "La carta de invierno",
+      "body": "La carta de invierno de la barra tira a tinto: un Jura, un Beaujolais y algo más contundente del Ródano."
+    },
+    "sendAt": "2026-12-03T16:00:00.000Z",
+    "delivered": 392,
+    "failed": 1,
+    "audience": 393,
+    "unsubscribed": 0
+  },
+  {
+    "id": "letter-2026-12-17",
+    "version": 1,
+    "state": "sent",
+    "title": "The last letter of 2026",
+    "segment": "all",
+    "en": {
+      "subject": "The last letter of 2026",
+      "body": "Thanks for a busy year. We’ll be back in January with the spring knits and a few new names."
+    },
+    "es": {
+      "subject": "La última carta de 2026",
+      "body": "Gracias por un año con mucho movimiento. Volvemos en enero con el punto de primavera y algunas marcas nuevas."
+    },
+    "sendAt": "2026-12-17T16:00:00.000Z",
+    "delivered": 392,
+    "failed": 1,
+    "audience": 393,
+    "unsubscribed": 0
+  }
+]

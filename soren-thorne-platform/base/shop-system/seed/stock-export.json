@@ -1,0 +1,751 @@
+{
+  "exportedAt": "2026-11-14T07:00:00Z",
+  "stock": {
+    "brushed-alpaca-crewneck": {
+      "red-hook": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 1,
+        "S": 1,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 1,
+        "L": 1
+      }
+    },
+    "cashmere-polo-jumper": {
+      "red-hook": {
+        "XS": 0,
+        "S": 2,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 1,
+        "S": 0,
+        "M": 0,
+        "L": 1
+      }
+    },
+    "ribbed-merino-rollneck": {
+      "red-hook": {
+        "XS": 1,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 1,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 1,
+        "S": 1,
+        "M": 0,
+        "L": 1
+      }
+    },
+    "double-faced-wool-coat": {
+      "red-hook": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 1
+      }
+    },
+    "quilted-liner-jacket": {
+      "red-hook": {
+        "XS": 1,
+        "S": 0,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 1
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "pleated-wool-trousers": {
+      "red-hook": {
+        "XS": 1,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 1,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "wide-leg-selvedge-jeans": {
+      "red-hook": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 1,
+        "S": 1,
+        "M": 2,
+        "L": 1
+      }
+    },
+    "oversized-poplin-shirt": {
+      "red-hook": {
+        "XS": 1,
+        "S": 1,
+        "M": 0,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 1,
+        "S": 0,
+        "M": 1,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 1,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "bias-cut-silk-skirt": {
+      "red-hook": {
+        "XS": 1,
+        "S": 1,
+        "M": 0,
+        "L": 1
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      }
+    },
+    "fine-knit-midi-dress": {
+      "red-hook": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "boxy-merino-cardigan": {
+      "red-hook": {
+        "XS": 1,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 1
+      },
+      "greenpoint": {
+        "XS": 1,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "check-wool-wrap-skirt": {
+      "red-hook": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 1,
+        "L": 1
+      }
+    },
+    "breton-long-sleeve": {
+      "red-hook": {
+        "XS": 2,
+        "S": 2,
+        "M": 1,
+        "L": 1
+      },
+      "fort-greene": {
+        "XS": 1,
+        "S": 2,
+        "M": 1,
+        "L": 1
+      },
+      "greenpoint": {
+        "XS": 2,
+        "S": 1,
+        "M": 2,
+        "L": 1
+      }
+    },
+    "suede-shoulder-bag": {
+      "red-hook": {
+        "One size": 0
+      },
+      "fort-greene": {
+        "One size": 0
+      },
+      "greenpoint": {
+        "One size": 1
+      }
+    },
+    "leather-mary-janes": {
+      "red-hook": {
+        "37": 1,
+        "38": 0,
+        "39": 1,
+        "40": 0
+      },
+      "fort-greene": {
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      },
+      "greenpoint": {
+        "37": 0,
+        "38": 1,
+        "39": 0,
+        "40": 0
+      }
+    },
+    "lambswool-scarf": {
+      "red-hook": {
+        "One size": 0
+      },
+      "fort-greene": {
+        "One size": 2
+      },
+      "greenpoint": {
+        "One size": 1
+      }
+    },
+    "cashmere-crewneck": {
+      "red-hook": {
+        "XS": 1,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 1,
+        "S": 0,
+        "M": 1,
+        "L": 1
+      }
+    },
+    "lambswool-fisherman-jumper": {
+      "red-hook": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 1
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 1,
+        "S": 1,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "merino-knit-vest": {
+      "red-hook": {
+        "XS": 1,
+        "S": 0,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 1,
+        "S": 1,
+        "M": 0,
+        "L": 1
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "ribbed-merino-cardigan": {
+      "red-hook": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 1,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 1
+      }
+    },
+    "unlined-wool-wrap-coat": {
+      "red-hook": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 1,
+        "L": 0
+      }
+    },
+    "waxed-cotton-field-jacket": {
+      "red-hook": {
+        "XS": 1,
+        "S": 1,
+        "M": 0,
+        "L": 1
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "padded-gilet": {
+      "red-hook": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 1,
+        "S": 0,
+        "M": 0,
+        "L": 1
+      },
+      "greenpoint": {
+        "XS": 1,
+        "S": 1,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "flannel-straight-trousers": {
+      "red-hook": {
+        "XS": 1,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 1,
+        "M": 0,
+        "L": 1
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      }
+    },
+    "cotton-drill-wide-trousers": {
+      "red-hook": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 1
+      },
+      "fort-greene": {
+        "XS": 1,
+        "S": 1,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "straight-raw-selvedge-jeans": {
+      "red-hook": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 1,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      }
+    },
+    "check-wool-trousers": {
+      "red-hook": {
+        "XS": 0,
+        "S": 1,
+        "M": 0,
+        "L": 1
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 1,
+        "S": 0,
+        "M": 1,
+        "L": 0
+      }
+    },
+    "linen-overshirt": {
+      "red-hook": {
+        "XS": 1,
+        "S": 1,
+        "M": 1,
+        "L": 1
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 1,
+        "S": 0,
+        "M": 0,
+        "L": 1
+      }
+    },
+    "striped-cotton-shirt": {
+      "red-hook": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 1,
+        "S": 1,
+        "M": 1,
+        "L": 1
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 1,
+        "M": 0,
+        "L": 1
+      }
+    },
+    "heavy-jersey-tee": {
+      "red-hook": {
+        "XS": 2,
+        "S": 2,
+        "M": 2,
+        "L": 1
+      },
+      "fort-greene": {
+        "XS": 1,
+        "S": 2,
+        "M": 1,
+        "L": 1
+      },
+      "greenpoint": {
+        "XS": 2,
+        "S": 1,
+        "M": 1,
+        "L": 1
+      }
+    },
+    "silk-camisole": {
+      "red-hook": {
+        "XS": 1,
+        "S": 0,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 1
+      }
+    },
+    "bias-cut-silk-slip-dress": {
+      "red-hook": {
+        "XS": 0,
+        "S": 1,
+        "M": 0,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 1,
+        "L": 0
+      }
+    },
+    "merino-column-dress": {
+      "red-hook": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "pleated-lambswool-skirt": {
+      "red-hook": {
+        "XS": 1,
+        "S": 1,
+        "M": 0,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 1,
+        "M": 1,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 0,
+        "S": 0,
+        "M": 1,
+        "L": 1
+      }
+    },
+    "leather-tote": {
+      "red-hook": {
+        "One size": 1
+      },
+      "fort-greene": {
+        "One size": 0
+      },
+      "greenpoint": {
+        "One size": 1
+      }
+    },
+    "suede-card-holder": {
+      "red-hook": {
+        "One size": 2
+      },
+      "fort-greene": {
+        "One size": 1
+      },
+      "greenpoint": {
+        "One size": 0
+      }
+    },
+    "leather-loafers": {
+      "red-hook": {
+        "37": 0,
+        "38": 1,
+        "39": 1,
+        "40": 0
+      },
+      "fort-greene": {
+        "37": 1,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      },
+      "greenpoint": {
+        "37": 0,
+        "38": 0,
+        "39": 1,
+        "40": 1
+      }
+    },
+    "suede-ballet-flats": {
+      "red-hook": {
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      },
+      "fort-greene": {
+        "37": 0,
+        "38": 1,
+        "39": 1,
+        "40": 0
+      },
+      "greenpoint": {
+        "37": 1,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    "alpaca-beanie": {
+      "red-hook": {
+        "One size": 0
+      },
+      "fort-greene": {
+        "One size": 2
+      },
+      "greenpoint": {
+        "One size": 1
+      }
+    },
+    "cashmere-gloves": {
+      "red-hook": {
+        "One size": 1
+      },
+      "fort-greene": {
+        "One size": 1
+      },
+      "greenpoint": {
+        "One size": 0
+      }
+    }
+  }
+}

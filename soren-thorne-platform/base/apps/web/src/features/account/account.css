@@ -1,0 +1,374 @@
+.account {
+  padding-block: 44px 80px;
+}
+.account > .h-page {
+  margin-bottom: 28px;
+}
+.account-signin {
+  max-width: 460px;
+}
+.account-signin form {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.account-signin .btn,
+.account-signin .btn-outline {
+  justify-self: start;
+}
+.account-signin p + p,
+.account-signin p + button {
+  margin-top: 12px;
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 70px);
+}
+.account-sidebar nav {
+  border-top: 1px solid var(--ink);
+  margin-bottom: 20px;
+}
+.account-sidebar ul,
+.account-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.account-sidebar a {
+  display: block;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hair);
+}
+.account-sidebar a[aria-current='page'] {
+  background: var(--paper);
+  font-weight: 600;
+}
+.account-sidebar [role='alert'] {
+  margin-top: 10px;
+}
+.account-main {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.account-main > .link-under {
+  justify-self: start;
+}
+.account-main > .old-card,
+.account-overview-grid > .old-card {
+  min-width: 0;
+}
+.account-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.account-footnote,
+.account-error .btn-outline {
+  margin-top: 16px;
+}
+.account-list {
+  margin-top: 12px;
+}
+.account-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--hair);
+}
+.account-hem-row > a {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .account-hem-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 2px 12px;
+  }
+  .account-hem-row > :nth-child(2) {
+    justify-self: end;
+  }
+  .account-hem-row > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+}
+.old-data-list + .account-list-row {
+  border-top: 0;
+}
+.old-date-row dd {
+  font-variant-numeric: normal;
+}
+.account-detail-meta,
+.account-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.account-status {
+  display: inline-block;
+  padding: 5px 8px;
+  background: var(--paper);
+}
+.account-piece > img {
+  flex: none;
+  object-fit: cover;
+  background: var(--surface);
+}
+.account-piece > div:nth-last-child(2),
+.account-piece > div:only-of-type {
+  flex: auto;
+}
+.account-receipts {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+.account-receipt h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.account-receipt .account-list {
+  margin-top: 0;
+  padding-inline-start: 12px;
+}
+.account-receipt header {
+  padding-bottom: 6px;
+}
+.account-wishlist-actions {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+.account-wishlist-actions .old-form-row {
+  grid-template-columns: auto auto;
+}
+.account-remove {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+.account-profile {
+  max-width: 620px;
+}
+.account-profile fieldset {
+  display: grid;
+  gap: 14px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.account :is(.old-form-row, .web-field) input:not([type='checkbox']),
+.account :is(.old-form-row, .web-field) select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--hair);
+  background: var(--bg);
+  font: inherit;
+  color: inherit;
+}
+.account .old-form-row input[readonly] {
+  background: var(--field);
+}
+.account .old-form-row input[type='checkbox'] {
+  justify-self: start;
+  accent-color: var(--wine);
+}
+.account-profile .small {
+  margin-top: 4px;
+}
+.account-home-shop {
+  margin: 16px 0;
+  font-weight: 600;
+}
+.account-dialog-content {
+  display: grid;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .account-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .account {
+    padding-block: 32px 48px;
+  }
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+  .account-sidebar ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .account-wishlist-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .account-wishlist-actions {
+    grid-column: 2;
+    justify-items: start;
+  }
+  .account-profile .old-form-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+.account-list-controls {
+  display: flex;
+  gap: 0.75rem;
+  align-items: end;
+  flex-wrap: wrap;
+  margin-block: 1rem;
+}
+.account-list-controls label {
+  display: grid;
+  gap: 0.25rem;
+}
+.account-list-controls input,
+.account-list-controls select,
+.account-pagination select {
+  padding: 0.4rem;
+}
+.account-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+.account-list .web-skeleton {
+  width: 100%;
+}
+
+.account-signin .web-field,
+.account-profile .web-field {
+  margin-block: 0.5rem;
+}
+.account-profile .web-field input[type='checkbox'] {
+  justify-self: start;
+  width: auto;
+  margin: 9px 0 0;
+  accent-color: var(--wine);
+}
+.account-profile .web-field {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr);
+  gap: 0.3rem 0.75rem;
+  align-items: start;
+}
+.account-profile .web-field > label {
+  padding-top: 0.5rem;
+}
+.account-profile .old-form-row {
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr);
+  gap: 0.3rem 0.75rem;
+  align-items: start;
+  margin-block: 0.5rem;
+}
+.account-profile .old-form-row > label {
+  padding-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.account-profile .web-field > .web-validation {
+  grid-column: 2;
+}
+@media (max-width: 620px) {
+  .account-profile .web-field,
+  .account-profile .old-form-row {
+    grid-template-columns: 1fr;
+  }
+  .account-profile .web-field > label,
+  .account-profile .old-form-row > label {
+    padding-top: 0;
+  }
+  .account-profile .web-field > .web-validation {
+    grid-column: 1;
+  }
+}
+
+.reservation-change {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.reservation-change fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  border: 1px solid var(--hair);
+  padding: 1rem;
+}
+.reservation-change legend {
+  padding-inline: 0.4rem;
+}
+.reservation-change label {
+  display: flex;
+  align-items: start;
+  gap: 0.55rem;
+}
+.reservation-change label small {
+  display: block;
+  color: var(--ink-2);
+}
+.reservation-change button {
+  justify-self: start;
+}
+.reservation-change input {
+  accent-color: var(--wine);
+}
+
+.notification-kinds {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  border: 0;
+}
+.notification-kind {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--hair);
+}
+.notification-kind label {
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+}
+.notification-kind input {
+  accent-color: var(--wine);
+}
+.notification-kind small {
+  display: block;
+  color: var(--ink-2);
+}
+
+.fit-form fieldset {
+  display: grid;
+  gap: 0.7rem;
+  border: 0;
+  padding: 0;
+}
+.fit-form textarea,
+.fit-form select {
+  width: 100%;
+  padding: 0.45rem;
+  border: 1px solid var(--hair);
+}
+.fit-form .btn {
+  justify-self: start;
+}

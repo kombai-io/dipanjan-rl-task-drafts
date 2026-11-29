@@ -1,0 +1,98 @@
+[
+  {
+    "state": "published",
+    "at": "2025-10-03T15:30:00Z",
+    "schedule": null,
+    "record": {
+      "slug": "the-layering-table",
+      "title": {
+        "en": "The layering table",
+        "es": "La mesa de las capas"
+      },
+      "intro": {
+        "en": "A coat, a fine knit and a shirt for autumn. Start at the shoulders and leave room for the next layer.",
+        "es": "Un abrigo, un punto fino y una camisa para el otoño. Empieza por los hombros y deja espacio para la siguiente capa."
+      },
+      "panels": [
+        {
+          "piece": "double-faced-wool-coat",
+          "image": "/images/products/double-faced-wool-coat.jpg",
+          "caption": {
+            "en": "Wear the coat open to show the line underneath.",
+            "es": "Lleva el abrigo abierto para mostrar la línea de la prenda inferior."
+          },
+          "alt": {
+            "en": "Double-faced wool coat",
+            "es": "Abrigo de lana de doble faz"
+          }
+        },
+        {
+          "piece": "ribbed-merino-rollneck",
+          "image": "/images/products/ribbed-merino-rollneck.jpg",
+          "caption": {
+            "en": "The rib gives the rollneck a close outline.",
+            "es": "El canalé ciñe el cuello alto al cuerpo."
+          },
+          "alt": {
+            "en": "Ribbed merino rollneck",
+            "es": "Jersey de merino con cuello alto"
+          }
+        },
+        {
+          "piece": "oversized-poplin-shirt",
+          "image": "/images/products/oversized-poplin-shirt.jpg",
+          "caption": {
+            "en": "Turn the cuff back once and let the cotton show.",
+            "es": "Dobla el puño una vez para que se vea el algodón."
+          },
+          "alt": {
+            "en": "Oversized poplin shirt",
+            "es": "Camisa amplia de popelina"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "state": "scheduled",
+    "at": "2026-10-28T14:20:00Z",
+    "schedule": "2027-01-14T15:30:00Z",
+    "record": {
+      "slug": "light-at-the-window",
+      "title": {
+        "en": "Light at the window",
+        "es": "Luz en la ventana"
+      },
+      "intro": {
+        "en": "Two spring textures in the morning light.",
+        "es": "Dos texturas de primavera bajo la luz de la mañana."
+      },
+      "panels": [
+        {
+          "piece": "bias-cut-silk-skirt",
+          "image": "/images/products/bias-cut-silk-skirt.jpg",
+          "caption": {
+            "en": "Let the bias find its own line.",
+            "es": "Deja que el corte al bies encuentre su propia caída."
+          },
+          "alt": {
+            "en": "Bias-cut silk skirt",
+            "es": "Falda de seda al bies"
+          }
+        },
+        {
+          "piece": "boxy-merino-cardigan",
+          "image": "/images/products/boxy-merino-cardigan.jpg",
+          "caption": {
+            "en": "A soft cardigan sits just above the waist.",
+            "es": "Una chaqueta suave de punto queda justo por encima de la cintura."
+          },
+          "alt": {
+            "en": "Boxy merino cardigan",
+            "es": "Chaqueta cuadrada de merino"
+          }
+        }
+      ]
+    }
+  }
+]

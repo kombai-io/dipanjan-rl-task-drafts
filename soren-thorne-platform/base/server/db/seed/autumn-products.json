@@ -1,0 +1,1012 @@
+[
+  {
+    "slug": "boxy-merino-cardigan-moss",
+    "name": "Boxy Merino Cardigan",
+    "brand": "Ingrid Moe",
+    "color": "Moss",
+    "swatch": "#626945",
+    "price": 230,
+    "category": "Knitwear",
+    "isNew": false,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A short, square cardigan in a dense merino jersey knit, finished with real horn buttons. Buttoned to the top it works as a sweater, and open it layers over a shirt.",
+    "details": [
+      "Boxy, cropped fit",
+      "V-neck with five horn buttons",
+      "Ribbed trims",
+      "Model is 175 cm and wears size S"
+    ],
+    "materials": "100% merino wool, RWS certified",
+    "care": "Hand wash cold. Dry flat.",
+    "origin": "Knitted in Estonia for Ingrid Moe, Trondheim",
+    "image": "/images/products/boxy-merino-cardigan-moss.jpg"
+  },
+  {
+    "slug": "leather-mary-janes-ink",
+    "name": "Leather Mary Janes",
+    "brand": "Brumm",
+    "color": "Ink",
+    "swatch": "#343744",
+    "price": 310,
+    "category": "Shoes",
+    "isNew": true,
+    "sizes": [
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "description": "Round-toe mary jane flats in glossy calf leather with a thin buckled strap. The leather sole is stitched by hand, so they can be resoled.",
+    "details": [
+      "Round toe, thin buckle strap",
+      "Blake-stitched leather sole",
+      "Padded leather insole",
+      "Runs true to size"
+    ],
+    "materials": "Calf leather upper and lining, leather sole",
+    "care": "Polish with neutral cream. Use shoe trees.",
+    "origin": "Made in Spain for Brumm, Gothenburg",
+    "image": "/images/products/leather-mary-janes-ink.jpg"
+  },
+  {
+    "slug": "lambswool-scarf-chalk",
+    "name": "Oversized Lambswool Scarf",
+    "brand": "Fjeld",
+    "color": "Chalk",
+    "swatch": "#d6d0c0",
+    "price": 145,
+    "category": "Accessories",
+    "isNew": true,
+    "sizes": [
+      "One size"
+    ],
+    "description": "A long, wide scarf in brushed lambswool with hand-knotted fringe. It is big enough to wear as a shawl over a coat.",
+    "details": [
+      "220 × 60 cm",
+      "Hand-knotted fringe",
+      "Brushed for loft",
+      "Woven on traditional looms"
+    ],
+    "materials": "100% lambswool",
+    "care": "Dry clean or hand wash cold. Dry flat.",
+    "origin": "Woven in Scotland for Fjeld, Oslo",
+    "image": "/images/products/lambswool-scarf-chalk.jpg"
+  },
+  {
+    "slug": "lambswool-fisherman-jumper-berry",
+    "name": "Lambswool Fisherman Jumper",
+    "brand": "Fjeld",
+    "color": "Berry",
+    "swatch": "#704954",
+    "price": 265,
+    "category": "Knitwear",
+    "isNew": false,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A chunky fisherman jumper in berry lambswool from small farms, with raised cable panels down the front and along the sleeves. It is cut loose with a dropped shoulder and sits at the hip.",
+    "details": [
+      "Relaxed fit with dropped shoulders",
+      "Ribbed crew neck and hem",
+      "Cable panels on the body and sleeves",
+      "Model is 179 cm and wears size S"
+    ],
+    "materials": "100% lambswool",
+    "care": "Hand wash cold or dry clean. Dry flat.",
+    "origin": "Knitted in Scotland for Fjeld, Oslo",
+    "image": "/images/products/lambswool-fisherman-jumper-berry.jpg"
+  },
+  {
+    "slug": "merino-knit-vest-slate",
+    "name": "Merino Knit Vest",
+    "brand": "Ingrid Moe",
+    "color": "Slate",
+    "swatch": "#60676b",
+    "price": 175,
+    "category": "Knitwear",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A fitted V-neck vest in fine slate merino that ends at the hip. Over a shirt, it stays flat under a jacket.",
+    "details": [
+      "Fitted, hip length",
+      "Ribbed V-neck and armholes",
+      "Ribbed hem",
+      "Model is 172 cm and wears size S"
+    ],
+    "materials": "100% merino wool",
+    "care": "Hand wash cold. Dry flat.",
+    "origin": "Knitted in Estonia for Ingrid Moe, Trondheim",
+    "image": "/images/products/merino-knit-vest-slate.jpg"
+  },
+  {
+    "slug": "unlined-wool-wrap-coat-ochre",
+    "name": "Unlined Double-Faced Wool Wrap Coat",
+    "brand": "Maren Aas",
+    "color": "Ochre",
+    "swatch": "#ae8150",
+    "price": 840,
+    "category": "Outerwear",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A long wrap coat in ochre double-faced wool, unlined and finished by hand. It closes with a self belt instead of buttons, and the shawl collar lies flat or turns up against the wind.",
+    "details": [
+      "Relaxed fit, falls to mid-calf",
+      "Shawl collar and self belt",
+      "Side pockets",
+      "Model is 180 cm and wears size S"
+    ],
+    "materials": "100% virgin wool",
+    "care": "Dry clean.",
+    "origin": "Made in Lithuania for Maren Aas, Stockholm",
+    "image": "/images/products/unlined-wool-wrap-coat-ochre.jpg"
+  },
+  {
+    "slug": "cotton-drill-wide-trousers-bark",
+    "name": "Cotton Drill Wide Trousers",
+    "brand": "Nord & Vale",
+    "color": "Bark",
+    "swatch": "#695344",
+    "price": 225,
+    "category": "Trousers",
+    "isNew": false,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "High-waisted trousers with deep front pleats and a wide leg, cut from a sturdy bark cotton drill woven in Italy. The cloth is dense enough to hold the pleats and softens with washing.",
+    "details": [
+      "High rise, wide leg",
+      "Deep forward pleats",
+      "Button and zip fly, slant pockets",
+      "Model is 174 cm and wears size S"
+    ],
+    "materials": "100% cotton drill, woven in Italy",
+    "care": "Machine wash at 30°C. Iron while damp.",
+    "origin": "Made in Poland for Nord & Vale, Helsinki",
+    "image": "/images/products/cotton-drill-wide-trousers-bark.jpg"
+  },
+  {
+    "slug": "straight-raw-selvedge-jeans-pewter",
+    "name": "Straight Raw Selvedge Jeans",
+    "brand": "Halden",
+    "color": "Pewter",
+    "swatch": "#9b9994",
+    "price": 235,
+    "category": "Denim",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "Straight-leg jeans in raw 13.5 oz selvedge denim with a mid rise. Woven in Okayama and left unwashed, the denim starts dark and stiff and fades where you crease it.",
+    "details": [
+      "Mid rise, straight leg, full length",
+      "Button fly",
+      "Selvedge outseam, shown with a single cuff",
+      "Model is 175 cm and wears size S"
+    ],
+    "materials": "100% cotton selvedge denim",
+    "care": "Wash rarely, inside out, cold. Line dry.",
+    "origin": "Woven in Japan, sewn in Sweden for Halden",
+    "image": "/images/products/straight-raw-selvedge-jeans-pewter.jpg"
+  },
+  {
+    "slug": "check-wool-trousers-moss",
+    "name": "Check Wool Trousers",
+    "brand": "Studio Rønne",
+    "color": "Moss",
+    "swatch": "#626945",
+    "price": 290,
+    "category": "Trousers",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "Mid-rise trousers with a straight leg, cut from a Scottish lambswool check in brown and ochre. The cloth is softly brushed, and the clean leg sits well over a loafer or a boot.",
+    "details": [
+      "Mid rise, straight leg",
+      "Hook and zip fly, slant pockets",
+      "Check matched at the side seams",
+      "Model is 178 cm and wears size S"
+    ],
+    "materials": "100% lambswool, woven in Scotland",
+    "care": "Dry clean.",
+    "origin": "Made in Denmark for Studio Rønne, Copenhagen",
+    "image": "/images/products/check-wool-trousers-moss.jpg"
+  },
+  {
+    "slug": "striped-cotton-shirt-ink",
+    "name": "Striped Cotton Shirt",
+    "brand": "Oda Linnea",
+    "color": "Ink",
+    "swatch": "#343744",
+    "price": 175,
+    "category": "Shirts",
+    "isNew": false,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "An oversized shirt in organic cotton poplin with a pale blue and white stripe. The cut is borrowed from menswear, long in the body and loose at the shoulder, so it half-tucks into trousers.",
+    "details": [
+      "Oversized fit with dropped shoulders",
+      "Classic collar, button cuffs",
+      "Curved hem, longer at the back",
+      "Model is 177 cm and wears size S"
+    ],
+    "materials": "100% organic cotton poplin",
+    "care": "Machine wash at 40°C. Iron while damp.",
+    "origin": "Made in Portugal for Oda Linnea, Copenhagen",
+    "image": "/images/products/striped-cotton-shirt-ink.jpg"
+  },
+  {
+    "slug": "heavy-jersey-tee-chalk",
+    "name": "Heavy Jersey T-Shirt",
+    "brand": "Lykke Studio",
+    "color": "Chalk",
+    "swatch": "#d6d0c0",
+    "price": 65,
+    "category": "Tops",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A boxy chalk T-shirt in heavyweight cotton jersey with a ribbed crew neck. The jersey is dense enough not to show through, and it keeps its shape after many washes.",
+    "details": [
+      "Boxy fit with dropped shoulders",
+      "Ribbed crew neck",
+      "Short sleeves, straight hem",
+      "Model is 172 cm and wears size XS"
+    ],
+    "materials": "100% cotton jersey, 260 gsm",
+    "care": "Machine wash at 30°C. Line dry.",
+    "origin": "Made in Portugal for Lykke Studio, Aarhus",
+    "image": "/images/products/heavy-jersey-tee-chalk.jpg"
+  },
+  {
+    "slug": "silk-camisole-berry",
+    "name": "Silk Camisole",
+    "brand": "Sølvi",
+    "color": "Berry",
+    "swatch": "#704954",
+    "price": 165,
+    "category": "Tops",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A camisole cut on the bias from deep berry silk satin, on thin straps. The bias lets it follow the body loosely, and it tucks into a skirt or sits under a cardigan.",
+    "details": [
+      "Bias cut, hip length",
+      "Thin adjustable straps",
+      "French seams throughout",
+      "Model is 175 cm and wears size S"
+    ],
+    "materials": "100% mulberry silk satin, 22 momme",
+    "care": "Hand wash cold or dry clean. Do not wring.",
+    "origin": "Made in Lithuania for Sølvi, Oslo",
+    "image": "/images/products/silk-camisole-berry.jpg"
+  },
+  {
+    "slug": "bias-cut-silk-slip-dress-slate",
+    "name": "Bias-Cut Silk Slip Dress",
+    "brand": "Sølvi",
+    "color": "Slate",
+    "swatch": "#60676b",
+    "price": 345,
+    "category": "Dresses",
+    "isNew": false,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "An ankle-length slip dress cut on the bias from slate silk satin, on thin straps. It moves as you walk, and a knit over the shoulders takes it into the daytime.",
+    "details": [
+      "Bias cut, falls to the ankle",
+      "Thin adjustable straps",
+      "French seams throughout",
+      "Model is 178 cm and wears size S"
+    ],
+    "materials": "100% mulberry silk satin, 22 momme",
+    "care": "Hand wash cold or dry clean. Do not wring.",
+    "origin": "Made in Lithuania for Sølvi, Oslo",
+    "image": "/images/products/bias-cut-silk-slip-dress-slate.jpg"
+  },
+  {
+    "slug": "merino-column-dress-ochre",
+    "name": "Merino Column Dress",
+    "brand": "Tove Mira",
+    "color": "Ochre",
+    "swatch": "#ae8150",
+    "price": 395,
+    "category": "Dresses",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "An ankle-length column dress in fine ochre merino, knitted fully fashioned so it has no side seams. It has long sleeves and a crew neck, and it hangs straight from the shoulder.",
+    "details": [
+      "Straight column silhouette to the ankle",
+      "Crew neck, long sleeves",
+      "Fully fashioned, no side seams",
+      "Model is 176 cm and wears size S"
+    ],
+    "materials": "100% extra-fine merino wool",
+    "care": "Hand wash cold. Dry flat.",
+    "origin": "Knitted in Italy for Tove Mira, Stockholm",
+    "image": "/images/products/merino-column-dress-ochre.jpg"
+  },
+  {
+    "slug": "leather-tote-bark",
+    "name": "Leather Tote",
+    "brand": "Kaare",
+    "color": "Bark",
+    "swatch": "#695344",
+    "price": 465,
+    "category": "Accessories",
+    "isNew": true,
+    "sizes": [
+      "One size"
+    ],
+    "description": "A large open tote in soft vegetable-tanned leather, with two flat handles long enough for the shoulder. It has no stiffening, so it slouches when half full, and the bark leather darkens with use.",
+    "details": [
+      "Open top",
+      "Two flat leather handles",
+      "Inner slip pocket",
+      "W 44 × H 36 × D 14 cm"
+    ],
+    "materials": "Vegetable-tanned leather, waxed edges",
+    "care": "Wipe with a dry cloth. Treat with a neutral leather balm every few months.",
+    "origin": "Made in Italy for Kaare, Copenhagen",
+    "image": "/images/products/leather-tote-bark.jpg"
+  },
+  {
+    "slug": "suede-card-holder-pewter",
+    "name": "Suede Card Holder",
+    "brand": "Kaare",
+    "color": "Pewter",
+    "swatch": "#9b9994",
+    "price": 85,
+    "category": "Accessories",
+    "isNew": false,
+    "sizes": [
+      "One size"
+    ],
+    "description": "A slim card holder in soft pewter suede, with three card slots. It goes in a coat pocket without a bulge.",
+    "details": [
+      "Three card slots",
+      "Holds up to six cards",
+      "Stitched edges",
+      "W 10 × H 7.5 cm"
+    ],
+    "materials": "Calf suede",
+    "care": "Brush with a suede brush. Treat with protector spray.",
+    "origin": "Made in Italy for Kaare, Copenhagen",
+    "image": "/images/products/suede-card-holder-pewter.jpg"
+  },
+  {
+    "slug": "leather-loafers-moss",
+    "name": "Leather Loafers",
+    "brand": "Brumm",
+    "color": "Moss",
+    "swatch": "#626945",
+    "price": 325,
+    "category": "Shoes",
+    "isNew": true,
+    "sizes": [
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "description": "moss penny loafers in polished calf leather with a rounded toe. The leather soles are Blake-stitched, so the shoes bend easily from the start and can go back to a cobbler for new soles.",
+    "details": [
+      "Rounded toe, penny strap",
+      "Blake-stitched leather sole",
+      "Leather lining and insole",
+      "Runs true to size"
+    ],
+    "materials": "Calf leather upper and lining, leather sole",
+    "care": "Polish with black or neutral cream. Use shoe trees.",
+    "origin": "Made in Spain for Brumm, Gothenburg",
+    "image": "/images/products/leather-loafers-moss.jpg"
+  },
+  {
+    "slug": "suede-ballet-flats-ink",
+    "name": "Suede Ballet Flats",
+    "brand": "Brumm",
+    "color": "Ink",
+    "swatch": "#343744",
+    "price": 290,
+    "category": "Shoes",
+    "isNew": true,
+    "sizes": [
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "description": "Round-toe ballet flats in soft ink suede, with a thin elastic edge to hold them on. The leather sole is Blake-stitched, so they flex from the first wear and can be resoled.",
+    "details": [
+      "Round toe, elasticated edge",
+      "Blake-stitched leather sole",
+      "Padded leather insole",
+      "Runs true to size"
+    ],
+    "materials": "Calf suede upper, leather lining and sole",
+    "care": "Brush with a suede brush. Treat with protector spray before wearing.",
+    "origin": "Made in Spain for Brumm, Gothenburg",
+    "image": "/images/products/suede-ballet-flats-ink.jpg"
+  },
+  {
+    "slug": "alpaca-beanie-chalk",
+    "name": "Alpaca Beanie",
+    "brand": "Fjeld",
+    "color": "Chalk",
+    "swatch": "#d6d0c0",
+    "price": 75,
+    "category": "Accessories",
+    "isNew": false,
+    "sizes": [
+      "One size"
+    ],
+    "description": "A rib-knit beanie in brushed chalk alpaca with a deep turned-up cuff. Brushing raises a soft halo on the yarn, and the double layer at the cuff keeps your ears warm.",
+    "details": [
+      "Rib knit throughout",
+      "Deep turn-up cuff",
+      "Brushed for loft",
+      "Stretches to fit most heads"
+    ],
+    "materials": "80% baby alpaca, 20% lambswool",
+    "care": "Hand wash cold. Dry flat.",
+    "origin": "Knitted in Peru for Fjeld, Oslo",
+    "image": "/images/products/alpaca-beanie-chalk.jpg"
+  },
+  {
+    "slug": "cashmere-gloves-berry",
+    "name": "Cashmere Gloves",
+    "brand": "Atelier Holm",
+    "color": "Berry",
+    "swatch": "#704954",
+    "price": 120,
+    "category": "Accessories",
+    "isNew": true,
+    "sizes": [
+      "One size"
+    ],
+    "description": "Fine-knit gloves in berry cashmere. The long ribbed cuffs tuck under a coat sleeve, and they fold small for a pocket.",
+    "details": [
+      "Fine-gauge knit",
+      "Long ribbed cuffs",
+      "Shaped thumb gusset",
+      "Fits most hands"
+    ],
+    "materials": "100% Grade-A Mongolian cashmere",
+    "care": "Hand wash cold with wool detergent. Dry flat, away from heat.",
+    "origin": "Knitted in Scotland for Atelier Holm, Copenhagen",
+    "image": "/images/products/cashmere-gloves-berry.jpg"
+  },
+  {
+    "slug": "split-hem-merino-pullover",
+    "name": "Split Hem Merino Pullover",
+    "brand": "Ingrid Moe",
+    "color": "Moss",
+    "swatch": "#626945",
+    "price": 245,
+    "category": "Knitwear",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A straight merino pullover with a short split at either hip.",
+    "details": [
+      "Split side seams",
+      "Crew neck with a narrow rib"
+    ],
+    "materials": "100% merino wool, RWS certified",
+    "care": "Hand wash cold. Dry flat.",
+    "origin": "Knitted in Estonia for Ingrid Moe, Trondheim",
+    "image": "/images/products/split-hem-merino-pullover.jpg"
+  },
+  {
+    "slug": "merino-boatneck",
+    "name": "Merino Boatneck",
+    "brand": "Ingrid Moe",
+    "color": "Berry",
+    "swatch": "#704954",
+    "price": 195,
+    "category": "Knitwear",
+    "isNew": false,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A fine-gauge boatneck, knitted in one piece across the shoulder.",
+    "details": [
+      "Wide neck opening",
+      "Bracelet-length sleeves"
+    ],
+    "materials": "100% merino wool",
+    "care": "Hand wash cold. Dry flat.",
+    "origin": "Knitted in Estonia for Ingrid Moe, Trondheim",
+    "image": "/images/products/merino-boatneck.jpg"
+  },
+  {
+    "slug": "merino-pointelle-shell",
+    "name": "Merino Pointelle Shell",
+    "brand": "Lykke Studio",
+    "color": "Chalk",
+    "swatch": "#d6d0c0",
+    "price": 175,
+    "category": "Knitwear",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "Small eyelets follow the shoulder line of this sleeveless merino shell.",
+    "details": [
+      "Pointelle yoke",
+      "Ribbed armholes"
+    ],
+    "materials": "100% extra-fine merino wool, RWS certified",
+    "care": "Machine wash on wool cycle at 30°C. Dry flat.",
+    "origin": "Knitted in Portugal for Lykke Studio, Aarhus",
+    "image": "/images/products/merino-pointelle-shell.jpg"
+  },
+  {
+    "slug": "seed-stitch-jumper",
+    "name": "Seed Stitch Jumper",
+    "brand": "Vinter Atelier",
+    "color": "Slate",
+    "swatch": "#60676b",
+    "price": 270,
+    "category": "Knitwear",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A round-neck lambswool jumper in seed stitch, finished with deep cuffs.",
+    "details": [
+      "Seed stitch body",
+      "Fold-back cuffs"
+    ],
+    "materials": "100% lambswool",
+    "care": "Hand wash cold or dry clean. Dry flat.",
+    "origin": "Knitted in Scotland for Vinter Atelier, Tromsø",
+    "image": "/images/products/seed-stitch-jumper.jpg"
+  },
+  {
+    "slug": "short-collar-coat",
+    "name": "Short Collar Coat",
+    "brand": "Maren Aas",
+    "color": "Ink",
+    "swatch": "#343744",
+    "price": 495,
+    "category": "Outerwear",
+    "isNew": false,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A short wool coat with a turn-down collar and two hand-warmer pockets.",
+    "details": [
+      "Horn buttons",
+      "Hand-finished inside seams"
+    ],
+    "materials": "100% virgin wool",
+    "care": "Dry clean.",
+    "origin": "Made in Lithuania for Maren Aas, Stockholm",
+    "image": "/images/products/short-collar-coat.jpg"
+  },
+  {
+    "slug": "collarless-wool-jacket",
+    "name": "Collarless Wool Jacket",
+    "brand": "Saga Ström",
+    "color": "Pewter",
+    "swatch": "#9b9994",
+    "price": 385,
+    "category": "Outerwear",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A collarless jacket in double-faced wool. The curved fronts close with a single button.",
+    "details": [
+      "Curved hem",
+      "Two welt pockets"
+    ],
+    "materials": "90% virgin wool, 10% cashmere",
+    "care": "Dry clean only.",
+    "origin": "Made in Lithuania for Saga Ström, Uppsala",
+    "image": "/images/products/collarless-wool-jacket.jpg"
+  },
+  {
+    "slug": "cord-collar-smock",
+    "name": "Cord Collar Smock",
+    "brand": "Varde",
+    "color": "Moss",
+    "swatch": "#626945",
+    "price": 265,
+    "category": "Outerwear",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A waxed cotton smock that pulls on over a jumper. The cord collar fastens at the throat.",
+    "details": [
+      "Half placket",
+      "Roomy raglan sleeves"
+    ],
+    "materials": "Shell 100% waxed cotton. Collar 100% cotton corduroy",
+    "care": "Do not wash. Wipe clean with a damp cloth. Re-wax when the finish wears thin.",
+    "origin": "Made in Portugal for Varde, Bergen",
+    "image": "/images/products/cord-collar-smock.jpg"
+  },
+  {
+    "slug": "tapered-drill-trousers",
+    "name": "Tapered Drill Trousers",
+    "brand": "Nord & Vale",
+    "color": "Ochre",
+    "swatch": "#ae8150",
+    "price": 205,
+    "category": "Trousers",
+    "isNew": false,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "Cotton drill trousers with a single forward pleat and a tapered ankle.",
+    "details": [
+      "Single pleats",
+      "Zip fly"
+    ],
+    "materials": "100% cotton drill, woven in Italy",
+    "care": "Machine wash at 30°C. Iron while damp.",
+    "origin": "Made in Poland for Nord & Vale, Helsinki",
+    "image": "/images/products/tapered-drill-trousers.jpg"
+  },
+  {
+    "slug": "cropped-selvedge-jeans",
+    "name": "Cropped Selvedge Jeans",
+    "brand": "Halden",
+    "color": "Ink",
+    "swatch": "#343744",
+    "price": 245,
+    "category": "Denim",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "Dense selvedge denim cut straight from the hip to a cropped hem.",
+    "details": [
+      "Button fly",
+      "High rise"
+    ],
+    "materials": "100% cotton selvedge denim",
+    "care": "Wash rarely, inside out, cold. Line dry.",
+    "origin": "Woven in Japan, sewn in Sweden for Halden",
+    "image": "/images/products/cropped-selvedge-jeans.jpg"
+  },
+  {
+    "slug": "pleat-back-shirt",
+    "name": "Pleat Back Shirt",
+    "brand": "Elm & Iris",
+    "color": "Chalk",
+    "swatch": "#d6d0c0",
+    "price": 190,
+    "category": "Shirts",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A crisp cotton shirt with a deep pleat at the back and a longer shirt-tail hem.",
+    "details": [
+      "Box pleat",
+      "Button cuffs"
+    ],
+    "materials": "100% organic cotton poplin",
+    "care": "Machine wash at 40°C. Iron while damp.",
+    "origin": "Made in Portugal for Elm & Iris, Malmö",
+    "image": "/images/products/pleat-back-shirt.jpg"
+  },
+  {
+    "slug": "linen-camp-shirt",
+    "name": "Linen Camp Shirt",
+    "brand": "Oda Linnea",
+    "color": "Bark",
+    "swatch": "#695344",
+    "price": 175,
+    "category": "Shirts",
+    "isNew": false,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A washed linen shirt with a camp collar and a straight open hem.",
+    "details": [
+      "Camp collar",
+      "Patch pocket"
+    ],
+    "materials": "100% linen",
+    "care": "Machine wash at 30°C. Line dry. Iron while damp or wear it creased.",
+    "origin": "Made in Portugal for Oda Linnea, Copenhagen",
+    "image": "/images/products/linen-camp-shirt.jpg"
+  },
+  {
+    "slug": "gathered-silk-blouse",
+    "name": "Gathered Silk Blouse",
+    "brand": "Sølvi",
+    "color": "Ink",
+    "swatch": "#343744",
+    "price": 240,
+    "category": "Tops",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "Silk satin gathers into a narrow band across the back of this long-sleeved blouse.",
+    "details": [
+      "Gathered back yoke",
+      "Loop fastening"
+    ],
+    "materials": "100% mulberry silk satin, 22 momme",
+    "care": "Hand wash cold or dry clean. Do not wring.",
+    "origin": "Made in Lithuania for Sølvi, Oslo",
+    "image": "/images/products/gathered-silk-blouse.jpg"
+  },
+  {
+    "slug": "bias-panel-skirt",
+    "name": "Bias Panel Skirt",
+    "brand": "Sølvi",
+    "color": "Berry",
+    "swatch": "#704954",
+    "price": 275,
+    "category": "Skirts",
+    "isNew": true,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "Four bias-cut panels give this silk skirt a little movement at the hem.",
+    "details": [
+      "Four-panel cut",
+      "Concealed side zip"
+    ],
+    "materials": "100% mulberry silk satin, 22 momme",
+    "care": "Hand wash cold or dry clean. Do not wring.",
+    "origin": "Made in Lithuania for Sølvi, Oslo",
+    "image": "/images/products/bias-panel-skirt.jpg"
+  },
+  {
+    "slug": "rib-cuff-column-dress",
+    "name": "Rib Cuff Column Dress",
+    "brand": "Tove Mira",
+    "color": "Slate",
+    "swatch": "#60676b",
+    "price": 310,
+    "category": "Dresses",
+    "isNew": false,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "A straight merino dress with long ribbed cuffs and a small back vent.",
+    "details": [
+      "Back vent",
+      "Ribbed cuffs"
+    ],
+    "materials": "100% extra-fine merino wool",
+    "care": "Hand wash cold. Dry flat.",
+    "origin": "Knitted in Italy for Tove Mira, Stockholm",
+    "image": "/images/products/rib-cuff-column-dress.jpg"
+  },
+  {
+    "slug": "fold-top-pouch",
+    "name": "Fold Top Pouch",
+    "brand": "Kaare",
+    "color": "Bark",
+    "swatch": "#695344",
+    "price": 115,
+    "category": "Accessories",
+    "isNew": true,
+    "sizes": [
+      "One size"
+    ],
+    "description": "A soft suede pouch with a folded top and a slim wrist strap.",
+    "details": [
+      "Cotton-lined interior",
+      "Wrist strap"
+    ],
+    "materials": "Calf suede",
+    "care": "Brush with a suede brush. Treat with protector spray.",
+    "origin": "Made in Italy for Kaare, Copenhagen",
+    "image": "/images/products/fold-top-pouch.jpg"
+  },
+  {
+    "slug": "strap-flat",
+    "name": "Strap Flat",
+    "brand": "Brumm",
+    "color": "Bark",
+    "swatch": "#695344",
+    "price": 240,
+    "category": "Shoes",
+    "isNew": true,
+    "sizes": [
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "description": "A flat leather shoe with a square toe and a narrow buckle strap.",
+    "details": [
+      "Square toe",
+      "Buckle strap"
+    ],
+    "materials": "Calf leather upper and lining, leather sole",
+    "care": "Polish with neutral cream. Use shoe trees.",
+    "origin": "Made in Spain for Brumm, Gothenburg",
+    "image": "/images/products/strap-flat.jpg"
+  },
+  {
+    "slug": "ribbed-cashmere-mitts",
+    "name": "Ribbed Cashmere Mitts",
+    "brand": "Atelier Holm",
+    "color": "Chalk",
+    "swatch": "#d6d0c0",
+    "price": 95,
+    "category": "Accessories",
+    "isNew": false,
+    "sizes": [
+      "One size"
+    ],
+    "description": "Fingerless cashmere mitts with a long rib that slips under a coat sleeve.",
+    "details": [
+      "Thumb opening",
+      "Long ribbed wrist"
+    ],
+    "materials": "100% Grade-A Mongolian cashmere",
+    "care": "Hand wash cold with wool detergent. Dry flat, away from heat.",
+    "origin": "Knitted in Scotland for Atelier Holm, Copenhagen",
+    "image": "/images/products/ribbed-cashmere-mitts.jpg"
+  },
+  {
+    "slug": "herringbone-wrap",
+    "name": "Herringbone Wrap",
+    "brand": "Sund Væv",
+    "color": "Moss",
+    "swatch": "#626945",
+    "price": 145,
+    "category": "Accessories",
+    "isNew": true,
+    "sizes": [
+      "One size"
+    ],
+    "description": "Lambswool woven in a small herringbone with fringes at the short ends.",
+    "details": [
+      "Herringbone weave",
+      "Twisted fringe"
+    ],
+    "materials": "100% lambswool",
+    "care": "Dry clean or hand wash cold. Dry flat.",
+    "origin": "Woven in Denmark for Sund Væv",
+    "image": "/images/products/herringbone-wrap.jpg"
+  },
+  {
+    "slug": "woven-neck-square",
+    "name": "Woven Neck Square",
+    "brand": "Sund Væv",
+    "color": "Ochre",
+    "swatch": "#ae8150",
+    "price": 105,
+    "category": "Accessories",
+    "isNew": true,
+    "sizes": [
+      "One size"
+    ],
+    "description": "A small square of lambswool, woven lightly enough to tie beneath a shirt collar.",
+    "details": [
+      "Hand-rolled edge",
+      "Square cut"
+    ],
+    "materials": "100% lambswool",
+    "care": "Dry clean or hand wash cold. Dry flat.",
+    "origin": "Woven in Denmark for Sund Væv",
+    "image": "/images/products/woven-neck-square.jpg"
+  },
+  {
+    "slug": "brushed-shoulder-stole",
+    "name": "Brushed Shoulder Stole",
+    "brand": "Sund Væv",
+    "color": "Berry",
+    "swatch": "#704954",
+    "price": 155,
+    "category": "Accessories",
+    "isNew": false,
+    "sizes": [
+      "One size"
+    ],
+    "description": "A wide shoulder stole with a softly brushed face and a plain selvedge.",
+    "details": [
+      "Brushed finish",
+      "Plain selvedge"
+    ],
+    "materials": "100% lambswool",
+    "care": "Dry clean or hand wash cold. Dry flat.",
+    "origin": "Woven in Denmark for Sund Væv",
+    "image": "/images/products/brushed-shoulder-stole.jpg"
+  }
+]

@@ -1,0 +1,21 @@
+/* Additional palette values used by the storefront artwork and interactive states. */
+:root {
+  --hero-shade: rgba(0, 0, 0, 0.32);
+  --hero-edge: rgba(0, 0, 0, 0.18);
+  --poster-rule: rgba(0, 0, 0, 0.04);
+  --ink-rule: rgba(17, 17, 17, 0.12);
+  --oat-swatch: #d9ccb4;
+  --wine-hover: #451520;
+  --record-groove: #1e1e1e;
+  --record-vinyl: #151515;
+  --record-caption: #cfc7bb;
+  --wine-placeholder: rgba(245, 235, 230, 0.7);
+  --wine-caption: rgba(245, 235, 230, 0.72);
+  --button-hover: #2b2a28;
+  --pill-hover: #e6e4df;
+  --swatch-rule: rgba(0, 0, 0, 0.12);
+  --table-rule: rgba(17, 17, 17, 0.08);
+  --tile-shade: rgba(0, 0, 0, 0.38);
+  --scrim: rgba(17, 17, 17, 0.28);
+  --drawer-scrim: rgb(0 0 0 / 35%);
+}

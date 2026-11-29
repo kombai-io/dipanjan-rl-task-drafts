@@ -1,0 +1,32 @@
+{
+  "crumb": "Breadcrumb",
+  "title": "Gift cards",
+  "card": "Gift card",
+  "intro": "For anyone who’d rather choose for themselves. Our gift cards come in any amount from $50, on a heavy oat card in its own envelope.",
+  "shops": "They work at all our shops, on anything on the rails, and at the wine bar in Red Hook.",
+  "expiry": "They don’t expire, and you can spend them a bit at a time.",
+  "wrap": "Buy one at the counter of any of our shops. We’ll wrap it for you.",
+  "balance": "To check a balance, ask at any counter or email hello@sorenandthorne.com with the number on the back.",
+  "online": "Gift cards can’t be used to reserve online, because nothing is charged online. Bring the card when you collect.",
+  "meta": "Søren & Thorne gift cards, from $50. They work at all our shops and don't expire.",
+  "balanceTitle": "Check your balance",
+  "balanceIntro": "Enter the number and PIN printed on your gift card.",
+  "number": "Card number",
+  "pin": "PIN",
+  "numberInvalid": "Enter the card number from your gift card.",
+  "pinInvalid": "Enter the digits in the PIN printed on your card.",
+  "checkBalance": "Check balance",
+  "balanceLimited": "Too many tries. Please try again in fifteen minutes.",
+  "balanceMissing": "We couldn’t find a card with that number and PIN. Check them and try again.",
+  "balanceError": "We couldn’t check the balance just now. Please try again.",
+  "credit": "Card ending {{ending}}",
+  "cardVoid": "This card is no longer active.",
+  "recentUse": "Recent activity",
+  "history": {
+    "issued": "Issued",
+    "used": "Used",
+    "voided": "Voided"
+  },
+  "noHistory": "There’s no recent activity on this card.",
+  "whereToUse": "Find a shop"
+}

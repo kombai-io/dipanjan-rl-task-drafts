@@ -1,0 +1,19 @@
+{
+  "name": "@st/messaging",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && esbuild main.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/main.js",
+    "test": "TZ=America/New_York vitest run --root .. messaging",
+    "dev": "TZ=America/New_York node --import tsx --watch main.ts",
+    "start": "TZ=America/New_York node --import tsx dist/main.js"
+  },
+  "dependencies": {
+    "@st/shared": "*",
+    "fastify": "^5.3.2",
+    "zod": "^3.25.0",
+    "@st/ui": "*"
+  }
+}

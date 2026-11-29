@@ -1,0 +1,3827 @@
+[
+  {
+    "ref": "ST-3000",
+    "code": "xrgcqa",
+    "createdAt": "2026-11-14T17:30:00.000Z",
+    "name": "Lucía Vega",
+    "phone": "+1 (718) 555-0189",
+    "email": "lucia.vega@example.net",
+    "locale": "es",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3000-1",
+        "slug": "leather-loafers-moss",
+        "size": "37",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-14T19:34:00.000Z",
+        "collectedAt": "2026-11-14T19:53:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3000-2",
+        "slug": "ribbed-cashmere-mitts",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-15T17:04:00.000Z",
+        "collectedAt": "2026-11-15T17:23:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3025",
+    "code": "gijcqa",
+    "createdAt": "2026-11-11T16:13:00.000Z",
+    "name": "Anika Diaz",
+    "phone": "+1 (917) 555-8457",
+    "email": "anika.diaz@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3025-1",
+        "slug": "silk-camisole-berry",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-11T18:18:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-14T20:17:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-304A",
+    "code": "pylcqa",
+    "createdAt": "2026-11-14T16:53:00.000Z",
+    "name": "Leila Young",
+    "phone": "+1 (917) 555-6327",
+    "email": "lyoung@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-304A-1",
+        "slug": "suede-card-holder-pewter",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-14T18:59:00.000Z",
+        "collectedAt": "2026-11-14T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-306F",
+    "code": "yoocqa",
+    "createdAt": "2026-11-14T17:43:00.000Z",
+    "name": "Estelle Costa",
+    "phone": "+1 (718) 555-2167",
+    "email": "estelle.costa@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-306F-1",
+        "slug": "unlined-wool-wrap-coat-ochre",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-14T19:50:00.000Z",
+        "collectedAt": "2026-11-15T17:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3094",
+    "code": "hfrcqa",
+    "createdAt": "2026-11-12T17:47:00.000Z",
+    "name": "Leila Price",
+    "phone": "+1 (347) 555-0258",
+    "email": "lprice@example.net",
+    "locale": "es",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3094-1",
+        "slug": "linen-camp-shirt",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-12T19:55:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-14T23:00:00.000Z",
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3094-2",
+        "slug": "short-collar-coat",
+        "size": "S",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-12T19:55:00.000Z",
+        "collectedAt": "2026-11-12T20:18:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-30B9",
+    "code": "qvtcqa",
+    "createdAt": "2026-11-13T17:33:00.000Z",
+    "name": "Nora Jensen",
+    "phone": "+1 (646) 555-1447",
+    "email": "njensen@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-30B9-1",
+        "slug": "strap-flat",
+        "size": "38",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-13T19:42:00.000Z",
+        "collectedAt": "2026-11-14T21:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-30B9-2",
+        "slug": "bias-cut-silk-slip-dress-slate",
+        "size": "XS",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-13T19:42:00.000Z",
+        "collectedAt": "2026-11-14T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-30DE",
+    "code": "zlwcqa",
+    "createdAt": "2026-11-11T16:13:00.000Z",
+    "name": "Nina Ross",
+    "phone": "+1 (347) 555-9499",
+    "email": "nina.ross@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-30DE-1",
+        "slug": "fold-top-pouch",
+        "size": "One size",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-11T18:23:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-14T20:17:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3103",
+    "code": "iczcqa",
+    "createdAt": "2026-11-14T16:33:00.000Z",
+    "name": "Julia Reed",
+    "phone": "+1 (646) 555-0796",
+    "email": "juliar@example.net",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3103-1",
+        "slug": "suede-card-holder-pewter",
+        "size": "One size",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-14T18:44:00.000Z",
+        "collectedAt": "2026-11-14T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3128",
+    "code": "rsbdqa",
+    "createdAt": "2026-11-14T17:43:00.000Z",
+    "name": "Elise Evans",
+    "phone": "+1 (917) 555-5401",
+    "email": "elise.evans@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3128-1",
+        "slug": "lambswool-fisherman-jumper-berry",
+        "size": "M",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-14T19:55:00.000Z",
+        "collectedAt": "2026-11-16T15:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-314D",
+    "code": "ajedqa",
+    "createdAt": "2026-11-12T17:47:00.000Z",
+    "name": "Iris Jensen",
+    "phone": "+1 (347) 555-8872",
+    "email": "iris.jensen@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-314D-1",
+        "slug": "seed-stitch-jumper",
+        "size": "M",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-12T20:00:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-16T15:04:00.000Z",
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-314D-2",
+        "slug": "alpaca-beanie-chalk",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-13T17:13:00.000Z",
+        "collectedAt": "2026-11-13T17:41:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3172",
+    "code": "jzgdqa",
+    "createdAt": "2026-11-13T17:33:00.000Z",
+    "name": "Beatrice Huang",
+    "phone": "+1 (646) 555-2809",
+    "email": "bhuang@example.com",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3172-1",
+        "slug": "merino-column-dress-ochre",
+        "size": "S",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-13T19:47:00.000Z",
+        "collectedAt": "2026-11-14T21:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3172-2",
+        "slug": "brushed-shoulder-stole",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-14T17:14:00.000Z",
+        "collectedAt": "2026-11-14T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3197",
+    "code": "spjdqa",
+    "createdAt": "2026-11-10T16:13:00.000Z",
+    "name": "Esme Brooks",
+    "phone": "+1 (646) 555-9821",
+    "email": "esme.brooks@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3197-1",
+        "slug": "suede-card-holder-pewter",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-11T17:15:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-14T20:17:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-31BC",
+    "code": "bgmdqa",
+    "createdAt": "2026-11-14T16:13:00.000Z",
+    "name": "Harper Jensen",
+    "phone": "+1 (646) 555-7332",
+    "email": "harperj@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-31BC-1",
+        "slug": "boxy-merino-cardigan-moss",
+        "size": "S",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-15T17:16:00.000Z",
+        "collectedAt": "2026-11-15T17:21:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-31E1",
+    "code": "kwodqa",
+    "createdAt": "2026-11-14T17:43:00.000Z",
+    "name": "Nina Ross",
+    "phone": "+1 (347) 555-9499",
+    "email": "nina.ross@example.net",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-31E1-1",
+        "slug": "leather-mary-janes-ink",
+        "size": "38",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-15T17:04:00.000Z",
+        "collectedAt": "2026-11-15T17:09:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3206",
+    "code": "tmrdqa",
+    "createdAt": "2026-11-12T17:47:00.000Z",
+    "name": "Mina Park",
+    "phone": "+1 (917) 555-1529",
+    "email": "mina.park@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3206-1",
+        "slug": "bias-panel-skirt",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-13T17:05:00.000Z",
+        "collectedAt": "2026-11-14T23:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3206-2",
+        "slug": "leather-tote-bark",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-12T19:52:00.000Z",
+        "collectedAt": "2026-11-12T20:25:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-322B",
+    "code": "cdudqa",
+    "createdAt": "2026-11-13T17:33:00.000Z",
+    "name": "Hazel Watanabe",
+    "phone": "+1 (917) 555-8790",
+    "email": "hwatanabe@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-322B-1",
+        "slug": "pleat-back-shirt",
+        "size": "L",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-14T17:06:00.000Z",
+        "collectedAt": "2026-11-14T21:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-322B-2",
+        "slug": "merino-column-dress-ochre",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-13T19:39:00.000Z",
+        "collectedAt": "2026-11-14T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3250",
+    "code": "ltwdqa",
+    "createdAt": "2026-11-21T18:43:00.000Z",
+    "name": "Elise Ahmed",
+    "phone": "+1 (917) 555-5197",
+    "email": "elisea@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3250-1",
+        "slug": "merino-knit-vest-slate",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-21T20:50:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-25T20:17:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3275",
+    "code": "ujzdqa",
+    "createdAt": "2026-11-25T16:53:00.000Z",
+    "name": "Margot Ahmed",
+    "phone": "+1 (646) 555-0563",
+    "email": "mahmed@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3275-1",
+        "slug": "merino-boatneck",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-25T19:01:00.000Z",
+        "collectedAt": "2026-11-25T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-329A",
+    "code": "daceqa",
+    "createdAt": "2026-11-25T17:43:00.000Z",
+    "name": "Cecilia Bell",
+    "phone": "+1 (718) 555-5765",
+    "email": "cbell@example.com",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-329A-1",
+        "slug": "collarless-wool-jacket",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-25T19:52:00.000Z",
+        "collectedAt": "2026-11-27T16:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-32BF",
+    "code": "mqeeqa",
+    "createdAt": "2026-11-23T17:47:00.000Z",
+    "name": "Simone Silva",
+    "phone": "+1 (917) 555-8477",
+    "email": "ssilva@example.net",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-32BF-1",
+        "slug": "cotton-drill-wide-trousers-bark",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-24T18:10:00.000Z",
+        "collectedAt": "2026-11-25T23:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-32BF-2",
+        "slug": "strap-flat",
+        "size": "40",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-23T19:57:00.000Z",
+        "collectedAt": "2026-11-23T20:35:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-32E4",
+    "code": "vgheqa",
+    "createdAt": "2026-11-24T17:33:00.000Z",
+    "name": "Flora Wu",
+    "phone": "+1 (646) 555-0995",
+    "email": "flora.wu@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-32E4-1",
+        "slug": "bias-cut-silk-slip-dress-slate",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-24T19:44:00.000Z",
+        "collectedAt": "2026-11-25T21:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-32E4-2",
+        "slug": "merino-knit-vest-slate",
+        "size": "M",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-24T19:44:00.000Z",
+        "collectedAt": "2026-11-25T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3309",
+    "code": "exjeqa",
+    "createdAt": "2026-11-21T18:43:00.000Z",
+    "name": "Mina Park",
+    "phone": "+1 (917) 555-1529",
+    "email": "mina.park@example.com",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3309-1",
+        "slug": "cotton-drill-wide-trousers-bark",
+        "size": "M",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-21T20:55:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-25T20:17:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-332E",
+    "code": "nnmeqa",
+    "createdAt": "2026-11-25T16:33:00.000Z",
+    "name": "Harper Allen",
+    "phone": "+1 (929) 555-9161",
+    "email": "harper.allen@example.com",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-332E-1",
+        "slug": "pleat-back-shirt",
+        "size": "M",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-25T18:46:00.000Z",
+        "collectedAt": "2026-11-25T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3353",
+    "code": "wdpeqa",
+    "createdAt": "2026-11-25T17:43:00.000Z",
+    "name": "Lena Vogel",
+    "phone": "+1 (718) 555-8477",
+    "email": "lena.vogel@example.com",
+    "locale": "es",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3353-1",
+        "slug": "merino-column-dress-ochre",
+        "size": "S",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-25T19:57:00.000Z",
+        "collectedAt": "2026-11-27T15:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3378",
+    "code": "fureqa",
+    "createdAt": "2026-11-23T17:47:00.000Z",
+    "name": "Elise Evans",
+    "phone": "+1 (917) 555-5401",
+    "email": "elise.evans@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3378-1",
+        "slug": "rib-cuff-column-dress",
+        "size": "S",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-23T20:02:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-27T15:04:00.000Z",
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3378-2",
+        "slug": "boxy-merino-cardigan-moss",
+        "size": "S",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-24T17:15:00.000Z",
+        "collectedAt": "2026-11-24T17:58:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-339D",
+    "code": "okueqa",
+    "createdAt": "2026-11-24T17:33:00.000Z",
+    "name": "Lena Kim",
+    "phone": "+1 (718) 555-8456",
+    "email": "lkim@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-339D-1",
+        "slug": "linen-camp-shirt",
+        "size": "XS",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-24T19:49:00.000Z",
+        "collectedAt": "2026-11-25T21:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-339D-2",
+        "slug": "lambswool-scarf-chalk",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-25T17:16:00.000Z",
+        "collectedAt": "2026-11-25T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-33C2",
+    "code": "xaxeqa",
+    "createdAt": "2026-11-21T16:13:00.000Z",
+    "name": "Rowan Diaz",
+    "phone": "+1 (929) 555-8225",
+    "email": "rowan.diaz@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-33C2-1",
+        "slug": "leather-loafers-moss",
+        "size": "39",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-22T17:04:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-25T20:17:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-33E7",
+    "code": "grzeqa",
+    "createdAt": "2026-11-25T16:13:00.000Z",
+    "name": "Lara Silva",
+    "phone": "+1 (929) 555-9039",
+    "email": "lsilva@example.com",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-33E7-1",
+        "slug": "tapered-drill-trousers",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-27T17:05:00.000Z",
+        "collectedAt": "2026-11-27T17:10:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-340C",
+    "code": "phcfqa",
+    "createdAt": "2026-11-25T17:43:00.000Z",
+    "name": "Dora Tan",
+    "phone": "+1 (646) 555-8411",
+    "email": "tan.dora@example.net",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-340C-1",
+        "slug": "gathered-silk-blouse",
+        "size": "M",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-27T17:06:00.000Z",
+        "collectedAt": "2026-11-27T17:11:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3431",
+    "code": "yxefqa",
+    "createdAt": "2026-11-23T17:47:00.000Z",
+    "name": "Estelle Tan",
+    "phone": "+1 (929) 555-5831",
+    "email": "tan.estelle@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3431-1",
+        "slug": "bias-cut-silk-slip-dress-slate",
+        "size": "M",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-24T17:07:00.000Z",
+        "collectedAt": "2026-11-25T23:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3431-2",
+        "slug": "leather-mary-janes-ink",
+        "size": "37",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-24T18:07:00.000Z",
+        "collectedAt": "2026-11-24T18:55:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3456",
+    "code": "hohfqa",
+    "createdAt": "2026-11-24T17:33:00.000Z",
+    "name": "Yara Noel",
+    "phone": "+1 (646) 555-9174",
+    "email": "yara.noel@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3456-1",
+        "slug": "heavy-jersey-tee-chalk",
+        "size": "S",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-25T17:08:00.000Z",
+        "collectedAt": "2026-11-25T21:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3456-2",
+        "slug": "striped-cotton-shirt-ink",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-24T19:41:00.000Z",
+        "collectedAt": "2026-11-25T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-347B",
+    "code": "qekfqa",
+    "createdAt": "2026-12-03T16:13:00.000Z",
+    "name": "Elise Evans",
+    "phone": "+1 (917) 555-5401",
+    "email": "elise.evans@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-347B-1",
+        "slug": "merino-pointelle-shell",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-03T18:22:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-12-06T21:17:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-34A0",
+    "code": "zumfqa",
+    "createdAt": "2026-12-06T17:53:00.000Z",
+    "name": "Simone Berg",
+    "phone": "+1 (718) 555-2694",
+    "email": "berg.simone@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-34A0-1",
+        "slug": "bias-cut-silk-slip-dress-slate",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-06T20:03:00.000Z",
+        "collectedAt": "2026-12-08T16:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-34C5",
+    "code": "ilpfqa",
+    "createdAt": "2026-12-06T18:43:00.000Z",
+    "name": "Luna Hall",
+    "phone": "+1 (929) 555-7346",
+    "email": "hall.luna@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-34C5-1",
+        "slug": "leather-loafers-moss",
+        "size": "39",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-06T20:54:00.000Z",
+        "collectedAt": "2026-12-08T16:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-34EA",
+    "code": "rbsfqa",
+    "createdAt": "2026-12-04T18:47:00.000Z",
+    "name": "Isla Green",
+    "phone": "+1 (929) 555-5649",
+    "email": "isla.green@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-34EA-1",
+        "slug": "split-hem-merino-pullover",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-04T20:59:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-12-08T16:04:00.000Z",
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-34EA-2",
+        "slug": "cashmere-gloves-berry",
+        "size": "One size",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-04T20:59:00.000Z",
+        "collectedAt": "2026-12-04T21:52:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-350F",
+    "code": "asufqa",
+    "createdAt": "2026-12-05T18:33:00.000Z",
+    "name": "Jia Reed",
+    "phone": "+1 (917) 555-4234",
+    "email": "reed.jia@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-350F-1",
+        "slug": "short-collar-coat",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-05T20:46:00.000Z",
+        "collectedAt": "2026-12-06T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-350F-2",
+        "slug": "unlined-wool-wrap-coat-ochre",
+        "size": "M",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-05T20:46:00.000Z",
+        "collectedAt": "2026-12-07T15:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3534",
+    "code": "jixfqa",
+    "createdAt": "2026-12-03T16:13:00.000Z",
+    "name": "Willa Carter",
+    "phone": "+1 (718) 555-3022",
+    "email": "willac@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3534-1",
+        "slug": "striped-cotton-shirt-ink",
+        "size": "XS",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-03T18:27:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-12-07T15:04:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3559",
+    "code": "syzfqa",
+    "createdAt": "2026-12-06T17:33:00.000Z",
+    "name": "Hazel Watanabe",
+    "phone": "+1 (917) 555-8790",
+    "email": "hwatanabe@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3559-1",
+        "slug": "leather-mary-janes-ink",
+        "size": "40",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-07T17:15:00.000Z",
+        "collectedAt": "2026-12-07T17:20:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-357E",
+    "code": "bpcgqa",
+    "createdAt": "2026-12-06T18:43:00.000Z",
+    "name": "Cecilia Kim",
+    "phone": "+1 (718) 555-9828",
+    "email": "kim.cecilia@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-357E-1",
+        "slug": "ribbed-cashmere-mitts",
+        "size": "One size",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-07T17:16:00.000Z",
+        "collectedAt": "2026-12-07T17:21:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-35A3",
+    "code": "kffgqa",
+    "createdAt": "2026-12-04T18:47:00.000Z",
+    "name": "Beatrice Carter",
+    "phone": "+1 (718) 555-4514",
+    "email": "beatrice.carter@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-35A3-1",
+        "slug": "suede-ballet-flats-ink",
+        "size": "37",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-04T20:51:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-12-07T15:04:00.000Z",
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-35A3-2",
+        "slug": "cord-collar-smock",
+        "size": "L",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-05T17:04:00.000Z",
+        "collectedAt": "2026-12-05T18:02:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-35C8",
+    "code": "tvhgqa",
+    "createdAt": "2026-12-05T18:33:00.000Z",
+    "name": "Julia Reed",
+    "phone": "+1 (646) 555-0796",
+    "email": "juliar@example.net",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-35C8-1",
+        "slug": "suede-card-holder-pewter",
+        "size": "One size",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-05T20:38:00.000Z",
+        "collectedAt": "2026-12-07T15:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-35C8-2",
+        "slug": "suede-card-holder-pewter",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-06T17:05:00.000Z",
+        "collectedAt": "2026-12-06T23:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-35ED",
+    "code": "cmkgqa",
+    "createdAt": "2026-12-02T16:13:00.000Z",
+    "name": "Beatrice Lund",
+    "phone": "+1 (929) 555-7180",
+    "email": "lund.beatrice@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-35ED-1",
+        "slug": "bias-cut-silk-slip-dress-slate",
+        "size": "M",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-03T17:06:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-12-06T21:17:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3612",
+    "code": "lcngqa",
+    "createdAt": "2026-12-06T17:13:00.000Z",
+    "name": "Greta Morales",
+    "phone": "+1 (929) 555-9112",
+    "email": "morales.greta@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3612-1",
+        "slug": "heavy-jersey-tee-chalk",
+        "size": "S",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-07T17:07:00.000Z",
+        "collectedAt": "2026-12-07T17:12:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3637",
+    "code": "uspgqa",
+    "createdAt": "2026-12-06T18:43:00.000Z",
+    "name": "Marta Park",
+    "phone": "+1 (929) 555-4812",
+    "email": "mpark@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3637-1",
+        "slug": "leather-loafers-moss",
+        "size": "38",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-07T17:08:00.000Z",
+        "collectedAt": "2026-12-07T17:13:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-365C",
+    "code": "djsgqa",
+    "createdAt": "2026-12-04T18:47:00.000Z",
+    "name": "Nora Stone",
+    "phone": "+1 (929) 555-1726",
+    "email": "stone.nora@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-365C-1",
+        "slug": "striped-cotton-shirt-ink",
+        "size": "L",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-05T17:09:00.000Z",
+        "collectedAt": "2026-12-07T00:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-365C-2",
+        "slug": "leather-loafers-moss",
+        "size": "37",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-04T20:56:00.000Z",
+        "collectedAt": "2026-12-04T21:59:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3681",
+    "code": "mzugqa",
+    "createdAt": "2026-12-05T18:33:00.000Z",
+    "name": "Signe Fox",
+    "phone": "+1 (646) 555-4916",
+    "email": "fox.signe@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3681-1",
+        "slug": "gathered-silk-blouse",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-06T17:10:00.000Z",
+        "collectedAt": "2026-12-06T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3681-2",
+        "slug": "pleat-back-shirt",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-05T20:43:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-12-08T16:04:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-36A6",
+    "code": "vpxgqa",
+    "createdAt": "2026-12-06T18:49:00.000Z",
+    "name": "Joana Huang",
+    "phone": "+1 (929) 555-5726",
+    "email": "huang.joana@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-36A6-1",
+        "slug": "tapered-drill-trousers",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-06T21:00:00.000Z",
+        "collectedAt": "2026-12-08T16:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-36A6-2",
+        "slug": "gathered-silk-blouse",
+        "size": "L",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-07T17:11:00.000Z",
+        "collectedAt": "2026-12-07T20:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-36CB",
+    "code": "egahqa",
+    "createdAt": "2026-12-06T18:49:00.000Z",
+    "name": "Luna Shah",
+    "phone": "+1 (347) 555-5591",
+    "email": "lshah@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-36CB-1",
+        "slug": "ribbed-cashmere-mitts",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-07T17:12:00.000Z",
+        "collectedAt": "2026-12-07T20:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-36CB-2",
+        "slug": "cord-collar-smock",
+        "size": "M",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-07T17:12:00.000Z",
+        "collectedAt": "2026-12-07T20:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-36F0",
+    "code": "nwchqa",
+    "createdAt": "2026-10-19T15:43:00.000Z",
+    "name": "Maeve Lindgren",
+    "phone": "+1 (929) 555-0146",
+    "email": "maeve.lindgren@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-36F0-1",
+        "slug": "suede-card-holder-pewter",
+        "size": "One size",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-10-19T17:56:00.000Z",
+        "collectedAt": "2026-10-19T19:03:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3715",
+    "code": "wmfhqa",
+    "createdAt": "2026-10-21T17:13:00.000Z",
+    "name": "Clara Mendes",
+    "phone": "+1 (917) 555-0118",
+    "email": "clara.mendes@example.com",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3715-1",
+        "slug": "pleat-back-shirt",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-21T19:27:00.000Z",
+        "collectedAt": "2026-10-21T20:35:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-373A",
+    "code": "fdihqa",
+    "createdAt": "2026-10-14T14:07:00.000Z",
+    "name": "Iris Jensen",
+    "phone": "+1 (347) 555-8872",
+    "email": "iris.jensen@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-373A-1",
+        "slug": "merino-column-dress-ochre",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-15T16:15:00.000Z",
+        "collectedAt": "2026-10-15T17:24:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-373A-2",
+        "slug": "pleat-back-shirt",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-14T17:15:00.000Z",
+        "collectedAt": "2026-10-14T18:24:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-375F",
+    "code": "otkhqa",
+    "createdAt": "2026-12-15T15:08:00.000Z",
+    "name": "Louise Khan",
+    "phone": "+1 (929) 555-6194",
+    "email": "louisek@example.com",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-375F-1",
+        "slug": "fold-top-pouch",
+        "size": "One size",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-15T17:24:00.000Z",
+        "collectedAt": "2026-12-15T18:34:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3784",
+    "code": "xjnhqa",
+    "createdAt": "2026-12-01T19:10:00.000Z",
+    "name": "Jia Martin",
+    "phone": "+1 (347) 555-3160",
+    "email": "jmartin@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3784-1",
+        "slug": "merino-column-dress-ochre",
+        "size": "XS",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-01T21:14:00.000Z",
+        "collectedAt": "2026-12-01T22:25:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-37A9",
+    "code": "gaqhqa",
+    "createdAt": "2026-11-19T19:12:00.000Z",
+    "name": "Dora Price",
+    "phone": "+1 (347) 555-4686",
+    "email": "dprice@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-37A9-1",
+        "slug": "merino-boatneck",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-19T21:17:00.000Z",
+        "collectedAt": "2026-11-19T22:29:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-37CE",
+    "code": "pqshqa",
+    "createdAt": "2026-11-16T21:14:00.000Z",
+    "name": "Sonia Clarke",
+    "phone": "+1 (929) 555-7951",
+    "email": "soniac@example.net",
+    "locale": "es",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-37CE-1",
+        "slug": "check-wool-trousers-moss",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-17T18:06:00.000Z",
+        "collectedAt": "2026-11-17T19:19:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-37F3",
+    "code": "ygvhqa",
+    "createdAt": "2026-10-29T19:16:00.000Z",
+    "name": "Mia Khan",
+    "phone": "+1 (718) 555-0462",
+    "email": "miak@example.net",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-37F3-1",
+        "slug": "cropped-selvedge-jeans",
+        "size": "L",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-10-29T21:23:00.000Z",
+        "collectedAt": "2026-10-30T14:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3818",
+    "code": "hxxhqa",
+    "createdAt": "2026-11-28T19:20:00.000Z",
+    "name": "Marta Hall",
+    "phone": "+1 (917) 555-4706",
+    "email": "hall.marta@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3818-1",
+        "slug": "rib-cuff-column-dress",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-28T21:28:00.000Z",
+        "collectedAt": "2026-11-28T22:43:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-383D",
+    "code": "qnaiqa",
+    "createdAt": "2026-10-18T19:21:00.000Z",
+    "name": "Esme Park",
+    "phone": "+1 (917) 555-0397",
+    "email": "esmep@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-383D-1",
+        "slug": "herringbone-wrap",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-20T16:09:00.000Z",
+        "collectedAt": "2026-10-20T17:25:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3862",
+    "code": "zddiqa",
+    "createdAt": "2026-11-08T15:22:00.000Z",
+    "name": "Isla Berg",
+    "phone": "+1 (718) 555-2546",
+    "email": "islab@example.org",
+    "locale": "es",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3862-1",
+        "slug": "pleat-back-shirt",
+        "size": "S",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-10T17:10:00.000Z",
+        "collectedAt": "2026-11-10T18:27:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3887",
+    "code": "iufiqa",
+    "createdAt": "2026-10-31T19:23:00.000Z",
+    "name": "Yara Bell",
+    "phone": "+1 (646) 555-1850",
+    "email": "yarab@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3887-1",
+        "slug": "ribbed-cashmere-mitts",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-01T17:11:00.000Z",
+        "collectedAt": "2026-11-01T18:29:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3887-2",
+        "slug": "seed-stitch-jumper",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-31T21:34:00.000Z",
+        "collectedAt": "2026-10-31T22:52:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-38AC",
+    "code": "rkiiqa",
+    "createdAt": "2026-10-22T17:24:00.000Z",
+    "name": "Lena Dale",
+    "phone": "+1 (347) 555-3214",
+    "email": "lena.dale@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-38AC-1",
+        "slug": "cashmere-gloves-berry",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-23T16:12:00.000Z",
+        "collectedAt": "2026-10-23T17:31:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-38D1",
+    "code": "abliqa",
+    "createdAt": "2026-10-31T16:25:00.000Z",
+    "name": "Margot Tan",
+    "phone": "+1 (929) 555-6902",
+    "email": "tan.margot@example.net",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-38D1-1",
+        "slug": "merino-boatneck",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-31T18:38:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-03T16:04:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-38F6",
+    "code": "jrniqa",
+    "createdAt": "2026-12-15T21:26:00.000Z",
+    "name": "Audrey Fox",
+    "phone": "+1 (718) 555-8215",
+    "email": "audreyf@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-38F6-1",
+        "slug": "linen-camp-shirt",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-15T23:40:00.000Z",
+        "collectedAt": "2026-12-16T16:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-391B",
+    "code": "shqiqa",
+    "createdAt": "2026-10-29T17:27:00.000Z",
+    "name": "Vera Vogel",
+    "phone": "+1 (347) 555-4341",
+    "email": "vera.vogel@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-391B-1",
+        "slug": "seed-stitch-jumper",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-30T16:15:00.000Z",
+        "collectedAt": "2026-10-30T17:37:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-391B-2",
+        "slug": "leather-tote-bark",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-29T19:42:00.000Z",
+        "collectedAt": "2026-10-29T21:04:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3940",
+    "code": "bysiqa",
+    "createdAt": "2026-10-30T15:29:00.000Z",
+    "name": "Signe Martin",
+    "phone": "+1 (917) 555-6832",
+    "email": "signem@example.com",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3940-1",
+        "slug": "cotton-drill-wide-trousers-bark",
+        "size": "S",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-31T16:16:00.000Z",
+        "collectedAt": "2026-10-31T17:39:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3965",
+    "code": "koviqa",
+    "createdAt": "2026-10-30T16:30:00.000Z",
+    "name": "Harper Stone",
+    "phone": "+1 (917) 555-7840",
+    "email": "harpers@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3965-1",
+        "slug": "cotton-drill-wide-trousers-bark",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-30T18:34:00.000Z",
+        "collectedAt": "2026-10-30T19:58:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-398A",
+    "code": "teyiqa",
+    "createdAt": "2026-10-24T14:32:00.000Z",
+    "name": "Joana Ortiz",
+    "phone": "+1 (347) 555-2768",
+    "email": "ortiz.joana@example.com",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-398A-1",
+        "slug": "bias-panel-skirt",
+        "size": "L",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-10-24T16:37:00.000Z",
+        "collectedAt": "2026-10-24T18:02:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-39AF",
+    "code": "cvajqa",
+    "createdAt": "2026-11-03T15:33:00.000Z",
+    "name": "Cecilia Bell",
+    "phone": "+1 (718) 555-5765",
+    "email": "cbell@example.com",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-39AF-1",
+        "slug": "heavy-jersey-tee-chalk",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-03T18:06:00.000Z",
+        "collectedAt": "2026-11-03T18:25:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-39D4",
+    "code": "lldjqa",
+    "createdAt": "2026-12-09T19:34:00.000Z",
+    "name": "Audrey Fox",
+    "phone": "+1 (718) 555-8215",
+    "email": "audreyf@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-39D4-1",
+        "slug": "cropped-selvedge-jeans",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-09T21:41:00.000Z",
+        "collectedAt": "2026-12-09T22:01:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-39F9",
+    "code": "ubgjqa",
+    "createdAt": "2026-12-12T19:37:00.000Z",
+    "name": "Clara Lund",
+    "phone": "+1 (917) 555-5472",
+    "email": "clund@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-39F9-1",
+        "slug": "merino-knit-vest-slate",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-12T21:45:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-12-15T16:04:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3A1E",
+    "code": "dsijqa",
+    "createdAt": "2026-10-15T20:38:00.000Z",
+    "name": "Jia Martin",
+    "phone": "+1 (347) 555-3160",
+    "email": "jmartin@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3A1E-1",
+        "slug": "leather-mary-janes-ink",
+        "size": "39",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-16T16:09:00.000Z",
+        "collectedAt": "2026-10-16T16:31:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3A43",
+    "code": "miljqa",
+    "createdAt": "2026-10-19T20:40:00.000Z",
+    "name": "Simone Ortiz",
+    "phone": "+1 (929) 555-0413",
+    "email": "sortiz@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3A43-1",
+        "slug": "leather-loafers-moss",
+        "size": "40",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-20T16:10:00.000Z",
+        "collectedAt": "2026-10-20T16:33:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3A68",
+    "code": "vynjqa",
+    "createdAt": "2026-10-20T16:41:00.000Z",
+    "name": "Audrey Fox",
+    "phone": "+1 (718) 555-8215",
+    "email": "audreyf@example.com",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3A68-1",
+        "slug": "cropped-selvedge-jeans",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-20T18:52:00.000Z",
+        "collectedAt": "2026-10-20T19:16:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3A8D",
+    "code": "epqjqa",
+    "createdAt": "2026-11-07T17:43:00.000Z",
+    "name": "Isla Diaz",
+    "phone": "+1 (646) 555-7310",
+    "email": "islad@example.com",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3A8D-1",
+        "slug": "leather-loafers-moss",
+        "size": "38",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-07T19:55:00.000Z",
+        "collectedAt": "2026-11-07T20:20:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3A8D-2",
+        "slug": "tapered-drill-trousers",
+        "size": "M",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-08T17:12:00.000Z",
+        "collectedAt": "2026-11-08T17:37:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3AB2",
+    "code": "nftjqa",
+    "createdAt": "2026-12-15T19:45:00.000Z",
+    "name": "Mia Morales",
+    "phone": "+1 (917) 555-4922",
+    "email": "miam@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3AB2-1",
+        "slug": "heavy-jersey-tee-chalk",
+        "size": "M",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-15T21:58:00.000Z",
+        "collectedAt": "2026-12-15T22:24:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3AD7",
+    "code": "wvvjqa",
+    "createdAt": "2026-12-01T19:50:00.000Z",
+    "name": "Vera Bell",
+    "phone": "+1 (347) 555-2215",
+    "email": "vbell@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3AD7-1",
+        "slug": "suede-ballet-flats-ink",
+        "size": "38",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-02T17:14:00.000Z",
+        "collectedAt": "2026-12-02T17:41:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3AFC",
+    "code": "fmyjqa",
+    "createdAt": "2026-12-11T16:51:00.000Z",
+    "name": "Tessa Diaz",
+    "phone": "+1 (646) 555-2180",
+    "email": "tessa.diaz@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3AFC-1",
+        "slug": "short-collar-coat",
+        "size": "L",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-11T19:06:00.000Z",
+        "collectedAt": "2026-12-11T19:34:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3AFC-2",
+        "slug": "silk-camisole-berry",
+        "size": "S",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-12T17:15:00.000Z",
+        "collectedAt": "2026-12-12T17:43:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3B21",
+    "code": "ocbkqa",
+    "createdAt": "2026-11-17T19:53:00.000Z",
+    "name": "Edith Wu",
+    "phone": "+1 (917) 555-8587",
+    "email": "wu.edith@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3B21-1",
+        "slug": "cotton-drill-wide-trousers-bark",
+        "size": "L",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-18T17:16:00.000Z",
+        "collectedAt": "2026-11-18T17:45:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3B46",
+    "code": "xsdkqa",
+    "createdAt": "2026-10-23T20:07:00.000Z",
+    "name": "Ivy Fox",
+    "phone": "+1 (646) 555-9644",
+    "email": "fox.ivy@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3B46-1",
+        "slug": "gathered-silk-blouse",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-23T22:11:00.000Z",
+        "collectedAt": "2026-10-23T22:41:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3B46-2",
+        "slug": "bias-panel-skirt",
+        "size": "S",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-10-24T16:04:00.000Z",
+        "collectedAt": "2026-10-24T16:34:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3B6B",
+    "code": "gjgkqa",
+    "createdAt": "2026-11-28T20:08:00.000Z",
+    "name": "Mia Costa",
+    "phone": "+1 (347) 555-2634",
+    "email": "costa.mia@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3B6B-1",
+        "slug": "short-collar-coat",
+        "size": "L",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-28T22:13:00.000Z",
+        "collectedAt": "2026-11-28T22:44:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3B90",
+    "code": "pzikqa",
+    "createdAt": "2026-11-01T18:09:00.000Z",
+    "name": "Liv Dale",
+    "phone": "+1 (718) 555-7278",
+    "email": "livd@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3B90-1",
+        "slug": "split-hem-merino-pullover",
+        "size": "S",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-03T17:06:00.000Z",
+        "collectedAt": "2026-11-03T17:38:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3BB5",
+    "code": "yplkqa",
+    "createdAt": "2026-10-16T16:11:00.000Z",
+    "name": "Janelle Silva",
+    "phone": "+1 (347) 555-8344",
+    "email": "janelles@example.com",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3BB5-1",
+        "slug": "alpaca-beanie-chalk",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-16T18:18:00.000Z",
+        "collectedAt": "2026-10-16T18:51:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3BB5-2",
+        "slug": "striped-cotton-shirt-ink",
+        "size": "XS",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-10-16T18:18:00.000Z",
+        "collectedAt": "2026-10-16T18:51:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3BDA",
+    "code": "hgokqa",
+    "createdAt": "2026-10-23T14:12:00.000Z",
+    "name": "Ivy Reed",
+    "phone": "+1 (929) 555-2129",
+    "email": "reed.ivy@example.com",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3BDA-1",
+        "slug": "suede-card-holder-pewter",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-24T16:08:00.000Z",
+        "collectedAt": "2026-10-24T16:42:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3BFF",
+    "code": "qwqkqa",
+    "createdAt": "2026-11-08T17:13:00.000Z",
+    "name": "Rosa Stone",
+    "phone": "+1 (718) 555-0311",
+    "email": "stone.rosa@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3BFF-1",
+        "slug": "heavy-jersey-tee-chalk",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-08T19:22:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-10T20:00:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3C24",
+    "code": "zmtkqa",
+    "createdAt": "2026-11-04T21:14:00.000Z",
+    "name": "Vera Noel",
+    "phone": "+1 (347) 555-2914",
+    "email": "vera.noel@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3C24-1",
+        "slug": "heavy-jersey-tee-chalk",
+        "size": "M",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-05T17:10:00.000Z",
+        "collectedAt": "2026-11-05T17:46:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3C49",
+    "code": "idwkqa",
+    "createdAt": "2026-12-01T19:18:00.000Z",
+    "name": "Clara Carter",
+    "phone": "+1 (347) 555-4804",
+    "email": "clara.carter@example.com",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3C49-1",
+        "slug": "rib-cuff-column-dress",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-01T21:29:00.000Z",
+        "collectedAt": "2026-12-01T22:06:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3C6E",
+    "code": "rtykqa",
+    "createdAt": "2026-10-26T14:19:00.000Z",
+    "name": "Mia Ahmed",
+    "phone": "+1 (917) 555-6481",
+    "email": "miaa@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3C6E-1",
+        "slug": "collarless-wool-jacket",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-27T16:12:00.000Z",
+        "collectedAt": "2026-10-27T16:50:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3C6E-2",
+        "slug": "suede-ballet-flats-ink",
+        "size": "38",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-27T17:12:00.000Z",
+        "collectedAt": "2026-10-27T17:50:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3C93",
+    "code": "akblqa",
+    "createdAt": "2026-10-20T19:20:00.000Z",
+    "name": "Ivy Clarke",
+    "phone": "+1 (646) 555-1075",
+    "email": "iclarke@example.com",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3C93-1",
+        "slug": "cord-collar-smock",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-21T16:13:00.000Z",
+        "collectedAt": "2026-10-21T16:52:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3CB8",
+    "code": "jaelqa",
+    "createdAt": "2026-12-12T21:21:00.000Z",
+    "name": "Alma Reed",
+    "phone": "+1 (718) 555-6316",
+    "email": "reed.alma@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3CB8-1",
+        "slug": "suede-card-holder-pewter",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-12T23:35:00.000Z",
+        "collectedAt": "2026-12-13T17:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3CDD",
+    "code": "sqglqa",
+    "createdAt": "2026-11-05T21:22:00.000Z",
+    "name": "Greta Ahmed",
+    "phone": "+1 (929) 555-5117",
+    "email": "gretaa@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3CDD-1",
+        "slug": "lambswool-fisherman-jumper-berry",
+        "size": "M",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-06T17:15:00.000Z",
+        "collectedAt": "2026-11-06T17:56:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3D02",
+    "code": "bhjlqa",
+    "createdAt": "2026-10-18T16:24:00.000Z",
+    "name": "Pia Berg",
+    "phone": "+1 (646) 555-2076",
+    "email": "pia.berg@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3D02-1",
+        "slug": "suede-ballet-flats-ink",
+        "size": "38",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-18T18:40:00.000Z",
+        "collectedAt": "2026-10-18T19:22:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3D27",
+    "code": "kxllqa",
+    "createdAt": "2026-12-15T16:25:00.000Z",
+    "name": "Elise Evans",
+    "phone": "+1 (917) 555-5401",
+    "email": "elise.evans@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3D27-1",
+        "slug": "collarless-wool-jacket",
+        "size": "L",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-16T17:04:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-12-18T17:55:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3D4C",
+    "code": "tnolqa",
+    "createdAt": "2026-11-19T20:26:00.000Z",
+    "name": "Signe Reed",
+    "phone": "+1 (646) 555-6019",
+    "email": "signe.reed@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3D4C-1",
+        "slug": "ribbed-cashmere-mitts",
+        "size": "One size",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-19T22:31:00.000Z",
+        "collectedAt": "2026-11-20T15:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3D71",
+    "code": "cerlqa",
+    "createdAt": "2026-12-12T18:28:00.000Z",
+    "name": "Louise Carter",
+    "phone": "+1 (929) 555-7349",
+    "email": "carter.louise@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3D71-1",
+        "slug": "split-hem-merino-pullover",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-12T20:34:00.000Z",
+        "collectedAt": "2026-12-12T21:19:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3D96",
+    "code": "lutlqa",
+    "createdAt": "2026-11-03T17:29:00.000Z",
+    "name": "Simone Ortiz",
+    "phone": "+1 (929) 555-0413",
+    "email": "sortiz@example.net",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3D96-1",
+        "slug": "striped-cotton-shirt-ink",
+        "size": "M",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-03T19:36:00.000Z",
+        "collectedAt": "2026-11-03T20:22:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3DBB",
+    "code": "ukwlqa",
+    "createdAt": "2026-12-01T17:30:00.000Z",
+    "name": "Signe Allen",
+    "phone": "+1 (917) 555-2207",
+    "email": "sallen@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3DBB-1",
+        "slug": "pleat-back-shirt",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-01T19:38:00.000Z",
+        "collectedAt": "2026-12-01T20:25:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3DE0",
+    "code": "dbzlqa",
+    "createdAt": "2026-11-18T16:31:00.000Z",
+    "name": "Flora Ellis",
+    "phone": "+1 (917) 555-9494",
+    "email": "ellis.flora@example.com",
+    "locale": "es",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3DE0-1",
+        "slug": "leather-mary-janes-ink",
+        "size": "39",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-19T17:09:00.000Z",
+        "collectedAt": "2026-11-19T17:57:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3DE0-2",
+        "slug": "lambswool-fisherman-jumper-berry",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-18T18:40:00.000Z",
+        "collectedAt": "2026-11-18T19:28:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3E05",
+    "code": "mrbmqa",
+    "createdAt": "2026-11-03T20:32:00.000Z",
+    "name": "Dora Lund",
+    "phone": "+1 (917) 555-8233",
+    "email": "dlund@example.com",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3E05-1",
+        "slug": "lambswool-fisherman-jumper-berry",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-03T22:42:00.000Z",
+        "collectedAt": "2026-11-03T23:31:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3E2A",
+    "code": "vhemqa",
+    "createdAt": "2026-10-26T19:34:00.000Z",
+    "name": "Rosa Stone",
+    "phone": "+1 (718) 555-0311",
+    "email": "stone.rosa@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3E2A-1",
+        "slug": "leather-mary-janes-ink",
+        "size": "37",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-27T17:11:00.000Z",
+        "collectedAt": "2026-10-27T18:01:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3E4F",
+    "code": "eygmqa",
+    "createdAt": "2026-11-04T16:35:00.000Z",
+    "name": "Mina Park",
+    "phone": "+1 (917) 555-1529",
+    "email": "mina.park@example.com",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3E4F-1",
+        "slug": "strap-flat",
+        "size": "37",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-04T18:47:00.000Z",
+        "collectedAt": "2026-11-04T19:38:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-3E4F-2",
+        "slug": "woven-neck-square",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-05T17:12:00.000Z",
+        "collectedAt": "2026-11-05T18:03:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3E74",
+    "code": "nojmqa",
+    "createdAt": "2026-12-13T20:36:00.000Z",
+    "name": "Nina Ross",
+    "phone": "+1 (347) 555-9499",
+    "email": "nina.ross@example.net",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3E74-1",
+        "slug": "leather-tote-bark",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-13T22:49:00.000Z",
+        "collectedAt": "2026-12-15T16:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3E99",
+    "code": "wemmqa",
+    "createdAt": "2026-12-09T20:37:00.000Z",
+    "name": "Pia Larsen",
+    "phone": "+1 (646) 555-9326",
+    "email": "larsen.pia@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3E99-1",
+        "slug": "suede-card-holder-pewter",
+        "size": "One size",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-09T22:51:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-12-12T15:04:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3EBE",
+    "code": "fvomqa",
+    "createdAt": "2026-10-27T17:38:00.000Z",
+    "name": "Elise Ahmed",
+    "phone": "+1 (917) 555-5197",
+    "email": "elisea@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3EBE-1",
+        "slug": "tapered-drill-trousers",
+        "size": "L",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-10-27T19:53:00.000Z",
+        "collectedAt": "2026-10-27T20:47:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3EE3",
+    "code": "olrmqa",
+    "createdAt": "2026-11-29T21:39:00.000Z",
+    "name": "Lara Price",
+    "phone": "+1 (646) 555-2935",
+    "email": "larap@example.com",
+    "locale": "es",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3EE3-1",
+        "slug": "merino-boatneck",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-01T17:16:00.000Z",
+        "collectedAt": "2026-12-01T18:11:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3F08",
+    "code": "xbumqa",
+    "createdAt": "2026-11-17T15:41:00.000Z",
+    "name": "Elise Morales",
+    "phone": "+1 (718) 555-2596",
+    "email": "elise.morales@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3F08-1",
+        "slug": "suede-card-holder-pewter",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-17T18:04:00.000Z",
+        "collectedAt": "2026-11-17T19:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3F2D",
+    "code": "gswmqa",
+    "createdAt": "2026-12-11T17:42:00.000Z",
+    "name": "Ivy Martin",
+    "phone": "+1 (917) 555-0644",
+    "email": "martin.ivy@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3F2D-1",
+        "slug": "bias-cut-silk-slip-dress-slate",
+        "size": "XS",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-11T19:47:00.000Z",
+        "collectedAt": "2026-12-11T20:44:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3F52",
+    "code": "pizmqa",
+    "createdAt": "2026-11-07T18:43:00.000Z",
+    "name": "Audrey Bell",
+    "phone": "+1 (646) 555-8617",
+    "email": "audrey.bell@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3F52-1",
+        "slug": "striped-cotton-shirt-ink",
+        "size": "XS",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-07T20:49:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-09T21:00:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3F77",
+    "code": "yybnqa",
+    "createdAt": "2026-10-15T19:45:00.000Z",
+    "name": "Joana Ortiz",
+    "phone": "+1 (347) 555-2768",
+    "email": "ortiz.joana@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3F77-1",
+        "slug": "striped-cotton-shirt-ink",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-15T21:52:00.000Z",
+        "collectedAt": "2026-10-15T22:51:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3F9C",
+    "code": "hpenqa",
+    "createdAt": "2026-11-02T20:47:00.000Z",
+    "name": "Julia Bell",
+    "phone": "+1 (646) 555-7955",
+    "email": "bell.julia@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-3F9C-1",
+        "slug": "cashmere-gloves-berry",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-03T17:08:00.000Z",
+        "collectedAt": "2026-11-03T18:08:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3FC1",
+    "code": "qfhnqa",
+    "createdAt": "2026-10-14T17:48:00.000Z",
+    "name": "Mina Park",
+    "phone": "+1 (917) 555-1529",
+    "email": "mina.park@example.com",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-3FC1-1",
+        "slug": "gathered-silk-blouse",
+        "size": "L",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-15T16:09:00.000Z",
+        "collectedAt": "2026-10-15T17:10:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-3FE6",
+    "code": "zvjnqa",
+    "createdAt": "2026-11-19T16:49:00.000Z",
+    "name": "Luna Shah",
+    "phone": "+1 (347) 555-5591",
+    "email": "lshah@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-3FE6-1",
+        "slug": "tapered-drill-trousers",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-19T18:59:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-21T19:10:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-400B",
+    "code": "immnqa",
+    "createdAt": "2026-11-02T18:50:00.000Z",
+    "name": "Flora Brooks",
+    "phone": "+1 (646) 555-4959",
+    "email": "flora.brooks@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-400B-1",
+        "slug": "seed-stitch-jumper",
+        "size": "S",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-02T21:01:00.000Z",
+        "collectedAt": "2026-11-02T22:04:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4030",
+    "code": "rcpnqa",
+    "createdAt": "2026-11-17T21:51:00.000Z",
+    "name": "Flora Wu",
+    "phone": "+1 (646) 555-0995",
+    "email": "flora.wu@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-4030-1",
+        "slug": "merino-knit-vest-slate",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-18T17:12:00.000Z",
+        "collectedAt": "2026-11-18T18:16:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4055",
+    "code": "atrnqa",
+    "createdAt": "2026-11-19T15:52:00.000Z",
+    "name": "Dora Price",
+    "phone": "+1 (347) 555-4686",
+    "email": "dprice@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-4055-1",
+        "slug": "merino-pointelle-shell",
+        "size": "S",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-20T17:13:00.000Z",
+        "collectedAt": "2026-11-20T18:18:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-407A",
+    "code": "jjunqa",
+    "createdAt": "2026-11-07T20:53:00.000Z",
+    "name": "Joana Diaz",
+    "phone": "+1 (347) 555-9256",
+    "email": "joana.diaz@example.com",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-407A-1",
+        "slug": "fold-top-pouch",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-08T17:14:00.000Z",
+        "collectedAt": "2026-11-08T18:20:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-409F",
+    "code": "szwnqa",
+    "createdAt": "2026-10-29T20:08:00.000Z",
+    "name": "Anika Ortiz",
+    "phone": "+1 (646) 555-2337",
+    "email": "anika.ortiz@example.com",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-409F-1",
+        "slug": "merino-boatneck",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-29T22:23:00.000Z",
+        "collectedAt": "2026-10-30T15:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-40C4",
+    "code": "bqznqa",
+    "createdAt": "2026-11-06T21:09:00.000Z",
+    "name": "Beatrice Carter",
+    "phone": "+1 (718) 555-4514",
+    "email": "beatrice.carter@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-40C4-1",
+        "slug": "ribbed-cashmere-mitts",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-06T23:25:00.000Z",
+        "collectedAt": "2026-11-07T16:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-40E9",
+    "code": "kgcoqa",
+    "createdAt": "2026-12-10T20:10:00.000Z",
+    "name": "Dora Carter",
+    "phone": "+1 (929) 555-3836",
+    "email": "dorac@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-40E9-1",
+        "slug": "short-collar-coat",
+        "size": "S",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-10T22:14:00.000Z",
+        "collectedAt": "2026-12-11T15:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-410E",
+    "code": "tweoqa",
+    "createdAt": "2026-10-28T15:12:00.000Z",
+    "name": "Iris Clarke",
+    "phone": "+1 (718) 555-3301",
+    "email": "iris.clarke@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-410E-1",
+        "slug": "merino-boatneck",
+        "size": "XS",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-10-28T17:17:00.000Z",
+        "collectedAt": "2026-10-28T18:27:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4133",
+    "code": "cnhoqa",
+    "createdAt": "2026-12-13T20:13:00.000Z",
+    "name": "Audrey Kim",
+    "phone": "+1 (929) 555-6598",
+    "email": "audreyk@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-4133-1",
+        "slug": "fold-top-pouch",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-13T22:19:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-12-15T22:43:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4158",
+    "code": "ldkoqa",
+    "createdAt": "2026-11-06T17:14:00.000Z",
+    "name": "Elise Ahmed",
+    "phone": "+1 (917) 555-5197",
+    "email": "elisea@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-4158-1",
+        "slug": "gathered-silk-blouse",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-11-06T19:21:00.000Z",
+        "collectedAt": "2026-11-06T20:33:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-417D",
+    "code": "utmoqa",
+    "createdAt": "2026-12-11T18:15:00.000Z",
+    "name": "Iris Ellis",
+    "phone": "+1 (347) 555-5076",
+    "email": "iris.ellis@example.net",
+    "locale": "es",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-417D-1",
+        "slug": "collarless-wool-jacket",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-11T20:23:00.000Z",
+        "collectedAt": "2026-12-11T21:36:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-41A2",
+    "code": "dkpoqa",
+    "createdAt": "2026-10-23T16:17:00.000Z",
+    "name": "Clara Young",
+    "phone": "+1 (718) 555-1817",
+    "email": "clara.young@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-41A2-1",
+        "slug": "woven-neck-square",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-24T16:09:00.000Z",
+        "collectedAt": "2026-10-24T17:23:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-41C7",
+    "code": "masoqa",
+    "createdAt": "2026-11-30T19:20:00.000Z",
+    "name": "Dora Carter",
+    "phone": "+1 (929) 555-3836",
+    "email": "dorac@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-41C7-1",
+        "slug": "rib-cuff-column-dress",
+        "size": "L",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-01T17:10:00.000Z",
+        "collectedAt": "2026-12-01T18:25:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-41EC",
+    "code": "vquoqa",
+    "createdAt": "2026-11-08T16:22:00.000Z",
+    "name": "Willa Young",
+    "phone": "+1 (646) 555-0892",
+    "email": "willay@example.com",
+    "locale": "es",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-41EC-1",
+        "slug": "heavy-jersey-tee-chalk",
+        "size": "L",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-09T17:11:00.000Z",
+        "collectedAt": "2026-11-09T18:27:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4211",
+    "code": "ehxoqa",
+    "createdAt": "2026-11-30T16:23:00.000Z",
+    "name": "Lena Dale",
+    "phone": "+1 (347) 555-3214",
+    "email": "lena.dale@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-4211-1",
+        "slug": "leather-loafers-moss",
+        "size": "38",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-30T18:35:00.000Z",
+        "collectedAt": "2026-11-30T19:52:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4236",
+    "code": "nxzoqa",
+    "createdAt": "2026-12-09T17:24:00.000Z",
+    "name": "Alma Reed",
+    "phone": "+1 (718) 555-6316",
+    "email": "reed.alma@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-4236-1",
+        "slug": "woven-neck-square",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-10T17:13:00.000Z",
+        "collectedAt": "2026-12-10T18:31:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-425B",
+    "code": "wncpqa",
+    "createdAt": "2026-10-27T17:26:00.000Z",
+    "name": "Julia Fox",
+    "phone": "+1 (646) 555-3644",
+    "email": "jfox@example.net",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-425B-1",
+        "slug": "striped-cotton-shirt-ink",
+        "size": "L",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-28T16:14:00.000Z",
+        "collectedAt": "2026-10-28T17:33:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4280",
+    "code": "fefpqa",
+    "createdAt": "2026-10-18T17:27:00.000Z",
+    "name": "Elise Evans",
+    "phone": "+1 (917) 555-5401",
+    "email": "elise.evans@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-4280-1",
+        "slug": "cashmere-gloves-berry",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-18T19:42:00.000Z",
+        "collectedAt": "2026-10-18T21:02:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-42A5",
+    "code": "ouhpqa",
+    "createdAt": "2026-11-08T20:28:00.000Z",
+    "name": "Janelle Silva",
+    "phone": "+1 (347) 555-8344",
+    "email": "janelles@example.com",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-42A5-1",
+        "slug": "seed-stitch-jumper",
+        "size": "L",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-10T17:16:00.000Z",
+        "collectedAt": "2026-11-10T18:37:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-42CA",
+    "code": "xkkpqa",
+    "createdAt": "2026-11-30T17:32:00.000Z",
+    "name": "Harper Ellis",
+    "phone": "+1 (718) 555-7323",
+    "email": "hellis@example.net",
+    "locale": "es",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-42CA-1",
+        "slug": "linen-camp-shirt",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-01T18:04:00.000Z",
+        "collectedAt": "2026-12-01T19:26:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-42EF",
+    "code": "gbnpqa",
+    "createdAt": "2026-10-26T18:33:00.000Z",
+    "name": "Audrey Vogel",
+    "phone": "+1 (646) 555-1188",
+    "email": "avogel@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-42EF-1",
+        "slug": "cotton-drill-wide-trousers-bark",
+        "size": "XS",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-10-26T20:38:00.000Z",
+        "collectedAt": "2026-10-27T14:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4314",
+    "code": "prppqa",
+    "createdAt": "2026-12-15T19:34:00.000Z",
+    "name": "Julia Bell",
+    "phone": "+1 (646) 555-7955",
+    "email": "bell.julia@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-4314-1",
+        "slug": "pleat-back-shirt",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-12-15T21:40:00.000Z",
+        "collectedAt": "2026-12-15T23:04:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4339",
+    "code": "yhspqa",
+    "createdAt": "2026-12-15T17:35:00.000Z",
+    "name": "Isla Green",
+    "phone": "+1 (929) 555-5649",
+    "email": "isla.green@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-4339-1",
+        "slug": "leather-tote-bark",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-16T17:07:00.000Z",
+        "collectedAt": "2026-12-16T18:32:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-435E",
+    "code": "hyupqa",
+    "createdAt": "2026-10-26T14:36:00.000Z",
+    "name": "Joana Huang",
+    "phone": "+1 (929) 555-5726",
+    "email": "huang.joana@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-435E-1",
+        "slug": "woven-neck-square",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-27T16:08:00.000Z",
+        "collectedAt": "2026-10-27T16:27:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4383",
+    "code": "qoxpqa",
+    "createdAt": "2026-10-24T14:37:00.000Z",
+    "name": "Lena Vogel",
+    "phone": "+1 (718) 555-8477",
+    "email": "lena.vogel@example.com",
+    "locale": "es",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-4383-1",
+        "slug": "boxy-merino-cardigan-moss",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-24T17:09:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-10-27T15:04:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-43A8",
+    "code": "zeaqqa",
+    "createdAt": "2026-10-27T16:38:00.000Z",
+    "name": "Greta Morales",
+    "phone": "+1 (929) 555-9112",
+    "email": "morales.greta@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-43A8-1",
+        "slug": "rib-cuff-column-dress",
+        "size": "L",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-27T18:48:00.000Z",
+        "collectedAt": "2026-10-27T19:09:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-43CD",
+    "code": "ivcqqa",
+    "createdAt": "2026-12-11T16:39:00.000Z",
+    "name": "Janelle Larsen",
+    "phone": "+1 (347) 555-5246",
+    "email": "larsen.janelle@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-43CD-1",
+        "slug": "strap-flat",
+        "size": "38",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-12T17:11:00.000Z",
+        "collectedAt": "2026-12-12T17:33:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-43F2",
+    "code": "rlfqqa",
+    "createdAt": "2026-12-14T20:40:00.000Z",
+    "name": "Pia Larsen",
+    "phone": "+1 (646) 555-9326",
+    "email": "larsen.pia@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-43F2-1",
+        "slug": "split-hem-merino-pullover",
+        "size": "M",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-12-15T17:12:00.000Z",
+        "collectedAt": "2026-12-15T17:35:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4417",
+    "code": "aciqqa",
+    "createdAt": "2026-10-22T14:42:00.000Z",
+    "name": "Elin Park",
+    "phone": "+1 (718) 555-2428",
+    "email": "elin.park@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-4417-1",
+        "slug": "lambswool-scarf-chalk",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-22T17:13:00.000Z",
+        "collectedAt": "2026-10-22T17:37:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-443C",
+    "code": "jskqqa",
+    "createdAt": "2026-11-04T21:43:00.000Z",
+    "name": "Signe Reed",
+    "phone": "+1 (646) 555-6019",
+    "email": "signe.reed@example.org",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-443C-1",
+        "slug": "merino-boatneck",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-05T17:14:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-07T17:51:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4461",
+    "code": "sinqqa",
+    "createdAt": "2026-12-11T16:47:00.000Z",
+    "name": "Iris Ellis",
+    "phone": "+1 (347) 555-5076",
+    "email": "iris.ellis@example.net",
+    "locale": "es",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-4461-1",
+        "slug": "linen-camp-shirt",
+        "size": "L",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-12-11T19:02:00.000Z",
+        "collectedAt": "2026-12-11T19:28:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4486",
+    "code": "bzpqqa",
+    "createdAt": "2026-11-09T16:49:00.000Z",
+    "name": "Janelle Larsen",
+    "phone": "+1 (347) 555-5246",
+    "email": "larsen.janelle@example.org",
+    "locale": "en",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-4486-1",
+        "slug": "merino-column-dress-ochre",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-11-10T17:16:00.000Z",
+        "collectedAt": null,
+        "releasedAt": "2026-11-12T17:53:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-44AB",
+    "code": "kpsqqa",
+    "createdAt": "2026-10-18T20:50:00.000Z",
+    "name": "Jia Fox",
+    "phone": "+1 (929) 555-2033",
+    "email": "fox.jia@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-44AB-1",
+        "slug": "boxy-merino-cardigan-moss",
+        "size": "L",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-20T16:04:00.000Z",
+        "collectedAt": "2026-10-20T16:32:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-44D0",
+    "code": "tfvqqa",
+    "createdAt": "2026-10-20T14:51:00.000Z",
+    "name": "Louise Carter",
+    "phone": "+1 (929) 555-7349",
+    "email": "carter.louise@example.net",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-44D0-1",
+        "slug": "suede-card-holder-pewter",
+        "size": "One size",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": "2026-10-21T16:05:00.000Z",
+        "collectedAt": "2026-10-21T16:34:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-44F5",
+    "code": "cwxqqa",
+    "createdAt": "2026-10-28T16:52:00.000Z",
+    "name": "Daisy Noel",
+    "phone": "+1 (718) 555-1192",
+    "email": "dnoel@example.org",
+    "locale": "es",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-44F5-1",
+        "slug": "merino-pointelle-shell",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": "2026-10-28T18:58:00.000Z",
+        "collectedAt": "2026-10-28T19:28:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-451A",
+    "code": "lmarqa",
+    "createdAt": "2026-10-24T20:53:00.000Z",
+    "name": "Lena Shah",
+    "phone": "+1 (929) 555-7242",
+    "email": "shah.lena@example.com",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-451A-1",
+        "slug": "suede-ballet-flats-ink",
+        "size": "39",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-10-26T16:07:00.000Z",
+        "collectedAt": "2026-10-26T16:38:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-453F",
+    "code": "ucdrqa",
+    "createdAt": "2026-10-17T14:54:00.000Z",
+    "name": "Vera Noel",
+    "phone": "+1 (347) 555-2914",
+    "email": "vera.noel@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-453F-1",
+        "slug": "boxy-merino-cardigan-moss",
+        "size": "M",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-10-17T17:02:00.000Z",
+        "collectedAt": "2026-10-17T17:34:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4564",
+    "code": "dtfrqa",
+    "createdAt": "2026-11-04T21:08:00.000Z",
+    "name": "Rosa Clarke",
+    "phone": "+1 (929) 555-3019",
+    "email": "rosac@example.com",
+    "locale": "es",
+    "when": "Tomorrow, from 11am",
+    "items": [
+      {
+        "id": "ST-4564-1",
+        "slug": "merino-boatneck",
+        "size": "XS",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-11-05T17:09:00.000Z",
+        "collectedAt": "2026-11-05T17:42:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-4589",
+    "code": "mjirqa",
+    "createdAt": "2026-10-21T14:11:00.000Z",
+    "name": "Rowan Larsen",
+    "phone": "+1 (646) 555-1455",
+    "email": "rowan.larsen@example.net",
+    "locale": "en",
+    "when": "Later this week",
+    "items": [
+      {
+        "id": "ST-4589-1",
+        "slug": "short-collar-coat",
+        "size": "L",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "preparedAt": "2026-10-21T16:21:00.000Z",
+        "collectedAt": "2026-10-21T16:55:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "ref": "ST-45AE",
+    "code": "vzkrqa",
+    "createdAt": "2026-11-14T18:23:00.000Z",
+    "name": "Elin Park",
+    "phone": "+1 (718) 555-2428",
+    "email": "elin.park@example.org",
+    "locale": "en",
+    "when": "Today, after 3pm",
+    "items": [
+      {
+        "id": "ST-45AE-1",
+        "slug": "lambswool-scarf-chalk",
+        "size": "One size",
+        "storeId": "red-hook",
+        "qty": 1,
+        "preparedAt": null,
+        "collectedAt": null,
+        "releasedAt": "2026-11-17T16:31:00.000Z",
+        "cancelledAt": null
+      },
+      {
+        "id": "ST-45AE-2",
+        "slug": "lambswool-fisherman-jumper-berry",
+        "size": "L",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "preparedAt": null,
+        "collectedAt": null,
+        "releasedAt": "2026-11-17T17:31:00.000Z",
+        "cancelledAt": null
+      }
+    ]
+  }
+]

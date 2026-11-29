@@ -1,0 +1,34 @@
+.gc-balance {
+  max-width: 52rem;
+  padding-block: 0 4rem;
+}
+.gc-balance > p,
+.gc-balance form {
+  margin-block: 0.65rem 1rem;
+}
+.gc-balance-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+.gc-balance-fields input {
+  border: 1px solid var(--hair);
+  padding: 0.5rem;
+}
+.gc-balance-result {
+  padding: 1.25rem;
+  margin-top: 1rem;
+  border: 1px solid var(--hair);
+  background: var(--paper);
+}
+.gc-balance-result h4 {
+  margin-top: 1rem;
+}
+.gc-balance-result li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--hair);
+}

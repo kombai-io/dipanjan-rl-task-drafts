@@ -1,0 +1,6113 @@
+[
+  {
+    "at": "2025-03-07T16:36:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8120"
+  },
+  {
+    "at": "2025-03-07T16:36:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf",
+    "size": "One size",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8120"
+  },
+  {
+    "at": "2025-03-09T15:59:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8120"
+  },
+  {
+    "at": "2025-03-09T15:59:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf",
+    "size": "One size",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8120"
+  },
+  {
+    "at": "2025-03-13T19:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8121"
+  },
+  {
+    "at": "2025-03-13T19:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8121"
+  },
+  {
+    "at": "2025-03-15T15:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8121"
+  },
+  {
+    "at": "2025-03-15T15:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8121"
+  },
+  {
+    "at": "2025-03-19T19:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-rollneck",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8122"
+  },
+  {
+    "at": "2025-03-19T19:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8122"
+  },
+  {
+    "at": "2025-03-21T15:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-rollneck",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8122"
+  },
+  {
+    "at": "2025-03-21T15:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8122"
+  },
+  {
+    "at": "2025-03-25T19:12:00.000Z",
+    "shop": "red-hook",
+    "slug": "double-faced-wool-coat",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8123"
+  },
+  {
+    "at": "2025-03-25T19:12:00.000Z",
+    "shop": "red-hook",
+    "slug": "double-faced-wool-coat",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8123"
+  },
+  {
+    "at": "2025-03-27T15:47:00.000Z",
+    "shop": "red-hook",
+    "slug": "double-faced-wool-coat",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8123"
+  },
+  {
+    "at": "2025-03-27T15:47:00.000Z",
+    "shop": "red-hook",
+    "slug": "double-faced-wool-coat",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8123"
+  },
+  {
+    "at": "2025-04-01T18:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8124"
+  },
+  {
+    "at": "2025-04-01T18:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "waxed-cotton-field-jacket",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8124"
+  },
+  {
+    "at": "2025-04-03T15:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8124"
+  },
+  {
+    "at": "2025-04-03T15:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "waxed-cotton-field-jacket",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8124"
+  },
+  {
+    "at": "2025-04-05T15:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-601"
+  },
+  {
+    "at": "2025-04-05T16:53:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-601"
+  },
+  {
+    "at": "2025-04-07T16:56:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8125"
+  },
+  {
+    "at": "2025-04-07T16:56:00.000Z",
+    "shop": "red-hook",
+    "slug": "flannel-straight-trousers",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8125"
+  },
+  {
+    "at": "2025-04-09T15:55:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8125"
+  },
+  {
+    "at": "2025-04-09T15:55:00.000Z",
+    "shop": "red-hook",
+    "slug": "flannel-straight-trousers",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8125"
+  },
+  {
+    "at": "2025-04-13T16:05:00.000Z",
+    "shop": "red-hook",
+    "slug": "wide-leg-selvedge-jeans",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8126"
+  },
+  {
+    "at": "2025-04-13T16:05:00.000Z",
+    "shop": "red-hook",
+    "slug": "cropped-selvedge-jeans",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8126"
+  },
+  {
+    "at": "2025-04-15T15:24:00.000Z",
+    "shop": "red-hook",
+    "slug": "wide-leg-selvedge-jeans",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8126"
+  },
+  {
+    "at": "2025-04-15T15:24:00.000Z",
+    "shop": "red-hook",
+    "slug": "cropped-selvedge-jeans",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8126"
+  },
+  {
+    "at": "2025-04-20T16:15:00.000Z",
+    "shop": "red-hook",
+    "slug": "oversized-poplin-shirt",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8127"
+  },
+  {
+    "at": "2025-04-20T16:15:00.000Z",
+    "shop": "red-hook",
+    "slug": "striped-cotton-shirt-ink",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8127"
+  },
+  {
+    "at": "2025-04-22T15:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "oversized-poplin-shirt",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8127"
+  },
+  {
+    "at": "2025-04-22T15:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "striped-cotton-shirt-ink",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8127"
+  },
+  {
+    "at": "2025-04-26T18:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-skirt",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8128"
+  },
+  {
+    "at": "2025-04-26T18:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8128"
+  },
+  {
+    "at": "2025-04-28T14:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-skirt",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8128"
+  },
+  {
+    "at": "2025-04-28T14:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8128"
+  },
+  {
+    "at": "2025-05-02T18:47:00.000Z",
+    "shop": "red-hook",
+    "slug": "fine-knit-midi-dress",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8129"
+  },
+  {
+    "at": "2025-05-02T18:47:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8129"
+  },
+  {
+    "at": "2025-05-04T15:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "fine-knit-midi-dress",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8129"
+  },
+  {
+    "at": "2025-05-04T15:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8129"
+  },
+  {
+    "at": "2025-05-05T15:20:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper",
+    "size": "S",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-602"
+  },
+  {
+    "at": "2025-05-05T18:44:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-602"
+  },
+  {
+    "at": "2025-05-09T16:32:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8130"
+  },
+  {
+    "at": "2025-05-09T16:32:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-boatneck",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8130"
+  },
+  {
+    "at": "2025-05-11T15:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8130"
+  },
+  {
+    "at": "2025-05-11T15:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-boatneck",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8130"
+  },
+  {
+    "at": "2025-05-15T16:22:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-wrap-skirt",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8131"
+  },
+  {
+    "at": "2025-05-15T16:22:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-wrap-skirt",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8131"
+  },
+  {
+    "at": "2025-05-17T15:05:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-wrap-skirt",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8131"
+  },
+  {
+    "at": "2025-05-17T15:05:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-wrap-skirt",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8131"
+  },
+  {
+    "at": "2025-05-21T16:55:00.000Z",
+    "shop": "red-hook",
+    "slug": "breton-long-sleeve",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8132"
+  },
+  {
+    "at": "2025-05-21T16:55:00.000Z",
+    "shop": "red-hook",
+    "slug": "breton-long-sleeve",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8132"
+  },
+  {
+    "at": "2025-05-23T15:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "breton-long-sleeve",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8132"
+  },
+  {
+    "at": "2025-05-23T15:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "breton-long-sleeve",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8132"
+  },
+  {
+    "at": "2025-05-28T16:45:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-shoulder-bag",
+    "size": "One size",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8133"
+  },
+  {
+    "at": "2025-05-28T16:45:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder",
+    "size": "One size",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8133"
+  },
+  {
+    "at": "2025-05-30T15:59:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-shoulder-bag",
+    "size": "One size",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8133"
+  },
+  {
+    "at": "2025-05-30T15:59:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder",
+    "size": "One size",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8133"
+  },
+  {
+    "at": "2025-06-03T17:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes",
+    "size": "37",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8134"
+  },
+  {
+    "at": "2025-06-03T17:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers",
+    "size": "38",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8134"
+  },
+  {
+    "at": "2025-06-05T15:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-tote",
+    "size": "One size",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-603"
+  },
+  {
+    "at": "2025-06-05T15:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes",
+    "size": "37",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8134"
+  },
+  {
+    "at": "2025-06-05T15:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers",
+    "size": "38",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8134"
+  },
+  {
+    "at": "2025-06-05T17:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-tote",
+    "size": "One size",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-603"
+  },
+  {
+    "at": "2025-06-09T18:53:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf",
+    "size": "One size",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8135"
+  },
+  {
+    "at": "2025-06-09T18:53:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8135"
+  },
+  {
+    "at": "2025-06-11T15:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf",
+    "size": "One size",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8135"
+  },
+  {
+    "at": "2025-06-11T15:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8135"
+  },
+  {
+    "at": "2025-06-15T17:53:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-crewneck",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8136"
+  },
+  {
+    "at": "2025-06-15T17:53:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8136"
+  },
+  {
+    "at": "2025-06-17T15:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-crewneck",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8136"
+  },
+  {
+    "at": "2025-06-17T15:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8136"
+  },
+  {
+    "at": "2025-06-22T16:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8137"
+  },
+  {
+    "at": "2025-06-22T16:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf-chalk",
+    "size": "One size",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8137"
+  },
+  {
+    "at": "2025-06-24T15:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8137"
+  },
+  {
+    "at": "2025-06-24T15:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf-chalk",
+    "size": "One size",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8137"
+  },
+  {
+    "at": "2025-06-28T16:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8138"
+  },
+  {
+    "at": "2025-06-28T16:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8138"
+  },
+  {
+    "at": "2025-06-30T16:16:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8138"
+  },
+  {
+    "at": "2025-06-30T16:16:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8138"
+  },
+  {
+    "at": "2025-07-04T16:28:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-cardigan",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8139"
+  },
+  {
+    "at": "2025-07-04T16:28:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-cardigan",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8139"
+  },
+  {
+    "at": "2025-07-05T15:26:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole-berry",
+    "size": "XS",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-604"
+  },
+  {
+    "at": "2025-07-05T17:25:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole-berry",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-604"
+  },
+  {
+    "at": "2025-07-06T14:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-cardigan",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8139"
+  },
+  {
+    "at": "2025-07-06T14:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-cardigan",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8139"
+  },
+  {
+    "at": "2025-07-11T19:36:00.000Z",
+    "shop": "red-hook",
+    "slug": "unlined-wool-wrap-coat",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8140"
+  },
+  {
+    "at": "2025-07-11T19:36:00.000Z",
+    "shop": "red-hook",
+    "slug": "unlined-wool-wrap-coat",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8140"
+  },
+  {
+    "at": "2025-07-13T13:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "unlined-wool-wrap-coat",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8140"
+  },
+  {
+    "at": "2025-07-13T13:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "unlined-wool-wrap-coat",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8140"
+  },
+  {
+    "at": "2025-07-17T16:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "waxed-cotton-field-jacket",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8141"
+  },
+  {
+    "at": "2025-07-17T16:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "padded-gilet",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8141"
+  },
+  {
+    "at": "2025-07-19T15:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "waxed-cotton-field-jacket",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8141"
+  },
+  {
+    "at": "2025-07-19T15:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "padded-gilet",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8141"
+  },
+  {
+    "at": "2025-07-23T16:17:00.000Z",
+    "shop": "red-hook",
+    "slug": "padded-gilet",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8142"
+  },
+  {
+    "at": "2025-07-23T16:17:00.000Z",
+    "shop": "red-hook",
+    "slug": "cord-collar-smock",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8142"
+  },
+  {
+    "at": "2025-07-25T15:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "padded-gilet",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8142"
+  },
+  {
+    "at": "2025-07-25T15:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "cord-collar-smock",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8142"
+  },
+  {
+    "at": "2025-07-30T16:04:00.000Z",
+    "shop": "red-hook",
+    "slug": "flannel-straight-trousers",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8143"
+  },
+  {
+    "at": "2025-07-30T16:04:00.000Z",
+    "shop": "red-hook",
+    "slug": "tapered-drill-trousers",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8143"
+  },
+  {
+    "at": "2025-08-01T15:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "flannel-straight-trousers",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8143"
+  },
+  {
+    "at": "2025-08-01T15:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "tapered-drill-trousers",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8143"
+  },
+  {
+    "at": "2025-08-02T15:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9300"
+  },
+  {
+    "at": "2025-08-05T16:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "cotton-drill-wide-trousers",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8144"
+  },
+  {
+    "at": "2025-08-05T16:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8144"
+  },
+  {
+    "at": "2025-08-06T17:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9301"
+  },
+  {
+    "at": "2025-08-07T15:28:00.000Z",
+    "shop": "red-hook",
+    "slug": "cotton-drill-wide-trousers",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8144"
+  },
+  {
+    "at": "2025-08-07T15:28:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8144"
+  },
+  {
+    "at": "2025-08-10T18:20:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9302"
+  },
+  {
+    "at": "2025-08-11T16:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "straight-raw-selvedge-jeans",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8145"
+  },
+  {
+    "at": "2025-08-11T16:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "straight-raw-selvedge-jeans-pewter",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8145"
+  },
+  {
+    "at": "2025-08-12T19:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9303"
+  },
+  {
+    "at": "2025-08-13T15:50:00.000Z",
+    "shop": "red-hook",
+    "slug": "straight-raw-selvedge-jeans",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8145"
+  },
+  {
+    "at": "2025-08-13T15:50:00.000Z",
+    "shop": "red-hook",
+    "slug": "straight-raw-selvedge-jeans-pewter",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8145"
+  },
+  {
+    "at": "2025-08-15T18:54:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9304"
+  },
+  {
+    "at": "2025-08-15T19:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9305"
+  },
+  {
+    "at": "2025-08-18T15:10:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-trousers",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8146"
+  },
+  {
+    "at": "2025-08-18T15:10:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-trousers-moss",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8146"
+  },
+  {
+    "at": "2025-08-20T15:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-trousers",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8146"
+  },
+  {
+    "at": "2025-08-20T15:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-trousers-moss",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8146"
+  },
+  {
+    "at": "2025-08-21T19:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9306"
+  },
+  {
+    "at": "2025-08-22T19:43:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9307"
+  },
+  {
+    "at": "2025-08-24T19:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "linen-overshirt",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8147"
+  },
+  {
+    "at": "2025-08-24T19:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "striped-cotton-shirt-ink",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8147"
+  },
+  {
+    "at": "2025-08-26T15:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "linen-overshirt",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8147"
+  },
+  {
+    "at": "2025-08-26T15:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "striped-cotton-shirt-ink",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8147"
+  },
+  {
+    "at": "2025-08-30T19:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "striped-cotton-shirt",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8148"
+  },
+  {
+    "at": "2025-08-30T19:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "linen-camp-shirt",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8148"
+  },
+  {
+    "at": "2025-09-01T17:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "striped-cotton-shirt",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8148"
+  },
+  {
+    "at": "2025-09-01T17:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "linen-camp-shirt",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8148"
+  },
+  {
+    "at": "2025-09-05T15:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "alpaca-beanie-chalk",
+    "size": "One size",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-606"
+  },
+  {
+    "at": "2025-09-05T17:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8149"
+  },
+  {
+    "at": "2025-09-05T17:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-rollneck",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8149"
+  },
+  {
+    "at": "2025-09-05T18:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "alpaca-beanie-chalk",
+    "size": "One size",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-606"
+  },
+  {
+    "at": "2025-09-06T16:47:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9308"
+  },
+  {
+    "at": "2025-09-07T13:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8149"
+  },
+  {
+    "at": "2025-09-07T13:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-rollneck",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8149"
+  },
+  {
+    "at": "2025-09-07T16:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9309"
+  },
+  {
+    "at": "2025-09-12T16:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8150"
+  },
+  {
+    "at": "2025-09-12T16:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole-berry",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8150"
+  },
+  {
+    "at": "2025-09-13T19:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9310"
+  },
+  {
+    "at": "2025-09-14T12:17:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8150"
+  },
+  {
+    "at": "2025-09-14T12:17:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole-berry",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8150"
+  },
+  {
+    "at": "2025-09-17T18:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9311"
+  },
+  {
+    "at": "2025-09-18T19:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8151"
+  },
+  {
+    "at": "2025-09-18T19:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress-slate",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8151"
+  },
+  {
+    "at": "2025-09-19T15:14:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9312"
+  },
+  {
+    "at": "2025-09-20T15:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8151"
+  },
+  {
+    "at": "2025-09-20T15:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress-slate",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8151"
+  },
+  {
+    "at": "2025-09-24T15:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9313"
+  },
+  {
+    "at": "2025-09-24T16:14:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8152"
+  },
+  {
+    "at": "2025-09-24T16:14:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8152"
+  },
+  {
+    "at": "2025-09-26T15:53:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8152"
+  },
+  {
+    "at": "2025-09-26T15:53:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8152"
+  },
+  {
+    "at": "2025-09-30T19:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9314"
+  },
+  {
+    "at": "2025-10-01T16:14:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-lambswool-skirt",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8153"
+  },
+  {
+    "at": "2025-10-01T16:14:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-lambswool-skirt",
+    "size": "M",
+    "qty": 8,
+    "type": "delivery",
+    "ref": "DL-8153"
+  },
+  {
+    "at": "2025-10-01T17:21:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9315"
+  },
+  {
+    "at": "2025-10-03T15:15:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-lambswool-skirt",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8153"
+  },
+  {
+    "at": "2025-10-03T15:15:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-lambswool-skirt",
+    "size": "M",
+    "qty": -8,
+    "type": "sale",
+    "ref": "Till-DL-8153"
+  },
+  {
+    "at": "2025-10-05T14:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "strap-flat",
+    "size": "37",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-607"
+  },
+  {
+    "at": "2025-10-05T16:14:00.000Z",
+    "shop": "red-hook",
+    "slug": "strap-flat",
+    "size": "37",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-607"
+  },
+  {
+    "at": "2025-10-07T18:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-tote",
+    "size": "One size",
+    "qty": 8,
+    "type": "delivery",
+    "ref": "DL-8154"
+  },
+  {
+    "at": "2025-10-07T18:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "fold-top-pouch",
+    "size": "One size",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8154"
+  },
+  {
+    "at": "2025-10-08T16:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9316"
+  },
+  {
+    "at": "2025-10-08T16:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9317"
+  },
+  {
+    "at": "2025-10-09T15:05:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-tote",
+    "size": "One size",
+    "qty": -8,
+    "type": "sale",
+    "ref": "Till-DL-8154"
+  },
+  {
+    "at": "2025-10-09T15:05:00.000Z",
+    "shop": "red-hook",
+    "slug": "fold-top-pouch",
+    "size": "One size",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8154"
+  },
+  {
+    "at": "2025-10-09T17:38:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9318"
+  },
+  {
+    "at": "2025-10-13T18:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder",
+    "size": "One size",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8155"
+  },
+  {
+    "at": "2025-10-13T18:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-shoulder-bag",
+    "size": "One size",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8155"
+  },
+  {
+    "at": "2025-10-14T16:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9319"
+  },
+  {
+    "at": "2025-10-15T15:59:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder",
+    "size": "One size",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8155"
+  },
+  {
+    "at": "2025-10-15T15:59:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-shoulder-bag",
+    "size": "One size",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8155"
+  },
+  {
+    "at": "2025-10-18T18:32:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9320"
+  },
+  {
+    "at": "2025-10-20T18:02:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers",
+    "size": "37",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8156"
+  },
+  {
+    "at": "2025-10-20T18:02:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-ballet-flats",
+    "size": "38",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8156"
+  },
+  {
+    "at": "2025-10-22T15:52:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers",
+    "size": "37",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8156"
+  },
+  {
+    "at": "2025-10-22T15:52:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-ballet-flats",
+    "size": "38",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8156"
+  },
+  {
+    "at": "2025-10-22T17:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9321"
+  },
+  {
+    "at": "2025-10-24T17:55:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9322"
+  },
+  {
+    "at": "2025-10-25T17:47:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9323"
+  },
+  {
+    "at": "2025-10-26T16:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-ballet-flats",
+    "size": "37",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8157"
+  },
+  {
+    "at": "2025-10-26T16:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes-ink",
+    "size": "38",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8157"
+  },
+  {
+    "at": "2025-10-28T15:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-ballet-flats",
+    "size": "37",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8157"
+  },
+  {
+    "at": "2025-10-28T15:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes-ink",
+    "size": "38",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8157"
+  },
+  {
+    "at": "2025-11-01T18:04:00.000Z",
+    "shop": "red-hook",
+    "slug": "alpaca-beanie",
+    "size": "One size",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8158"
+  },
+  {
+    "at": "2025-11-01T18:04:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf-chalk",
+    "size": "One size",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8158"
+  },
+  {
+    "at": "2025-11-03T20:50:00.000Z",
+    "shop": "red-hook",
+    "slug": "alpaca-beanie",
+    "size": "One size",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8158"
+  },
+  {
+    "at": "2025-11-03T20:50:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf-chalk",
+    "size": "One size",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8158"
+  },
+  {
+    "at": "2025-11-05T15:14:00.000Z",
+    "shop": "red-hook",
+    "slug": "breton-long-sleeve",
+    "size": "XS",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-608"
+  },
+  {
+    "at": "2025-11-05T18:07:00.000Z",
+    "shop": "red-hook",
+    "slug": "breton-long-sleeve",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-608"
+  },
+  {
+    "at": "2025-11-07T20:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9324"
+  },
+  {
+    "at": "2025-11-08T16:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8159"
+  },
+  {
+    "at": "2025-11-08T16:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8159"
+  },
+  {
+    "at": "2025-11-10T16:59:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8159"
+  },
+  {
+    "at": "2025-11-10T16:59:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8159"
+  },
+  {
+    "at": "2025-11-12T18:36:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9325"
+  },
+  {
+    "at": "2025-11-14T16:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8160"
+  },
+  {
+    "at": "2025-11-14T16:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-boatneck",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8160"
+  },
+  {
+    "at": "2025-11-16T15:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8160"
+  },
+  {
+    "at": "2025-11-16T15:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-boatneck",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8160"
+  },
+  {
+    "at": "2025-11-16T19:28:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9326"
+  },
+  {
+    "at": "2025-11-16T19:57:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9327"
+  },
+  {
+    "at": "2025-11-20T16:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes-ink",
+    "size": "37",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8161"
+  },
+  {
+    "at": "2025-11-20T16:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes",
+    "size": "38",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8161"
+  },
+  {
+    "at": "2025-11-22T15:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes-ink",
+    "size": "37",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8161"
+  },
+  {
+    "at": "2025-11-22T15:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes",
+    "size": "38",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8161"
+  },
+  {
+    "at": "2025-11-25T19:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9328"
+  },
+  {
+    "at": "2025-11-26T16:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf-chalk",
+    "size": "One size",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8162"
+  },
+  {
+    "at": "2025-11-26T16:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf",
+    "size": "One size",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8162"
+  },
+  {
+    "at": "2025-11-26T17:43:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9329"
+  },
+  {
+    "at": "2025-11-28T15:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf-chalk",
+    "size": "One size",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8162"
+  },
+  {
+    "at": "2025-11-28T15:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf",
+    "size": "One size",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8162"
+  },
+  {
+    "at": "2025-11-28T19:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9330"
+  },
+  {
+    "at": "2025-12-03T16:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper-berry",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8163"
+  },
+  {
+    "at": "2025-12-03T16:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8163"
+  },
+  {
+    "at": "2025-12-03T17:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9331"
+  },
+  {
+    "at": "2025-12-05T15:22:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "XS",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-609"
+  },
+  {
+    "at": "2025-12-05T15:24:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper-berry",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8163"
+  },
+  {
+    "at": "2025-12-05T15:24:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8163"
+  },
+  {
+    "at": "2025-12-05T17:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9332"
+  },
+  {
+    "at": "2025-12-05T20:26:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-609"
+  },
+  {
+    "at": "2025-12-09T16:40:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest-slate",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8164"
+  },
+  {
+    "at": "2025-12-09T16:40:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest-slate",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8164"
+  },
+  {
+    "at": "2025-12-10T20:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9333"
+  },
+  {
+    "at": "2025-12-11T15:53:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest-slate",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8164"
+  },
+  {
+    "at": "2025-12-11T15:53:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest-slate",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8164"
+  },
+  {
+    "at": "2025-12-14T19:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9334"
+  },
+  {
+    "at": "2025-12-15T18:38:00.000Z",
+    "shop": "red-hook",
+    "slug": "unlined-wool-wrap-coat-ochre",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8165"
+  },
+  {
+    "at": "2025-12-15T18:38:00.000Z",
+    "shop": "red-hook",
+    "slug": "unlined-wool-wrap-coat-ochre",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8165"
+  },
+  {
+    "at": "2025-12-17T15:56:00.000Z",
+    "shop": "red-hook",
+    "slug": "unlined-wool-wrap-coat-ochre",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8165"
+  },
+  {
+    "at": "2025-12-17T15:56:00.000Z",
+    "shop": "red-hook",
+    "slug": "unlined-wool-wrap-coat-ochre",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8165"
+  },
+  {
+    "at": "2025-12-17T18:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9335"
+  },
+  {
+    "at": "2025-12-21T19:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9336"
+  },
+  {
+    "at": "2025-12-22T20:50:00.000Z",
+    "shop": "red-hook",
+    "slug": "cotton-drill-wide-trousers-bark",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8166"
+  },
+  {
+    "at": "2025-12-22T20:50:00.000Z",
+    "shop": "red-hook",
+    "slug": "cotton-drill-wide-trousers",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8166"
+  },
+  {
+    "at": "2025-12-23T18:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9337"
+  },
+  {
+    "at": "2025-12-24T15:07:00.000Z",
+    "shop": "red-hook",
+    "slug": "cotton-drill-wide-trousers-bark",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8166"
+  },
+  {
+    "at": "2025-12-24T15:07:00.000Z",
+    "shop": "red-hook",
+    "slug": "cotton-drill-wide-trousers",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8166"
+  },
+  {
+    "at": "2025-12-25T19:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9338"
+  },
+  {
+    "at": "2025-12-28T16:20:00.000Z",
+    "shop": "red-hook",
+    "slug": "straight-raw-selvedge-jeans-pewter",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8167"
+  },
+  {
+    "at": "2025-12-28T16:20:00.000Z",
+    "shop": "red-hook",
+    "slug": "wide-leg-selvedge-jeans",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8167"
+  },
+  {
+    "at": "2025-12-30T15:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "straight-raw-selvedge-jeans-pewter",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8167"
+  },
+  {
+    "at": "2025-12-30T15:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "wide-leg-selvedge-jeans",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8167"
+  },
+  {
+    "at": "2025-12-30T18:45:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9339"
+  },
+  {
+    "at": "2026-01-03T16:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-trousers-moss",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8168"
+  },
+  {
+    "at": "2026-01-03T16:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-trousers",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8168"
+  },
+  {
+    "at": "2026-01-05T16:36:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-cardigan",
+    "size": "XS",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-610"
+  },
+  {
+    "at": "2026-01-05T20:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-trousers-moss",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8168"
+  },
+  {
+    "at": "2026-01-05T20:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-trousers",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8168"
+  },
+  {
+    "at": "2026-01-05T20:19:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-cardigan",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-610"
+  },
+  {
+    "at": "2026-01-10T16:44:00.000Z",
+    "shop": "red-hook",
+    "slug": "striped-cotton-shirt-ink",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8169"
+  },
+  {
+    "at": "2026-01-10T16:44:00.000Z",
+    "shop": "red-hook",
+    "slug": "oversized-poplin-shirt",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8169"
+  },
+  {
+    "at": "2026-01-12T16:07:00.000Z",
+    "shop": "red-hook",
+    "slug": "striped-cotton-shirt-ink",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8169"
+  },
+  {
+    "at": "2026-01-12T16:07:00.000Z",
+    "shop": "red-hook",
+    "slug": "oversized-poplin-shirt",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8169"
+  },
+  {
+    "at": "2026-01-13T18:36:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9340"
+  },
+  {
+    "at": "2026-01-14T18:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9341"
+  },
+  {
+    "at": "2026-01-16T16:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee-chalk",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8170"
+  },
+  {
+    "at": "2026-01-16T16:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8170"
+  },
+  {
+    "at": "2026-01-17T16:39:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9342"
+  },
+  {
+    "at": "2026-01-18T15:25:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee-chalk",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8170"
+  },
+  {
+    "at": "2026-01-18T15:25:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8170"
+  },
+  {
+    "at": "2026-01-21T18:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9343"
+  },
+  {
+    "at": "2026-01-22T16:40:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole-berry",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8171"
+  },
+  {
+    "at": "2026-01-22T16:40:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole-berry",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8171"
+  },
+  {
+    "at": "2026-01-23T17:41:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9344"
+  },
+  {
+    "at": "2026-01-24T15:44:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole-berry",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8171"
+  },
+  {
+    "at": "2026-01-24T15:44:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole-berry",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8171"
+  },
+  {
+    "at": "2026-01-28T17:19:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9345"
+  },
+  {
+    "at": "2026-01-29T16:10:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress-slate",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8172"
+  },
+  {
+    "at": "2026-01-29T16:10:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress-slate",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8172"
+  },
+  {
+    "at": "2026-01-31T15:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress-slate",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8172"
+  },
+  {
+    "at": "2026-01-31T15:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress-slate",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8172"
+  },
+  {
+    "at": "2026-02-04T16:16:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9346"
+  },
+  {
+    "at": "2026-02-04T16:25:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9347"
+  },
+  {
+    "at": "2026-02-04T16:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8173"
+  },
+  {
+    "at": "2026-02-04T16:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8173"
+  },
+  {
+    "at": "2026-02-05T15:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers",
+    "size": "38",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-611"
+  },
+  {
+    "at": "2026-02-05T16:20:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9348"
+  },
+  {
+    "at": "2026-02-05T17:28:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers",
+    "size": "38",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-611"
+  },
+  {
+    "at": "2026-02-06T15:25:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8173"
+  },
+  {
+    "at": "2026-02-06T15:25:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8173"
+  },
+  {
+    "at": "2026-02-10T16:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-tote-bark",
+    "size": "One size",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8174"
+  },
+  {
+    "at": "2026-02-10T16:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-tote",
+    "size": "One size",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8174"
+  },
+  {
+    "at": "2026-02-10T16:55:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9349"
+  },
+  {
+    "at": "2026-02-12T15:22:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-tote-bark",
+    "size": "One size",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8174"
+  },
+  {
+    "at": "2026-02-12T15:22:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-tote",
+    "size": "One size",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8174"
+  },
+  {
+    "at": "2026-02-13T17:24:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9350"
+  },
+  {
+    "at": "2026-02-17T16:41:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder-pewter",
+    "size": "One size",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8175"
+  },
+  {
+    "at": "2026-02-17T16:41:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder",
+    "size": "One size",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8175"
+  },
+  {
+    "at": "2026-02-18T17:32:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9351"
+  },
+  {
+    "at": "2026-02-19T15:57:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder-pewter",
+    "size": "One size",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8175"
+  },
+  {
+    "at": "2026-02-19T15:57:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder",
+    "size": "One size",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8175"
+  },
+  {
+    "at": "2026-02-20T19:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9352"
+  },
+  {
+    "at": "2026-02-23T16:27:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers-moss",
+    "size": "37",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8176"
+  },
+  {
+    "at": "2026-02-23T16:27:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers",
+    "size": "38",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8176"
+  },
+  {
+    "at": "2026-02-25T15:45:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers-moss",
+    "size": "37",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8176"
+  },
+  {
+    "at": "2026-02-25T15:45:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers",
+    "size": "38",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8176"
+  },
+  {
+    "at": "2026-02-25T16:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9353"
+  },
+  {
+    "at": "2026-02-26T19:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9354"
+  },
+  {
+    "at": "2026-03-01T15:59:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-ballet-flats-ink",
+    "size": "37",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8177"
+  },
+  {
+    "at": "2026-03-01T15:59:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-ballet-flats",
+    "size": "38",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8177"
+  },
+  {
+    "at": "2026-03-01T20:12:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9355"
+  },
+  {
+    "at": "2026-03-03T15:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-ballet-flats-ink",
+    "size": "37",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8177"
+  },
+  {
+    "at": "2026-03-03T15:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-ballet-flats",
+    "size": "38",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8177"
+  },
+  {
+    "at": "2026-03-05T15:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "XS",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-612"
+  },
+  {
+    "at": "2026-03-05T19:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-612"
+  },
+  {
+    "at": "2026-03-07T16:20:00.000Z",
+    "shop": "red-hook",
+    "slug": "alpaca-beanie-chalk",
+    "size": "One size",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8178"
+  },
+  {
+    "at": "2026-03-07T16:20:00.000Z",
+    "shop": "red-hook",
+    "slug": "alpaca-beanie",
+    "size": "One size",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8178"
+  },
+  {
+    "at": "2026-03-09T16:09:00.000Z",
+    "shop": "red-hook",
+    "slug": "alpaca-beanie-chalk",
+    "size": "One size",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8178"
+  },
+  {
+    "at": "2026-03-09T16:09:00.000Z",
+    "shop": "red-hook",
+    "slug": "alpaca-beanie",
+    "size": "One size",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8178"
+  },
+  {
+    "at": "2026-03-13T19:41:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9356"
+  },
+  {
+    "at": "2026-03-14T17:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves-berry",
+    "size": "One size",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8179"
+  },
+  {
+    "at": "2026-03-14T17:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8179"
+  },
+  {
+    "at": "2026-03-14T19:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9357"
+  },
+  {
+    "at": "2026-03-16T19:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves-berry",
+    "size": "One size",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8179"
+  },
+  {
+    "at": "2026-03-16T19:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8179"
+  },
+  {
+    "at": "2026-03-20T16:45:00.000Z",
+    "shop": "red-hook",
+    "slug": "split-hem-merino-pullover",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8180"
+  },
+  {
+    "at": "2026-03-20T16:45:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8180"
+  },
+  {
+    "at": "2026-03-22T14:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "split-hem-merino-pullover",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8180"
+  },
+  {
+    "at": "2026-03-22T14:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8180"
+  },
+  {
+    "at": "2026-03-24T17:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9358"
+  },
+  {
+    "at": "2026-03-25T16:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9359"
+  },
+  {
+    "at": "2026-03-26T16:52:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-boatneck",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8181"
+  },
+  {
+    "at": "2026-03-26T16:52:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8181"
+  },
+  {
+    "at": "2026-03-28T15:16:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-boatneck",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8181"
+  },
+  {
+    "at": "2026-03-28T15:16:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8181"
+  },
+  {
+    "at": "2026-03-31T15:25:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9360"
+  },
+  {
+    "at": "2026-03-31T17:17:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9361"
+  },
+  {
+    "at": "2026-04-02T16:15:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-pointelle-shell",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8182"
+  },
+  {
+    "at": "2026-04-02T16:15:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8182"
+  },
+  {
+    "at": "2026-04-04T15:36:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-pointelle-shell",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8182"
+  },
+  {
+    "at": "2026-04-04T15:36:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8182"
+  },
+  {
+    "at": "2026-04-05T12:02:00.000Z",
+    "shop": "red-hook",
+    "slug": "linen-camp-shirt",
+    "size": "XS",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-613"
+  },
+  {
+    "at": "2026-04-05T16:09:00.000Z",
+    "shop": "red-hook",
+    "slug": "linen-camp-shirt",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-613"
+  },
+  {
+    "at": "2026-04-05T19:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9362"
+  },
+  {
+    "at": "2026-04-08T16:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "seed-stitch-jumper",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8183"
+  },
+  {
+    "at": "2026-04-08T16:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "seed-stitch-jumper",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8183"
+  },
+  {
+    "at": "2026-04-08T18:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9363"
+  },
+  {
+    "at": "2026-04-10T15:39:00.000Z",
+    "shop": "red-hook",
+    "slug": "seed-stitch-jumper",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8183"
+  },
+  {
+    "at": "2026-04-10T15:39:00.000Z",
+    "shop": "red-hook",
+    "slug": "seed-stitch-jumper",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8183"
+  },
+  {
+    "at": "2026-04-14T16:27:00.000Z",
+    "shop": "red-hook",
+    "slug": "short-collar-coat",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8184"
+  },
+  {
+    "at": "2026-04-14T16:27:00.000Z",
+    "shop": "red-hook",
+    "slug": "unlined-wool-wrap-coat",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8184"
+  },
+  {
+    "at": "2026-04-14T16:57:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9364"
+  },
+  {
+    "at": "2026-04-14T18:50:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9365"
+  },
+  {
+    "at": "2026-04-16T15:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "short-collar-coat",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8184"
+  },
+  {
+    "at": "2026-04-16T15:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "unlined-wool-wrap-coat",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8184"
+  },
+  {
+    "at": "2026-04-21T16:02:00.000Z",
+    "shop": "red-hook",
+    "slug": "collarless-wool-jacket",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8185"
+  },
+  {
+    "at": "2026-04-21T16:02:00.000Z",
+    "shop": "red-hook",
+    "slug": "collarless-wool-jacket",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8185"
+  },
+  {
+    "at": "2026-04-22T16:40:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9366"
+  },
+  {
+    "at": "2026-04-22T19:20:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9367"
+  },
+  {
+    "at": "2026-04-23T15:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "collarless-wool-jacket",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8185"
+  },
+  {
+    "at": "2026-04-23T15:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "collarless-wool-jacket",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8185"
+  },
+  {
+    "at": "2026-04-25T16:02:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9368"
+  },
+  {
+    "at": "2026-04-27T15:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "cord-collar-smock",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8186"
+  },
+  {
+    "at": "2026-04-27T15:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "cord-collar-smock",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8186"
+  },
+  {
+    "at": "2026-04-28T16:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9369"
+  },
+  {
+    "at": "2026-04-29T15:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "cord-collar-smock",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8186"
+  },
+  {
+    "at": "2026-04-29T15:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "cord-collar-smock",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8186"
+  },
+  {
+    "at": "2026-05-02T19:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9370"
+  },
+  {
+    "at": "2026-05-03T16:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "tapered-drill-trousers",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8187"
+  },
+  {
+    "at": "2026-05-03T16:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "cotton-drill-wide-trousers-bark",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8187"
+  },
+  {
+    "at": "2026-05-05T15:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "tapered-drill-trousers",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8187"
+  },
+  {
+    "at": "2026-05-05T15:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "cotton-drill-wide-trousers-bark",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8187"
+  },
+  {
+    "at": "2026-05-05T18:07:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9371"
+  },
+  {
+    "at": "2026-05-10T16:44:00.000Z",
+    "shop": "red-hook",
+    "slug": "cropped-selvedge-jeans",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8188"
+  },
+  {
+    "at": "2026-05-10T16:44:00.000Z",
+    "shop": "red-hook",
+    "slug": "straight-raw-selvedge-jeans",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8188"
+  },
+  {
+    "at": "2026-05-12T15:44:00.000Z",
+    "shop": "red-hook",
+    "slug": "cropped-selvedge-jeans",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8188"
+  },
+  {
+    "at": "2026-05-12T15:44:00.000Z",
+    "shop": "red-hook",
+    "slug": "straight-raw-selvedge-jeans",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8188"
+  },
+  {
+    "at": "2026-05-16T15:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9372"
+  },
+  {
+    "at": "2026-05-16T19:07:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleat-back-shirt",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8189"
+  },
+  {
+    "at": "2026-05-16T19:07:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleat-back-shirt",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8189"
+  },
+  {
+    "at": "2026-05-18T16:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleat-back-shirt",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8189"
+  },
+  {
+    "at": "2026-05-18T16:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleat-back-shirt",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8189"
+  },
+  {
+    "at": "2026-05-19T15:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9373"
+  },
+  {
+    "at": "2026-05-22T16:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "linen-camp-shirt",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8190"
+  },
+  {
+    "at": "2026-05-22T16:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "linen-overshirt",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8190"
+  },
+  {
+    "at": "2026-05-22T19:14:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9374"
+  },
+  {
+    "at": "2026-05-24T12:57:00.000Z",
+    "shop": "red-hook",
+    "slug": "linen-camp-shirt",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8190"
+  },
+  {
+    "at": "2026-05-24T12:57:00.000Z",
+    "shop": "red-hook",
+    "slug": "linen-overshirt",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8190"
+  },
+  {
+    "at": "2026-05-24T19:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9375"
+  },
+  {
+    "at": "2026-05-28T19:04:00.000Z",
+    "shop": "red-hook",
+    "slug": "gathered-silk-blouse",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8191"
+  },
+  {
+    "at": "2026-05-28T19:04:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8191"
+  },
+  {
+    "at": "2026-05-28T19:17:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9376"
+  },
+  {
+    "at": "2026-05-30T15:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "gathered-silk-blouse",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8191"
+  },
+  {
+    "at": "2026-05-30T15:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8191"
+  },
+  {
+    "at": "2026-05-30T16:25:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9377"
+  },
+  {
+    "at": "2026-06-04T16:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-panel-skirt",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8192"
+  },
+  {
+    "at": "2026-06-04T16:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole-berry",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8192"
+  },
+  {
+    "at": "2026-06-05T15:26:00.000Z",
+    "shop": "red-hook",
+    "slug": "herringbone-wrap",
+    "size": "One size",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-615"
+  },
+  {
+    "at": "2026-06-05T17:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "herringbone-wrap",
+    "size": "One size",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-615"
+  },
+  {
+    "at": "2026-06-06T15:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-panel-skirt",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8192"
+  },
+  {
+    "at": "2026-06-06T15:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "silk-camisole-berry",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8192"
+  },
+  {
+    "at": "2026-06-09T19:28:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9378"
+  },
+  {
+    "at": "2026-06-09T19:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9379"
+  },
+  {
+    "at": "2026-06-10T16:02:00.000Z",
+    "shop": "red-hook",
+    "slug": "rib-cuff-column-dress",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8193"
+  },
+  {
+    "at": "2026-06-10T16:02:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8193"
+  },
+  {
+    "at": "2026-06-12T15:18:00.000Z",
+    "shop": "red-hook",
+    "slug": "rib-cuff-column-dress",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8193"
+  },
+  {
+    "at": "2026-06-12T15:18:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8193"
+  },
+  {
+    "at": "2026-06-16T16:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9380"
+  },
+  {
+    "at": "2026-06-16T18:04:00.000Z",
+    "shop": "red-hook",
+    "slug": "fold-top-pouch",
+    "size": "One size",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8194"
+  },
+  {
+    "at": "2026-06-16T18:04:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-tote-bark",
+    "size": "One size",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8194"
+  },
+  {
+    "at": "2026-06-17T17:00:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9381"
+  },
+  {
+    "at": "2026-06-18T15:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "fold-top-pouch",
+    "size": "One size",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8194"
+  },
+  {
+    "at": "2026-06-18T15:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-tote-bark",
+    "size": "One size",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8194"
+  },
+  {
+    "at": "2026-06-23T17:50:00.000Z",
+    "shop": "red-hook",
+    "slug": "strap-flat",
+    "size": "37",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8195"
+  },
+  {
+    "at": "2026-06-23T17:50:00.000Z",
+    "shop": "red-hook",
+    "slug": "strap-flat",
+    "size": "38",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8195"
+  },
+  {
+    "at": "2026-06-23T19:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9382"
+  },
+  {
+    "at": "2026-06-24T15:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9383"
+  },
+  {
+    "at": "2026-06-25T15:04:00.000Z",
+    "shop": "red-hook",
+    "slug": "strap-flat",
+    "size": "37",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8195"
+  },
+  {
+    "at": "2026-06-25T15:04:00.000Z",
+    "shop": "red-hook",
+    "slug": "strap-flat",
+    "size": "38",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8195"
+  },
+  {
+    "at": "2026-06-29T18:05:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-cashmere-mitts",
+    "size": "One size",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8196"
+  },
+  {
+    "at": "2026-06-29T18:05:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8196"
+  },
+  {
+    "at": "2026-06-30T15:37:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9384"
+  },
+  {
+    "at": "2026-07-01T15:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-cashmere-mitts",
+    "size": "One size",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8196"
+  },
+  {
+    "at": "2026-07-01T15:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8196"
+  },
+  {
+    "at": "2026-07-01T19:04:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9385"
+  },
+  {
+    "at": "2026-07-02T19:32:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9386"
+  },
+  {
+    "at": "2026-07-05T14:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes",
+    "size": "37",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-616"
+  },
+  {
+    "at": "2026-07-05T18:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "herringbone-wrap",
+    "size": "One size",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8197"
+  },
+  {
+    "at": "2026-07-05T18:06:00.000Z",
+    "shop": "red-hook",
+    "slug": "herringbone-wrap",
+    "size": "One size",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8197"
+  },
+  {
+    "at": "2026-07-05T18:39:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9387"
+  },
+  {
+    "at": "2026-07-05T19:52:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes",
+    "size": "37",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-616"
+  },
+  {
+    "at": "2026-07-07T15:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "herringbone-wrap",
+    "size": "One size",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8197"
+  },
+  {
+    "at": "2026-07-07T15:48:00.000Z",
+    "shop": "red-hook",
+    "slug": "herringbone-wrap",
+    "size": "One size",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8197"
+  },
+  {
+    "at": "2026-07-12T16:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "woven-neck-square",
+    "size": "One size",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8198"
+  },
+  {
+    "at": "2026-07-12T16:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "woven-neck-square",
+    "size": "One size",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8198"
+  },
+  {
+    "at": "2026-07-14T15:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "woven-neck-square",
+    "size": "One size",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8198"
+  },
+  {
+    "at": "2026-07-14T15:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "woven-neck-square",
+    "size": "One size",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8198"
+  },
+  {
+    "at": "2026-07-18T16:27:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-shoulder-stole",
+    "size": "One size",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8199"
+  },
+  {
+    "at": "2026-07-18T16:27:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-shoulder-stole",
+    "size": "One size",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8199"
+  },
+  {
+    "at": "2026-07-19T18:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9388"
+  },
+  {
+    "at": "2026-07-20T16:26:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-shoulder-stole",
+    "size": "One size",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8199"
+  },
+  {
+    "at": "2026-07-20T16:26:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-shoulder-stole",
+    "size": "One size",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8199"
+  },
+  {
+    "at": "2026-07-21T17:00:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9389"
+  },
+  {
+    "at": "2026-07-24T17:54:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8200"
+  },
+  {
+    "at": "2026-07-24T17:54:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf-chalk",
+    "size": "One size",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8200"
+  },
+  {
+    "at": "2026-07-26T14:15:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8200"
+  },
+  {
+    "at": "2026-07-26T14:15:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf-chalk",
+    "size": "One size",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8200"
+  },
+  {
+    "at": "2026-07-28T19:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9390"
+  },
+  {
+    "at": "2026-07-29T18:45:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9391"
+  },
+  {
+    "at": "2026-07-31T17:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8201"
+  },
+  {
+    "at": "2026-07-31T17:34:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8201"
+  },
+  {
+    "at": "2026-08-02T14:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8201"
+  },
+  {
+    "at": "2026-08-02T14:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8201"
+  },
+  {
+    "at": "2026-08-04T18:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9392"
+  },
+  {
+    "at": "2026-08-04T19:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9393"
+  },
+  {
+    "at": "2026-08-05T15:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress",
+    "size": "S",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-617"
+  },
+  {
+    "at": "2026-08-05T16:32:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-slip-dress",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-617"
+  },
+  {
+    "at": "2026-08-06T16:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9394"
+  },
+  {
+    "at": "2026-08-06T17:26:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-rollneck",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8202"
+  },
+  {
+    "at": "2026-08-06T17:26:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-pointelle-shell",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8202"
+  },
+  {
+    "at": "2026-08-08T15:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "ribbed-merino-rollneck",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8202"
+  },
+  {
+    "at": "2026-08-08T15:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-pointelle-shell",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8202"
+  },
+  {
+    "at": "2026-08-11T17:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9395"
+  },
+  {
+    "at": "2026-08-12T16:12:00.000Z",
+    "shop": "red-hook",
+    "slug": "double-faced-wool-coat",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8203"
+  },
+  {
+    "at": "2026-08-12T16:12:00.000Z",
+    "shop": "red-hook",
+    "slug": "double-faced-wool-coat",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8203"
+  },
+  {
+    "at": "2026-08-14T15:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "double-faced-wool-coat",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8203"
+  },
+  {
+    "at": "2026-08-14T15:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "double-faced-wool-coat",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8203"
+  },
+  {
+    "at": "2026-08-15T19:56:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9396"
+  },
+  {
+    "at": "2026-08-18T17:28:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8204"
+  },
+  {
+    "at": "2026-08-18T17:28:00.000Z",
+    "shop": "red-hook",
+    "slug": "waxed-cotton-field-jacket",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8204"
+  },
+  {
+    "at": "2026-08-19T18:26:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9397"
+  },
+  {
+    "at": "2026-08-20T15:30:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8204"
+  },
+  {
+    "at": "2026-08-20T15:30:00.000Z",
+    "shop": "red-hook",
+    "slug": "waxed-cotton-field-jacket",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8204"
+  },
+  {
+    "at": "2026-08-23T18:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9398"
+  },
+  {
+    "at": "2026-08-25T16:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8205"
+  },
+  {
+    "at": "2026-08-25T16:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "flannel-straight-trousers",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8205"
+  },
+  {
+    "at": "2026-08-26T19:17:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9399"
+  },
+  {
+    "at": "2026-08-27T15:39:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8205"
+  },
+  {
+    "at": "2026-08-27T15:39:00.000Z",
+    "shop": "red-hook",
+    "slug": "flannel-straight-trousers",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8205"
+  },
+  {
+    "at": "2026-08-31T19:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "wide-leg-selvedge-jeans",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8206"
+  },
+  {
+    "at": "2026-08-31T19:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "cropped-selvedge-jeans",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8206"
+  },
+  {
+    "at": "2026-09-01T16:07:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9400"
+  },
+  {
+    "at": "2026-09-01T19:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9401"
+  },
+  {
+    "at": "2026-09-02T15:07:00.000Z",
+    "shop": "red-hook",
+    "slug": "wide-leg-selvedge-jeans",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8206"
+  },
+  {
+    "at": "2026-09-02T15:07:00.000Z",
+    "shop": "red-hook",
+    "slug": "cropped-selvedge-jeans",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8206"
+  },
+  {
+    "at": "2026-09-05T15:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-trousers-moss",
+    "size": "XS",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-618"
+  },
+  {
+    "at": "2026-09-05T17:56:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9402"
+  },
+  {
+    "at": "2026-09-05T18:15:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-trousers-moss",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-618"
+  },
+  {
+    "at": "2026-09-06T16:15:00.000Z",
+    "shop": "red-hook",
+    "slug": "oversized-poplin-shirt",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8207"
+  },
+  {
+    "at": "2026-09-06T16:15:00.000Z",
+    "shop": "red-hook",
+    "slug": "striped-cotton-shirt-ink",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8207"
+  },
+  {
+    "at": "2026-09-06T19:12:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9403"
+  },
+  {
+    "at": "2026-09-08T15:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "oversized-poplin-shirt",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8207"
+  },
+  {
+    "at": "2026-09-08T15:49:00.000Z",
+    "shop": "red-hook",
+    "slug": "striped-cotton-shirt-ink",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8207"
+  },
+  {
+    "at": "2026-09-13T19:30:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-skirt",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8208"
+  },
+  {
+    "at": "2026-09-13T19:30:00.000Z",
+    "shop": "red-hook",
+    "slug": "gathered-silk-blouse",
+    "size": "M",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8208"
+  },
+  {
+    "at": "2026-09-15T15:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-cut-silk-skirt",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8208"
+  },
+  {
+    "at": "2026-09-15T15:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "gathered-silk-blouse",
+    "size": "M",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8208"
+  },
+  {
+    "at": "2026-09-19T17:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "fine-knit-midi-dress",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8209"
+  },
+  {
+    "at": "2026-09-19T17:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "M",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8209"
+  },
+  {
+    "at": "2026-09-19T19:47:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9404"
+  },
+  {
+    "at": "2026-09-21T17:18:00.000Z",
+    "shop": "red-hook",
+    "slug": "fine-knit-midi-dress",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8209"
+  },
+  {
+    "at": "2026-09-21T17:18:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "M",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8209"
+  },
+  {
+    "at": "2026-09-23T18:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9405"
+  },
+  {
+    "at": "2026-09-25T16:26:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8210"
+  },
+  {
+    "at": "2026-09-25T16:26:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8210"
+  },
+  {
+    "at": "2026-09-25T17:50:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9406"
+  },
+  {
+    "at": "2026-09-25T18:00:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9407"
+  },
+  {
+    "at": "2026-09-27T15:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8210"
+  },
+  {
+    "at": "2026-09-27T15:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8210"
+  },
+  {
+    "at": "2026-10-02T14:26:00.000Z",
+    "shop": "fort-greene",
+    "slug": "breton-long-sleeve",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9010"
+  },
+  {
+    "at": "2026-10-02T17:22:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-wrap-skirt",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8211"
+  },
+  {
+    "at": "2026-10-02T17:22:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-wrap-skirt",
+    "size": "M",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8211"
+  },
+  {
+    "at": "2026-10-03T14:36:00.000Z",
+    "shop": "fort-greene",
+    "slug": "heavy-jersey-tee",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9011"
+  },
+  {
+    "at": "2026-10-03T16:08:00.000Z",
+    "shop": "fort-greene",
+    "slug": "ribbed-merino-cardigan",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8218"
+  },
+  {
+    "at": "2026-10-03T17:07:00.000Z",
+    "shop": "greenpoint",
+    "slug": "heavy-jersey-tee",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9012"
+  },
+  {
+    "at": "2026-10-03T18:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "breton-long-sleeve",
+    "size": "S",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1040"
+  },
+  {
+    "at": "2026-10-04T13:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-wrap-skirt",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8211"
+  },
+  {
+    "at": "2026-10-04T13:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "check-wool-wrap-skirt",
+    "size": "M",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8211"
+  },
+  {
+    "at": "2026-10-04T18:38:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -2,
+    "type": "sale",
+    "ref": "Till-9408"
+  },
+  {
+    "at": "2026-10-05T16:13:00.000Z",
+    "shop": "fort-greene",
+    "slug": "heavy-jersey-tee",
+    "size": "S",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1041"
+  },
+  {
+    "at": "2026-10-05T16:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "alpaca-beanie",
+    "size": "One size",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-619"
+  },
+  {
+    "at": "2026-10-05T17:01:00.000Z",
+    "shop": "fort-greene",
+    "slug": "ribbed-merino-cardigan",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8218"
+  },
+  {
+    "at": "2026-10-05T18:27:00.000Z",
+    "shop": "greenpoint",
+    "slug": "check-wool-trousers",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8219"
+  },
+  {
+    "at": "2026-10-05T18:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "alpaca-beanie",
+    "size": "One size",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-619"
+  },
+  {
+    "at": "2026-10-06T14:45:00.000Z",
+    "shop": "fort-greene",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9014"
+  },
+  {
+    "at": "2026-10-06T15:51:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder",
+    "size": "One size",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9013"
+  },
+  {
+    "at": "2026-10-06T17:29:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 2,
+    "type": "delivery",
+    "ref": "DL-9409"
+  },
+  {
+    "at": "2026-10-06T17:50:00.000Z",
+    "shop": "greenpoint",
+    "slug": "cotton-drill-wide-trousers-bark",
+    "size": "L",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9015"
+  },
+  {
+    "at": "2026-10-06T18:56:00.000Z",
+    "shop": "greenpoint",
+    "slug": "heavy-jersey-tee",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1042"
+  },
+  {
+    "at": "2026-10-07T15:17:00.000Z",
+    "shop": "greenpoint",
+    "slug": "check-wool-trousers",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8219"
+  },
+  {
+    "at": "2026-10-07T16:31:00.000Z",
+    "shop": "fort-greene",
+    "slug": "pleated-lambswool-skirt",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8220"
+  },
+  {
+    "at": "2026-10-07T20:46:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder",
+    "size": "One size",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1043"
+  },
+  {
+    "at": "2026-10-08T18:12:00.000Z",
+    "shop": "fort-greene",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1044"
+  },
+  {
+    "at": "2026-10-08T18:56:00.000Z",
+    "shop": "red-hook",
+    "slug": "breton-long-sleeve",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8212"
+  },
+  {
+    "at": "2026-10-08T18:56:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8212"
+  },
+  {
+    "at": "2026-10-09T15:19:00.000Z",
+    "shop": "fort-greene",
+    "slug": "pleated-lambswool-skirt",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8220"
+  },
+  {
+    "at": "2026-10-09T16:38:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9410"
+  },
+  {
+    "at": "2026-10-09T19:09:00.000Z",
+    "shop": "greenpoint",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8221"
+  },
+  {
+    "at": "2026-10-09T19:48:00.000Z",
+    "shop": "greenpoint",
+    "slug": "cotton-drill-wide-trousers-bark",
+    "size": "L",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1045"
+  },
+  {
+    "at": "2026-10-10T14:55:00.000Z",
+    "shop": "fort-greene",
+    "slug": "merino-column-dress-ochre",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9016"
+  },
+  {
+    "at": "2026-10-10T14:55:00.000Z",
+    "shop": "fort-greene",
+    "slug": "split-hem-merino-pullover",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9017"
+  },
+  {
+    "at": "2026-10-10T15:20:00.000Z",
+    "shop": "red-hook",
+    "slug": "breton-long-sleeve",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8212"
+  },
+  {
+    "at": "2026-10-10T15:20:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8212"
+  },
+  {
+    "at": "2026-10-10T19:07:00.000Z",
+    "shop": "greenpoint",
+    "slug": "bias-panel-skirt",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9018"
+  },
+  {
+    "at": "2026-10-11T15:16:00.000Z",
+    "shop": "greenpoint",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8221"
+  },
+  {
+    "at": "2026-10-11T16:52:00.000Z",
+    "shop": "fort-greene",
+    "slug": "straight-raw-selvedge-jeans-pewter",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8222"
+  },
+  {
+    "at": "2026-10-11T17:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9411"
+  },
+  {
+    "at": "2026-10-11T19:24:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-column-dress-ochre",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1046"
+  },
+  {
+    "at": "2026-10-12T16:23:00.000Z",
+    "shop": "fort-greene",
+    "slug": "split-hem-merino-pullover",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1047"
+  },
+  {
+    "at": "2026-10-12T16:23:00.000Z",
+    "shop": "fort-greene",
+    "slug": "split-hem-merino-pullover",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "RT-1047"
+  },
+  {
+    "at": "2026-10-13T15:12:00.000Z",
+    "shop": "fort-greene",
+    "slug": "straight-raw-selvedge-jeans-pewter",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8222"
+  },
+  {
+    "at": "2026-10-13T17:59:00.000Z",
+    "shop": "greenpoint",
+    "slug": "leather-tote-bark",
+    "size": "One size",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8223"
+  },
+  {
+    "at": "2026-10-13T19:53:00.000Z",
+    "shop": "greenpoint",
+    "slug": "bias-panel-skirt",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1048"
+  },
+  {
+    "at": "2026-10-14T14:58:00.000Z",
+    "shop": "fort-greene",
+    "slug": "breton-long-sleeve",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9020"
+  },
+  {
+    "at": "2026-10-14T15:28:00.000Z",
+    "shop": "red-hook",
+    "slug": "fold-top-pouch",
+    "size": "One size",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9019"
+  },
+  {
+    "at": "2026-10-14T16:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-shoulder-bag",
+    "size": "One size",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8213"
+  },
+  {
+    "at": "2026-10-14T16:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder-pewter",
+    "size": "One size",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8213"
+  },
+  {
+    "at": "2026-10-14T16:14:00.000Z",
+    "shop": "greenpoint",
+    "slug": "breton-long-sleeve",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9021"
+  },
+  {
+    "at": "2026-10-15T15:07:00.000Z",
+    "shop": "greenpoint",
+    "slug": "leather-tote-bark",
+    "size": "One size",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8223"
+  },
+  {
+    "at": "2026-10-15T16:58:00.000Z",
+    "shop": "fort-greene",
+    "slug": "merino-boatneck",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8224"
+  },
+  {
+    "at": "2026-10-15T21:01:00.000Z",
+    "shop": "red-hook",
+    "slug": "fold-top-pouch",
+    "size": "One size",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1049"
+  },
+  {
+    "at": "2026-10-16T15:41:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-shoulder-bag",
+    "size": "One size",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8213"
+  },
+  {
+    "at": "2026-10-16T15:41:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder-pewter",
+    "size": "One size",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8213"
+  },
+  {
+    "at": "2026-10-16T18:09:00.000Z",
+    "shop": "fort-greene",
+    "slug": "breton-long-sleeve",
+    "size": "S",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1050"
+  },
+  {
+    "at": "2026-10-17T14:12:00.000Z",
+    "shop": "fort-greene",
+    "slug": "heavy-jersey-tee",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9023"
+  },
+  {
+    "at": "2026-10-17T15:42:00.000Z",
+    "shop": "fort-greene",
+    "slug": "merino-boatneck",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8224"
+  },
+  {
+    "at": "2026-10-17T16:07:00.000Z",
+    "shop": "greenpoint",
+    "slug": "cropped-selvedge-jeans",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8225"
+  },
+  {
+    "at": "2026-10-17T16:09:00.000Z",
+    "shop": "greenpoint",
+    "slug": "breton-long-sleeve",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1051"
+  },
+  {
+    "at": "2026-10-18T16:31:00.000Z",
+    "shop": "greenpoint",
+    "slug": "heavy-jersey-tee",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9024"
+  },
+  {
+    "at": "2026-10-18T16:35:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9412"
+  },
+  {
+    "at": "2026-10-19T15:07:00.000Z",
+    "shop": "fort-greene",
+    "slug": "lambswool-scarf",
+    "size": "One size",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9022"
+  },
+  {
+    "at": "2026-10-19T15:21:00.000Z",
+    "shop": "greenpoint",
+    "slug": "cropped-selvedge-jeans",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8225"
+  },
+  {
+    "at": "2026-10-19T16:43:00.000Z",
+    "shop": "fort-greene",
+    "slug": "strap-flat",
+    "size": "37",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8226"
+  },
+  {
+    "at": "2026-10-20T16:23:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf",
+    "size": "One size",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1052"
+  },
+  {
+    "at": "2026-10-20T18:17:00.000Z",
+    "shop": "fort-greene",
+    "slug": "heavy-jersey-tee",
+    "size": "S",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1053"
+  },
+  {
+    "at": "2026-10-21T15:16:00.000Z",
+    "shop": "fort-greene",
+    "slug": "strap-flat",
+    "size": "37",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8226"
+  },
+  {
+    "at": "2026-10-21T16:22:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes",
+    "size": "37",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8214"
+  },
+  {
+    "at": "2026-10-21T16:22:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers-moss",
+    "size": "38",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8214"
+  },
+  {
+    "at": "2026-10-21T16:22:00.000Z",
+    "shop": "greenpoint",
+    "slug": "ribbed-merino-rollneck",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8227"
+  },
+  {
+    "at": "2026-10-21T16:58:00.000Z",
+    "shop": "greenpoint",
+    "slug": "heavy-jersey-tee",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1054"
+  },
+  {
+    "at": "2026-10-21T16:58:00.000Z",
+    "shop": "greenpoint",
+    "slug": "heavy-jersey-tee",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "RT-1054"
+  },
+  {
+    "at": "2026-10-21T17:58:00.000Z",
+    "shop": "red-hook",
+    "slug": "pleated-wool-trousers",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9413"
+  },
+  {
+    "at": "2026-10-22T14:10:00.000Z",
+    "shop": "fort-greene",
+    "slug": "merino-knit-vest-slate",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9026"
+  },
+  {
+    "at": "2026-10-22T15:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9025"
+  },
+  {
+    "at": "2026-10-22T16:11:00.000Z",
+    "shop": "greenpoint",
+    "slug": "leather-loafers-moss",
+    "size": "38",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9027"
+  },
+  {
+    "at": "2026-10-23T15:30:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-mary-janes",
+    "size": "37",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8214"
+  },
+  {
+    "at": "2026-10-23T15:30:00.000Z",
+    "shop": "red-hook",
+    "slug": "leather-loafers-moss",
+    "size": "38",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8214"
+  },
+  {
+    "at": "2026-10-23T15:30:00.000Z",
+    "shop": "greenpoint",
+    "slug": "ribbed-merino-rollneck",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8227"
+  },
+  {
+    "at": "2026-10-23T15:50:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1055"
+  },
+  {
+    "at": "2026-10-23T16:32:00.000Z",
+    "shop": "fort-greene",
+    "slug": "fine-knit-midi-dress",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8228"
+  },
+  {
+    "at": "2026-10-24T20:59:00.000Z",
+    "shop": "fort-greene",
+    "slug": "merino-knit-vest-slate",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1056"
+  },
+  {
+    "at": "2026-10-25T15:40:00.000Z",
+    "shop": "fort-greene",
+    "slug": "fine-knit-midi-dress",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8228"
+  },
+  {
+    "at": "2026-10-25T16:17:00.000Z",
+    "shop": "greenpoint",
+    "slug": "cashmere-crewneck",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8229"
+  },
+  {
+    "at": "2026-10-25T16:21:00.000Z",
+    "shop": "greenpoint",
+    "slug": "bias-panel-skirt",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9030"
+  },
+  {
+    "at": "2026-10-25T17:47:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9414"
+  },
+  {
+    "at": "2026-10-25T18:36:00.000Z",
+    "shop": "greenpoint",
+    "slug": "leather-loafers-moss",
+    "size": "38",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1057"
+  },
+  {
+    "at": "2026-10-26T15:39:00.000Z",
+    "shop": "fort-greene",
+    "slug": "suede-ballet-flats-ink",
+    "size": "37",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9028"
+  },
+  {
+    "at": "2026-10-26T15:39:00.000Z",
+    "shop": "fort-greene",
+    "slug": "collarless-wool-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9029"
+  },
+  {
+    "at": "2026-10-27T15:46:00.000Z",
+    "shop": "greenpoint",
+    "slug": "cashmere-crewneck",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8229"
+  },
+  {
+    "at": "2026-10-27T16:17:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf",
+    "size": "One size",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8215"
+  },
+  {
+    "at": "2026-10-27T16:17:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper-berry",
+    "size": "M",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8215"
+  },
+  {
+    "at": "2026-10-27T16:17:00.000Z",
+    "shop": "fort-greene",
+    "slug": "flannel-straight-trousers",
+    "size": "L",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8230"
+  },
+  {
+    "at": "2026-10-27T18:30:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-ballet-flats-ink",
+    "size": "37",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1058"
+  },
+  {
+    "at": "2026-10-28T18:10:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9415"
+  },
+  {
+    "at": "2026-10-28T21:02:00.000Z",
+    "shop": "fort-greene",
+    "slug": "collarless-wool-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1059"
+  },
+  {
+    "at": "2026-10-29T15:38:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-scarf",
+    "size": "One size",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8215"
+  },
+  {
+    "at": "2026-10-29T15:38:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper-berry",
+    "size": "M",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8215"
+  },
+  {
+    "at": "2026-10-29T15:38:00.000Z",
+    "shop": "fort-greene",
+    "slug": "flannel-straight-trousers",
+    "size": "L",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8230"
+  },
+  {
+    "at": "2026-10-29T16:09:00.000Z",
+    "shop": "greenpoint",
+    "slug": "silk-camisole",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8231"
+  },
+  {
+    "at": "2026-10-29T23:10:00.000Z",
+    "shop": "greenpoint",
+    "slug": "bias-panel-skirt",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1060"
+  },
+  {
+    "at": "2026-10-30T15:52:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9031"
+  },
+  {
+    "at": "2026-10-31T14:28:00.000Z",
+    "shop": "fort-greene",
+    "slug": "breton-long-sleeve",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9032"
+  },
+  {
+    "at": "2026-10-31T15:49:00.000Z",
+    "shop": "greenpoint",
+    "slug": "silk-camisole",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8231"
+  },
+  {
+    "at": "2026-10-31T16:18:00.000Z",
+    "shop": "fort-greene",
+    "slug": "suede-ballet-flats",
+    "size": "37",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8232"
+  },
+  {
+    "at": "2026-10-31T17:24:00.000Z",
+    "shop": "greenpoint",
+    "slug": "breton-long-sleeve",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9033"
+  },
+  {
+    "at": "2026-10-31T20:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "S",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1061"
+  },
+  {
+    "at": "2026-10-31T20:31:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -1,
+    "type": "sale",
+    "ref": "RT-1061"
+  },
+  {
+    "at": "2026-11-01T18:25:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9416"
+  },
+  {
+    "at": "2026-11-02T15:55:00.000Z",
+    "shop": "fort-greene",
+    "slug": "suede-ballet-flats",
+    "size": "37",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8232"
+  },
+  {
+    "at": "2026-11-02T17:05:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-crewneck",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8216"
+  },
+  {
+    "at": "2026-11-02T17:05:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8216"
+  },
+  {
+    "at": "2026-11-02T17:05:00.000Z",
+    "shop": "greenpoint",
+    "slug": "merino-knit-vest-slate",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8233"
+  },
+  {
+    "at": "2026-11-02T18:07:00.000Z",
+    "shop": "fort-greene",
+    "slug": "breton-long-sleeve",
+    "size": "S",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1062"
+  },
+  {
+    "at": "2026-11-03T15:57:00.000Z",
+    "shop": "fort-greene",
+    "slug": "heavy-jersey-tee",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9034"
+  },
+  {
+    "at": "2026-11-03T15:57:00.000Z",
+    "shop": "fort-greene",
+    "slug": "heavy-jersey-tee",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9035"
+  },
+  {
+    "at": "2026-11-03T17:33:00.000Z",
+    "shop": "greenpoint",
+    "slug": "lambswool-fisherman-jumper-berry",
+    "size": "L",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9036"
+  },
+  {
+    "at": "2026-11-03T19:43:00.000Z",
+    "shop": "greenpoint",
+    "slug": "breton-long-sleeve",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1063"
+  },
+  {
+    "at": "2026-11-04T15:38:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-crewneck",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8216"
+  },
+  {
+    "at": "2026-11-04T15:38:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-gloves",
+    "size": "One size",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8216"
+  },
+  {
+    "at": "2026-11-04T15:38:00.000Z",
+    "shop": "greenpoint",
+    "slug": "merino-knit-vest-slate",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8233"
+  },
+  {
+    "at": "2026-11-04T16:18:00.000Z",
+    "shop": "fort-greene",
+    "slug": "silk-camisole-berry",
+    "size": "L",
+    "qty": 7,
+    "type": "delivery",
+    "ref": "DL-8234"
+  },
+  {
+    "at": "2026-11-04T18:21:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee",
+    "size": "S",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1064"
+  },
+  {
+    "at": "2026-11-04T19:33:00.000Z",
+    "shop": "red-hook",
+    "slug": "cashmere-polo-jumper",
+    "size": "M",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9417"
+  },
+  {
+    "at": "2026-11-05T15:22:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder-pewter",
+    "size": "One size",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-620"
+  },
+  {
+    "at": "2026-11-05T17:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "suede-card-holder-pewter",
+    "size": "One size",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-620"
+  },
+  {
+    "at": "2026-11-05T20:04:00.000Z",
+    "shop": "fort-greene",
+    "slug": "heavy-jersey-tee",
+    "size": "S",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1065"
+  },
+  {
+    "at": "2026-11-06T15:38:00.000Z",
+    "shop": "fort-greene",
+    "slug": "silk-camisole-berry",
+    "size": "L",
+    "qty": -7,
+    "type": "sale",
+    "ref": "Till-DL-8234"
+  },
+  {
+    "at": "2026-11-06T16:17:00.000Z",
+    "shop": "greenpoint",
+    "slug": "alpaca-beanie-chalk",
+    "size": "One size",
+    "qty": 3,
+    "type": "delivery",
+    "ref": "DL-8235"
+  },
+  {
+    "at": "2026-11-06T18:25:00.000Z",
+    "shop": "greenpoint",
+    "slug": "lambswool-fisherman-jumper-berry",
+    "size": "L",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1066"
+  },
+  {
+    "at": "2026-11-07T15:55:00.000Z",
+    "shop": "fort-greene",
+    "slug": "silk-camisole-berry",
+    "size": "M",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9038"
+  },
+  {
+    "at": "2026-11-07T16:30:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9037"
+  },
+  {
+    "at": "2026-11-07T17:29:00.000Z",
+    "shop": "greenpoint",
+    "slug": "leather-loafers-moss",
+    "size": "38",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9039"
+  },
+  {
+    "at": "2026-11-08T14:46:00.000Z",
+    "shop": "greenpoint",
+    "slug": "alpaca-beanie-chalk",
+    "size": "One size",
+    "qty": -3,
+    "type": "sale",
+    "ref": "Till-DL-8235"
+  },
+  {
+    "at": "2026-11-08T16:59:00.000Z",
+    "shop": "fort-greene",
+    "slug": "collarless-wool-jacket",
+    "size": "L",
+    "qty": 4,
+    "type": "delivery",
+    "ref": "DL-8236"
+  },
+  {
+    "at": "2026-11-08T17:22:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9418"
+  },
+  {
+    "at": "2026-11-08T17:55:00.000Z",
+    "shop": "red-hook",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1067"
+  },
+  {
+    "at": "2026-11-09T15:19:00.000Z",
+    "shop": "fort-greene",
+    "slug": "silk-camisole-berry",
+    "size": "M",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1068"
+  },
+  {
+    "at": "2026-11-09T16:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8217"
+  },
+  {
+    "at": "2026-11-09T16:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "M",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8217"
+  },
+  {
+    "at": "2026-11-10T15:42:00.000Z",
+    "shop": "fort-greene",
+    "slug": "collarless-wool-jacket",
+    "size": "L",
+    "qty": -4,
+    "type": "sale",
+    "ref": "Till-DL-8236"
+  },
+  {
+    "at": "2026-11-10T16:37:00.000Z",
+    "shop": "greenpoint",
+    "slug": "bias-panel-skirt",
+    "size": "L",
+    "qty": 5,
+    "type": "delivery",
+    "ref": "DL-8237"
+  },
+  {
+    "at": "2026-11-10T17:31:00.000Z",
+    "shop": "greenpoint",
+    "slug": "leather-loafers-moss",
+    "size": "38",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1069"
+  },
+  {
+    "at": "2026-11-11T15:38:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8217"
+  },
+  {
+    "at": "2026-11-11T15:38:00.000Z",
+    "shop": "red-hook",
+    "slug": "brushed-alpaca-crewneck",
+    "size": "M",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8217"
+  },
+  {
+    "at": "2026-11-11T15:43:00.000Z",
+    "shop": "fort-greene",
+    "slug": "merino-boatneck",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9040"
+  },
+  {
+    "at": "2026-11-11T15:43:00.000Z",
+    "shop": "fort-greene",
+    "slug": "cropped-selvedge-jeans",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9041"
+  },
+  {
+    "at": "2026-11-11T20:26:00.000Z",
+    "shop": "red-hook",
+    "slug": "quilted-liner-jacket",
+    "size": "XS",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9419"
+  },
+  {
+    "at": "2026-11-12T15:01:00.000Z",
+    "shop": "greenpoint",
+    "slug": "bias-panel-skirt",
+    "size": "L",
+    "qty": -5,
+    "type": "sale",
+    "ref": "Till-DL-8237"
+  },
+  {
+    "at": "2026-11-12T17:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-boatneck",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1070"
+  },
+  {
+    "at": "2026-11-13T20:57:00.000Z",
+    "shop": "fort-greene",
+    "slug": "cropped-selvedge-jeans",
+    "size": "S",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1071"
+  },
+  {
+    "at": "2026-11-14T17:37:00.000Z",
+    "shop": "greenpoint",
+    "slug": "merino-knit-vest-slate",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9042"
+  },
+  {
+    "at": "2026-11-14T18:25:00.000Z",
+    "shop": "greenpoint",
+    "slug": "merino-knit-vest-slate",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1072"
+  },
+  {
+    "at": "2026-11-17T15:30:00.000Z",
+    "shop": "fort-greene",
+    "slug": "cashmere-gloves-berry",
+    "size": "One size",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9044"
+  },
+  {
+    "at": "2026-11-17T16:32:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee-chalk",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9043"
+  },
+  {
+    "at": "2026-11-17T19:24:00.000Z",
+    "shop": "fort-greene",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-9420"
+  },
+  {
+    "at": "2026-11-17T19:52:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee-chalk",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1073"
+  },
+  {
+    "at": "2026-11-17T21:57:00.000Z",
+    "shop": "fort-greene",
+    "slug": "cashmere-gloves-berry",
+    "size": "One size",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1074"
+  },
+  {
+    "at": "2026-11-18T16:24:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper-berry",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8238"
+  },
+  {
+    "at": "2026-11-18T17:08:00.000Z",
+    "shop": "red-hook",
+    "slug": "lambswool-fisherman-jumper-berry",
+    "size": "L",
+    "qty": -6,
+    "type": "count",
+    "ref": "DL-8238"
+  },
+  {
+    "at": "2026-11-18T17:43:00.000Z",
+    "shop": "greenpoint",
+    "slug": "lambswool-fisherman-jumper-berry",
+    "size": "L",
+    "qty": 6,
+    "type": "delivery",
+    "ref": "DL-8239"
+  },
+  {
+    "at": "2026-11-18T17:43:00.000Z",
+    "shop": "greenpoint",
+    "slug": "rib-cuff-column-dress",
+    "size": "M",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9045"
+  },
+  {
+    "at": "2026-11-18T18:05:00.000Z",
+    "shop": "greenpoint",
+    "slug": "rib-cuff-column-dress",
+    "size": "M",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1075"
+  },
+  {
+    "at": "2026-11-18T18:13:00.000Z",
+    "shop": "greenpoint",
+    "slug": "lambswool-fisherman-jumper-berry",
+    "size": "L",
+    "qty": -6,
+    "type": "sale",
+    "ref": "Till-DL-8239"
+  },
+  {
+    "at": "2026-11-18T18:20:00.000Z",
+    "shop": "fort-greene",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "S",
+    "qty": 1,
+    "type": "delivery",
+    "ref": "DL-9421"
+  },
+  {
+    "at": "2026-11-20T16:42:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee-chalk",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9046"
+  },
+  {
+    "at": "2026-11-20T21:02:00.000Z",
+    "shop": "red-hook",
+    "slug": "heavy-jersey-tee-chalk",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1076"
+  },
+  {
+    "at": "2026-11-21T15:15:00.000Z",
+    "shop": "fort-greene",
+    "slug": "split-hem-merino-pullover",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9047"
+  },
+  {
+    "at": "2026-11-21T16:22:00.000Z",
+    "shop": "fort-greene",
+    "slug": "split-hem-merino-pullover",
+    "size": "S",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1077"
+  },
+  {
+    "at": "2026-11-22T17:41:00.000Z",
+    "shop": "greenpoint",
+    "slug": "striped-cotton-shirt-ink",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9048"
+  },
+  {
+    "at": "2026-11-22T17:51:00.000Z",
+    "shop": "greenpoint",
+    "slug": "striped-cotton-shirt-ink",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1078"
+  },
+  {
+    "at": "2026-11-24T16:55:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest-slate",
+    "size": "XS",
+    "qty": -1,
+    "type": "sale",
+    "ref": "P-9049"
+  },
+  {
+    "at": "2026-11-24T22:13:00.000Z",
+    "shop": "red-hook",
+    "slug": "merino-knit-vest-slate",
+    "size": "XS",
+    "qty": 1,
+    "type": "return",
+    "ref": "RT-1079"
+  },
+  {
+    "at": "2026-12-05T15:11:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-panel-skirt",
+    "size": "S",
+    "qty": 1,
+    "type": "count",
+    "ref": "CC-621"
+  },
+  {
+    "at": "2026-12-05T17:03:00.000Z",
+    "shop": "red-hook",
+    "slug": "bias-panel-skirt",
+    "size": "S",
+    "qty": -1,
+    "type": "sale",
+    "ref": "Till-CC-621"
+  }
+]

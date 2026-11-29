@@ -1,0 +1,19 @@
+{
+  "name": "@st/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./*": "./*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "TZ=America/New_York vitest run --root ../.. packages/shared"
+  },
+  "dependencies": {
+    "react-router-dom": "^7.6.2",
+    "zod": "^3.25.0"
+  }
+}

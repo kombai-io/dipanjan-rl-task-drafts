@@ -1,0 +1,1121 @@
+{
+  "pieces": {
+    "brushed-alpaca-crewneck": {
+      "name": "Suéter de alpaca cepillada",
+      "color": "Avena",
+      "materials": "62 % baby alpaca, 30 % lana merino, 8 % poliamida",
+      "care": "Lavar a mano en frío o en seco. Secar en plano.",
+      "origin": "Tejido en Perú para Fjeld, Oslo",
+      "description": "Un suéter de cuello redondo, suave y ligero, de baby alpaca cepillada y merino. Es amplio de hombros, cae un poco por debajo de la cadera y se puede meter holgadamente en el pantalón.",
+      "details": {
+        "0": "Corte holgado con hombros caídos",
+        "1": "Cuello redondo, puños y bajo acanalados",
+        "2": "Costuras rematadas a mano",
+        "3": "La modelo mide 177 cm y lleva la talla S"
+      }
+    },
+    "cashmere-polo-jumper": {
+      "name": "Suéter polo de cachemira",
+      "color": "Burdeos",
+      "materials": "100 % cachemira mongola de grado A",
+      "care": "Lavar a mano en frío con detergente para lana. Secar en plano y lejos del calor. Guardar doblado.",
+      "origin": "Tejido en Escocia para Atelier Holm, Copenhague",
+      "description": "Un suéter de cachemira cepillada con cuello polo blando y una tapeta corta de tres botones. Atelier Holm lo teje con un corte algo cuadrado y hombros caídos, y luego cepilla el hilo para darle volumen y un tacto suave.",
+      "details": {
+        "0": "Corte holgado con hombros caídos",
+        "1": "Cuello polo con tres botones de asta del mismo tono",
+        "2": "Puños y bajo acanalados",
+        "3": "La modelo mide 175 cm y lleva la talla S"
+      }
+    },
+    "ribbed-merino-rollneck": {
+      "name": "Suéter de merino acanalado con cuello alto",
+      "color": "Crudo",
+      "materials": "100 % lana merino extrafina con certificación RWS",
+      "care": "Lavar a máquina a 30 °C en programa para lana. Secar en plano.",
+      "origin": "Tejido en Portugal para Lykke Studio, Aarhus",
+      "description": "Un suéter entallado de merino extrafino acanalado con cuello alto. Es lo bastante fino para llevar bajo un abrigo o cárdigan y abriga incluso solo.",
+      "details": {
+        "0": "Corte ajustado",
+        "1": "Cuello alto doblado",
+        "2": "Canalé 2 × 2 en toda la prenda",
+        "3": "La modelo mide 180 cm y lleva la talla S"
+      }
+    },
+    "double-faced-wool-coat": {
+      "name": "Abrigo de lana de doble faz",
+      "color": "Camel",
+      "materials": "90 % lana virgen, 10 % cachemira",
+      "care": "Solo limpieza en seco.",
+      "origin": "Confeccionado en Lituania para Maren Aas, Estocolmo",
+      "description": "Un abrigo sin forro de lana de doble faz, cosido a mano. Cae con suavidad desde los hombros y su amplio cuello chal se cruza para proteger del viento.",
+      "details": {
+        "0": "Corte amplio, por debajo de la rodilla",
+        "1": "Cuello chal y hombros caídos",
+        "2": "Bolsillos laterales ocultos",
+        "3": "La modelo mide 178 cm y lleva la talla S"
+      }
+    },
+    "quilted-liner-jacket": {
+      "name": "Chaqueta acolchada",
+      "color": "Chocolate",
+      "materials": "Exterior: 60 % algodón, 40 % nailon reciclado. Relleno: 100 % poliéster reciclado",
+      "care": "Lavar a máquina en frío en ciclo delicado. Secar colgado.",
+      "origin": "Confeccionado en Portugal para Varde, Bergen",
+      "description": "Una chaqueta sin cuello, con pespuntes ondulados sobre un exterior de algodón y nailon de tacto seco. Corta a la cadera, queda bien bajo un abrigo largo o sola sobre un suéter.",
+      "details": {
+        "0": "Corte cuadrado y corto",
+        "1": "Cuello redondo y cierre delantero de broches",
+        "2": "Bolsillos ribeteados para las manos",
+        "3": "La modelo mide 172 cm y lleva la talla S"
+      }
+    },
+    "pleated-wool-trousers": {
+      "name": "Pantalón de lana con pinzas",
+      "color": "Antracita",
+      "materials": "100 % franela de lana de Biella, Italia",
+      "care": "Lavar en seco. Refrescar con vapor.",
+      "origin": "Confeccionado en Polonia para Nord & Vale, Helsinki",
+      "description": "Un pantalón de tiro alto con doble pinza delantera y pierna recta y ancha, cortado en franela italiana de lana tupida. La raya del planchado se mantiene en su lugar.",
+      "details": {
+        "0": "Tiro alto y pierna recta y ancha",
+        "1": "Dos pinzas hacia delante",
+        "2": "Cierre de gancho y cremallera, bolsillos oblicuos",
+        "3": "La modelo mide 176 cm y lleva la talla S"
+      }
+    },
+    "wide-leg-selvedge-jeans": {
+      "name": "Jeans anchos de denim selvedge",
+      "color": "Índigo crudo",
+      "materials": "Denim selvedge de 100 % algodón orgánico",
+      "care": "Lavar poco, del revés y en frío. Secar colgado.",
+      "origin": "Tejido en Japón y confeccionado en Suecia para Halden",
+      "description": "Denim selvedge de 13,5 oz sin lavar, de tiro alto y pierna ancha. Al principio es rígido y oscuro. Con el uso se ablanda y se amolda al cuerpo.",
+      "details": {
+        "0": "Tiro alto, pierna ancha y largo completo",
+        "1": "Bragueta de botones",
+        "2": "Costura exterior con orillo selvedge, para llevar con o sin vuelta",
+        "3": "La modelo mide 174 cm y lleva la talla S"
+      }
+    },
+    "oversized-poplin-shirt": {
+      "name": "Camisa holgada de popelina",
+      "color": "Raya azul",
+      "materials": "Popelina de 100 % algodón orgánico",
+      "care": "Lavar a máquina a 40 °C. Planchar mientras esté húmedo.",
+      "origin": "Confeccionado en Portugal para Oda Linnea, Copenhague",
+      "description": "Una camisa de aire masculino, holgada y de popelina firme a rayas bengala. El bajo más largo por detrás permite meter solo una parte en el pantalón. Queda bien tanto planchada como si hubieras dormido con ella.",
+      "details": {
+        "0": "Corte amplio con hombros caídos",
+        "1": "Cuello clásico y un bolsillo en el pecho",
+        "2": "Bajo curvo, más largo detrás",
+        "3": "La modelo mide 173 cm y lleva la talla XS"
+      }
+    },
+    "bias-cut-silk-skirt": {
+      "name": "Falda de seda al bies",
+      "color": "Mantequilla",
+      "materials": "Satén de 100 % seda de morera, 22 mommes",
+      "care": "Lavar a mano en frío o en seco. No retorcer.",
+      "origin": "Confeccionado en Lituania para Sølvi, Oslo",
+      "description": "Una falda midi lencera cortada al bies en satén de seda grueso con lavado a la arena. Roza la cadera y se mueve al caminar. Un suéter de punto grueso le da un aire informal.",
+      "details": {
+        "0": "Corte al bies, a media pantorrilla",
+        "1": "Cintura elástica forrada",
+        "2": "Costuras francesas en toda la prenda",
+        "3": "La modelo mide 170 cm y lleva la talla S"
+      }
+    },
+    "fine-knit-midi-dress": {
+      "name": "Vestido midi de punto fino",
+      "color": "Negro",
+      "materials": "80 % lana merino, 20 % seda",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Italia para Tove Mira, Estocolmo",
+      "description": "Un vestido recto de manga larga, de merino fino acanalado que sigue la silueta sin ceñirse. Va con botas de día y se basta por sí solo de noche.",
+      "details": {
+        "0": "Silueta recta y entallada a media pantorrilla",
+        "1": "Cuello redondo y manga larga",
+        "2": "Piezas tejidas con forma",
+        "3": "La modelo mide 179 cm y lleva la talla S"
+      }
+    },
+    "boxy-merino-cardigan": {
+      "name": "Cárdigan cuadrado de merino",
+      "color": "Gris jaspeado",
+      "materials": "100 % lana merino con certificación RWS",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Estonia para Ingrid Moe, Trondheim",
+      "description": "Un cárdigan corto y cuadrado de punto de merino tupido, con botones de asta natural. Cerrado hasta arriba funciona como suéter y abierto se lleva sobre una camisa.",
+      "details": {
+        "0": "Corte cuadrado y corto",
+        "1": "Escote en V con cinco botones de asta",
+        "2": "Remates acanalados",
+        "3": "La modelo mide 175 cm y lleva la talla S"
+      }
+    },
+    "check-wool-wrap-skirt": {
+      "name": "Falda cruzada de lana a cuadros",
+      "color": "Cuadros marrones",
+      "materials": "100 % lana de cordero tejida en Escocia",
+      "care": "Solo limpieza en seco.",
+      "origin": "Confeccionado en Dinamarca para Studio Rønne, Copenhague",
+      "description": "Una falda midi cruzada de lana cepillada a cuadros marrón y camel. Una hebilla de piel en la cadera la cierra como un kilt sencillo.",
+      "details": {
+        "0": "Delantero cruzado con cierre de hebilla",
+        "1": "Largo a media pantorrilla",
+        "2": "Sin forro, con orillo al natural",
+        "3": "La modelo mide 177 cm y lleva la talla S"
+      }
+    },
+    "breton-long-sleeve": {
+      "name": "Camiseta marinera de manga larga",
+      "color": "Crudo / Azul marino",
+      "materials": "Punto de 100 % algodón orgánico, 260 g/m²",
+      "care": "Lavar a máquina a 30 °C. Secar colgado.",
+      "origin": "Confeccionado en Portugal para Lykke Studio, Aarhus",
+      "description": "Una camiseta de cuello barco de punto grueso de algodón, a rayas azul marino sobre fondo crudo. La tela conserva su forma y se suaviza un poco con cada lavado.",
+      "details": {
+        "0": "Corte regular",
+        "1": "Cuello barco y manga larga",
+        "2": "Aberturas laterales en el bajo",
+        "3": "La modelo mide 171 cm y lleva la talla S"
+      }
+    },
+    "suede-shoulder-bag": {
+      "name": "Bolso de hombro de ante",
+      "color": "Chocolate",
+      "materials": "Ante de ternera, forro de sarga de algodón y herrajes de latón",
+      "care": "Limpiar con un cepillo para ante. Aplicar un espray protector.",
+      "origin": "Confeccionado en Italia para Kaare, Copenhague",
+      "description": "Un bolso de hombro flexible de ante italiano de ternera, con correa ajustable. Su forma blanda se adapta al cuerpo y hay espacio para una computadora portátil, un libro y una bufanda.",
+      "details": {
+        "0": "Cierre superior magnético",
+        "1": "Correa de piel ajustable",
+        "2": "Bolsillo interior con cremallera",
+        "3": "38 × 30 × 10 cm (ancho × alto × fondo)"
+      }
+    },
+    "leather-mary-janes": {
+      "name": "Merceditas de piel",
+      "color": "Negro",
+      "materials": "Corte y forro de piel de ternera, suela de cuero",
+      "care": "Pulir con crema neutra. Usar hormas.",
+      "origin": "Confeccionado en España para Brumm, Gotemburgo",
+      "description": "Unas merceditas planas de punta redonda en piel de ternera brillante, con una tira fina y hebilla. La suela de cuero está cosida a mano y se puede reemplazar.",
+      "details": {
+        "0": "Punta redonda y tira fina con hebilla",
+        "1": "Suela de cuero con costura Blake",
+        "2": "Plantilla acolchada de piel",
+        "3": "Calza en la talla habitual"
+      }
+    },
+    "lambswool-scarf": {
+      "name": "Bufanda amplia de lana de cordero",
+      "color": "Topo",
+      "materials": "100 % lana de cordero",
+      "care": "Lavar en seco o a mano en frío. Secar en plano.",
+      "origin": "Tejido en Escocia para Fjeld, Oslo",
+      "description": "Una bufanda larga y ancha de lana de cordero cepillada con flecos anudados a mano. También se puede llevar como chal sobre un abrigo.",
+      "details": {
+        "0": "220 × 60 cm",
+        "1": "Flecos anudados a mano",
+        "2": "Cepillado para dar volumen",
+        "3": "Tejida en telares tradicionales"
+      }
+    },
+    "cashmere-crewneck": {
+      "name": "Suéter de cachemira de cuello redondo",
+      "color": "Avena",
+      "materials": "100 % cachemira mongola de grado A",
+      "care": "Lavar a mano en frío con detergente para lana. Secar en plano y lejos del calor. Guardar doblado.",
+      "origin": "Tejido en Escocia para Atelier Holm, Copenhague",
+      "description": "Un suéter holgado de cachemira de punto fino con cuello redondo, hombros caídos y largo a la cadera. Atelier Holm vuelve a tejer este corte cada temporada en un color distinto, esta vez un cálido tono avena.",
+      "details": {
+        "0": "Corte holgado con hombros caídos",
+        "1": "Cuello redondo acanalado",
+        "2": "Puños y bajo acanalados",
+        "3": "La modelo mide 174 cm y lleva la talla S"
+      }
+    },
+    "lambswool-fisherman-jumper": {
+      "name": "Suéter marinero de lana de cordero",
+      "color": "Crudo",
+      "materials": "100 % lana de cordero",
+      "care": "Lavar a mano en frío o en seco. Secar en plano.",
+      "origin": "Tejido en Escocia para Fjeld, Oslo",
+      "description": "Un suéter marinero de punto grueso en lana de cordero cruda de pequeñas granjas, con trenzas en relieve por delante y en las mangas. Tiene un corte holgado con hombros caídos y llega a la cadera.",
+      "details": {
+        "0": "Corte holgado con hombros caídos",
+        "1": "Cuello redondo y bajo acanalados",
+        "2": "Paneles de trenzas en el cuerpo y las mangas",
+        "3": "La modelo mide 179 cm y lleva la talla S"
+      }
+    },
+    "merino-knit-vest": {
+      "name": "Chaleco de punto de merino",
+      "color": "Antracita",
+      "materials": "100 % lana merino",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Estonia para Ingrid Moe, Trondheim",
+      "description": "Un chaleco entallado con escote en V de merino fino color antracita, a la cadera. Queda plano al llevarlo sobre una camisa y debajo de una chaqueta.",
+      "details": {
+        "0": "Corte ajustado, a la cadera",
+        "1": "Escote en V y sisas acanalados",
+        "2": "Bajo acanalado",
+        "3": "La modelo mide 172 cm y lleva la talla S"
+      }
+    },
+    "ribbed-merino-cardigan": {
+      "name": "Cárdigan acanalado de merino",
+      "color": "Verde bosque",
+      "materials": "100 % lana merino extrafina",
+      "care": "Lavar a máquina a 30 °C en programa para lana. Secar en plano.",
+      "origin": "Tejido en Portugal para Lykke Studio, Aarhus",
+      "description": "Un cárdigan ajustado de merino verde bosque, acanalado y de cuello redondo, con pequeños botones de asta del mismo tono. Es corto para meterlo en la falda y lo bastante fino para llevar bajo un abrigo.",
+      "details": {
+        "0": "Corte ajustado",
+        "1": "Cuello redondo con botones pequeños de asta del mismo tono",
+        "2": "Canalé fino en toda la prenda",
+        "3": "La modelo mide 176 cm y lleva la talla S"
+      }
+    },
+    "unlined-wool-wrap-coat": {
+      "name": "Abrigo cruzado de lana de doble faz sin forro",
+      "color": "Antracita",
+      "materials": "100 % lana virgen",
+      "care": "Lavar en seco.",
+      "origin": "Confeccionado en Lituania para Maren Aas, Estocolmo",
+      "description": "Un abrigo cruzado largo en lana antracita de doble faz, sin forro y rematado a mano. Se cierra con un cinturón del mismo tejido y el cuello chal se puede levantar para protegerse del viento.",
+      "details": {
+        "0": "Corte holgado, a media pantorrilla",
+        "1": "Cuello chal y cinturón del mismo tejido",
+        "2": "Bolsillos laterales",
+        "3": "La modelo mide 180 cm y lleva la talla S"
+      }
+    },
+    "waxed-cotton-field-jacket": {
+      "name": "Chaqueta de campo de algodón encerado",
+      "color": "Verde oliva",
+      "materials": "Exterior: 100 % algodón encerado. Cuello: 100 % pana de algodón",
+      "care": "No lavar. Limpiar con un paño húmedo. Volver a encerar cuando se desgaste el acabado.",
+      "origin": "Confeccionado en Portugal para Varde, Bergen",
+      "description": "Una chaqueta de campo de algodón encerado verde oliva oscuro con cuello de pana marrón y largo a la cadera. La lluvia resbala por el tejido encerado y los cuatro bolsillos de parche llevan solapa.",
+      "details": {
+        "0": "Corte regular, a la cadera",
+        "1": "Cuello de pana y cierre de broches",
+        "2": "Cuatro bolsillos de parche con solapa",
+        "3": "La modelo mide 173 cm y lleva la talla S"
+      }
+    },
+    "padded-gilet": {
+      "name": "Chaleco acolchado",
+      "color": "Azul marino",
+      "materials": "Exterior: 60 % algodón, 40 % nailon reciclado. Relleno: 100 % poliéster reciclado",
+      "care": "Lavar a máquina en frío en ciclo delicado. Secar colgado.",
+      "origin": "Confeccionado en Portugal para Varde, Bergen",
+      "description": "Un chaleco acolchado de algodón y nailon azul marino de tacto seco, con relleno reciclado. El cuello alto protege del viento y el acolchado plano cabe bajo un abrigo largo.",
+      "details": {
+        "0": "Corte regular, a la cadera",
+        "1": "Cuello alto y cierre delantero de broches",
+        "2": "Bolsillos ribeteados para las manos",
+        "3": "La modelo mide 171 cm y lleva la talla S"
+      }
+    },
+    "flannel-straight-trousers": {
+      "name": "Pantalón recto de franela",
+      "color": "Gris jaspeado",
+      "materials": "100 % franela de lana de Biella, Italia",
+      "care": "Lavar en seco. Refrescar con vapor.",
+      "origin": "Confeccionado en Polonia para Nord & Vale, Helsinki",
+      "description": "Un pantalón recto de franela de lana gris jaspeada de un telar italiano, con una pinza delantera. Tiene tiro medio y un largo que deja caer un pliegue suave sobre el zapato.",
+      "details": {
+        "0": "Tiro medio, pierna recta y largo completo",
+        "1": "Una pinza hacia delante",
+        "2": "Cierre de gancho y cremallera, bolsillos oblicuos",
+        "3": "La modelo mide 177 cm y lleva la talla S"
+      }
+    },
+    "cotton-drill-wide-trousers": {
+      "name": "Pantalón ancho de sarga de algodón",
+      "color": "Crudo",
+      "materials": "Sarga de 100 % algodón tejida en Italia",
+      "care": "Lavar a máquina a 30 °C. Planchar mientras esté húmedo.",
+      "origin": "Confeccionado en Polonia para Nord & Vale, Helsinki",
+      "description": "Un pantalón de tiro alto con pinzas profundas delante y pierna ancha, en resistente sarga de algodón crudo tejida en Italia. El tejido tupido mantiene las pinzas y se ablanda con los lavados.",
+      "details": {
+        "0": "Tiro alto y pierna ancha",
+        "1": "Pinzas profundas hacia delante",
+        "2": "Cierre de botón y cremallera, bolsillos oblicuos",
+        "3": "La modelo mide 174 cm y lleva la talla S"
+      }
+    },
+    "straight-raw-selvedge-jeans": {
+      "name": "Jeans rectos de denim selvedge crudo",
+      "color": "Índigo",
+      "materials": "Denim selvedge de 100 % algodón",
+      "care": "Lavar poco, del revés y en frío. Secar colgado.",
+      "origin": "Tejido en Japón y confeccionado en Suecia para Halden",
+      "description": "Unos jeans rectos de tiro medio en denim selvedge crudo de 13,5 oz. Tejido en Okayama y sin lavar, el denim empieza oscuro y rígido, y se va aclarando en los pliegues.",
+      "details": {
+        "0": "Tiro medio, pierna recta y largo completo",
+        "1": "Bragueta de botones",
+        "2": "Costura exterior con orillo selvedge, aquí con una vuelta",
+        "3": "La modelo mide 175 cm y lleva la talla S"
+      }
+    },
+    "check-wool-trousers": {
+      "name": "Pantalón de lana a cuadros",
+      "color": "Cuadros marrones",
+      "materials": "100 % lana de cordero tejida en Escocia",
+      "care": "Lavar en seco.",
+      "origin": "Confeccionado en Dinamarca para Studio Rønne, Copenhague",
+      "description": "Un pantalón de tiro medio y pierna recta en lana de cordero escocesa a cuadros marrón y ocre. El tejido está cepillado y el corte despejado cae bien sobre un mocasín o una bota.",
+      "details": {
+        "0": "Tiro medio y pierna recta",
+        "1": "Cierre de gancho y cremallera, bolsillos oblicuos",
+        "2": "Cuadros alineados en las costuras laterales",
+        "3": "La modelo mide 178 cm y lleva la talla S"
+      }
+    },
+    "linen-overshirt": {
+      "name": "Sobrecamisa de lino",
+      "color": "Arena",
+      "materials": "100 % lino",
+      "care": "Lavar a máquina a 30 °C. Secar colgado. Planchar en húmedo o llevar con sus arrugas naturales.",
+      "origin": "Confeccionado en Portugal para Oda Linnea, Copenhague",
+      "description": "Una sobrecamisa amplia de lino lavado color arena con dos bolsillos en el pecho. Suave desde el primer uso, se puede llevar abierta sobre un top o abotonada como una camisa.",
+      "details": {
+        "0": "Corte amplio con hombros caídos",
+        "1": "Cuello clásico y dos bolsillos en el pecho",
+        "2": "Cierre de botones y bajo recto",
+        "3": "La modelo mide 170 cm y lleva la talla S"
+      }
+    },
+    "striped-cotton-shirt": {
+      "name": "Camisa de algodón a rayas",
+      "color": "Raya azul",
+      "materials": "Popelina de 100 % algodón orgánico",
+      "care": "Lavar a máquina a 40 °C. Planchar mientras esté húmedo.",
+      "origin": "Confeccionado en Portugal para Oda Linnea, Copenhague",
+      "description": "Una camisa holgada de popelina de algodón orgánico a rayas azul claro y blanco. De corte masculino, con cuerpo largo y hombros amplios, queda bien con una parte metida en el pantalón.",
+      "details": {
+        "0": "Corte amplio con hombros caídos",
+        "1": "Cuello clásico y puños abotonados",
+        "2": "Bajo curvo, más largo detrás",
+        "3": "La modelo mide 177 cm y lleva la talla S"
+      }
+    },
+    "heavy-jersey-tee": {
+      "name": "Camiseta de punto grueso",
+      "color": "Blanco",
+      "materials": "Punto de 100 % algodón, 260 g/m²",
+      "care": "Lavar a máquina a 30 °C. Secar colgado.",
+      "origin": "Confeccionado en Portugal para Lykke Studio, Aarhus",
+      "description": "Una camiseta blanca de corte cuadrado en punto grueso de algodón, con cuello redondo acanalado. El tejido no transparenta y mantiene la forma tras muchos lavados.",
+      "details": {
+        "0": "Corte cuadrado con hombros caídos",
+        "1": "Cuello redondo acanalado",
+        "2": "Manga corta y bajo recto",
+        "3": "La modelo mide 172 cm y lleva la talla XS"
+      }
+    },
+    "silk-camisole": {
+      "name": "Camisola de seda",
+      "color": "Tinta",
+      "materials": "Satén de 100 % seda de morera, 22 mommes",
+      "care": "Lavar a mano en frío o en seco. No retorcer.",
+      "origin": "Confeccionado en Lituania para Sølvi, Oslo",
+      "description": "Una camisola de tirantes finos cortada al bies en satén de seda color tinta oscuro. Cae suavemente sobre el cuerpo y se puede meter en una falda o llevar bajo un cárdigan.",
+      "details": {
+        "0": "Corte al bies, a la cadera",
+        "1": "Tirantes finos ajustables",
+        "2": "Costuras francesas en toda la prenda",
+        "3": "La modelo mide 175 cm y lleva la talla S"
+      }
+    },
+    "bias-cut-silk-slip-dress": {
+      "name": "Vestido lencero de seda al bies",
+      "color": "Mantequilla",
+      "materials": "Satén de 100 % seda de morera, 22 mommes",
+      "care": "Lavar a mano en frío o en seco. No retorcer.",
+      "origin": "Confeccionado en Lituania para Sølvi, Oslo",
+      "description": "Un vestido lencero al tobillo, cortado al bies en satén de seda color mantequilla, con tirantes finos. Se mueve al caminar y, con un suéter sobre los hombros, va bien de día.",
+      "details": {
+        "0": "Corte al bies, al tobillo",
+        "1": "Tirantes finos ajustables",
+        "2": "Costuras francesas en toda la prenda",
+        "3": "La modelo mide 178 cm y lleva la talla S"
+      }
+    },
+    "merino-column-dress": {
+      "name": "Vestido recto de merino",
+      "color": "Negro",
+      "materials": "100 % lana merino extrafina",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Italia para Tove Mira, Estocolmo",
+      "description": "Un vestido recto hasta el tobillo de merino fino negro, tejido con forma y sin costuras laterales. Tiene manga larga y cuello redondo, y cae recto desde los hombros.",
+      "details": {
+        "0": "Silueta recta hasta el tobillo",
+        "1": "Cuello redondo y manga larga",
+        "2": "Tejido con forma y sin costuras laterales",
+        "3": "La modelo mide 176 cm y lleva la talla S"
+      }
+    },
+    "pleated-lambswool-skirt": {
+      "name": "Falda plisada de lana de cordero",
+      "color": "Gris",
+      "materials": "100 % lana de cordero tejida en Escocia",
+      "care": "Lavar en seco.",
+      "origin": "Confeccionado en Dinamarca para Studio Rønne, Copenhague",
+      "description": "Una falda midi con pliegues finos en lana de cordero gris lisa, tejida en Escocia. Se ajusta sin volumen en la cintura. Los pliegues se abren al caminar y vuelven a su sitio al parar.",
+      "details": {
+        "0": "Pliegues finos, a media pantorrilla",
+        "1": "Pliegues cosidos a la altura de la cadera",
+        "2": "Cremallera lateral oculta",
+        "3": "La modelo mide 174 cm y lleva la talla S"
+      }
+    },
+    "leather-tote": {
+      "name": "Bolso tote de piel",
+      "color": "Coñac",
+      "materials": "Piel curtida con taninos vegetales y cantos encerados",
+      "care": "Limpiar con un paño seco. Aplicar un bálsamo neutro para piel cada pocos meses.",
+      "origin": "Confeccionado en Italia para Kaare, Copenhague",
+      "description": "Un bolso tote grande y abierto en piel suave curtida con taninos vegetales, con dos asas planas para el hombro. Al no llevar refuerzo, cae con suavidad cuando está medio lleno. La piel color coñac se oscurece con el uso.",
+      "details": {
+        "0": "Boca abierta",
+        "1": "Dos asas planas de piel",
+        "2": "Bolsillo interior abierto",
+        "3": "44 × 36 × 14 cm (ancho × alto × fondo)"
+      }
+    },
+    "suede-card-holder": {
+      "name": "Tarjetero de ante",
+      "color": "Tabaco",
+      "materials": "Ante de ternera",
+      "care": "Limpiar con un cepillo para ante. Aplicar un espray protector.",
+      "origin": "Confeccionado en Italia para Kaare, Copenhague",
+      "description": "Un tarjetero fino de ante suave color tabaco con tres ranuras. Cabe en el bolsillo de un abrigo sin abultarlo.",
+      "details": {
+        "0": "Tres ranuras para tarjetas",
+        "1": "Admite hasta seis tarjetas",
+        "2": "Bordes cosidos",
+        "3": "10 × 7,5 cm (ancho × alto)"
+      }
+    },
+    "leather-loafers": {
+      "name": "Mocasines de piel",
+      "color": "Negro",
+      "materials": "Corte y forro de piel de ternera, suela de cuero",
+      "care": "Pulir con crema negra o neutra. Usar hormas.",
+      "origin": "Confeccionado en España para Brumm, Gotemburgo",
+      "description": "Unos mocasines negros de piel de ternera pulida, con punta redonda y banda clásica. La suela de cuero con costura Blake se flexiona desde el primer uso y se puede reemplazar en un taller de calzado.",
+      "details": {
+        "0": "Punta redonda y banda clásica de mocasín",
+        "1": "Suela de cuero con costura Blake",
+        "2": "Forro y plantilla de piel",
+        "3": "Calza en la talla habitual"
+      }
+    },
+    "suede-ballet-flats": {
+      "name": "Bailarinas de ante",
+      "color": "Topo grisáceo",
+      "materials": "Corte de ante de ternera, forro de piel y suela de cuero",
+      "care": "Limpiar con un cepillo para ante. Aplicar un espray protector antes del primer uso.",
+      "origin": "Confeccionado en España para Brumm, Gotemburgo",
+      "description": "Unas bailarinas de punta redonda en ante suave color topo grisáceo, con un borde elástico fino que las sujeta al pie. Su suela de cuero con costura Blake se flexiona desde el primer uso y se puede reemplazar.",
+      "details": {
+        "0": "Punta redonda y borde elástico",
+        "1": "Suela de cuero con costura Blake",
+        "2": "Plantilla acolchada de piel",
+        "3": "Calza en la talla habitual"
+      }
+    },
+    "alpaca-beanie": {
+      "name": "Gorro de alpaca",
+      "color": "Óxido",
+      "materials": "80 % baby alpaca, 20 % lana de cordero",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Perú para Fjeld, Oslo",
+      "description": "Un gorro de punto acanalado en alpaca cepillada color óxido, con una vuelta ancha. El cepillado da al hilo un halo suave y la doble capa de la vuelta abriga las orejas.",
+      "details": {
+        "0": "Canalé en todo el gorro",
+        "1": "Vuelta ancha",
+        "2": "Cepillado para dar volumen",
+        "3": "Se estira para adaptarse a la mayoría de las tallas"
+      }
+    },
+    "cashmere-gloves": {
+      "name": "Guantes de cachemira",
+      "color": "Antracita",
+      "materials": "100 % cachemira mongola de grado A",
+      "care": "Lavar a mano en frío con detergente para lana. Secar en plano y lejos del calor.",
+      "origin": "Tejido en Escocia para Atelier Holm, Copenhague",
+      "description": "Unos guantes de punto fino de cachemira color antracita. Los puños largos acanalados caben bajo las mangas del abrigo, y doblados ocupan poco en un bolsillo.",
+      "details": {
+        "0": "Punto fino",
+        "1": "Puños largos acanalados",
+        "2": "Refuerzo anatómico en el pulgar",
+        "3": "Se adapta a la mayoría de las manos"
+      }
+    },
+    "boxy-merino-cardigan-moss": {
+      "name": "Cárdigan cuadrado de merino",
+      "color": "Verde musgo",
+      "materials": "100 % lana merino con certificación RWS",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Estonia para Ingrid Moe, Trondheim",
+      "description": "Un cárdigan corto y cuadrado de punto de merino tupido, con botones de asta natural. Cerrado hasta arriba funciona como suéter y abierto se lleva sobre una camisa.",
+      "details": {
+        "0": "Corte cuadrado y corto",
+        "1": "Escote en V con cinco botones de asta",
+        "2": "Remates acanalados",
+        "3": "La modelo mide 175 cm y lleva la talla S"
+      }
+    },
+    "leather-mary-janes-ink": {
+      "name": "Merceditas de piel",
+      "color": "Tinta",
+      "materials": "Corte y forro de piel de ternera, suela de cuero",
+      "care": "Pulir con crema neutra. Usar hormas.",
+      "origin": "Confeccionado en España para Brumm, Gotemburgo",
+      "description": "Unas merceditas planas de punta redonda en piel de ternera brillante, con una tira fina y hebilla. La suela de cuero está cosida a mano y se puede reemplazar.",
+      "details": {
+        "0": "Punta redonda y tira fina con hebilla",
+        "1": "Suela de cuero con costura Blake",
+        "2": "Plantilla acolchada de piel",
+        "3": "Calza en la talla habitual"
+      }
+    },
+    "lambswool-scarf-chalk": {
+      "name": "Bufanda amplia de lana de cordero",
+      "color": "Tiza",
+      "materials": "100 % lana de cordero",
+      "care": "Lavar en seco o a mano en frío. Secar en plano.",
+      "origin": "Tejido en Escocia para Fjeld, Oslo",
+      "description": "Una bufanda larga y ancha de lana de cordero cepillada con flecos anudados a mano. También se puede llevar como chal sobre un abrigo.",
+      "details": {
+        "0": "220 × 60 cm",
+        "1": "Flecos anudados a mano",
+        "2": "Cepillado para dar volumen",
+        "3": "Tejida en telares tradicionales"
+      }
+    },
+    "lambswool-fisherman-jumper-berry": {
+      "name": "Suéter marinero de lana de cordero",
+      "color": "Frutos rojos",
+      "materials": "100 % lana de cordero",
+      "care": "Lavar a mano en frío o en seco. Secar en plano.",
+      "origin": "Tejido en Escocia para Fjeld, Oslo",
+      "description": "Un suéter marinero de punto grueso en lana de cordero color frutos rojos de pequeñas granjas, con trenzas en relieve por delante y en las mangas. Tiene un corte holgado con hombros caídos y llega a la cadera.",
+      "details": {
+        "0": "Corte holgado con hombros caídos",
+        "1": "Cuello redondo y bajo acanalados",
+        "2": "Paneles de trenzas en el cuerpo y las mangas",
+        "3": "La modelo mide 179 cm y lleva la talla S"
+      }
+    },
+    "merino-knit-vest-slate": {
+      "name": "Chaleco de punto de merino",
+      "color": "Pizarra",
+      "materials": "100 % lana merino",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Estonia para Ingrid Moe, Trondheim",
+      "description": "Un chaleco entallado con escote en V de merino fino color pizarra, a la cadera. Queda plano al llevarlo sobre una camisa y debajo de una chaqueta.",
+      "details": {
+        "0": "Corte ajustado, a la cadera",
+        "1": "Escote en V y sisas acanalados",
+        "2": "Bajo acanalado",
+        "3": "La modelo mide 172 cm y lleva la talla S"
+      }
+    },
+    "unlined-wool-wrap-coat-ochre": {
+      "name": "Abrigo cruzado de lana de doble faz sin forro",
+      "color": "Ocre",
+      "materials": "100 % lana virgen",
+      "care": "Lavar en seco.",
+      "origin": "Confeccionado en Lituania para Maren Aas, Estocolmo",
+      "description": "Un abrigo cruzado largo en lana ocre de doble faz, sin forro y rematado a mano. Se cierra con un cinturón del mismo tejido y el cuello chal se puede levantar para protegerse del viento.",
+      "details": {
+        "0": "Corte holgado, a media pantorrilla",
+        "1": "Cuello chal y cinturón del mismo tejido",
+        "2": "Bolsillos laterales",
+        "3": "La modelo mide 180 cm y lleva la talla S"
+      }
+    },
+    "cotton-drill-wide-trousers-bark": {
+      "name": "Pantalón ancho de sarga de algodón",
+      "color": "Marrón corteza",
+      "materials": "Sarga de 100 % algodón tejida en Italia",
+      "care": "Lavar a máquina a 30 °C. Planchar mientras esté húmedo.",
+      "origin": "Confeccionado en Polonia para Nord & Vale, Helsinki",
+      "description": "Un pantalón de tiro alto con pinzas profundas delante y pierna ancha, en resistente sarga de algodón color marrón corteza tejida en Italia. El tejido tupido mantiene las pinzas y se ablanda con los lavados.",
+      "details": {
+        "0": "Tiro alto y pierna ancha",
+        "1": "Pinzas profundas hacia delante",
+        "2": "Cierre de botón y cremallera, bolsillos oblicuos",
+        "3": "La modelo mide 174 cm y lleva la talla S"
+      }
+    },
+    "straight-raw-selvedge-jeans-pewter": {
+      "name": "Jeans rectos de denim selvedge crudo",
+      "color": "Gris estaño",
+      "materials": "Denim selvedge de 100 % algodón",
+      "care": "Lavar poco, del revés y en frío. Secar colgado.",
+      "origin": "Tejido en Japón y confeccionado en Suecia para Halden",
+      "description": "Unos jeans rectos de tiro medio en denim selvedge crudo de 13,5 oz. Tejido en Okayama y sin lavar, el denim empieza oscuro y rígido, y se va aclarando en los pliegues.",
+      "details": {
+        "0": "Tiro medio, pierna recta y largo completo",
+        "1": "Bragueta de botones",
+        "2": "Costura exterior con orillo selvedge, aquí con una vuelta",
+        "3": "La modelo mide 175 cm y lleva la talla S"
+      }
+    },
+    "check-wool-trousers-moss": {
+      "name": "Pantalón de lana a cuadros",
+      "color": "Verde musgo",
+      "materials": "100 % lana de cordero tejida en Escocia",
+      "care": "Lavar en seco.",
+      "origin": "Confeccionado en Dinamarca para Studio Rønne, Copenhague",
+      "description": "Un pantalón de tiro medio y pierna recta en lana de cordero escocesa a cuadros marrón y ocre. El tejido está cepillado y el corte despejado cae bien sobre un mocasín o una bota.",
+      "details": {
+        "0": "Tiro medio y pierna recta",
+        "1": "Cierre de gancho y cremallera, bolsillos oblicuos",
+        "2": "Cuadros alineados en las costuras laterales",
+        "3": "La modelo mide 178 cm y lleva la talla S"
+      }
+    },
+    "striped-cotton-shirt-ink": {
+      "name": "Camisa de algodón a rayas",
+      "color": "Tinta",
+      "materials": "Popelina de 100 % algodón orgánico",
+      "care": "Lavar a máquina a 40 °C. Planchar mientras esté húmedo.",
+      "origin": "Confeccionado en Portugal para Oda Linnea, Copenhague",
+      "description": "Una camisa holgada de popelina de algodón orgánico a rayas azul claro y blanco. De corte masculino, con cuerpo largo y hombros amplios, queda bien con una parte metida en el pantalón.",
+      "details": {
+        "0": "Corte amplio con hombros caídos",
+        "1": "Cuello clásico y puños abotonados",
+        "2": "Bajo curvo, más largo detrás",
+        "3": "La modelo mide 177 cm y lleva la talla S"
+      }
+    },
+    "heavy-jersey-tee-chalk": {
+      "name": "Camiseta de punto grueso",
+      "color": "Tiza",
+      "materials": "Punto de 100 % algodón, 260 g/m²",
+      "care": "Lavar a máquina a 30 °C. Secar colgado.",
+      "origin": "Confeccionado en Portugal para Lykke Studio, Aarhus",
+      "description": "Una camiseta color tiza de corte cuadrado en punto grueso de algodón, con cuello redondo acanalado. El tejido no transparenta y mantiene la forma tras muchos lavados.",
+      "details": {
+        "0": "Corte cuadrado con hombros caídos",
+        "1": "Cuello redondo acanalado",
+        "2": "Manga corta y bajo recto",
+        "3": "La modelo mide 172 cm y lleva la talla XS"
+      }
+    },
+    "silk-camisole-berry": {
+      "name": "Camisola de seda",
+      "color": "Frutos rojos",
+      "materials": "Satén de 100 % seda de morera, 22 mommes",
+      "care": "Lavar a mano en frío o en seco. No retorcer.",
+      "origin": "Confeccionado en Lituania para Sølvi, Oslo",
+      "description": "Una camisola de tirantes finos cortada al bies en satén de seda color frutos rojos oscuro. Cae suavemente sobre el cuerpo y se puede meter en una falda o llevar bajo un cárdigan.",
+      "details": {
+        "0": "Corte al bies, a la cadera",
+        "1": "Tirantes finos ajustables",
+        "2": "Costuras francesas en toda la prenda",
+        "3": "La modelo mide 175 cm y lleva la talla S"
+      }
+    },
+    "bias-cut-silk-slip-dress-slate": {
+      "name": "Vestido lencero de seda al bies",
+      "color": "Pizarra",
+      "materials": "Satén de 100 % seda de morera, 22 mommes",
+      "care": "Lavar a mano en frío o en seco. No retorcer.",
+      "origin": "Confeccionado en Lituania para Sølvi, Oslo",
+      "description": "Un vestido lencero al tobillo, cortado al bies en satén de seda color pizarra, con tirantes finos. Se mueve al caminar y, con un suéter sobre los hombros, va bien de día.",
+      "details": {
+        "0": "Corte al bies, al tobillo",
+        "1": "Tirantes finos ajustables",
+        "2": "Costuras francesas en toda la prenda",
+        "3": "La modelo mide 178 cm y lleva la talla S"
+      }
+    },
+    "merino-column-dress-ochre": {
+      "name": "Vestido recto de merino",
+      "color": "Ocre",
+      "materials": "100 % lana merino extrafina",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Italia para Tove Mira, Estocolmo",
+      "description": "Un vestido recto hasta el tobillo de merino fino ocre, tejido con forma y sin costuras laterales. Tiene manga larga y cuello redondo, y cae recto desde los hombros.",
+      "details": {
+        "0": "Silueta recta hasta el tobillo",
+        "1": "Cuello redondo y manga larga",
+        "2": "Tejido con forma y sin costuras laterales",
+        "3": "La modelo mide 176 cm y lleva la talla S"
+      }
+    },
+    "leather-tote-bark": {
+      "name": "Bolso tote de piel",
+      "color": "Marrón corteza",
+      "materials": "Piel curtida con taninos vegetales y cantos encerados",
+      "care": "Limpiar con un paño seco. Aplicar un bálsamo neutro para piel cada pocos meses.",
+      "origin": "Confeccionado en Italia para Kaare, Copenhague",
+      "description": "Un bolso tote grande y abierto en piel suave curtida con taninos vegetales, con dos asas planas para el hombro. Al no llevar refuerzo, cae con suavidad cuando está medio lleno. La piel color marrón corteza se oscurece con el uso.",
+      "details": {
+        "0": "Boca abierta",
+        "1": "Dos asas planas de piel",
+        "2": "Bolsillo interior abierto",
+        "3": "44 × 36 × 14 cm (ancho × alto × fondo)"
+      }
+    },
+    "suede-card-holder-pewter": {
+      "name": "Tarjetero de ante",
+      "color": "Gris estaño",
+      "materials": "Ante de ternera",
+      "care": "Limpiar con un cepillo para ante. Aplicar un espray protector.",
+      "origin": "Confeccionado en Italia para Kaare, Copenhague",
+      "description": "Un tarjetero fino de ante suave color gris estaño con tres ranuras. Cabe en el bolsillo de un abrigo sin abultarlo.",
+      "details": {
+        "0": "Tres ranuras para tarjetas",
+        "1": "Admite hasta seis tarjetas",
+        "2": "Bordes cosidos",
+        "3": "10 × 7,5 cm (ancho × alto)"
+      }
+    },
+    "leather-loafers-moss": {
+      "name": "Mocasines de piel",
+      "color": "Verde musgo",
+      "materials": "Corte y forro de piel de ternera, suela de cuero",
+      "care": "Pulir con crema negra o neutra. Usar hormas.",
+      "origin": "Confeccionado en España para Brumm, Gotemburgo",
+      "description": "Unos mocasines verde musgo de piel de ternera pulida, con punta redonda y banda clásica. La suela de cuero con costura Blake se flexiona desde el primer uso y se puede reemplazar en un taller de calzado.",
+      "details": {
+        "0": "Punta redonda y banda clásica de mocasín",
+        "1": "Suela de cuero con costura Blake",
+        "2": "Forro y plantilla de piel",
+        "3": "Calza en la talla habitual"
+      }
+    },
+    "suede-ballet-flats-ink": {
+      "name": "Bailarinas de ante",
+      "color": "Tinta",
+      "materials": "Corte de ante de ternera, forro de piel y suela de cuero",
+      "care": "Limpiar con un cepillo para ante. Aplicar un espray protector antes del primer uso.",
+      "origin": "Confeccionado en España para Brumm, Gotemburgo",
+      "description": "Unas bailarinas de punta redonda en ante suave color tinta, con un borde elástico fino que las sujeta al pie. Su suela de cuero con costura Blake se flexiona desde el primer uso y se puede reemplazar.",
+      "details": {
+        "0": "Punta redonda y borde elástico",
+        "1": "Suela de cuero con costura Blake",
+        "2": "Plantilla acolchada de piel",
+        "3": "Calza en la talla habitual"
+      }
+    },
+    "alpaca-beanie-chalk": {
+      "name": "Gorro de alpaca",
+      "color": "Tiza",
+      "materials": "80 % baby alpaca, 20 % lana de cordero",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Perú para Fjeld, Oslo",
+      "description": "Un gorro de punto acanalado en alpaca cepillada color tiza, con una vuelta ancha. El cepillado da al hilo un halo suave y la doble capa de la vuelta abriga las orejas.",
+      "details": {
+        "0": "Canalé en todo el gorro",
+        "1": "Vuelta ancha",
+        "2": "Cepillado para dar volumen",
+        "3": "Se estira para adaptarse a la mayoría de las tallas"
+      }
+    },
+    "cashmere-gloves-berry": {
+      "name": "Guantes de cachemira",
+      "color": "Frutos rojos",
+      "materials": "100 % cachemira mongola de grado A",
+      "care": "Lavar a mano en frío con detergente para lana. Secar en plano y lejos del calor.",
+      "origin": "Tejido en Escocia para Atelier Holm, Copenhague",
+      "description": "Unos guantes de punto fino de cachemira color frutos rojos. Los puños largos acanalados caben bajo las mangas del abrigo, y doblados ocupan poco en un bolsillo.",
+      "details": {
+        "0": "Punto fino",
+        "1": "Puños largos acanalados",
+        "2": "Refuerzo anatómico en el pulgar",
+        "3": "Se adapta a la mayoría de las manos"
+      }
+    },
+    "split-hem-merino-pullover": {
+      "name": "Suéter de merino con aberturas laterales",
+      "color": "Verde musgo",
+      "materials": "100 % lana merino con certificación RWS",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Estonia para Ingrid Moe, Trondheim",
+      "description": "Un suéter recto de merino con una pequeña abertura a cada lado de la cadera.",
+      "details": {
+        "0": "Aberturas en las costuras laterales",
+        "1": "Cuello redondo con canalé estrecho"
+      }
+    },
+    "merino-boatneck": {
+      "name": "Suéter de merino con cuello barco",
+      "color": "Frutos rojos",
+      "materials": "100 % lana merino",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Estonia para Ingrid Moe, Trondheim",
+      "description": "Un suéter de punto fino y cuello barco, tejido de una pieza de hombro a hombro.",
+      "details": {
+        "0": "Escote amplio",
+        "1": "Mangas hasta la muñeca"
+      }
+    },
+    "merino-pointelle-shell": {
+      "name": "Top sin mangas de merino calado",
+      "color": "Tiza",
+      "materials": "100 % lana merino extrafina con certificación RWS",
+      "care": "Lavar a máquina a 30 °C en programa para lana. Secar en plano.",
+      "origin": "Tejido en Portugal para Lykke Studio, Aarhus",
+      "description": "Pequeños calados siguen la línea de los hombros en este top de merino sin mangas.",
+      "details": {
+        "0": "Canesú calado",
+        "1": "Sisas acanaladas"
+      }
+    },
+    "seed-stitch-jumper": {
+      "name": "Suéter de punto de arroz",
+      "color": "Pizarra",
+      "materials": "100 % lana de cordero",
+      "care": "Lavar a mano en frío o en seco. Secar en plano.",
+      "origin": "Tejido en Escocia para Vinter Atelier, Tromsø",
+      "description": "Un suéter de lana de cordero de cuello redondo y punto de arroz, con puños anchos.",
+      "details": {
+        "0": "Cuerpo de punto de arroz",
+        "1": "Puños con vuelta"
+      }
+    },
+    "short-collar-coat": {
+      "name": "Abrigo corto con cuello camisero",
+      "color": "Tinta",
+      "materials": "100 % lana virgen",
+      "care": "Lavar en seco.",
+      "origin": "Confeccionado en Lituania para Maren Aas, Estocolmo",
+      "description": "Un abrigo corto de lana con cuello vuelto y dos bolsillos para calentar las manos.",
+      "details": {
+        "0": "Botones de asta",
+        "1": "Costuras interiores rematadas a mano"
+      }
+    },
+    "collarless-wool-jacket": {
+      "name": "Chaqueta de lana sin cuello",
+      "color": "Gris estaño",
+      "materials": "90 % lana virgen, 10 % cachemira",
+      "care": "Solo limpieza en seco.",
+      "origin": "Confeccionada en Lituania para Saga Ström, Uppsala",
+      "description": "Una chaqueta sin cuello de lana de doble faz. Los delanteros curvos se cierran con un solo botón.",
+      "details": {
+        "0": "Bajo curvo",
+        "1": "Dos bolsillos ribeteados"
+      }
+    },
+    "cord-collar-smock": {
+      "name": "Anorak con cuello de pana",
+      "color": "Verde musgo",
+      "materials": "Exterior: 100 % algodón encerado. Cuello: 100 % pana de algodón",
+      "care": "No lavar. Limpiar con un paño húmedo. Volver a encerar cuando se desgaste el acabado.",
+      "origin": "Confeccionado en Portugal para Varde, Bergen",
+      "description": "Un anorak de algodón encerado que se pone sobre un suéter. El cuello de pana se abrocha en la garganta.",
+      "details": {
+        "0": "Tapeta corta",
+        "1": "Mangas raglán amplias"
+      }
+    },
+    "tapered-drill-trousers": {
+      "name": "Pantalón de sarga de pierna estrecha",
+      "color": "Ocre",
+      "materials": "Sarga de 100 % algodón tejida en Italia",
+      "care": "Lavar a máquina a 30 °C. Planchar mientras esté húmedo.",
+      "origin": "Confeccionado en Polonia para Nord & Vale, Helsinki",
+      "description": "Un pantalón de sarga de algodón con una pinza hacia delante y pierna que se estrecha en el tobillo.",
+      "details": {
+        "0": "Una pinza por lado",
+        "1": "Bragueta de cremallera"
+      }
+    },
+    "cropped-selvedge-jeans": {
+      "name": "Jeans cortos de denim selvedge",
+      "color": "Tinta",
+      "materials": "Denim selvedge de 100 % algodón",
+      "care": "Lavar poco, del revés y en frío. Secar colgado.",
+      "origin": "Tejido en Japón y confeccionado en Suecia para Halden",
+      "description": "Denim selvedge tupido de corte recto desde la cadera hasta el bajo corto.",
+      "details": {
+        "0": "Bragueta de botones",
+        "1": "Tiro alto"
+      }
+    },
+    "pleat-back-shirt": {
+      "name": "Camisa con pliegue en la espalda",
+      "color": "Tiza",
+      "materials": "Popelina de 100 % algodón orgánico",
+      "care": "Lavar a máquina a 40 °C. Planchar mientras esté húmedo.",
+      "origin": "Confeccionado en Portugal para Elm & Iris, Malmö",
+      "description": "Una camisa de algodón firme con un pliegue profundo en la espalda y un faldón más largo detrás.",
+      "details": {
+        "0": "Pliegue encontrado",
+        "1": "Puños abotonados"
+      }
+    },
+    "linen-camp-shirt": {
+      "name": "Camisa de lino con cuello abierto",
+      "color": "Marrón corteza",
+      "materials": "100 % lino",
+      "care": "Lavar a máquina a 30 °C. Secar colgado. Planchar en húmedo o llevar con sus arrugas naturales.",
+      "origin": "Confeccionado en Portugal para Oda Linnea, Copenhague",
+      "description": "Una camisa de lino lavado con cuello abierto y un bajo recto y suelto.",
+      "details": {
+        "0": "Cuello abierto",
+        "1": "Bolsillo de parche"
+      }
+    },
+    "gathered-silk-blouse": {
+      "name": "Blusa de seda fruncida",
+      "color": "Tinta",
+      "materials": "Satén de 100 % seda de morera, 22 mommes",
+      "care": "Lavar a mano en frío o en seco. No retorcer.",
+      "origin": "Confeccionado en Lituania para Sølvi, Oslo",
+      "description": "El satén de seda se frunce en una banda estrecha en la espalda de esta blusa de manga larga.",
+      "details": {
+        "0": "Canesú trasero fruncido",
+        "1": "Cierre de presilla"
+      }
+    },
+    "bias-panel-skirt": {
+      "name": "Falda de paneles al bies",
+      "color": "Frutos rojos",
+      "materials": "Satén de 100 % seda de morera, 22 mommes",
+      "care": "Lavar a mano en frío o en seco. No retorcer.",
+      "origin": "Confeccionado en Lituania para Sølvi, Oslo",
+      "description": "Cuatro paneles cortados al bies dan un poco de movimiento al bajo de esta falda de seda.",
+      "details": {
+        "0": "Corte de cuatro paneles",
+        "1": "Cremallera lateral oculta"
+      }
+    },
+    "rib-cuff-column-dress": {
+      "name": "Vestido recto con puños acanalados",
+      "color": "Pizarra",
+      "materials": "100 % lana merino extrafina",
+      "care": "Lavar a mano en frío. Secar en plano.",
+      "origin": "Tejido en Italia para Tove Mira, Estocolmo",
+      "description": "Un vestido recto de merino con puños largos acanalados y una pequeña abertura trasera.",
+      "details": {
+        "0": "Abertura trasera",
+        "1": "Puños acanalados"
+      }
+    },
+    "fold-top-pouch": {
+      "name": "Bolso de mano de solapa",
+      "color": "Marrón corteza",
+      "materials": "Ante de ternera",
+      "care": "Limpiar con un cepillo para ante. Aplicar un espray protector.",
+      "origin": "Confeccionado en Italia para Kaare, Copenhague",
+      "description": "Un bolso de mano de ante suave con solapa doblada y una tira fina para la muñeca.",
+      "details": {
+        "0": "Interior forrado de algodón",
+        "1": "Correa para la muñeca"
+      }
+    },
+    "strap-flat": {
+      "name": "Zapato plano con tira",
+      "color": "Marrón corteza",
+      "materials": "Corte y forro de piel de ternera, suela de cuero",
+      "care": "Pulir con crema neutra. Usar hormas.",
+      "origin": "Confeccionado en España para Brumm, Gotemburgo",
+      "description": "Un zapato plano de piel con punta cuadrada y una tira estrecha con hebilla.",
+      "details": {
+        "0": "Punta cuadrada",
+        "1": "Tira con hebilla"
+      }
+    },
+    "ribbed-cashmere-mitts": {
+      "name": "Mitones acanalados de cachemira",
+      "color": "Tiza",
+      "materials": "100 % cachemira mongola de grado A",
+      "care": "Lavar a mano en frío con detergente para lana. Secar en plano y lejos del calor.",
+      "origin": "Tejido en Escocia para Atelier Holm, Copenhague",
+      "description": "Unos mitones de cachemira con un puño largo acanalado que cabe bajo la manga del abrigo.",
+      "details": {
+        "0": "Abertura para el pulgar",
+        "1": "Muñequera larga acanalada"
+      }
+    },
+    "herringbone-wrap": {
+      "name": "Chal de espiga",
+      "color": "Verde musgo",
+      "materials": "100 % lana de cordero",
+      "care": "Lavar en seco o a mano en frío. Secar en plano.",
+      "origin": "Tejido en Dinamarca para Sund Væv",
+      "description": "Lana de cordero tejida en espiga pequeña, con flecos en los extremos cortos.",
+      "details": {
+        "0": "Tejido de espiga",
+        "1": "Flecos retorcidos"
+      }
+    },
+    "woven-neck-square": {
+      "name": "Pañuelo cuadrado de lana",
+      "color": "Ocre",
+      "materials": "100 % lana de cordero",
+      "care": "Lavar en seco o a mano en frío. Secar en plano.",
+      "origin": "Tejido en Dinamarca para Sund Væv",
+      "description": "Un pañuelo cuadrado de lana de cordero, tejido con la ligereza suficiente para anudarlo debajo del cuello de una camisa.",
+      "details": {
+        "0": "Borde enrollado a mano",
+        "1": "Corte cuadrado"
+      }
+    },
+    "brushed-shoulder-stole": {
+      "name": "Estola cepillada",
+      "color": "Frutos rojos",
+      "materials": "100 % lana de cordero",
+      "care": "Lavar en seco o a mano en frío. Secar en plano.",
+      "origin": "Tejido en Dinamarca para Sund Væv",
+      "description": "Una estola ancha para los hombros, con acabado suavemente cepillado y orillo liso.",
+      "details": {
+        "0": "Acabado cepillado",
+        "1": "Orillo liso"
+      }
+    }
+  },
+  "brands": {
+    "Fjeld": "Fundada en Oslo en 2016 por dos antiguos técnicos de punto, Fjeld hace prendas de punto grueso y bufandas en alpaca y lana de cordero de pequeñas granjas.",
+    "Atelier Holm": "Atelier Holm es un estudio de Copenhague que trabaja casi exclusivamente la cachemira. Cada temporada hace una tirada corta de sus cortes habituales en una nueva paleta.",
+    "Lykke Studio": "Lykke Studio, de Aarhus, hace las prendas que van debajo de todo lo demás: merino acanalado, punto grueso y rayas, todo tejido en Portugal.",
+    "Maren Aas": "Maren Aas se formó como sastre en Estocolmo. Sus abrigos, sin forro y rematados a mano, están cortados para durar.",
+    "Varde": "Varde hace abrigos y chaquetas para los inviernos lluviosos de Bergen, con exteriores de algodón de tacto seco, relleno reciclado y pocos herrajes.",
+    "Nord & Vale": "Nord & Vale, de Helsinki, se dedica a los pantalones. Usa tejidos de telares italianos y ofrece tres tiros y cuatro cortes de pierna.",
+    "Halden": "Halden teje su denim en Okayama y lo confecciona en un pequeño taller a las afueras de Gotemburgo. Todo su denim es crudo y sin lavar.",
+    "Oda Linnea": "Oda Linnea hace camisas de algodón orgánico y lino con cortes amplios inspirados en la ropa masculina.",
+    "Sølvi": "Sølvi es una firma de Oslo que corta seda al bies en una paleta breve de mantequilla, tinta y hueso.",
+    "Tove Mira": "Tove Mira teje en Italia vestidos de merino y seda con piezas ya moldeadas, en siluetas rectas sencillas sin costuras laterales.",
+    "Ingrid Moe": "Ingrid Moe hace prendas de punto de merino en pequeñas tiradas en Estonia. Ingrid dirige nuestro encuentro mensual de remiendo.",
+    "Studio Rønne": "Studio Rønne trabaja con lana de cordero escocesa a cuadros y hace faldas y pantalones en pequeñas tiradas en Copenhague.",
+    "Kaare": "Kaare es una firma de marroquinería de Copenhague. Sus bolsos son blandos y sin estructura, en ante y piel curtida con taninos vegetales.",
+    "Brumm": "Brumm diseña en Gotemburgo zapatos planos de piel con costura Blake, confeccionados en una fábrica familiar en España.",
+    "Ask & Embla": "Ask & Embla es una marca de punto de Reikiavik que trabaja con lana islandesa sin teñir. Cada jersey se teje a mano en los colores naturales de la oveja.",
+    "Elm & Iris": "Elm & Iris, de Malmö, hace camisas de popelín de algodón orgánico, ajustadas de cuerpo y con un pliegue en la espalda, todas cosidas en Portugal.",
+    "Hvid": "Hvid es un pequeño estudio de Copenhague que hace básicos de algodón blanco y crudo: camisetas de tirantes, camisetas y camisones, lavados para suavizarlos antes de salir del taller.",
+    "Juni Studio": "Juni Studio, de Helsinki, hace vestidos y faldas de verano en lino y voile de algodón, estampados a mano con pequeños bloques botánicos.",
+    "Linnea Bo": "Linnea Bo es una joyera de Estocolmo que trabaja con plata reciclada. Sus anillos y aros se funden en tiradas cortas y se terminan a mano.",
+    "Mørk": "Mørk, de Bergen, teje gorros, manoplas y calcetines en lana negra, gris marengo y azul marino, pensados para durar todo un invierno noruego.",
+    "Saga Ström": "Saga Ström, de Uppsala, hace chaquetas sastre de lana virgen y cachemira, confeccionadas en Lituania sin cuello ni hombreras.",
+    "Sund Væv": "Sund Væv es un taller de tejido de Copenhague. Sus bufandas, chales y estolas son de lana de cordero, tejidos en Dinamarca en telares de lanzadera estrechos.",
+    "Vinter Atelier": "Vinter Atelier diseña punto grueso de lana de cordero en Tromsø y lo teje en Escocia, con puntos texturizados pensados para costas frías."
+  },
+  "categories": {
+    "Knitwear": "Punto",
+    "Outerwear": "Abrigos y chaquetas",
+    "Trousers": "Pantalones",
+    "Denim": "Denim",
+    "Shirts": "Camisas",
+    "Skirts": "Faldas",
+    "Dresses": "Vestidos",
+    "Tops": "Tops",
+    "Accessories": "Accesorios",
+    "Shoes": "Calzado"
+  }
+}

@@ -1,0 +1,44 @@
+.gc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 96px);
+  align-items: center;
+  padding-block: 48px 88px;
+}
+.gc-card {
+  aspect-ratio: 1.586;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  border: 1px solid var(--hair);
+}
+.gc-logo {
+  font-size: clamp(22px, 2.6vw, 34px);
+  letter-spacing: -0.012em;
+}
+.gc-logo i {
+  font-style: normal;
+  font-weight: 300;
+}
+.gc-copy {
+  display: grid;
+  gap: 16px;
+  max-width: 52ch;
+}
+.gc-copy ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.gc-copy p,
+.gc-copy li {
+  line-height: 1.6;
+}
+@media (max-width: 800px) {
+  .gc {
+    grid-template-columns: 1fr;
+  }
+}

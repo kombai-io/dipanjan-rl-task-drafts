@@ -1,0 +1,5 @@
+# Trading reports
+
+At `/office/reports/trading` choose a measure and a date range. The comparison initially covers the same number of days immediately before the reporting period. The comparison dates show that default until you change them; set both and apply them to use a different season. Above the chart, a strip gives the figure across the shops shown and the previous period's; the table ends with the same totals. Sell-through draws one row per brand or category under each shop, largest first. Export report downloads the same numerator, denominator, current figure and prior figure shown on screen.
+
+Sell-through groups pieces by label or category and uses sold units plus closing stock as the denominator. Collections and no-shows close on the actual collection or the expiry of the line’s shop hold. Alert conversion follows an emailed size to a reservation in the next seven days. Hems measure elapsed days between intake and the ready mark. Returns and purchases count at the shop that recorded each movement.

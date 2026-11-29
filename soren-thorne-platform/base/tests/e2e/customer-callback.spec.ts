@@ -1,0 +1,24 @@
+import { expect, test } from '@playwright/test';
+const desk = process.env.ST_DESK_URL ?? 'http://127.0.0.1:5174';
+test('staff follow up on a customer request and close its thread by hand', async ({ page }) => {
+  await page.goto(desk + '/desk/dev-login?as=oona@sorenandthorne.com&now=2027-06-10T12:12');
+  await expect(page.getByRole('heading', { name: 'Today', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Customer requests', exact: true }).click();
+  await page.getByRole('link', { name: 'Record a customer request' }).first().click();
+  await page.getByLabel('Customer name').fill('Jo Harper');
+  await page.getByLabel('Call-back phone').fill('718-555-0139');
+  await page.getByLabel('Requested piece').fill('Linen jacket');
+  await page.getByLabel('Size, if known').fill('M');
+  await page.getByLabel('First thread note').fill('Call before three.');
+  await page.getByRole('button', { name: 'Record request' }).click();
+  await expect(page.getByRole('heading', { name: 'Jo Harper' })).toBeVisible();
+  await expect(page.getByText('Call before three.')).toBeVisible();
+  await page.getByRole('button', { name: 'Close with outcome' }).click();
+  await page.getByLabel('Call-back outcome').fill('Called with measurements.');
+  await page.getByRole('button', { name: 'Close request' }).click();
+  await page.getByRole('button', { name: 'Confirm closure' }).click();
+  await expect(page.getByText('Call-back closed.')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('dd').filter({ hasText: 'Called with measurements.' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Thread action' })).toHaveCount(0);
+});

@@ -1,0 +1,20 @@
+[
+  {
+    "customerId": "CU1",
+    "slug": "boxy-merino-cardigan-moss",
+    "size": "S",
+    "savedAt": "2026-11-01T17:17:00Z"
+  },
+  {
+    "customerId": "CU1",
+    "slug": "lambswool-fisherman-jumper-berry",
+    "size": "XS",
+    "savedAt": "2026-11-02T17:17:00Z"
+  },
+  {
+    "customerId": "CU1",
+    "slug": "check-wool-trousers-moss",
+    "size": "XS",
+    "savedAt": "2026-11-03T17:17:00Z"
+  }
+]

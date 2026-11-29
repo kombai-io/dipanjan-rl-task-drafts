@@ -1,0 +1,26 @@
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource/dm-mono/400.css';
+@import '@fontsource/dm-mono/500.css';
+
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --ink-2: #3a3835;
+  --muted: #76726c;
+  --hair: #e2ded8;
+  --field: #f3f2ef;
+  --surface: #e7e3de; /* matches the studio backdrop of product photos */
+  --paper: #f3efe8; /* oat paper: posters, pickup notes */
+  --tag: #efe6d1;
+  --wine: #5a1d28;
+  --wine-ink: #f5ebe6;
+  --sold: #b9b4ad;
+
+  --sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --gutter: clamp(16px, 2vw, 28px);
+  --header-h: 101px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

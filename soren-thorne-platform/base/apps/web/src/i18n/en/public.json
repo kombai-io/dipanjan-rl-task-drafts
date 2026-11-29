@@ -1,0 +1,357 @@
+{
+  "breadcrumb": "Breadcrumb",
+  "notFound": "Page not found",
+  "goHome": "Go back to the shop",
+  "help": "Help",
+  "helpTopics": "Help topics",
+  "helpContact": "Something else? Email {{email}} or call {{phone}}.",
+  "allHelp": "All help topics",
+  "journal": "Journal",
+  "allPosts": "All posts",
+  "events": "Events",
+  "eventsIntro": "Trunk shows, mending circles and evenings at the bar.",
+  "calendarUnavailable": "The calendar is unavailable right now.",
+  "allEvents": "All events",
+  "allShops": "All shops",
+  "shops": "Our shops",
+  "shopsIntro": "Three shops in Brooklyn, each with its own mix of pieces.",
+  "shopPhoto": "Inside our {{name}} shop",
+  "gettingHere": "Getting here",
+  "directions": "Directions",
+  "openingHours": "Opening hours",
+  "holidayHours": "Holiday hours",
+  "closedNote": "Closed ({{note}})",
+  "lateOpening": "Late opening: {{hours}}.",
+  "hoursFrom": "From {{date}}",
+  "inside": "In the shop",
+  "fittingRooms_one": "{{count}} fitting room.",
+  "fittingRooms_other": "{{count}} fitting rooms.",
+  "noFittingRoom": "No fitting room.",
+  "payBy": "Pay by {{payment}}.",
+  "wineBar": "The wine bar",
+  "barShopNote": "12 natural wines by the glass. Happy hour Wed–Fri 4–6pm.",
+  "barMenu": "See the bar menu",
+  "reserveAndCollect": "Reserve and collect",
+  "readyNotice": "We'll text you when it's ready.",
+  "holdAndPay": "We hold your pieces for 48 hours at the counter, and you pay when you collect.",
+  "transferNote": "We can’t move pieces between shops, so you collect from the shop that has it.",
+  "shopReturns_other": "Returns within {{count}} days, at any of our shops.",
+  "shopReturns_one": "Returns within {{count}} day, at any of our shops.",
+  "comingUp": "Coming up",
+  "contact": "Contact",
+  "otherShops": "Our other shops",
+  "visitShop": "Visit {{name}}",
+  "wineIntro": "A short list of natural wine at the back of the Red Hook shop. Walk in for a glass.",
+  "barPhoto": "The oak wine bar at our Red Hook shop",
+  "byTheGlass": "By the glass",
+  "barSnacks": "Ask at the bar for something small to eat.",
+  "happyHour": "Happy hour",
+  "about": "About",
+  "aboutIntro": "Søren & Thorne opened on Van Brunt Street in May 2024. There are clothes at the front and a natural wine bar at the back.",
+  "aboutLabels": "Most of our labels are small Nordic studios. We buy a few pieces from each and get to know them in the shop.",
+  "aboutVisit": "Come by Red Hook, Fort Greene or Greenpoint to see what we have.",
+  "privacy": "Privacy",
+  "privacyReservations": "We use your name and mobile number to identify your reservation and send updates about collection. If you leave an email address, we can send the confirmation there too.",
+  "privacyAccount": "Your account brings together saved pieces, reservations and purchases associated with your email address. Newsletter sign-ups and restock alerts use the address you enter when you subscribe.",
+  "privacyContact": "Email hello@sorenandthorne.com with questions about your details.",
+  "terms": "Terms",
+  "termsPickup": "Reserve online and collect in the shop. We hold your pieces at the counter for 48 hours once they’re ready.",
+  "termsPayment": "You pay at the shop when you collect. A reservation has no online charge.",
+  "termsReturns": "Bring unworn pieces back with their tags within 14 days. Sale pieces can be exchanged.",
+  "newsletter": "You’re on the list",
+  "newsletterNote": "We’ll be in touch when new pieces come in or there’s something on at the shops.",
+  "hoursWords": {
+    "Mon": "Mon",
+    "Tue": "Tue",
+    "Wed": "Wed",
+    "Thu": "Thu",
+    "Fri": "Fri",
+    "Sat": "Sat",
+    "Sun": "Sun",
+    "Closed": "Closed",
+    "closed": "closed",
+    "am": "am",
+    "pm": "pm",
+    "from": "from"
+  },
+  "closureNotes": {
+    "Thanksgiving": "Thanksgiving"
+  },
+  "payment": {
+    "Card": "card",
+    "Cash": "cash"
+  },
+  "wines": {
+    "0": "Pét-nat Blanc de Blancs",
+    "1": "Skin-contact Grüner Veltliner",
+    "2": "Albariño",
+    "3": "Gamay, chilled",
+    "4": "Zweigelt",
+    "5": "Mencía"
+  },
+  "shopItems": {
+    "red-hook": {
+      "about": "The original shop, with the natural wine bar at the back.",
+      "transit": "No subway. B61 bus to Van Brunt St & Coffey St, or NYC Ferry to Red Hook.",
+      "access": "Step-free from the street.",
+      "ready": "Within 2 hours. Reserve by 5pm for same-day pickup."
+    },
+    "fort-greene": {
+      "about": "A small shop on DeKalb, a short walk from the park.",
+      "transit": "G to Fulton St or C to Lafayette Av, then a 4-minute walk.",
+      "access": "Two steps at the door. No step-free access yet.",
+      "ready": "Within 2 hours. Reserve by 4pm for same-day pickup."
+    },
+    "greenpoint": {
+      "about": "Open late, in an old storefront on Franklin Street. Stock is kept in the stockroom upstairs, so reservations are ready the next day.",
+      "transit": "G to Greenpoint Av, then a 6-minute walk.",
+      "access": "Step-free from the street.",
+      "ready": "Next day from 12pm.",
+      "late": "First Thursday of the month, until 11pm",
+      "scheduled": "Open Mondays from 1 December. The fitting room is finished."
+    }
+  },
+  "helpItems": {
+    "pickup": {
+      "title": "Reserving and collecting",
+      "summary": "How to set a piece aside, when to come in and where to find your reservation."
+    },
+    "trying-on": {
+      "title": "Trying on",
+      "summary": "Fitting rooms and styling appointments in the shop."
+    },
+    "paying": {
+      "title": "Paying",
+      "summary": "When you pay and what the counter accepts."
+    },
+    "returns": {
+      "title": "Returns",
+      "summary": "What to bring back and when."
+    },
+    "access": {
+      "title": "Getting in",
+      "summary": "Access from the street and room to try on."
+    },
+    "sizing": {
+      "title": "Sizing",
+      "summary": "A guide to clothes and shoe sizes."
+    },
+    "care": {
+      "title": "Caring for wool, cashmere and silk",
+      "summary": "How we wash, dry and store these fabrics."
+    },
+    "alterations": {
+      "title": "Alterations",
+      "summary": "Free trouser hems and when they’ll be ready."
+    },
+    "gift-wrapping": {
+      "title": "Gift wrapping",
+      "summary": "Ask for oat paper and cotton tape at the counter."
+    },
+    "gift-cards": {
+      "title": "Gift cards",
+      "summary": "Give someone a card to spend in the shop."
+    },
+    "accounts": {
+      "title": "Accounts",
+      "summary": "Where to find your reservations, purchases and saved pieces."
+    },
+    "alerts": {
+      "title": "Restock alerts",
+      "summary": "Leave your email when a size sells out."
+    },
+    "bar": {
+      "title": "The wine bar",
+      "summary": "Visit the bar at the back of the Red Hook shop."
+    },
+    "events": {
+      "title": "Events",
+      "summary": "Find out what’s on at each shop."
+    }
+  },
+  "eventItems": {
+    "natural-wine-101-skin-contact": {
+      "title": "Natural Wine 101: skin contact",
+      "note": "At the bar."
+    },
+    "records-at-the-bar-w-hanne-vik": {
+      "title": "Records at the bar w/ Hanne Vik",
+      "note": "Ambient and jazz, vinyl only."
+    },
+    "trunk-show-fjeld-aw26": {
+      "title": "Trunk show: Fjeld AW26",
+      "note": "The full AW26 knitwear collection from Oslo, for one day only. Mulled wine from 3pm."
+    },
+    "mending-circle-w-ingrid-moe": {
+      "title": "Mending circle w/ Ingrid Moe",
+      "note": "Bring something that needs darning."
+    },
+    "jura-night-a-five-glass-flight": {
+      "title": "Jura night: a five-glass flight",
+      "note": "At the bar."
+    },
+    "styling-hour-w-maren-aas": {
+      "title": "Styling hour w/ Maren Aas",
+      "note": "Maren brings the AW26 coats."
+    },
+    "closed-for-thanksgiving": {
+      "title": "Closed for Thanksgiving",
+      "note": "All three shops are closed."
+    },
+    "small-business-saturday-first-glass-on-us": {
+      "title": "Small Business Saturday: first glass on us",
+      "note": "At the bar."
+    },
+    "late-opening-knitwear-repair-evening": {
+      "title": "Late opening: knitwear repair evening",
+      "note": "Bring a jumper that needs mending."
+    },
+    "winter-coats-with-maren-aas": {
+      "title": "Winter coats with Maren Aas",
+      "note": "Maren will be on the floor with her wool coats. Bring a jumper to try underneath."
+    },
+    "loire-by-the-glass": {
+      "title": "Loire by the glass",
+      "note": "Four growers from the Loire on the list for the evening. Walk in at the bar."
+    },
+    "kaare-leather-goods": {
+      "title": "Kaare leather goods",
+      "note": "Bags and small leather goods from the Copenhagen studio."
+    },
+    "mending-circle-with-ingrid-moe": {
+      "title": "Mending circle with Ingrid Moe",
+      "note": "Bring a knit and any spare yarn you have. We’ll have needles at the table."
+    },
+    "an-evening-of-chilled-reds": {
+      "title": "An evening of chilled reds",
+      "note": "Gamay, Zweigelt and Mencía at the bar."
+    },
+    "halden-denim-fitting": {
+      "title": "Halden denim fitting",
+      "note": "Jonas will have the straight and wide cuts out to try."
+    },
+    "wool-and-water-with-ingrid-moe": {
+      "title": "Wool and water with Ingrid Moe",
+      "note": "Ingrid demonstrates a cold wash and shows how to dry a jumper flat."
+    },
+    "records-with-hanne-vik": {
+      "title": "Records with Hanne Vik",
+      "note": "Hanne brings a bag of ambient records. The bar is open as usual."
+    },
+    "a-first-look-at-oda-linnea": {
+      "title": "A first look at Oda Linnea",
+      "note": "A few early cotton shirts from Copenhagen, with both cuts to try on."
+    }
+  },
+  "helpDescription": "How reserving and collecting works, trying on, paying, returns, sizing and care.",
+  "journalDescription": "Notes from the shops: the labels we carry, the people who make them, and what's new.",
+  "brooklyn": "Brooklyn",
+  "journalUnavailable": "The journal is unavailable right now.",
+  "helpSearch": "Search help articles",
+  "helpMatches_one": "{{count}} article found",
+  "helpMatches_other": "{{count}} articles found",
+  "helpEmpty": "No articles match that search. Try pickup, sizing or returns.",
+  "clearHelpSearch": "Clear search",
+  "wasHelpful": "Was this helpful?",
+  "helpfulYes": "Yes",
+  "helpfulNo": "No",
+  "helpfulThanks": "Thanks for letting us know.",
+  "helpfulFailed": "We couldn’t save your feedback.",
+  "relatedHelp": "Related articles",
+  "journalCategory": "Category",
+  "allCategories": "All categories",
+  "category": {
+    "style": "How to wear it",
+    "shop": "Shop notes",
+    "journal": "Journal"
+  },
+  "journalNoMatches": "There are no posts in this category.",
+  "journalEmpty": "There are no notes in the journal yet.",
+  "relatedJournal": "More from the journal",
+  "clearEditorialFilters": "Clear filters",
+  "eventMonth": "Month",
+  "eventKind": "Event type",
+  "allMonths": "All months",
+  "allKinds": "All event types",
+  "eventKinds": {
+    "fittings": "Fittings and styling",
+    "wine": "Wine bar",
+    "shop": "Shop events",
+    "closures": "Closures"
+  },
+  "eventsNoMatches": "No events match those filters.",
+  "eventsEmpty": "There’s nothing on the calendar just now.",
+  "barProgramme": "At the bar",
+  "barProgrammeEmpty": "There’s nothing on the bar calendar just now.",
+  "onThisPage": "On this page",
+  "managePrivacy": "Manage your account privacy",
+  "sections": {
+    "aboutIntro": "Our shop",
+    "aboutLabels": "The labels",
+    "aboutVisit": "Visit us",
+    "privacyReservations": "Reservations",
+    "privacyAccount": "Your account",
+    "privacyContact": "Contact us",
+    "termsPickup": "Collecting pieces",
+    "termsPayment": "Payment",
+    "termsReturns": "Returns"
+  },
+  "missingIntro": "This link may have moved. You can browse the shop or find help.",
+  "errorTitle": "We couldn’t open this page",
+  "errorIntro": "Try the page again, or open the shop from here.",
+  "programmeView": "Programme view",
+  "programmeList": "List",
+  "programmeCalendar": "Calendar",
+  "programmeRsvp": "RSVP",
+  "programmeRsvpFor": "RSVP for {{title}}",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "programmeKeys": "Use the arrows to move by day or week. Home and End move across the week. Page Up and Page Down change the month.",
+  "dayBookings_one": "{{count}} event",
+  "dayBookings_other": "{{count}} events",
+  "dayEmpty": "Nothing on the programme that day.",
+  "monthEmpty": "The programme is quiet this month.",
+  "firstProgrammeDay": "Go to the first event this month",
+  "browseNextMonth": "Browse the next programme month",
+  "brandDirectory": "Brand directory",
+  "directoryIntro": "Our labels, from A to Z. Browse by the country where a label is based or by the pieces it makes.",
+  "brandCountry": "Country",
+  "allCountries": "All countries",
+  "allLabelCategories": "All categories",
+  "directoryUnavailable": "The brand directory couldn’t be loaded.",
+  "directoryNoMatches": "No labels match those filters.",
+  "directoryEmpty": "There are no labels in the directory yet.",
+  "jumpToLetter": "Jump to a letter",
+  "guideIntro": "Compare measurements in centimetres or inches. Choose a label for its chart and fit notes.",
+  "guideLabel": "Label",
+  "generalChart": "General size chart",
+  "guideType": "Chart type",
+  "guideClothing": "Clothing",
+  "guideShoes": "Shoes",
+  "guideFor": "Size chart for {{label}}",
+  "guideFallback": "This label uses the general chart.",
+  "guideHelp": "Read our fitting advice",
+  "guideUnavailable": "We couldn’t load the label charts. You can still use the general chart.",
+  "upcomingProgramme": "Upcoming",
+  "pastProgramme": "Past events",
+  "eventPeriod": "Programme period",
+  "recapUnavailable": "The event notes could not be loaded.",
+  "lookbooks": "Lookbooks",
+  "lookbookError": "The lookbook could not be loaded.",
+  "lookbookEmpty": "The next lookbook is still on the editing table.",
+  "letterArchive": "The letter archive",
+  "letterArchiveIntro": "Past letters from the shops, in the order they went out.",
+  "letterSearch": "Find a letter",
+  "letterYear": "Year sent",
+  "letterYears": "All years",
+  "letterReadError": "The letters could not be loaded.",
+  "letterNoMatch": "No letters match this search.",
+  "letterEmpty": "The first letter has yet to go out.",
+  "letterClear": "Clear letter filters",
+  "letterPost": "Read “{{title}}” in the journal",
+  "letterNeighbours": "More letters",
+  "letterEarlier": "Earlier letter",
+  "letterLater": "Later letter",
+  "helpEnglishOnly": "This article is only available in English.",
+  "postEnglishOnly": "This post is only available in English."
+}

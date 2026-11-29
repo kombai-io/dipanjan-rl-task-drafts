@@ -1,0 +1,956 @@
+[
+  {
+    "ref": "ST-373A",
+    "createdAt": "2026-10-14T14:07:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3FC1",
+    "createdAt": "2026-10-14T17:48:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3F77",
+    "createdAt": "2026-10-15T19:45:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3A1E",
+    "createdAt": "2026-10-15T20:38:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3BB5",
+    "createdAt": "2026-10-16T16:11:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-453F",
+    "createdAt": "2026-10-17T14:54:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3D02",
+    "createdAt": "2026-10-18T16:24:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4280",
+    "createdAt": "2026-10-18T17:27:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-383D",
+    "createdAt": "2026-10-18T19:21:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-44AB",
+    "createdAt": "2026-10-18T20:50:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-36F0",
+    "createdAt": "2026-10-19T15:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3A43",
+    "createdAt": "2026-10-19T20:40:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-44D0",
+    "createdAt": "2026-10-20T14:51:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3A68",
+    "createdAt": "2026-10-20T16:41:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3C93",
+    "createdAt": "2026-10-20T19:20:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4589",
+    "createdAt": "2026-10-21T14:11:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3715",
+    "createdAt": "2026-10-21T17:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4417",
+    "createdAt": "2026-10-22T14:42:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-38AC",
+    "createdAt": "2026-10-22T17:24:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3BDA",
+    "createdAt": "2026-10-23T14:12:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-41A2",
+    "createdAt": "2026-10-23T16:17:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3B46",
+    "createdAt": "2026-10-23T20:07:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-398A",
+    "createdAt": "2026-10-24T14:32:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4383",
+    "createdAt": "2026-10-24T14:37:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-451A",
+    "createdAt": "2026-10-24T20:53:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3C6E",
+    "createdAt": "2026-10-26T14:19:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-435E",
+    "createdAt": "2026-10-26T14:36:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-42EF",
+    "createdAt": "2026-10-26T18:33:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3E2A",
+    "createdAt": "2026-10-26T19:34:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-43A8",
+    "createdAt": "2026-10-27T16:38:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-425B",
+    "createdAt": "2026-10-27T17:26:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3EBE",
+    "createdAt": "2026-10-27T17:38:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-410E",
+    "createdAt": "2026-10-28T15:12:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-44F5",
+    "createdAt": "2026-10-28T16:52:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-391B",
+    "createdAt": "2026-10-29T17:27:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-37F3",
+    "createdAt": "2026-10-29T19:16:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-409F",
+    "createdAt": "2026-10-29T20:08:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3940",
+    "createdAt": "2026-10-30T15:29:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3965",
+    "createdAt": "2026-10-30T16:30:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-38D1",
+    "createdAt": "2026-10-31T16:25:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3887",
+    "createdAt": "2026-10-31T19:23:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3B90",
+    "createdAt": "2026-11-01T18:09:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-400B",
+    "createdAt": "2026-11-02T18:50:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3F9C",
+    "createdAt": "2026-11-02T20:47:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-39AF",
+    "createdAt": "2026-11-03T15:33:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3D96",
+    "createdAt": "2026-11-03T17:29:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3E05",
+    "createdAt": "2026-11-03T20:32:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3E4F",
+    "createdAt": "2026-11-04T16:35:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4564",
+    "createdAt": "2026-11-04T21:08:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3C24",
+    "createdAt": "2026-11-04T21:14:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-443C",
+    "createdAt": "2026-11-04T21:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3CDD",
+    "createdAt": "2026-11-05T21:22:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4158",
+    "createdAt": "2026-11-06T17:14:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-40C4",
+    "createdAt": "2026-11-06T21:09:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3A8D",
+    "createdAt": "2026-11-07T17:43:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3F52",
+    "createdAt": "2026-11-07T18:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-407A",
+    "createdAt": "2026-11-07T20:53:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3862",
+    "createdAt": "2026-11-08T15:22:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-41EC",
+    "createdAt": "2026-11-08T16:22:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3BFF",
+    "createdAt": "2026-11-08T17:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-42A5",
+    "createdAt": "2026-11-08T20:28:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4486",
+    "createdAt": "2026-11-09T16:49:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-W61P",
+    "createdAt": "2026-11-10T15:00:00-05:00",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3197",
+    "createdAt": "2026-11-10T16:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3025",
+    "createdAt": "2026-11-11T16:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-30DE",
+    "createdAt": "2026-11-11T16:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3094",
+    "createdAt": "2026-11-12T17:47:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-314D",
+    "createdAt": "2026-11-12T17:47:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3206",
+    "createdAt": "2026-11-12T17:47:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-K8LJ",
+    "createdAt": "2026-11-13T17:00:00-05:00",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-30B9",
+    "createdAt": "2026-11-13T17:33:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-30B9",
+    "createdAt": "2026-11-13T17:33:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3172",
+    "createdAt": "2026-11-13T17:33:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-322B",
+    "createdAt": "2026-11-13T17:33:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-H7B3",
+    "createdAt": "2026-11-14T10:15:00-05:00",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4KQ2",
+    "createdAt": "2026-11-14T11:30:00-05:00",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-9MDX",
+    "createdAt": "2026-11-14T13:00:00-05:00",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-31BC",
+    "createdAt": "2026-11-14T16:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3103",
+    "createdAt": "2026-11-14T16:33:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-304A",
+    "createdAt": "2026-11-14T16:53:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3000",
+    "createdAt": "2026-11-14T17:30:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-306F",
+    "createdAt": "2026-11-14T17:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3128",
+    "createdAt": "2026-11-14T17:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-31E1",
+    "createdAt": "2026-11-14T17:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-45AE",
+    "createdAt": "2026-11-14T18:23:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-37CE",
+    "createdAt": "2026-11-16T21:14:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3F08",
+    "createdAt": "2026-11-17T15:41:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3B21",
+    "createdAt": "2026-11-17T19:53:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4030",
+    "createdAt": "2026-11-17T21:51:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3DE0",
+    "createdAt": "2026-11-18T16:31:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4055",
+    "createdAt": "2026-11-19T15:52:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3FE6",
+    "createdAt": "2026-11-19T16:49:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-37A9",
+    "createdAt": "2026-11-19T19:12:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3D4C",
+    "createdAt": "2026-11-19T20:26:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-33C2",
+    "createdAt": "2026-11-21T16:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3250",
+    "createdAt": "2026-11-21T18:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3309",
+    "createdAt": "2026-11-21T18:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-32BF",
+    "createdAt": "2026-11-23T17:47:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3378",
+    "createdAt": "2026-11-23T17:47:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3431",
+    "createdAt": "2026-11-23T17:47:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-32E4",
+    "createdAt": "2026-11-24T17:33:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-339D",
+    "createdAt": "2026-11-24T17:33:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3456",
+    "createdAt": "2026-11-24T17:33:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-TG38",
+    "createdAt": "2026-11-25T11:00:00-05:00",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-33E7",
+    "createdAt": "2026-11-25T16:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-332E",
+    "createdAt": "2026-11-25T16:33:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3275",
+    "createdAt": "2026-11-25T16:53:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-329A",
+    "createdAt": "2026-11-25T17:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3353",
+    "createdAt": "2026-11-25T17:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-340C",
+    "createdAt": "2026-11-25T17:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3818",
+    "createdAt": "2026-11-28T19:20:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3B6B",
+    "createdAt": "2026-11-28T20:08:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3EE3",
+    "createdAt": "2026-11-29T21:39:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4211",
+    "createdAt": "2026-11-30T16:23:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-42CA",
+    "createdAt": "2026-11-30T17:32:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-41C7",
+    "createdAt": "2026-11-30T19:20:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3DBB",
+    "createdAt": "2026-12-01T17:30:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3784",
+    "createdAt": "2026-12-01T19:10:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3C49",
+    "createdAt": "2026-12-01T19:18:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3AD7",
+    "createdAt": "2026-12-01T19:50:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-35ED",
+    "createdAt": "2026-12-02T16:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-347B",
+    "createdAt": "2026-12-03T16:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3534",
+    "createdAt": "2026-12-03T16:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-34EA",
+    "createdAt": "2026-12-04T18:47:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-35A3",
+    "createdAt": "2026-12-04T18:47:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-365C",
+    "createdAt": "2026-12-04T18:47:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-350F",
+    "createdAt": "2026-12-05T18:33:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-35C8",
+    "createdAt": "2026-12-05T18:33:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3681",
+    "createdAt": "2026-12-05T18:33:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-N2V7",
+    "createdAt": "2026-12-06T13:00:00-05:00",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3612",
+    "createdAt": "2026-12-06T17:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3559",
+    "createdAt": "2026-12-06T17:33:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-34A0",
+    "createdAt": "2026-12-06T17:53:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-34C5",
+    "createdAt": "2026-12-06T18:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-357E",
+    "createdAt": "2026-12-06T18:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3637",
+    "createdAt": "2026-12-06T18:43:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-36A6",
+    "createdAt": "2026-12-06T18:49:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-36CB",
+    "createdAt": "2026-12-06T18:49:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4236",
+    "createdAt": "2026-12-09T17:24:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-39D4",
+    "createdAt": "2026-12-09T19:34:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3E99",
+    "createdAt": "2026-12-09T20:37:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-40E9",
+    "createdAt": "2026-12-10T20:10:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-43CD",
+    "createdAt": "2026-12-11T16:39:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4461",
+    "createdAt": "2026-12-11T16:47:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3AFC",
+    "createdAt": "2026-12-11T16:51:00.000Z",
+    "lines": 2,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3F2D",
+    "createdAt": "2026-12-11T17:42:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-417D",
+    "createdAt": "2026-12-11T18:15:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3D71",
+    "createdAt": "2026-12-12T18:28:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-39F9",
+    "createdAt": "2026-12-12T19:37:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3CB8",
+    "createdAt": "2026-12-12T21:21:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4133",
+    "createdAt": "2026-12-13T20:13:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3E74",
+    "createdAt": "2026-12-13T20:36:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-43F2",
+    "createdAt": "2026-12-14T20:40:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-375F",
+    "createdAt": "2026-12-15T15:08:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3D27",
+    "createdAt": "2026-12-15T16:25:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4339",
+    "createdAt": "2026-12-15T17:35:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-4314",
+    "createdAt": "2026-12-15T19:34:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-3AB2",
+    "createdAt": "2026-12-15T19:45:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  },
+  {
+    "ref": "ST-38F6",
+    "createdAt": "2026-12-15T21:26:00.000Z",
+    "lines": 1,
+    "status": "recorded"
+  }
+]

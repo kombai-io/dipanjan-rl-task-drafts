@@ -1,0 +1,166 @@
+.old-card,
+.old-store-banner,
+.old-info-box {
+  border: 1px solid var(--hair);
+  padding: 20px;
+}
+.old-card > h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+.old-form-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 2fr;
+  gap: 12px;
+  align-items: center;
+}
+.old-info-box {
+  background: var(--paper);
+}
+.old-store-banner {
+  background: var(--field);
+}
+
+.old-store-choice {
+  display: grid;
+  gap: 16px;
+}
+.old-store-choice fieldset {
+  padding: 12px;
+  border: 1px solid var(--hair);
+}
+.old-store-choice label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.old-store-choice small {
+  display: block;
+  color: var(--muted);
+}
+
+.old-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--hair);
+}
+
+.old-pager label,
+.old-pager-buttons,
+.old-data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.old-pager select {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--hair);
+  padding: 0.35rem;
+}
+
+.old-pager p {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.old-data-list {
+  list-style: none;
+  padding: 0;
+  margin-block: 0.65rem;
+}
+
+.old-data-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.8rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--hair);
+}
+
+.old-data-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.old-data-secondary {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  margin-top: 0.2rem;
+}
+
+.old-data-end {
+  display: flex;
+  align-items: end;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: end;
+}
+
+.old-tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+  padding: 0;
+}
+
+.old-tabs a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.4rem 0.65rem;
+  min-height: 2.25rem;
+  border: 1px solid var(--hair);
+}
+
+.old-tabs a[aria-current='page'] {
+  background: var(--paper);
+  border-color: var(--wine);
+  color: var(--wine);
+}
+
+.old-tab-count {
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.old-date-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  row-gap: 0.5rem;
+  margin-block: 0.35rem 0.8rem;
+}
+
+.old-date-row dt {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+
+.old-date-row dd {
+  margin: 0.15rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .old-pager-buttons {
+    flex-basis: 100%;
+  }
+  .old-data-list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .old-data-end {
+    align-items: start;
+    text-align: start;
+  }
+}

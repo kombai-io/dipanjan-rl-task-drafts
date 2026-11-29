@@ -1,0 +1,4402 @@
+[
+  {
+    "email": "flora.wu@example.org",
+    "locale": "es",
+    "subscribedAt": "2024-04-09T13:17:00.000Z",
+    "confirmedAt": "2024-04-09T13:17:30.000Z",
+    "unsubscribedAt": "2024-12-11T13:17:00.000Z",
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "gretaa@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-04-11T13:17:00.000Z",
+    "confirmedAt": "2024-04-11T13:17:31.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "brooks.harper@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-04-13T13:17:00.000Z",
+    "confirmedAt": "2024-04-13T13:17:32.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hazelc@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-04-15T13:17:00.000Z",
+    "confirmedAt": "2024-04-15T13:17:33.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "iris.ellis@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-04-17T13:17:00.000Z",
+    "confirmedAt": "2024-04-17T13:17:34.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "isla.green@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-04-19T13:17:00.000Z",
+    "confirmedAt": "2024-04-19T13:17:35.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jensen.ivy@example.org",
+    "locale": "es",
+    "subscribedAt": "2024-04-21T13:17:00.000Z",
+    "confirmedAt": "2024-04-21T13:17:36.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "larsen.janelle@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-04-23T13:17:00.000Z",
+    "confirmedAt": "2024-04-23T13:17:37.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jmartin@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-04-25T13:17:00.000Z",
+    "confirmedAt": "2024-04-25T13:17:38.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ortiz.joana@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-04-28T13:17:00.000Z",
+    "confirmedAt": "2024-04-28T13:17:39.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "juliar@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-04-30T13:17:00.000Z",
+    "confirmedAt": "2024-04-30T13:17:40.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lsilva@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-05-02T13:17:00.000Z",
+    "confirmedAt": "2024-05-02T13:17:41.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.vogel@example.com",
+    "locale": "es",
+    "subscribedAt": "2024-05-04T13:17:00.000Z",
+    "confirmedAt": "2024-05-04T13:17:42.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lyoung@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-05-06T13:17:00.000Z",
+    "confirmedAt": "2024-05-06T13:17:43.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lbell@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-05-08T13:17:00.000Z",
+    "confirmedAt": "2024-05-08T13:17:44.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "carter.louise@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-05-10T13:17:00.000Z",
+    "confirmedAt": "2024-05-10T13:17:45.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ldale@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-05-12T13:17:00.000Z",
+    "confirmedAt": "2024-05-12T13:17:46.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "margote@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-05-15T13:17:00.000Z",
+    "confirmedAt": "2024-05-15T13:17:47.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hall.marta@example.org",
+    "locale": "es",
+    "subscribedAt": "2024-05-17T13:17:00.000Z",
+    "confirmedAt": "2024-05-17T13:17:48.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "miak@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-05-19T13:17:00.000Z",
+    "confirmedAt": "2024-05-19T13:17:49.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "mliu@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-05-21T13:17:00.000Z",
+    "confirmedAt": "2024-05-21T13:17:50.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nmorales@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-05-23T13:17:00.000Z",
+    "confirmedAt": "2024-05-23T13:17:51.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nora.park@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-05-25T13:17:00.000Z",
+    "confirmedAt": "2024-05-25T13:17:52.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "pross@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-05-27T13:17:00.000Z",
+    "confirmedAt": "2024-05-27T13:17:53.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "stone.rosa@example.net",
+    "locale": "es",
+    "subscribedAt": "2024-05-29T13:17:00.000Z",
+    "confirmedAt": "2024-05-29T13:17:54.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rwatanabe@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-06-01T13:17:00.000Z",
+    "confirmedAt": "2024-06-01T13:17:55.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sallen@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-06-03T13:17:00.000Z",
+    "confirmedAt": "2024-06-03T13:17:56.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "berg.simone@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-06-05T13:17:00.000Z",
+    "confirmedAt": "2024-06-05T13:17:57.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "soniac@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-06-07T13:17:00.000Z",
+    "confirmedAt": "2024-06-07T13:17:58.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tessa.diaz@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-06-09T13:17:00.000Z",
+    "confirmedAt": "2024-06-09T13:17:59.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "veraf@example.net",
+    "locale": "es",
+    "subscribedAt": "2024-06-11T13:17:00.000Z",
+    "confirmedAt": "2024-06-11T13:18:00.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "willah@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-06-13T13:17:00.000Z",
+    "confirmedAt": "2024-06-13T13:18:01.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ykim@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-06-15T13:17:00.000Z",
+    "confirmedAt": "2024-06-15T13:18:02.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "amartin@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-06-17T13:17:00.000Z",
+    "confirmedAt": "2024-06-17T13:18:03.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "anika.ortiz@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-06-20T13:17:00.000Z",
+    "confirmedAt": "2024-06-20T13:18:04.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "audrey.reed@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-06-22T13:17:00.000Z",
+    "confirmedAt": "2024-06-22T13:18:05.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "beatrice.silva@example.org",
+    "locale": "es",
+    "subscribedAt": "2024-06-24T13:17:00.000Z",
+    "confirmedAt": "2024-06-24T13:18:06.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ceciliav@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-06-26T13:17:00.000Z",
+    "confirmedAt": "2024-06-26T13:18:07.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.young@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-06-28T13:17:00.000Z",
+    "confirmedAt": "2024-06-28T13:18:08.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "dbell@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-06-30T13:17:00.000Z",
+    "confirmedAt": "2024-06-30T13:18:09.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "dorac@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-07-02T13:17:00.000Z",
+    "confirmedAt": "2024-07-02T13:17:30.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "edale@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-07-04T13:17:00.000Z",
+    "confirmedAt": "2024-07-04T13:17:31.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elise.evans@example.org",
+    "locale": "es",
+    "subscribedAt": "2024-07-07T13:17:00.000Z",
+    "confirmedAt": "2024-07-07T13:17:32.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hall.esme@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-07-09T13:17:00.000Z",
+    "confirmedAt": "2024-07-09T13:17:33.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "estellek@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-07-11T13:17:00.000Z",
+    "confirmedAt": "2024-07-11T13:17:34.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "liu.flora@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-07-13T13:17:00.000Z",
+    "confirmedAt": "2024-07-13T13:17:35.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "morales.greta@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-07-15T13:17:00.000Z",
+    "confirmedAt": "2024-07-15T13:17:36.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "park.harper@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-07-17T13:17:00.000Z",
+    "confirmedAt": "2024-07-17T13:17:37.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ross.hazel@example.net",
+    "locale": "es",
+    "subscribedAt": "2024-07-19T13:17:00.000Z",
+    "confirmedAt": "2024-07-19T13:17:38.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "iris.stone@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-07-21T13:17:00.000Z",
+    "confirmedAt": "2024-07-21T13:17:39.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "watanabe.isla@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-07-24T13:17:00.000Z",
+    "confirmedAt": "2024-07-24T13:17:40.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ivya@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-07-26T13:17:00.000Z",
+    "confirmedAt": "2024-07-26T13:17:41.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "berg.janelle@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-07-28T13:17:00.000Z",
+    "confirmedAt": "2024-07-28T13:17:42.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jiac@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-07-30T13:17:00.000Z",
+    "confirmedAt": "2024-07-30T13:17:43.000Z",
+    "unsubscribedAt": "2025-04-02T13:17:00.000Z",
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "joana.diaz@example.com",
+    "locale": "es",
+    "subscribedAt": "2024-08-01T13:17:00.000Z",
+    "confirmedAt": "2024-08-01T13:17:44.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jfox@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-08-03T13:17:00.000Z",
+    "confirmedAt": "2024-08-03T13:17:45.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lara.huang@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-08-05T13:17:00.000Z",
+    "confirmedAt": "2024-08-05T13:17:46.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lkim@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-08-07T13:17:00.000Z",
+    "confirmedAt": "2024-08-07T13:17:47.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lund.leila@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-08-09T13:17:00.000Z",
+    "confirmedAt": "2024-08-09T13:17:48.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "noel.liv@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-08-12T13:17:00.000Z",
+    "confirmedAt": "2024-08-12T13:17:49.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "louisep@example.org",
+    "locale": "es",
+    "subscribedAt": "2024-08-14T13:17:00.000Z",
+    "confirmedAt": "2024-08-14T13:17:50.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lshah@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-08-16T13:17:00.000Z",
+    "confirmedAt": "2024-08-16T13:17:51.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tan.margot@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-08-18T13:17:00.000Z",
+    "confirmedAt": "2024-08-18T13:17:52.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "wu.marta@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-08-20T13:17:00.000Z",
+    "confirmedAt": "2024-08-20T13:17:53.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "miaa@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-08-22T13:17:00.000Z",
+    "confirmedAt": "2024-08-22T13:17:54.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "mina.brooks@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-08-24T13:17:00.000Z",
+    "confirmedAt": "2024-08-24T13:17:55.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.costa@example.net",
+    "locale": "es",
+    "subscribedAt": "2024-08-26T13:17:00.000Z",
+    "confirmedAt": "2024-08-26T13:17:56.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nellis@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-08-29T13:17:00.000Z",
+    "confirmedAt": "2024-08-29T13:17:57.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "pgreen@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-08-31T13:17:00.000Z",
+    "confirmedAt": "2024-08-31T13:17:58.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rosa.jensen@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-09-02T13:17:00.000Z",
+    "confirmedAt": "2024-09-02T13:17:59.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rowan.larsen@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-09-04T13:17:00.000Z",
+    "confirmedAt": "2024-09-04T13:18:00.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "signem@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-09-06T13:17:00.000Z",
+    "confirmedAt": "2024-09-06T13:18:01.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sortiz@example.net",
+    "locale": "es",
+    "subscribedAt": "2024-09-08T13:17:00.000Z",
+    "confirmedAt": "2024-09-08T13:18:02.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sonia.reed@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-09-10T13:17:00.000Z",
+    "confirmedAt": "2024-09-10T13:18:03.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tessa.silva@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-09-12T13:17:00.000Z",
+    "confirmedAt": "2024-09-12T13:18:04.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vera.vogel@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-09-15T13:17:00.000Z",
+    "confirmedAt": "2024-09-15T13:18:05.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "willay@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-09-17T13:17:00.000Z",
+    "confirmedAt": "2024-09-17T13:18:06.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "yarab@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-09-19T13:17:00.000Z",
+    "confirmedAt": "2024-09-19T13:18:07.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "alma.clarke@example.com",
+    "locale": "es",
+    "subscribedAt": "2024-09-21T13:17:00.000Z",
+    "confirmedAt": "2024-09-21T13:18:08.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "anika.diaz@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-09-23T13:17:00.000Z",
+    "confirmedAt": "2024-09-23T13:18:09.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "audreyf@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-09-25T13:17:00.000Z",
+    "confirmedAt": "2024-09-25T13:17:30.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "bhuang@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-09-27T13:17:00.000Z",
+    "confirmedAt": "2024-09-27T13:17:31.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "kim.cecilia@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-09-29T13:17:00.000Z",
+    "confirmedAt": "2024-09-29T13:17:32.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clund@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-10-01T13:17:00.000Z",
+    "confirmedAt": "2024-10-01T13:17:33.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "dnoel@example.org",
+    "locale": "es",
+    "subscribedAt": "2024-10-04T13:17:00.000Z",
+    "confirmedAt": "2024-10-04T13:17:34.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "dprice@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-10-06T13:17:00.000Z",
+    "confirmedAt": "2024-10-06T13:17:35.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "eshah@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-10-08T13:17:00.000Z",
+    "confirmedAt": "2024-10-08T13:17:36.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "eliset@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-10-10T13:17:00.000Z",
+    "confirmedAt": "2024-10-10T13:17:37.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "esme.wu@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-10-12T13:17:00.000Z",
+    "confirmedAt": "2024-10-12T13:17:38.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "estelle.ahmed@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-10-14T13:17:00.000Z",
+    "confirmedAt": "2024-10-14T13:17:39.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "flora.brooks@example.net",
+    "locale": "es",
+    "subscribedAt": "2024-10-16T13:17:00.000Z",
+    "confirmedAt": "2024-10-16T13:17:40.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "gcosta@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-10-18T13:17:00.000Z",
+    "confirmedAt": "2024-10-18T13:17:41.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hellis@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-10-21T13:17:00.000Z",
+    "confirmedAt": "2024-10-21T13:17:42.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hgreen@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-10-23T13:17:00.000Z",
+    "confirmedAt": "2024-10-23T13:17:43.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "iris.jensen@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-10-25T13:17:00.000Z",
+    "confirmedAt": "2024-10-25T13:17:44.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "isla.larsen@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-10-27T13:17:00.000Z",
+    "confirmedAt": "2024-10-27T13:17:45.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "martin.ivy@example.org",
+    "locale": "es",
+    "subscribedAt": "2024-10-29T13:17:00.000Z",
+    "confirmedAt": "2024-10-29T13:17:46.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "janelleo@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-10-31T13:17:00.000Z",
+    "confirmedAt": "2024-10-31T13:17:47.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "reed.jia@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-11-02T13:17:00.000Z",
+    "confirmedAt": "2024-11-02T13:17:48.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "silva.joana@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-11-04T13:17:00.000Z",
+    "confirmedAt": "2024-11-04T13:17:49.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "julia.vogel@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-11-07T13:17:00.000Z",
+    "confirmedAt": "2024-11-07T13:17:50.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "young.lara@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-11-09T13:17:00.000Z",
+    "confirmedAt": "2024-11-09T13:17:51.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.bell@example.org",
+    "locale": "es",
+    "subscribedAt": "2024-11-11T13:17:00.000Z",
+    "confirmedAt": "2024-11-11T13:17:52.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "leila.carter@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-11-13T13:17:00.000Z",
+    "confirmedAt": "2024-11-13T13:17:53.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "livd@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-11-15T13:17:00.000Z",
+    "confirmedAt": "2024-11-15T13:17:54.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "louise.evans@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-11-17T13:17:00.000Z",
+    "confirmedAt": "2024-11-17T13:17:55.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hall.luna@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-11-19T13:17:00.000Z",
+    "confirmedAt": "2024-11-19T13:17:56.000Z",
+    "unsubscribedAt": "2025-07-23T13:17:00.000Z",
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "khan.margot@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-11-21T13:17:00.000Z",
+    "confirmedAt": "2024-11-21T13:17:57.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "mliu@example.com",
+    "locale": "es",
+    "subscribedAt": "2024-11-23T13:17:00.000Z",
+    "confirmedAt": "2024-11-23T13:17:58.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "miam@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-11-26T13:17:00.000Z",
+    "confirmedAt": "2024-11-26T13:17:59.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "mina.park@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-11-28T13:17:00.000Z",
+    "confirmedAt": "2024-11-28T13:18:00.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.ross@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-11-30T13:17:00.000Z",
+    "confirmedAt": "2024-11-30T13:18:01.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "stone.nora@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-12-02T13:17:00.000Z",
+    "confirmedAt": "2024-12-02T13:18:02.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "piaw@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-12-04T13:17:00.000Z",
+    "confirmedAt": "2024-12-04T13:18:03.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rosaa@example.org",
+    "locale": "es",
+    "subscribedAt": "2024-12-06T13:17:00.000Z",
+    "confirmedAt": "2024-12-06T13:18:04.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rberg@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-12-08T13:17:00.000Z",
+    "confirmedAt": "2024-12-08T13:18:05.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sclarke@example.com",
+    "locale": "en",
+    "subscribedAt": "2024-12-10T13:17:00.000Z",
+    "confirmedAt": "2024-12-10T13:18:06.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sdiaz@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-12-13T13:17:00.000Z",
+    "confirmedAt": "2024-12-13T13:18:07.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sonia.fox@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-12-15T13:17:00.000Z",
+    "confirmedAt": "2024-12-15T13:18:08.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "thuang@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-12-17T13:17:00.000Z",
+    "confirmedAt": "2024-12-17T13:18:09.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vkim@example.com",
+    "locale": "es",
+    "subscribedAt": "2024-12-19T13:17:00.000Z",
+    "confirmedAt": "2024-12-19T13:17:30.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lund.willa@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-12-21T13:17:00.000Z",
+    "confirmedAt": "2024-12-21T13:17:31.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "yara.noel@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-12-23T13:17:00.000Z",
+    "confirmedAt": "2024-12-23T13:17:32.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "reed.alma@example.org",
+    "locale": "en",
+    "subscribedAt": "2024-12-25T13:17:00.000Z",
+    "confirmedAt": "2024-12-25T13:17:33.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "anika.silva@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-12-27T13:17:00.000Z",
+    "confirmedAt": "2024-12-27T13:17:34.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "avogel@example.net",
+    "locale": "en",
+    "subscribedAt": "2024-12-30T13:17:00.000Z",
+    "confirmedAt": "2024-12-30T13:17:35.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "beatrice.young@example.com",
+    "locale": "es",
+    "subscribedAt": "2025-01-01T13:17:00.000Z",
+    "confirmedAt": "2025-01-01T13:17:36.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "cbell@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-01-03T13:17:00.000Z",
+    "confirmedAt": "2025-01-03T13:17:37.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.carter@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-01-05T13:17:00.000Z",
+    "confirmedAt": "2025-01-05T13:17:38.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "daisy.dale@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-01-07T13:17:00.000Z",
+    "confirmedAt": "2025-01-07T13:17:39.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "dorae@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-01-09T13:17:00.000Z",
+    "confirmedAt": "2025-01-09T13:17:40.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ehall@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-01-11T13:17:00.000Z",
+    "confirmedAt": "2025-01-11T13:17:41.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elise.khan@example.net",
+    "locale": "es",
+    "subscribedAt": "2025-01-13T13:17:00.000Z",
+    "confirmedAt": "2025-01-13T13:17:42.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "esmel@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-01-15T13:17:00.000Z",
+    "confirmedAt": "2025-01-15T13:17:43.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "emorales@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-01-18T13:17:00.000Z",
+    "confirmedAt": "2025-01-18T13:17:44.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "park.flora@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-01-20T13:17:00.000Z",
+    "confirmedAt": "2025-01-20T13:17:45.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "greta.ross@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-01-22T13:17:00.000Z",
+    "confirmedAt": "2025-01-22T13:17:46.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "harpers@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-01-24T13:17:00.000Z",
+    "confirmedAt": "2025-01-24T13:17:47.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hwatanabe@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-01-26T13:17:00.000Z",
+    "confirmedAt": "2025-01-26T13:17:48.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "irisa@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-01-28T13:17:00.000Z",
+    "confirmedAt": "2025-01-28T13:17:49.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "islab@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-01-30T13:17:00.000Z",
+    "confirmedAt": "2025-01-30T13:17:50.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "iclarke@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-02-01T13:17:00.000Z",
+    "confirmedAt": "2025-02-01T13:17:51.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "janelle.diaz@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-02-04T13:17:00.000Z",
+    "confirmedAt": "2025-02-04T13:17:52.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "fox.jia@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-02-06T13:17:00.000Z",
+    "confirmedAt": "2025-02-06T13:17:53.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "huang.joana@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-02-08T13:17:00.000Z",
+    "confirmedAt": "2025-02-08T13:17:54.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "juliak@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-02-10T13:17:00.000Z",
+    "confirmedAt": "2025-02-10T13:17:55.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "llund@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-02-12T13:17:00.000Z",
+    "confirmedAt": "2025-02-12T13:17:56.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.noel@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-02-14T13:17:00.000Z",
+    "confirmedAt": "2025-02-14T13:17:57.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lprice@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-02-16T13:17:00.000Z",
+    "confirmedAt": "2025-02-16T13:17:58.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "liv.shah@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-02-18T13:17:00.000Z",
+    "confirmedAt": "2025-02-18T13:17:59.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "louise.tan@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-02-21T13:17:00.000Z",
+    "confirmedAt": "2025-02-21T13:18:00.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lunaw@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-02-23T13:17:00.000Z",
+    "confirmedAt": "2025-02-23T13:18:01.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "mahmed@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-02-25T13:17:00.000Z",
+    "confirmedAt": "2025-02-25T13:18:02.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "mbrooks@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-02-27T13:17:00.000Z",
+    "confirmedAt": "2025-02-27T13:18:03.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "costa.mia@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-03-01T13:17:00.000Z",
+    "confirmedAt": "2025-03-01T13:18:04.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "mellis@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-03-03T13:17:00.000Z",
+    "confirmedAt": "2025-03-03T13:18:05.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ngreen@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-03-05T13:17:00.000Z",
+    "confirmedAt": "2025-03-05T13:18:06.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "njensen@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-03-07T13:17:00.000Z",
+    "confirmedAt": "2025-03-07T13:18:07.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "larsen.pia@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-03-09T13:17:00.000Z",
+    "confirmedAt": "2025-03-09T13:18:08.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rosam@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-03-12T13:17:00.000Z",
+    "confirmedAt": "2025-03-12T13:18:09.000Z",
+    "unsubscribedAt": "2025-11-13T13:17:00.000Z",
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ortiz.rowan@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-03-14T13:17:00.000Z",
+    "confirmedAt": "2025-03-14T13:17:30.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "signe.reed@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-03-16T13:17:00.000Z",
+    "confirmedAt": "2025-03-16T13:17:31.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ssilva@example.net",
+    "locale": "es",
+    "subscribedAt": "2025-03-18T13:17:00.000Z",
+    "confirmedAt": "2025-03-18T13:17:32.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vogel.sonia@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-03-20T13:17:00.000Z",
+    "confirmedAt": "2025-03-20T13:17:33.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tyoung@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-03-22T13:17:00.000Z",
+    "confirmedAt": "2025-03-22T13:17:34.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vbell@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-03-24T13:17:00.000Z",
+    "confirmedAt": "2025-03-24T13:17:35.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "willac@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-03-26T13:17:00.000Z",
+    "confirmedAt": "2025-03-26T13:17:36.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "dale.yara@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-03-29T13:17:00.000Z",
+    "confirmedAt": "2025-03-29T13:17:37.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "fox.alma@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-03-31T13:17:00.000Z",
+    "confirmedAt": "2025-03-31T13:17:38.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "anikah@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-04-02T13:17:00.000Z",
+    "confirmedAt": "2025-04-02T13:17:39.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "audreyk@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-04-04T13:17:00.000Z",
+    "confirmedAt": "2025-04-04T13:17:40.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lund.beatrice@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-04-06T13:17:00.000Z",
+    "confirmedAt": "2025-04-06T13:17:41.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "cnoel@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-04-08T13:17:00.000Z",
+    "confirmedAt": "2025-04-08T13:17:42.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "price.clara@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-04-10T13:17:00.000Z",
+    "confirmedAt": "2025-04-10T13:17:43.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "dshah@example.com",
+    "locale": "es",
+    "subscribedAt": "2025-04-12T13:17:00.000Z",
+    "confirmedAt": "2025-04-12T13:17:44.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tan.dora@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-04-15T13:17:00.000Z",
+    "confirmedAt": "2025-04-15T13:17:45.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "wu.edith@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-04-17T13:17:00.000Z",
+    "confirmedAt": "2025-04-17T13:17:46.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elisea@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-04-19T13:17:00.000Z",
+    "confirmedAt": "2025-04-19T13:17:47.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "esme.brooks@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-04-21T13:17:00.000Z",
+    "confirmedAt": "2025-04-21T13:17:48.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "estelle.costa@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-04-23T13:17:00.000Z",
+    "confirmedAt": "2025-04-23T13:17:49.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ellis.flora@example.com",
+    "locale": "es",
+    "subscribedAt": "2025-04-25T13:17:00.000Z",
+    "confirmedAt": "2025-04-25T13:17:50.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "green.greta@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-04-27T13:17:00.000Z",
+    "confirmedAt": "2025-04-27T13:17:51.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "harperj@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-04-29T13:17:00.000Z",
+    "confirmedAt": "2025-04-29T13:17:52.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hazel.larsen@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-05-01T13:17:00.000Z",
+    "confirmedAt": "2025-05-01T13:17:53.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "irism@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-05-04T13:17:00.000Z",
+    "confirmedAt": "2025-05-04T13:17:54.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "iortiz@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-05-06T13:17:00.000Z",
+    "confirmedAt": "2025-05-06T13:17:55.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "reed.ivy@example.com",
+    "locale": "es",
+    "subscribedAt": "2025-05-08T13:17:00.000Z",
+    "confirmedAt": "2025-05-08T13:17:56.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "janelles@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-05-10T13:17:00.000Z",
+    "confirmedAt": "2025-05-10T13:17:57.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jia.vogel@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-05-12T13:17:00.000Z",
+    "confirmedAt": "2025-05-12T13:17:58.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "joana.young@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-05-14T13:17:00.000Z",
+    "confirmedAt": "2025-05-14T13:17:59.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "bell.julia@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-05-16T13:17:00.000Z",
+    "confirmedAt": "2025-05-16T13:18:00.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lara.carter@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-05-18T13:17:00.000Z",
+    "confirmedAt": "2025-05-18T13:18:01.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.dale@example.net",
+    "locale": "es",
+    "subscribedAt": "2025-05-21T13:17:00.000Z",
+    "confirmedAt": "2025-05-21T13:18:02.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "evans.leila@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-05-23T13:17:00.000Z",
+    "confirmedAt": "2025-05-23T13:18:03.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "livh@example.net",
+    "locale": "en",
+    "subscribedAt": "2025-05-25T13:17:00.000Z",
+    "confirmedAt": "2025-05-25T13:18:04.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "louisek@example.com",
+    "locale": "en",
+    "subscribedAt": "2025-05-27T13:17:00.000Z",
+    "confirmedAt": "2025-05-27T13:18:05.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lunal@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-05-29T13:17:00.000Z",
+    "confirmedAt": "2025-05-29T13:18:06.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "mmorales@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-05-31T13:17:00.000Z",
+    "confirmedAt": "2025-05-31T13:18:07.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "mpark@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-06-02T13:17:00.000Z",
+    "confirmedAt": "2025-06-02T13:18:08.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "mross@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-06-04T13:17:00.000Z",
+    "confirmedAt": "2025-06-04T13:18:09.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-06-07T13:17:00.000Z",
+    "confirmedAt": "2025-06-07T13:17:30.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-06-09T13:17:00.000Z",
+    "confirmedAt": "2025-06-09T13:17:31.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "asta.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-06-11T13:17:00.000Z",
+    "confirmedAt": "2025-06-11T13:17:32.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jonas.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-06-13T13:17:00.000Z",
+    "confirmedAt": "2025-06-13T13:17:33.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "kai.quist@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-06-15T13:17:00.000Z",
+    "confirmedAt": "2025-06-15T13:17:34.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hanna.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-06-17T13:17:00.000Z",
+    "confirmedAt": "2025-06-17T13:17:35.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "marta.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-06-19T13:17:00.000Z",
+    "confirmedAt": "2025-06-19T13:17:36.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sam.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-06-21T13:17:00.000Z",
+    "confirmedAt": "2025-06-21T13:17:37.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tomas.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-06-23T13:17:00.000Z",
+    "confirmedAt": "2025-06-23T13:17:38.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elena.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-06-26T13:17:00.000Z",
+    "confirmedAt": "2025-06-26T13:17:39.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "olivia.quist@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-06-28T13:17:00.000Z",
+    "confirmedAt": "2025-06-28T13:17:40.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nils.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-06-30T13:17:00.000Z",
+    "confirmedAt": "2025-06-30T13:17:41.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-02T13:17:00.000Z",
+    "confirmedAt": "2025-07-02T13:17:42.000Z",
+    "unsubscribedAt": "2026-03-05T13:17:00.000Z",
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "milo.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-04T13:17:00.000Z",
+    "confirmedAt": "2025-07-04T13:17:43.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rose.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-06T13:17:00.000Z",
+    "confirmedAt": "2025-07-06T13:17:44.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "omar.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-08T13:17:00.000Z",
+    "confirmedAt": "2025-07-08T13:17:45.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "june.quist@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-07-10T13:17:00.000Z",
+    "confirmedAt": "2025-07-10T13:17:46.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vera.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-13T13:17:00.000Z",
+    "confirmedAt": "2025-07-13T13:17:47.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ida.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-15T13:17:00.000Z",
+    "confirmedAt": "2025-07-15T13:17:48.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jules.quist@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-17T13:17:00.000Z",
+    "confirmedAt": "2025-07-17T13:17:49.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-19T13:17:00.000Z",
+    "confirmedAt": "2025-07-19T13:17:50.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-21T13:17:00.000Z",
+    "confirmedAt": "2025-07-21T13:17:51.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "asta.ford@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-07-23T13:17:00.000Z",
+    "confirmedAt": "2025-07-23T13:17:52.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jonas.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-25T13:17:00.000Z",
+    "confirmedAt": "2025-07-25T13:17:53.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "kai.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-27T13:17:00.000Z",
+    "confirmedAt": "2025-07-27T13:17:54.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hanna.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-07-30T13:17:00.000Z",
+    "confirmedAt": "2025-07-30T13:17:55.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "marta.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-01T13:17:00.000Z",
+    "confirmedAt": "2025-08-01T13:17:56.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sam.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-03T13:17:00.000Z",
+    "confirmedAt": "2025-08-03T13:17:57.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tomas.ford@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-08-05T13:17:00.000Z",
+    "confirmedAt": "2025-08-05T13:17:58.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elena.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-07T13:17:00.000Z",
+    "confirmedAt": "2025-08-07T13:17:59.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "olivia.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-09T13:17:00.000Z",
+    "confirmedAt": "2025-08-09T13:18:00.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nils.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-11T13:17:00.000Z",
+    "confirmedAt": "2025-08-11T13:18:01.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-13T13:17:00.000Z",
+    "confirmedAt": "2025-08-13T13:18:02.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "milo.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-15T13:17:00.000Z",
+    "confirmedAt": "2025-08-15T13:18:03.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rose.ford@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-08-18T13:17:00.000Z",
+    "confirmedAt": "2025-08-18T13:18:04.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "omar.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-20T13:17:00.000Z",
+    "confirmedAt": "2025-08-20T13:18:05.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "june.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-22T13:17:00.000Z",
+    "confirmedAt": "2025-08-22T13:18:06.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vera.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-24T13:17:00.000Z",
+    "confirmedAt": "2025-08-24T13:18:07.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ida.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-26T13:17:00.000Z",
+    "confirmedAt": "2025-08-26T13:18:08.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jules.ford@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-08-28T13:17:00.000Z",
+    "confirmedAt": "2025-08-28T13:18:09.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.cho@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-08-30T13:17:00.000Z",
+    "confirmedAt": "2025-08-30T13:17:30.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-01T13:17:00.000Z",
+    "confirmedAt": "2025-09-01T13:17:31.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "asta.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-04T13:17:00.000Z",
+    "confirmedAt": "2025-09-04T13:17:32.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jonas.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-06T13:17:00.000Z",
+    "confirmedAt": "2025-09-06T13:17:33.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "kai.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-08T13:17:00.000Z",
+    "confirmedAt": "2025-09-08T13:17:34.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hanna.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-10T13:17:00.000Z",
+    "confirmedAt": "2025-09-10T13:17:35.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "marta.cho@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-09-12T13:17:00.000Z",
+    "confirmedAt": "2025-09-12T13:17:36.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sam.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-14T13:17:00.000Z",
+    "confirmedAt": "2025-09-14T13:17:37.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tomas.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-16T13:17:00.000Z",
+    "confirmedAt": "2025-09-16T13:17:38.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elena.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-18T13:17:00.000Z",
+    "confirmedAt": "2025-09-18T13:17:39.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "olivia.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-21T13:17:00.000Z",
+    "confirmedAt": "2025-09-21T13:17:40.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nils.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-23T13:17:00.000Z",
+    "confirmedAt": "2025-09-23T13:17:41.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.cho@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-09-25T13:17:00.000Z",
+    "confirmedAt": "2025-09-25T13:17:42.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "milo.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-27T13:17:00.000Z",
+    "confirmedAt": "2025-09-27T13:17:43.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rose.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-09-29T13:17:00.000Z",
+    "confirmedAt": "2025-09-29T13:17:44.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "omar.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-01T13:17:00.000Z",
+    "confirmedAt": "2025-10-01T13:17:45.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "june.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-03T13:17:00.000Z",
+    "confirmedAt": "2025-10-03T13:17:46.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vera.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-05T13:17:00.000Z",
+    "confirmedAt": "2025-10-05T13:17:47.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ida.cho@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-10-07T13:17:00.000Z",
+    "confirmedAt": "2025-10-07T13:17:48.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jules.cho@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-10T13:17:00.000Z",
+    "confirmedAt": "2025-10-10T13:17:49.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-12T13:17:00.000Z",
+    "confirmedAt": "2025-10-12T13:17:50.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-14T13:17:00.000Z",
+    "confirmedAt": "2025-10-14T13:17:51.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "asta.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-16T13:17:00.000Z",
+    "confirmedAt": "2025-10-16T13:17:52.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jonas.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-18T13:17:00.000Z",
+    "confirmedAt": "2025-10-18T13:17:53.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "kai.park@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-10-20T13:17:00.000Z",
+    "confirmedAt": "2025-10-20T13:17:54.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hanna.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-22T13:17:00.000Z",
+    "confirmedAt": "2025-10-22T13:17:55.000Z",
+    "unsubscribedAt": "2026-06-25T13:17:00.000Z",
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "marta.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-24T13:17:00.000Z",
+    "confirmedAt": "2025-10-24T13:17:56.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sam.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-27T13:17:00.000Z",
+    "confirmedAt": "2025-10-27T13:17:57.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tomas.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-29T13:17:00.000Z",
+    "confirmedAt": "2025-10-29T13:17:58.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elena.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-10-31T13:17:00.000Z",
+    "confirmedAt": "2025-10-31T13:17:59.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "olivia.park@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-11-02T13:17:00.000Z",
+    "confirmedAt": "2025-11-02T13:18:00.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nils.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-11-04T13:17:00.000Z",
+    "confirmedAt": "2025-11-04T13:18:01.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-11-06T13:17:00.000Z",
+    "confirmedAt": "2025-11-06T13:18:02.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "milo.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-11-08T13:17:00.000Z",
+    "confirmedAt": "2025-11-08T13:18:03.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rose.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-11-10T13:17:00.000Z",
+    "confirmedAt": "2025-11-10T13:18:04.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "omar.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-11-13T13:17:00.000Z",
+    "confirmedAt": "2025-11-13T13:18:05.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "june.park@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-11-15T13:17:00.000Z",
+    "confirmedAt": "2025-11-15T13:18:06.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vera.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-11-17T13:17:00.000Z",
+    "confirmedAt": "2025-11-17T13:18:07.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ida.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-11-19T13:17:00.000Z",
+    "confirmedAt": "2025-11-19T13:18:08.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jules.park@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-11-21T13:17:00.000Z",
+    "confirmedAt": "2025-11-21T13:18:09.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-11-23T13:17:00.000Z",
+    "confirmedAt": "2025-11-23T13:17:30.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-11-25T13:17:00.000Z",
+    "confirmedAt": "2025-11-25T13:17:31.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "asta.soto@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-11-27T13:17:00.000Z",
+    "confirmedAt": "2025-11-27T13:17:32.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jonas.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-11-29T13:17:00.000Z",
+    "confirmedAt": "2025-11-29T13:17:33.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "kai.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-02T13:17:00.000Z",
+    "confirmedAt": "2025-12-02T13:17:34.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hanna.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-04T13:17:00.000Z",
+    "confirmedAt": "2025-12-04T13:17:35.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "marta.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-06T13:17:00.000Z",
+    "confirmedAt": "2025-12-06T13:17:36.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sam.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-08T13:17:00.000Z",
+    "confirmedAt": "2025-12-08T13:17:37.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tomas.soto@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-12-10T13:17:00.000Z",
+    "confirmedAt": "2025-12-10T13:17:38.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elena.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-12T13:17:00.000Z",
+    "confirmedAt": "2025-12-12T13:17:39.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "olivia.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-14T13:17:00.000Z",
+    "confirmedAt": "2025-12-14T13:17:40.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nils.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-16T13:17:00.000Z",
+    "confirmedAt": "2025-12-16T13:17:41.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-19T13:17:00.000Z",
+    "confirmedAt": "2025-12-19T13:17:42.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "milo.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-21T13:17:00.000Z",
+    "confirmedAt": "2025-12-21T13:17:43.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rose.soto@example.org",
+    "locale": "es",
+    "subscribedAt": "2025-12-23T13:17:00.000Z",
+    "confirmedAt": "2025-12-23T13:17:44.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "omar.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-25T13:17:00.000Z",
+    "confirmedAt": "2025-12-25T13:17:45.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "june.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-27T13:17:00.000Z",
+    "confirmedAt": "2025-12-27T13:17:46.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vera.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-29T13:17:00.000Z",
+    "confirmedAt": "2025-12-29T13:17:47.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ida.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2025-12-31T13:17:00.000Z",
+    "confirmedAt": "2025-12-31T13:17:48.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jules.soto@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-01-02T13:17:00.000Z",
+    "confirmedAt": "2026-01-02T13:17:49.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.vega@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-01-05T13:17:00.000Z",
+    "confirmedAt": "2026-01-05T13:17:50.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-01-07T13:17:00.000Z",
+    "confirmedAt": "2026-01-07T13:17:51.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "asta.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-01-09T13:17:00.000Z",
+    "confirmedAt": "2026-01-09T13:17:52.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jonas.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-01-11T13:17:00.000Z",
+    "confirmedAt": "2026-01-11T13:17:53.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "kai.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-01-13T13:17:00.000Z",
+    "confirmedAt": "2026-01-13T13:17:54.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hanna.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-01-15T13:17:00.000Z",
+    "confirmedAt": "2026-01-15T13:17:55.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "marta.vega@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-01-17T13:17:00.000Z",
+    "confirmedAt": "2026-01-17T13:17:56.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sam.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-01-19T13:17:00.000Z",
+    "confirmedAt": "2026-01-19T13:17:57.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tomas.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-01-21T13:17:00.000Z",
+    "confirmedAt": "2026-01-21T13:17:58.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elena.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-01-24T13:17:00.000Z",
+    "confirmedAt": "2026-01-24T13:17:59.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "olivia.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-01-26T13:17:00.000Z",
+    "confirmedAt": "2026-01-26T13:18:00.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nils.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-01-28T13:17:00.000Z",
+    "confirmedAt": "2026-01-28T13:18:01.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.vega@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-01-30T13:17:00.000Z",
+    "confirmedAt": "2026-01-30T13:18:02.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "milo.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-02-01T13:17:00.000Z",
+    "confirmedAt": "2026-02-01T13:18:03.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rose.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-02-03T13:17:00.000Z",
+    "confirmedAt": "2026-02-03T13:18:04.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "omar.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-02-05T13:17:00.000Z",
+    "confirmedAt": "2026-02-05T13:18:05.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "june.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-02-07T13:17:00.000Z",
+    "confirmedAt": "2026-02-07T13:18:06.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vera.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-02-10T13:17:00.000Z",
+    "confirmedAt": "2026-02-10T13:18:07.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ida.vega@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-02-12T13:17:00.000Z",
+    "confirmedAt": "2026-02-12T13:18:08.000Z",
+    "unsubscribedAt": "2026-10-16T13:17:00.000Z",
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jules.vega@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-02-14T13:17:00.000Z",
+    "confirmedAt": "2026-02-14T13:18:09.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-02-16T13:17:00.000Z",
+    "confirmedAt": "2026-02-16T13:17:30.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-02-18T13:17:00.000Z",
+    "confirmedAt": "2026-02-18T13:17:31.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "asta.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-02-20T13:17:00.000Z",
+    "confirmedAt": "2026-02-20T13:17:32.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jonas.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-02-22T13:17:00.000Z",
+    "confirmedAt": "2026-02-22T13:17:33.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "kai.perez@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-02-24T13:17:00.000Z",
+    "confirmedAt": "2026-02-24T13:17:34.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hanna.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-02-27T13:17:00.000Z",
+    "confirmedAt": "2026-02-27T13:17:35.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "marta.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-01T13:17:00.000Z",
+    "confirmedAt": "2026-03-01T13:17:36.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sam.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-03T13:17:00.000Z",
+    "confirmedAt": "2026-03-03T13:17:37.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tomas.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-05T13:17:00.000Z",
+    "confirmedAt": "2026-03-05T13:17:38.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elena.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-07T13:17:00.000Z",
+    "confirmedAt": "2026-03-07T13:17:39.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "olivia.perez@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-03-09T13:17:00.000Z",
+    "confirmedAt": "2026-03-09T13:17:40.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nils.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-11T13:17:00.000Z",
+    "confirmedAt": "2026-03-11T13:17:41.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-13T13:17:00.000Z",
+    "confirmedAt": "2026-03-13T13:17:42.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "milo.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-15T13:17:00.000Z",
+    "confirmedAt": "2026-03-15T13:17:43.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rose.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-18T13:17:00.000Z",
+    "confirmedAt": "2026-03-18T13:17:44.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "omar.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-20T13:17:00.000Z",
+    "confirmedAt": "2026-03-20T13:17:45.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "june.perez@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-03-22T13:17:00.000Z",
+    "confirmedAt": "2026-03-22T13:17:46.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vera.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-24T13:17:00.000Z",
+    "confirmedAt": "2026-03-24T13:17:47.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ida.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-26T13:17:00.000Z",
+    "confirmedAt": "2026-03-26T13:17:48.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jules.perez@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-28T13:17:00.000Z",
+    "confirmedAt": "2026-03-28T13:17:49.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-03-30T13:17:00.000Z",
+    "confirmedAt": "2026-03-30T13:17:50.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-04-01T13:17:00.000Z",
+    "confirmedAt": "2026-04-01T13:17:51.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "asta.lund@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-04-04T13:17:00.000Z",
+    "confirmedAt": "2026-04-04T13:17:52.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jonas.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-04-06T13:17:00.000Z",
+    "confirmedAt": "2026-04-06T13:17:53.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "kai.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-04-08T13:17:00.000Z",
+    "confirmedAt": "2026-04-08T13:17:54.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hanna.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-04-10T13:17:00.000Z",
+    "confirmedAt": "2026-04-10T13:17:55.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "marta.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-04-12T13:17:00.000Z",
+    "confirmedAt": "2026-04-12T13:17:56.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sam.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-04-14T13:17:00.000Z",
+    "confirmedAt": "2026-04-14T13:17:57.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tomas.lund@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-04-16T13:17:00.000Z",
+    "confirmedAt": "2026-04-16T13:17:58.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elena.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-04-18T13:17:00.000Z",
+    "confirmedAt": "2026-04-18T13:17:59.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "olivia.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-04-21T13:17:00.000Z",
+    "confirmedAt": "2026-04-21T13:18:00.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nils.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-04-23T13:17:00.000Z",
+    "confirmedAt": "2026-04-23T13:18:01.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-04-25T13:17:00.000Z",
+    "confirmedAt": "2026-04-25T13:18:02.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "milo.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-04-27T13:17:00.000Z",
+    "confirmedAt": "2026-04-27T13:18:03.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rose.lund@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-04-29T13:17:00.000Z",
+    "confirmedAt": "2026-04-29T13:18:04.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "omar.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-01T13:17:00.000Z",
+    "confirmedAt": "2026-05-01T13:18:05.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "june.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-03T13:17:00.000Z",
+    "confirmedAt": "2026-05-03T13:18:06.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vera.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-05T13:17:00.000Z",
+    "confirmedAt": "2026-05-05T13:18:07.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ida.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-07T13:17:00.000Z",
+    "confirmedAt": "2026-05-07T13:18:08.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jules.lund@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-10T13:17:00.000Z",
+    "confirmedAt": "2026-05-10T13:18:09.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.snow@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-05-12T13:17:00.000Z",
+    "confirmedAt": "2026-05-12T13:17:30.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-14T13:17:00.000Z",
+    "confirmedAt": "2026-05-14T13:17:31.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "asta.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-16T13:17:00.000Z",
+    "confirmedAt": "2026-05-16T13:17:32.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jonas.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-18T13:17:00.000Z",
+    "confirmedAt": "2026-05-18T13:17:33.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "kai.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-20T13:17:00.000Z",
+    "confirmedAt": "2026-05-20T13:17:34.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hanna.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-22T13:17:00.000Z",
+    "confirmedAt": "2026-05-22T13:17:35.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "marta.snow@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-05-24T13:17:00.000Z",
+    "confirmedAt": "2026-05-24T13:17:36.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sam.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-27T13:17:00.000Z",
+    "confirmedAt": "2026-05-27T13:17:37.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tomas.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-29T13:17:00.000Z",
+    "confirmedAt": "2026-05-29T13:17:38.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elena.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-05-31T13:17:00.000Z",
+    "confirmedAt": "2026-05-31T13:17:39.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "olivia.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-02T13:17:00.000Z",
+    "confirmedAt": "2026-06-02T13:17:40.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nils.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-04T13:17:00.000Z",
+    "confirmedAt": "2026-06-04T13:17:41.000Z",
+    "unsubscribedAt": "2027-01-08T13:17:00.000Z",
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.snow@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-06-06T13:17:00.000Z",
+    "confirmedAt": "2026-06-06T13:17:42.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "milo.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-08T13:17:00.000Z",
+    "confirmedAt": "2026-06-08T13:17:43.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rose.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-10T13:17:00.000Z",
+    "confirmedAt": "2026-06-10T13:17:44.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "omar.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-13T13:17:00.000Z",
+    "confirmedAt": "2026-06-13T13:17:45.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "june.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-15T13:17:00.000Z",
+    "confirmedAt": "2026-06-15T13:17:46.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vera.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-17T13:17:00.000Z",
+    "confirmedAt": "2026-06-17T13:17:47.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ida.snow@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-06-19T13:17:00.000Z",
+    "confirmedAt": "2026-06-19T13:17:48.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jules.snow@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-21T13:17:00.000Z",
+    "confirmedAt": "2026-06-21T13:17:49.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "lena.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-23T13:17:00.000Z",
+    "confirmedAt": "2026-06-23T13:17:50.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nina.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-25T13:17:00.000Z",
+    "confirmedAt": "2026-06-25T13:17:51.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "asta.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-27T13:17:00.000Z",
+    "confirmedAt": "2026-06-27T13:17:52.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "jonas.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-06-29T13:17:00.000Z",
+    "confirmedAt": "2026-06-29T13:17:53.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "kai.berg@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-07-02T13:17:00.000Z",
+    "confirmedAt": "2026-07-02T13:17:54.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "hanna.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-04T13:17:00.000Z",
+    "confirmedAt": "2026-07-04T13:17:55.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "marta.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-06T13:17:00.000Z",
+    "confirmedAt": "2026-07-06T13:17:56.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "sam.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-08T13:17:00.000Z",
+    "confirmedAt": "2026-07-08T13:17:57.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "tomas.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-10T13:17:00.000Z",
+    "confirmedAt": "2026-07-10T13:17:58.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "elena.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-12T13:17:00.000Z",
+    "confirmedAt": "2026-07-12T13:17:59.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "olivia.berg@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-07-14T13:17:00.000Z",
+    "confirmedAt": "2026-07-14T13:18:00.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "nils.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-16T13:17:00.000Z",
+    "confirmedAt": "2026-07-16T13:18:01.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "clara.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-19T13:17:00.000Z",
+    "confirmedAt": "2026-07-19T13:18:02.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "milo.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-21T13:17:00.000Z",
+    "confirmedAt": "2026-07-21T13:18:03.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "rose.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-23T13:17:00.000Z",
+    "confirmedAt": "2026-07-23T13:18:04.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "omar.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-25T13:17:00.000Z",
+    "confirmedAt": "2026-07-25T13:18:05.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "june.berg@example.org",
+    "locale": "es",
+    "subscribedAt": "2026-07-27T13:17:00.000Z",
+    "confirmedAt": "2026-07-27T13:18:06.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "vera.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-29T13:17:00.000Z",
+    "confirmedAt": "2026-07-29T13:18:07.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "ida.berg@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-07-31T13:17:00.000Z",
+    "confirmedAt": "2026-07-31T13:18:08.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "new-arrivals",
+      "events"
+    ]
+  },
+  {
+    "email": "maren.holt@example.org",
+    "locale": "en",
+    "subscribedAt": "2026-09-28T14:23:00.000Z",
+    "confirmedAt": "2026-09-28T14:28:00.000Z",
+    "unsubscribedAt": null,
+    "topics": [
+      "journal",
+      "events"
+    ]
+  }
+]

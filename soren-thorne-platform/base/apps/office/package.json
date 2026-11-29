@@ -1,0 +1,22 @@
+{
+  "name": "@st/office",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "vite build",
+    "test": "TZ=America/New_York vitest run --root ../.. apps/office",
+    "dev": "vite --host 127.0.0.1 --strictPort",
+    "start": "vite preview --host 127.0.0.1 --strictPort"
+  },
+  "dependencies": {
+    "@st/shared": "*",
+    "@st/ui": "*",
+    "@tanstack/react-table": "^8.21.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.2",
+    "@tanstack/react-query": "^5.80.0"
+  }
+}

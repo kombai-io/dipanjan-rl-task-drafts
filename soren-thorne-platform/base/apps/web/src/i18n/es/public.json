@@ -1,0 +1,357 @@
+{
+  "breadcrumb": "Ruta de navegación",
+  "notFound": "Página no encontrada",
+  "goHome": "Volver a la tienda",
+  "help": "Ayuda",
+  "helpTopics": "Temas de ayuda",
+  "helpContact": "¿Alguna otra pregunta? Escribe a {{email}} o llama al {{phone}}.",
+  "allHelp": "Todos los temas de ayuda",
+  "journal": "Diario",
+  "allPosts": "Todas las notas",
+  "events": "Eventos",
+  "eventsIntro": "Presentaciones de colecciones, reuniones de zurcido y veladas en el bar.",
+  "calendarUnavailable": "El calendario no está disponible en este momento.",
+  "allEvents": "Todos los eventos",
+  "allShops": "Todas las tiendas",
+  "shops": "Nuestras tiendas",
+  "shopsIntro": "Tres tiendas en Brooklyn, cada una con su propia selección de prendas.",
+  "shopPhoto": "Interior de nuestra tienda de {{name}}",
+  "gettingHere": "Cómo llegar",
+  "directions": "Indicaciones",
+  "openingHours": "Horario de apertura",
+  "holidayHours": "Horario de festivos",
+  "closedNote": "Cerrado ({{note}})",
+  "lateOpening": "Horario ampliado: {{hours}}.",
+  "hoursFrom": "Desde el {{date}}",
+  "inside": "En la tienda",
+  "fittingRooms_one": "{{count}} probador.",
+  "fittingRooms_other": "{{count}} probadores.",
+  "noFittingRoom": "Sin probador.",
+  "payBy": "Puedes pagar con {{payment}}.",
+  "wineBar": "El bar de vinos",
+  "barShopNote": "Doce vinos naturales por copa. Hora feliz de miércoles a viernes, de 4 a 6 p. m.",
+  "barMenu": "Ver la carta del bar",
+  "reserveAndCollect": "Reserva y recogida",
+  "readyNotice": "Te avisaremos por mensaje cuando esté lista.",
+  "holdAndPay": "Guardamos tus prendas en el mostrador durante 48 horas y pagas al recogerlas.",
+  "transferNote": "No podemos trasladar prendas entre tiendas, así que recoge tus prendas en la tienda que las tiene.",
+  "shopReturns_other": "Puedes hacer devoluciones en cualquiera de nuestras tiendas en un plazo de {{count}} días.",
+  "shopReturns_one": "Puedes hacer devoluciones en cualquiera de nuestras tiendas en un plazo de {{count}} día.",
+  "comingUp": "Próximos eventos",
+  "contact": "Contacto",
+  "otherShops": "Nuestras otras tiendas",
+  "visitShop": "Visita {{name}}",
+  "wineIntro": "Una pequeña selección de vinos naturales al fondo de la tienda de Red Hook. Pasa a tomar una copa.",
+  "barPhoto": "La barra de roble en nuestra tienda de Red Hook",
+  "byTheGlass": "Por copa",
+  "barSnacks": "Pregunta en la barra qué hay para picar.",
+  "happyHour": "Hora feliz",
+  "about": "Quiénes somos",
+  "aboutIntro": "Søren & Thorne abrió en Van Brunt Street en mayo de 2024. Hay ropa en la parte delantera y un bar de vinos naturales al fondo.",
+  "aboutLabels": "Trabajamos sobre todo con pequeños estudios nórdicos. Elegimos unas pocas prendas de cada uno y las conocemos de cerca en la tienda.",
+  "aboutVisit": "Pasa por Red Hook, Fort Greene o Greenpoint para ver qué tenemos.",
+  "privacy": "Privacidad",
+  "privacyReservations": "Usamos tu nombre y tu número de móvil para identificar tu reserva y enviarte avisos sobre la recogida. Si dejas tu correo, también podemos enviarte allí la confirmación.",
+  "privacyAccount": "Tu cuenta reúne las prendas guardadas, las reservas y las compras asociadas a tu correo. Para el boletín y los avisos de disponibilidad usamos la dirección que indiques al suscribirte.",
+  "privacyContact": "Si tienes preguntas sobre tus datos, escribe a hello@sorenandthorne.com.",
+  "terms": "Condiciones",
+  "termsPickup": "Reserva en línea y recoge en la tienda. Guardamos tus prendas en el mostrador durante 48 horas desde que estén listas.",
+  "termsPayment": "Pagas en la tienda al recoger. La reserva en línea es gratuita.",
+  "termsReturns": "Devuelve las prendas sin usar y con sus etiquetas en un plazo de 14 días. Las prendas rebajadas se pueden cambiar.",
+  "newsletter": "Ya estás en la lista",
+  "newsletterNote": "Te escribiremos cuando lleguen prendas nuevas o haya algún evento en las tiendas.",
+  "hoursWords": {
+    "Mon": "lun.",
+    "Tue": "mar.",
+    "Wed": "mié.",
+    "Thu": "jue.",
+    "Fri": "vie.",
+    "Sat": "sáb.",
+    "Sun": "dom.",
+    "Closed": "Cerrado",
+    "closed": "cerrado",
+    "am": "a. m.",
+    "pm": "p. m.",
+    "from": "desde las"
+  },
+  "closureNotes": {
+    "Thanksgiving": "Día de Acción de Gracias"
+  },
+  "payment": {
+    "Card": "tarjeta",
+    "Cash": "efectivo"
+  },
+  "wines": {
+    "0": "Pét-nat Blanc de Blancs",
+    "1": "Grüner Veltliner macerado con pieles",
+    "2": "Albariño",
+    "3": "Gamay frío",
+    "4": "Zweigelt",
+    "5": "Mencía"
+  },
+  "shopItems": {
+    "red-hook": {
+      "about": "La primera tienda, con el bar de vinos naturales al fondo.",
+      "transit": "Para llegar, toma el autobús B61 hasta Van Brunt St y Coffey St o el NYC Ferry hasta Red Hook. No hay metro cerca.",
+      "access": "Entrada a pie de calle, sin escalones.",
+      "ready": "Lista en dos horas. Reserva antes de las 5 p. m. para recoger el mismo día."
+    },
+    "fort-greene": {
+      "about": "Una tienda pequeña en DeKalb, a un paseo del parque.",
+      "transit": "Toma la línea G hasta Fulton St o la C hasta Lafayette Av y camina cuatro minutos.",
+      "access": "Hay dos escalones a la entrada. Todavía no hay acceso sin escalones.",
+      "ready": "Lista en dos horas. Reserva antes de las 4 p. m. para recoger el mismo día."
+    },
+    "greenpoint": {
+      "about": "Abrimos hasta tarde en un antiguo local de Franklin Street. Las prendas se guardan arriba, así que las reservas están listas al día siguiente.",
+      "transit": "Toma la línea G hasta Greenpoint Av y camina seis minutos.",
+      "access": "Entrada a pie de calle, sin escalones.",
+      "ready": "Al día siguiente, a partir del mediodía.",
+      "late": "el primer jueves del mes hasta las 11 p. m.",
+      "scheduled": "Abrimos los lunes a partir del 1 de diciembre. El probador ya está listo."
+    }
+  },
+  "helpItems": {
+    "pickup": {
+      "title": "Reserva y recogida",
+      "summary": "Cómo reservar una prenda, cuándo pasar por la tienda y dónde consultar tu reserva."
+    },
+    "trying-on": {
+      "title": "Probarse las prendas",
+      "summary": "Probadores y citas de estilismo en la tienda."
+    },
+    "paying": {
+      "title": "Pago",
+      "summary": "Cuándo pagas y qué formas de pago acepta la tienda."
+    },
+    "returns": {
+      "title": "Devoluciones",
+      "summary": "Qué puedes devolver y en qué plazo."
+    },
+    "access": {
+      "title": "Acceso a la tienda",
+      "summary": "Cómo entrar desde la calle y qué espacio hay en los probadores."
+    },
+    "sizing": {
+      "title": "Tallas",
+      "summary": "Una guía de tallas de ropa y calzado."
+    },
+    "care": {
+      "title": "Cuidado de la lana, la cachemira y la seda",
+      "summary": "Cómo lavamos, secamos y guardamos estos tejidos."
+    },
+    "alterations": {
+      "title": "Arreglos",
+      "summary": "Arreglos gratuitos de bajos de pantalón y plazo de entrega."
+    },
+    "gift-wrapping": {
+      "title": "Envoltorio para regalo",
+      "summary": "Pide papel color avena y cinta de algodón en el mostrador."
+    },
+    "gift-cards": {
+      "title": "Tarjetas regalo",
+      "summary": "Regala una tarjeta para usar en la tienda."
+    },
+    "accounts": {
+      "title": "Cuentas",
+      "summary": "Dónde encontrar tus reservas, compras y prendas guardadas."
+    },
+    "alerts": {
+      "title": "Avisos de disponibilidad",
+      "summary": "Deja tu correo cuando se agote una talla."
+    },
+    "bar": {
+      "title": "El bar de vinos",
+      "summary": "Visita el bar al fondo de la tienda de Red Hook."
+    },
+    "events": {
+      "title": "Eventos",
+      "summary": "Consulta qué hay en cada tienda."
+    }
+  },
+  "eventItems": {
+    "natural-wine-101-skin-contact": {
+      "title": "Introducción al vino natural: maceración con pieles",
+      "note": "En el bar."
+    },
+    "records-at-the-bar-w-hanne-vik": {
+      "title": "Discos en el bar con Hanne Vik",
+      "note": "Ambient y jazz en vinilo."
+    },
+    "trunk-show-fjeld-aw26": {
+      "title": "Presentación de Fjeld OI26",
+      "note": "La colección completa de punto OI26, desde Oslo, por un solo día. Vino caliente a partir de las 3 p. m."
+    },
+    "mending-circle-w-ingrid-moe": {
+      "title": "Círculo de zurcido con Ingrid Moe",
+      "note": "Trae algo que necesite un zurcido."
+    },
+    "jura-night-a-five-glass-flight": {
+      "title": "Noche del Jura con cinco copas",
+      "note": "En el bar."
+    },
+    "styling-hour-w-maren-aas": {
+      "title": "Una hora de estilismo con Maren Aas",
+      "note": "Maren trae los abrigos de la colección OI26."
+    },
+    "closed-for-thanksgiving": {
+      "title": "Cerrado por el Día de Acción de Gracias",
+      "note": "Las tres tiendas están cerradas."
+    },
+    "small-business-saturday-first-glass-on-us": {
+      "title": "Una primera copa por nuestra cuenta",
+      "note": "En el bar, por el sábado de apoyo a los pequeños comercios."
+    },
+    "late-opening-knitwear-repair-evening": {
+      "title": "Horario ampliado para arreglar prendas de punto",
+      "note": "Trae un suéter que necesite un arreglo."
+    },
+    "winter-coats-with-maren-aas": {
+      "title": "Abrigos de invierno con Maren Aas",
+      "note": "Maren estará en la tienda con sus abrigos de lana. Trae un suéter para probarte debajo."
+    },
+    "loire-by-the-glass": {
+      "title": "El Loira por copa",
+      "note": "Cuatro productores del Loira en la carta de la noche. Pasa por el bar."
+    },
+    "kaare-leather-goods": {
+      "title": "Artículos de cuero de Kaare",
+      "note": "Bolsos y pequeños artículos de cuero del estudio de Copenhague."
+    },
+    "mending-circle-with-ingrid-moe": {
+      "title": "Círculo de zurcido con Ingrid Moe",
+      "note": "Trae una prenda de punto y, si tienes, hilo de sobra. Habrá agujas en la mesa."
+    },
+    "an-evening-of-chilled-reds": {
+      "title": "Una noche de tintos fríos",
+      "note": "Gamay, Zweigelt y Mencía en el bar."
+    },
+    "halden-denim-fitting": {
+      "title": "Prueba de jeans Halden",
+      "note": "Jonas tendrá los cortes rectos y anchos listos para probar."
+    },
+    "wool-and-water-with-ingrid-moe": {
+      "title": "Lana y agua con Ingrid Moe",
+      "note": "Ingrid muestra cómo lavar un suéter en agua fría y secarlo en plano."
+    },
+    "records-with-hanne-vik": {
+      "title": "Discos con Hanne Vik",
+      "note": "Hanne trae una bolsa de discos de ambient. El bar abre como siempre."
+    },
+    "a-first-look-at-oda-linnea": {
+      "title": "Un primer vistazo a Oda Linnea",
+      "note": "Algunas camisas de algodón recién llegadas de Copenhague, con dos cortes para probar."
+    }
+  },
+  "helpDescription": "Cómo reservar y recoger, probarte las prendas, pagar, hacer devoluciones, elegir talla y cuidar la ropa.",
+  "journalDescription": "Notas de las tiendas sobre nuestras marcas, quienes confeccionan las prendas y las novedades.",
+  "brooklyn": "Brooklyn",
+  "journalUnavailable": "El diario no está disponible en este momento.",
+  "helpSearch": "Buscar en los artículos de ayuda",
+  "helpMatches_one": "{{count}} artículo encontrado",
+  "helpMatches_other": "{{count}} artículos encontrados",
+  "helpEmpty": "Ningún artículo coincide con tu búsqueda. Prueba recogida, tallas o devoluciones.",
+  "clearHelpSearch": "Borrar búsqueda",
+  "wasHelpful": "¿Te resultó útil?",
+  "helpfulYes": "Sí",
+  "helpfulNo": "No",
+  "helpfulThanks": "Gracias por contárnoslo.",
+  "helpfulFailed": "No pudimos guardar tu opinión.",
+  "relatedHelp": "Artículos relacionados",
+  "journalCategory": "Categoría",
+  "allCategories": "Todas las categorías",
+  "category": {
+    "style": "Cómo llevarlo",
+    "shop": "Notas de la tienda",
+    "journal": "Diario"
+  },
+  "journalNoMatches": "No hay notas en esta categoría.",
+  "journalEmpty": "Todavía no hay notas en el diario.",
+  "relatedJournal": "Más del diario",
+  "clearEditorialFilters": "Borrar filtros",
+  "eventMonth": "Mes",
+  "eventKind": "Tipo de evento",
+  "allMonths": "Todos los meses",
+  "allKinds": "Todos los tipos de evento",
+  "eventKinds": {
+    "fittings": "Pruebas y estilismo",
+    "wine": "Bar de vinos",
+    "shop": "Eventos en tienda",
+    "closures": "Cierres"
+  },
+  "eventsNoMatches": "No hay eventos que coincidan con esos filtros.",
+  "eventsEmpty": "En este momento no hay nada en el calendario.",
+  "barProgramme": "En el bar",
+  "barProgrammeEmpty": "En este momento no hay nada en el calendario del bar.",
+  "onThisPage": "En esta página",
+  "managePrivacy": "Gestiona la privacidad de tu cuenta",
+  "sections": {
+    "aboutIntro": "Nuestra tienda",
+    "aboutLabels": "Las marcas",
+    "aboutVisit": "Visítanos",
+    "privacyReservations": "Reservas",
+    "privacyAccount": "Tu cuenta",
+    "privacyContact": "Contáctanos",
+    "termsPickup": "Recoger prendas",
+    "termsPayment": "Pago",
+    "termsReturns": "Devoluciones"
+  },
+  "missingIntro": "Puede que este enlace haya cambiado. Explora la tienda o encuentra ayuda.",
+  "errorTitle": "No pudimos abrir esta página",
+  "errorIntro": "Vuelve a intentar abrir la página o entra a la tienda desde aquí.",
+  "programmeView": "Vista del programa",
+  "programmeList": "Lista",
+  "programmeCalendar": "Calendario",
+  "programmeRsvp": "Reservar plaza",
+  "programmeRsvpFor": "Reservar plaza para {{title}}",
+  "previousMonth": "Mes anterior",
+  "nextMonth": "Mes siguiente",
+  "programmeKeys": "Usa las flechas para avanzar por día o semana. Inicio y Fin recorren la semana. Re Pág y Av Pág cambian de mes.",
+  "dayBookings_one": "{{count}} evento",
+  "dayBookings_other": "{{count}} eventos",
+  "dayEmpty": "No hay actividades ese día.",
+  "monthEmpty": "Este mes no hay actividades en el programa.",
+  "firstProgrammeDay": "Ir al primer evento del mes",
+  "browseNextMonth": "Ver el siguiente mes del programa",
+  "brandDirectory": "Directorio de marcas",
+  "directoryIntro": "Nuestras marcas, de la A a la Z. Busca por el país de la marca o por el tipo de prendas que diseña.",
+  "brandCountry": "País",
+  "allCountries": "Todos los países",
+  "allLabelCategories": "Todas las categorías",
+  "directoryUnavailable": "No se pudo cargar el directorio de marcas.",
+  "directoryNoMatches": "Ninguna marca coincide con estos filtros.",
+  "directoryEmpty": "Todavía no hay marcas en el directorio.",
+  "jumpToLetter": "Ir a una letra",
+  "guideIntro": "Compara las medidas en centímetros o pulgadas. Elige una marca para ver su tabla y sus notas de ajuste.",
+  "guideLabel": "Marca",
+  "generalChart": "Tabla general de tallas",
+  "guideType": "Tipo de tabla",
+  "guideClothing": "Ropa",
+  "guideShoes": "Calzado",
+  "guideFor": "Tabla de tallas de {{label}}",
+  "guideFallback": "Esta marca usa la tabla general.",
+  "guideHelp": "Consejos para elegir tu talla",
+  "guideUnavailable": "No pudimos cargar las tablas de las marcas. Puedes usar la tabla general.",
+  "upcomingProgramme": "Próximos",
+  "pastProgramme": "Eventos pasados",
+  "eventPeriod": "Período del programa",
+  "recapUnavailable": "No se pudieron cargar las crónicas.",
+  "lookbooks": "Cuadernos de estilo",
+  "lookbookError": "No se pudo cargar el cuaderno de estilo.",
+  "lookbookEmpty": "El próximo cuaderno de estilo sigue en edición.",
+  "letterArchive": "Archivo de cartas",
+  "letterArchiveIntro": "Las cartas de las tiendas, en el orden en que se enviaron.",
+  "letterSearch": "Buscar una carta",
+  "letterYear": "Año de envío",
+  "letterYears": "Todos los años",
+  "letterReadError": "No se pudieron cargar las cartas.",
+  "letterNoMatch": "Ninguna carta coincide con esta búsqueda.",
+  "letterEmpty": "La primera carta aún no se ha enviado.",
+  "letterClear": "Borrar los filtros",
+  "letterPost": "Lee «{{title}}» en el diario",
+  "letterNeighbours": "Más cartas",
+  "letterEarlier": "Carta anterior",
+  "letterLater": "Carta siguiente",
+  "helpEnglishOnly": "Este artículo solo está disponible en inglés.",
+  "postEnglishOnly": "Esta nota solo está disponible en inglés."
+}

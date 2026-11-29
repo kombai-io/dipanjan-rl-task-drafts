@@ -1,0 +1,706 @@
+[
+  {
+    "id": "red-hook",
+    "status": "open",
+    "name": "Red Hook",
+    "street": "317 Van Brunt Street",
+    "shortAddress": "317 Van Brunt St",
+    "city": "Brooklyn, NY 11231",
+    "phone": "+1 (718) 555-0142",
+    "opened": "May 2024",
+    "about": "The original shop, with the natural wine bar at the back.",
+    "hours": [
+      [
+        "Mon",
+        "Closed"
+      ],
+      [
+        "Tue–Sat",
+        "11am–7pm"
+      ],
+      [
+        "Sun",
+        "12pm–6pm"
+      ]
+    ],
+    "openHours": {
+      "mon": null,
+      "tue": [
+        "11:00",
+        "19:00"
+      ],
+      "wed": [
+        "11:00",
+        "19:00"
+      ],
+      "thu": [
+        "11:00",
+        "19:00"
+      ],
+      "fri": [
+        "11:00",
+        "19:00"
+      ],
+      "sat": [
+        "11:00",
+        "19:00"
+      ],
+      "sun": [
+        "12:00",
+        "18:00"
+      ]
+    },
+    "barHours": [
+      [
+        "Mon–Tue",
+        "Closed"
+      ],
+      [
+        "Wed–Thu",
+        "4pm–10pm"
+      ],
+      [
+        "Fri–Sat",
+        "4pm–12am"
+      ],
+      [
+        "Sun",
+        "2pm–8pm"
+      ]
+    ],
+    "pickupReady": "Within 2 hours. Reserve by 5pm for same-day pickup.",
+    "pickupRules": {
+      "readyAfterHours": 2,
+      "sameDayCutoff": "17:00"
+    },
+    "fittingRooms": 3,
+    "wineBar": true,
+    "access": "Step-free from the street.",
+    "closures": [
+      {
+        "date": "2026-11-26",
+        "note": "Thanksgiving"
+      }
+    ],
+    "gettingThere": "No subway. B61 bus to Van Brunt St & Coffey St, or NYC Ferry to Red Hook.",
+    "transitMinutes": {
+      "fort-greene": 40,
+      "greenpoint": 55
+    },
+    "shopPage": "/shops/red-hook",
+    "mapUrl": "https://maps.google.com/?q=317+Van+Brunt+St,+Brooklyn,+NY+11231",
+    "nearestSubway": null,
+    "pickupNotice": "We'll text you when it's ready.",
+    "returnsWindowDays": 14,
+    "payment": [
+      "Card",
+      "Apple Pay",
+      "Cash"
+    ],
+    "lateOpening": null,
+    "holidayHours": [
+      {
+        "date": "2026-12-24",
+        "hours": "11am–4pm",
+        "open": [
+          "11:00",
+          "16:00"
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "hours": "Closed",
+        "open": null
+      },
+      {
+        "date": "2026-12-26",
+        "hours": "12pm–6pm",
+        "open": [
+          "12:00",
+          "18:00"
+        ]
+      }
+    ],
+    "contact": {
+      "email": "redhook@sorenandthorne.com",
+      "instagram": "@sorenthorne.redhook"
+    },
+    "bar": {
+      "menu": "12 natural wines by the glass",
+      "happyHour": "Wed–Fri 4–6pm"
+    },
+    "staffNote": "Ask Maya about the knitwear.",
+    "reviews": {
+      "rating": 4.8,
+      "count": 212
+    },
+    "amenities": {
+      "dogFriendly": true,
+      "wifi": true,
+      "giftWrapping": true,
+      "personalStyling": "Book a styling hour",
+      "parking": "Street parking only",
+      "bikeRack": true,
+      "nearbyCoffee": "Baked, two doors down"
+    },
+    "story": {
+      "interiorBy": "Studio Mellow",
+      "sustainability": "Solar-powered since 2024"
+    },
+    "coordinates": {
+      "lat": 40.6751,
+      "lng": -74.0162
+    },
+    "internal": {
+      "code": "ST-RH-01",
+      "region": "BK-S",
+      "sortOrder": 1,
+      "isActive": true,
+      "createdAt": "2024-05-02T14:00:00Z",
+      "updatedAt": "2026-11-06T16:42:00Z",
+      "managerName": "Maya Lindqvist",
+      "managerEmail": "maya@sorenandthorne.com",
+      "staffCount": 7,
+      "squareFeet": 1450,
+      "rails": 14,
+      "totalSkus": 412,
+      "lastStockAudit": "2026-11-02",
+      "posTerminals": [
+        "RH-POS-1",
+        "RH-POS-2"
+      ],
+      "leaseEnds": "2031-03-31",
+      "landlord": "Van Brunt Holdings LLC",
+      "monthlyRent": 11800,
+      "insurer": "Hiscox",
+      "googlePlaceId": "ChIJx9mQk5ZawokRj3T1bE0qN4s",
+      "timezone": "America/New_York",
+      "currency": "USD"
+    },
+    "scheduled": []
+  },
+  {
+    "id": "fort-greene",
+    "status": "open",
+    "name": "Fort Greene",
+    "street": "212 DeKalb Avenue",
+    "shortAddress": "212 DeKalb Ave",
+    "city": "Brooklyn, NY 11205",
+    "phone": "+1 (718) 555-0187",
+    "opened": "October 2026",
+    "about": "A small shop on DeKalb, a short walk from the park.",
+    "hours": [
+      [
+        "Mon–Sat",
+        "10am–6pm"
+      ],
+      [
+        "Sun",
+        "Closed"
+      ]
+    ],
+    "openHours": {
+      "mon": [
+        "10:00",
+        "18:00"
+      ],
+      "tue": [
+        "10:00",
+        "18:00"
+      ],
+      "wed": [
+        "10:00",
+        "18:00"
+      ],
+      "thu": [
+        "10:00",
+        "18:00"
+      ],
+      "fri": [
+        "10:00",
+        "18:00"
+      ],
+      "sat": [
+        "10:00",
+        "18:00"
+      ],
+      "sun": null
+    },
+    "barHours": null,
+    "pickupReady": "Within 2 hours. Reserve by 4pm for same-day pickup.",
+    "pickupRules": {
+      "readyAfterHours": 2,
+      "sameDayCutoff": "16:00"
+    },
+    "fittingRooms": 1,
+    "wineBar": false,
+    "access": "Two steps at the door. No step-free access yet.",
+    "closures": [
+      {
+        "date": "2026-11-26",
+        "note": "Thanksgiving"
+      }
+    ],
+    "gettingThere": "G to Fulton St or C to Lafayette Av, then a 4-minute walk.",
+    "transitMinutes": {
+      "red-hook": 40,
+      "greenpoint": 20
+    },
+    "shopPage": "/shops/fort-greene",
+    "mapUrl": "https://maps.google.com/?q=212+DeKalb+Ave,+Brooklyn,+NY+11205",
+    "nearestSubway": "C to Lafayette Av, 4 min walk",
+    "pickupNotice": "We'll text you when it's ready.",
+    "returnsWindowDays": 14,
+    "payment": [
+      "Card",
+      "Apple Pay",
+      "Cash"
+    ],
+    "lateOpening": null,
+    "holidayHours": [
+      {
+        "date": "2026-12-24",
+        "hours": "10am–3pm",
+        "open": [
+          "10:00",
+          "15:00"
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "hours": "Closed",
+        "open": null
+      },
+      {
+        "date": "2026-12-26",
+        "hours": "Closed",
+        "open": null
+      }
+    ],
+    "contact": {
+      "email": "fortgreene@sorenandthorne.com",
+      "instagram": "@sorenthorne.fortgreene"
+    },
+    "bar": null,
+    "staffNote": "Ask Jonas about raw denim.",
+    "reviews": {
+      "rating": 4.9,
+      "count": 38
+    },
+    "amenities": {
+      "dogFriendly": true,
+      "wifi": false,
+      "giftWrapping": true,
+      "personalStyling": null,
+      "parking": "Street parking only",
+      "bikeRack": false,
+      "nearbyCoffee": "Hungry Ghost on the corner"
+    },
+    "story": {
+      "interiorBy": "Studio Mellow",
+      "sustainability": "Fixtures made from reclaimed oak"
+    },
+    "coordinates": {
+      "lat": 40.6896,
+      "lng": -73.9718
+    },
+    "internal": {
+      "code": "ST-FG-02",
+      "region": "BK-C",
+      "sortOrder": 2,
+      "isActive": true,
+      "createdAt": "2026-09-15T10:00:00Z",
+      "updatedAt": "2026-11-07T09:10:00Z",
+      "managerName": "Jonas Berg",
+      "managerEmail": "jonas@sorenandthorne.com",
+      "staffCount": 3,
+      "squareFeet": 620,
+      "rails": 6,
+      "totalSkus": 158,
+      "lastStockAudit": "2026-11-05",
+      "posTerminals": [
+        "FG-POS-1"
+      ],
+      "leaseEnds": "2029-09-30",
+      "landlord": "DeKalb Row Partners",
+      "monthlyRent": 7400,
+      "insurer": "Hiscox",
+      "googlePlaceId": "ChIJ2V0hF7BbwokR6cWq9uYdPz8",
+      "timezone": "America/New_York",
+      "currency": "USD"
+    },
+    "scheduled": []
+  },
+  {
+    "id": "greenpoint",
+    "status": "open",
+    "name": "Greenpoint",
+    "street": "96 Franklin Street",
+    "shortAddress": "96 Franklin St",
+    "city": "Brooklyn, NY 11222",
+    "phone": "+1 (718) 555-0163",
+    "opened": "October 2026",
+    "about": "Open late, in an old storefront on Franklin Street. Stock is kept in the stockroom upstairs, so reservations are ready the next day.",
+    "hours": [
+      [
+        "Mon",
+        "Closed"
+      ],
+      [
+        "Tue–Sun",
+        "12pm–9pm"
+      ]
+    ],
+    "openHours": {
+      "mon": null,
+      "tue": [
+        "12:00",
+        "21:00"
+      ],
+      "wed": [
+        "12:00",
+        "21:00"
+      ],
+      "thu": [
+        "12:00",
+        "21:00"
+      ],
+      "fri": [
+        "12:00",
+        "21:00"
+      ],
+      "sat": [
+        "12:00",
+        "21:00"
+      ],
+      "sun": [
+        "12:00",
+        "21:00"
+      ]
+    },
+    "barHours": null,
+    "pickupReady": "Next day from 12pm.",
+    "pickupRules": {
+      "readyNextOpenDay": true
+    },
+    "fittingRooms": 0,
+    "wineBar": false,
+    "access": "Step-free from the street.",
+    "closures": [
+      {
+        "date": "2026-11-26",
+        "note": "Thanksgiving"
+      }
+    ],
+    "gettingThere": "G to Greenpoint Av, then a 6-minute walk.",
+    "transitMinutes": {
+      "red-hook": 55,
+      "fort-greene": 20
+    },
+    "shopPage": "/shops/greenpoint",
+    "mapUrl": "https://maps.google.com/?q=96+Franklin+St,+Brooklyn,+NY+11222",
+    "nearestSubway": "G to Greenpoint Av, 6 min walk",
+    "pickupNotice": "We'll text you when it's ready.",
+    "returnsWindowDays": 14,
+    "payment": [
+      "Card",
+      "Apple Pay"
+    ],
+    "lateOpening": "First Thursday of the month, until 11pm",
+    "holidayHours": [
+      {
+        "date": "2026-12-24",
+        "hours": "12pm–5pm",
+        "open": [
+          "12:00",
+          "17:00"
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "hours": "Closed",
+        "open": null
+      },
+      {
+        "date": "2026-12-26",
+        "hours": "12pm–9pm",
+        "open": [
+          "12:00",
+          "21:00"
+        ]
+      }
+    ],
+    "contact": {
+      "email": "greenpoint@sorenandthorne.com",
+      "instagram": "@sorenthorne.greenpoint"
+    },
+    "bar": null,
+    "staffNote": "Ask Ines about the coats.",
+    "reviews": {
+      "rating": 4.6,
+      "count": 54
+    },
+    "amenities": {
+      "dogFriendly": false,
+      "wifi": true,
+      "giftWrapping": true,
+      "personalStyling": "Book a styling hour",
+      "parking": "Street parking only",
+      "bikeRack": true,
+      "nearbyCoffee": "Café Grumpy across the street"
+    },
+    "story": {
+      "interiorBy": "Atelier Nord",
+      "sustainability": "Solar-powered since 2026"
+    },
+    "coordinates": {
+      "lat": 40.7298,
+      "lng": -73.9553
+    },
+    "internal": {
+      "code": "ST-GP-03",
+      "region": "BK-N",
+      "sortOrder": 3,
+      "isActive": true,
+      "createdAt": "2026-10-01T10:00:00Z",
+      "updatedAt": "2026-11-08T18:25:00Z",
+      "managerName": "Ines Holm",
+      "managerEmail": "ines@sorenandthorne.com",
+      "staffCount": 4,
+      "squareFeet": 980,
+      "rails": 10,
+      "totalSkus": 236,
+      "lastStockAudit": "2026-11-04",
+      "posTerminals": [
+        "GP-POS-1"
+      ],
+      "leaseEnds": "2030-10-31",
+      "landlord": "Franklin & Noble LLC",
+      "monthlyRent": 9100,
+      "insurer": "Hiscox",
+      "googlePlaceId": "ChIJa1rN4UNZwokRZx8kVt2mC0Q",
+      "timezone": "America/New_York",
+      "currency": "USD"
+    },
+    "scheduled": [
+      {
+        "from": "2026-12-01",
+        "changes": {
+          "hours": [
+            [
+              "Mon–Sun",
+              "12pm–9pm"
+            ]
+          ],
+          "openHours": {
+            "mon": [
+              "12:00",
+              "21:00"
+            ],
+            "tue": [
+              "12:00",
+              "21:00"
+            ],
+            "wed": [
+              "12:00",
+              "21:00"
+            ],
+            "thu": [
+              "12:00",
+              "21:00"
+            ],
+            "fri": [
+              "12:00",
+              "21:00"
+            ],
+            "sat": [
+              "12:00",
+              "21:00"
+            ],
+            "sun": [
+              "12:00",
+              "21:00"
+            ]
+          },
+          "fittingRooms": 1
+        },
+        "note": "Open Mondays from 1 December. The fitting room is finished."
+      }
+    ]
+  },
+  {
+    "id": "fort-greene-pop-up",
+    "status": "closed",
+    "name": "Fort Greene pop-up",
+    "street": "88 Lafayette Avenue",
+    "shortAddress": "88 Lafayette Ave",
+    "city": "Brooklyn, NY 11217",
+    "phone": "+1 (718) 555-0179",
+    "opened": "June 2026",
+    "closedOn": "2026-08-30",
+    "about": "Our summer pop-up on Lafayette, before the shop on DeKalb opened.",
+    "hours": [
+      [
+        "Mon–Wed",
+        "Closed"
+      ],
+      [
+        "Thu–Sun",
+        "12pm–7pm"
+      ]
+    ],
+    "openHours": {
+      "mon": null,
+      "tue": null,
+      "wed": null,
+      "thu": [
+        "12:00",
+        "19:00"
+      ],
+      "fri": [
+        "12:00",
+        "19:00"
+      ],
+      "sat": [
+        "12:00",
+        "19:00"
+      ],
+      "sun": [
+        "12:00",
+        "19:00"
+      ]
+    },
+    "barHours": null,
+    "pickupReady": "Within 2 hours. Reserve by 5pm for same-day pickup.",
+    "pickupRules": {
+      "readyAfterHours": 2,
+      "sameDayCutoff": "17:00"
+    },
+    "fittingRooms": 1,
+    "wineBar": false,
+    "access": "Step-free from the street.",
+    "closures": [],
+    "gettingThere": "C to Lafayette Av, then a 2-minute walk.",
+    "transitMinutes": {
+      "red-hook": 38,
+      "fort-greene": 4,
+      "greenpoint": 22
+    },
+    "shopPage": null,
+    "mapUrl": "https://maps.google.com/?q=88+Lafayette+Ave,+Brooklyn,+NY+11217",
+    "nearestSubway": "C to Lafayette Av, 2 min walk",
+    "pickupNotice": "We'll text you when it's ready.",
+    "returnsWindowDays": 14,
+    "payment": [
+      "Card",
+      "Apple Pay"
+    ],
+    "lateOpening": null,
+    "holidayHours": [],
+    "contact": {
+      "email": "hello@sorenandthorne.com",
+      "instagram": "@sorenandthorne"
+    },
+    "bar": null,
+    "staffNote": null,
+    "reviews": {
+      "rating": 4.7,
+      "count": 19
+    },
+    "amenities": {
+      "dogFriendly": true,
+      "wifi": false,
+      "giftWrapping": false,
+      "personalStyling": null,
+      "parking": "Street parking only",
+      "bikeRack": false,
+      "nearbyCoffee": null
+    },
+    "story": {
+      "interiorBy": null,
+      "sustainability": null
+    },
+    "coordinates": {
+      "lat": 40.6869,
+      "lng": -73.9754
+    },
+    "internal": {
+      "code": "ST-FG-P1",
+      "region": "BK-C",
+      "sortOrder": 9,
+      "isActive": false,
+      "createdAt": "2026-05-20T10:00:00Z",
+      "updatedAt": "2026-09-01T12:00:00Z",
+      "timezone": "America/New_York",
+      "currency": "USD"
+    },
+    "scheduled": []
+  },
+  {
+    "id": "williamsburg",
+    "status": "opening",
+    "name": "Williamsburg",
+    "street": "140 Wythe Avenue",
+    "shortAddress": "140 Wythe Ave",
+    "city": "Brooklyn, NY 11249",
+    "phone": null,
+    "opened": null,
+    "opensIn": "Spring 2027",
+    "about": "Wythe Ave. Lease pending; planned to open spring 2027.",
+    "hours": [],
+    "openHours": {
+      "mon": null,
+      "tue": null,
+      "wed": null,
+      "thu": null,
+      "fri": null,
+      "sat": null,
+      "sun": null
+    },
+    "barHours": null,
+    "pickupReady": null,
+    "pickupRules": {},
+    "fittingRooms": 2,
+    "wineBar": false,
+    "access": null,
+    "closures": [],
+    "gettingThere": "L to Bedford Av, then a 7-minute walk.",
+    "transitMinutes": {
+      "red-hook": 45,
+      "fort-greene": 30,
+      "greenpoint": 15
+    },
+    "shopPage": null,
+    "mapUrl": null,
+    "nearestSubway": "L to Bedford Av, 7 min walk",
+    "pickupNotice": null,
+    "returnsWindowDays": 14,
+    "payment": [],
+    "lateOpening": null,
+    "holidayHours": [],
+    "contact": {
+      "email": null,
+      "instagram": null
+    },
+    "bar": null,
+    "staffNote": null,
+    "reviews": null,
+    "amenities": {},
+    "story": {},
+    "coordinates": {
+      "lat": 40.7197,
+      "lng": -73.9614
+    },
+    "internal": {
+      "code": "ST-WB-04",
+      "region": "BK-N",
+      "sortOrder": 4,
+      "isActive": false,
+      "createdAt": "2026-10-28T10:00:00Z",
+      "updatedAt": "2026-11-09T15:30:00Z",
+      "timezone": "America/New_York",
+      "currency": "USD"
+    },
+    "scheduled": []
+  }
+]

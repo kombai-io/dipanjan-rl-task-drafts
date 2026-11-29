@@ -1,0 +1,32 @@
+{
+  "crumb": "Navegación",
+  "title": "Tarjetas regalo",
+  "card": "Tarjeta regalo",
+  "intro": "Para quienes prefieren elegir. Nuestras tarjetas regalo se pueden comprar desde 50 dólares, en cartulina color avena con su propio sobre.",
+  "shops": "Sirven en todas nuestras tiendas, para cualquier prenda y en el bar de vinos de Red Hook.",
+  "expiry": "No caducan y puedes gastar el saldo poco a poco.",
+  "wrap": "Cómprala en el mostrador de cualquiera de nuestras tiendas. La envolvemos para ti.",
+  "balance": "Para consultar el saldo, pregunta en cualquier mostrador o escribe a hello@sorenandthorne.com con el número del reverso.",
+  "online": "Las tarjetas regalo no se usan al reservar, porque no se cobra nada en línea. Tráela cuando recojas tu reserva.",
+  "meta": "Tarjetas regalo de Søren & Thorne desde 50 dólares. Sirven en todas nuestras tiendas y no caducan.",
+  "balanceTitle": "Consulta tu saldo",
+  "balanceIntro": "Escribe el número y el PIN impresos en tu tarjeta regalo.",
+  "number": "Número de tarjeta",
+  "pin": "PIN",
+  "numberInvalid": "Escribe el número de tu tarjeta regalo.",
+  "pinInvalid": "Escribe los dígitos del PIN impreso en tu tarjeta.",
+  "checkBalance": "Consultar saldo",
+  "balanceLimited": "Demasiados intentos. Vuelve a intentarlo en quince minutos.",
+  "balanceMissing": "No encontramos una tarjeta con ese número y PIN. Revísalos y vuelve a intentarlo.",
+  "balanceError": "No pudimos consultar el saldo. Vuelve a intentarlo.",
+  "credit": "Tarjeta que termina en {{ending}}",
+  "cardVoid": "Esta tarjeta ya no está activa.",
+  "recentUse": "Actividad reciente",
+  "history": {
+    "issued": "Emitida",
+    "used": "Usada",
+    "voided": "Anulada"
+  },
+  "noHistory": "No hay actividad reciente en esta tarjeta.",
+  "whereToUse": "Encuentra una tienda"
+}

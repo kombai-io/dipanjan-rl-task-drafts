@@ -1,0 +1,24 @@
+{
+  "name": "@st/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "TZ=America/New_York vitest run --root ../.. packages/ui"
+  },
+  "dependencies": {
+    "@st/shared": "*",
+    "@tanstack/react-query": "^5.80.0",
+    "react": "^19.1.0",
+    "lucide-react": "^0.468.0",
+    "@fontsource-variable/schibsted-grotesk": "^5.2.0",
+    "@fontsource/dm-mono": "^5.2.0"
+  }
+}

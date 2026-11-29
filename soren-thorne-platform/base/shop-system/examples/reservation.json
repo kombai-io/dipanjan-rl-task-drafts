@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-19T11:30",
+  "name": "Lou Reed",
+  "phone": "2125550142",
+  "locale": "en",
+  "when": "Later this week",
+  "items": [
+    {
+      "slug": "breton-long-sleeve",
+      "size": "M",
+      "storeId": "red-hook",
+      "qty": 1
+    },
+    {
+      "slug": "heavy-jersey-tee",
+      "size": "S",
+      "storeId": "red-hook",
+      "qty": 1,
+      "when": "Tomorrow, from 11am"
+    }
+  ]
+}

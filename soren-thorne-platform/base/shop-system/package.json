@@ -1,0 +1,19 @@
+{
+  "name": "@st/shop-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && esbuild main.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/main.js",
+    "test": "TZ=America/New_York vitest run --root .. shop-system",
+    "dev": "npm run shop:node -- --watch main.ts",
+    "shop:node": "TZ=America/New_York node --import tsx",
+    "start": "npm run shop:node -- dist/main.js"
+  },
+  "dependencies": {
+    "@st/shared": "*",
+    "zod": "^3.25.0",
+    "fastify": "^5.3.2"
+  }
+}

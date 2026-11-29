@@ -1,0 +1,200 @@
+[
+  {
+    "ref": "ST-K8LJ",
+    "code": "rfw47c",
+    "name": "Hana Okafor",
+    "phone": "+1 (646) 555-0127",
+    "when": "Tomorrow, from 11am",
+    "createdAt": "2026-11-13T17:00:00-05:00",
+    "items": [
+      {
+        "slug": "padded-gilet",
+        "size": "M",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "collectedAt": null,
+        "id": "ST-K8LJ-1",
+        "preparedAt": "2026-11-14T17:00:00.000Z",
+        "releasedAt": "2026-11-16T17:00:00Z",
+        "cancelledAt": null
+      }
+    ],
+    "locale": "en"
+  },
+  {
+    "ref": "ST-W61P",
+    "code": "m2kd8s",
+    "name": "Lena Abernathy",
+    "phone": "+1 (718) 555-0161",
+    "when": "Today, after 3pm",
+    "createdAt": "2026-11-10T15:00:00-05:00",
+    "items": [
+      {
+        "slug": "bias-cut-silk-skirt",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "collectedAt": null,
+        "id": "ST-W61P-1",
+        "preparedAt": "2026-11-10T22:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ],
+    "locale": "en"
+  },
+  {
+    "ref": "ST-H7B3",
+    "code": "qvm8d2",
+    "name": "Samira Haddad",
+    "phone": "+1 (347) 555-0193",
+    "when": "Today, after 3pm",
+    "createdAt": "2026-11-14T10:15:00-05:00",
+    "items": [
+      {
+        "slug": "cashmere-crewneck",
+        "size": "S",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "collectedAt": "2026-11-14T16:40:00-05:00",
+        "id": "ST-H7B3-1",
+        "preparedAt": "2026-11-14T17:15:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "slug": "oversized-poplin-shirt",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "collectedAt": "2026-11-14T17:30:00-05:00",
+        "id": "ST-H7B3-2",
+        "preparedAt": "2026-11-14T18:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ],
+    "locale": "en"
+  },
+  {
+    "ref": "ST-4KQ2",
+    "code": "hy3k9p",
+    "name": "Clara Mendes",
+    "phone": "+1 (917) 555-0118",
+    "when": "Today, after 3pm",
+    "createdAt": "2026-11-14T11:30:00-05:00",
+    "items": [
+      {
+        "slug": "ribbed-merino-rollneck",
+        "size": "XS",
+        "storeId": "red-hook",
+        "qty": 1,
+        "collectedAt": "2026-11-15T14:10:00-05:00",
+        "id": "ST-4KQ2-1",
+        "preparedAt": "2026-11-14T18:30:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ],
+    "locale": "en"
+  },
+  {
+    "ref": "ST-9MDX",
+    "code": "tz6bn4",
+    "name": "Maeve Lindgren",
+    "phone": "+1 (929) 555-0146",
+    "when": "Later this week",
+    "createdAt": "2026-11-14T13:00:00-05:00",
+    "items": [
+      {
+        "slug": "linen-overshirt",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "collectedAt": "2026-11-14T17:10:00-05:00",
+        "id": "ST-9MDX-1",
+        "preparedAt": "2026-11-14T20:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "slug": "cashmere-crewneck",
+        "size": "XS",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "collectedAt": null,
+        "id": "ST-9MDX-2",
+        "preparedAt": "2026-11-15T17:00:00.000Z",
+        "releasedAt": "2026-11-17T17:00:00Z",
+        "cancelledAt": null
+      }
+    ],
+    "locale": "en"
+  },
+  {
+    "ref": "ST-TG38",
+    "code": "wpc93h",
+    "name": "Daniela Ruiz",
+    "phone": "+1 (718) 555-0175",
+    "when": "Tomorrow, from 11am",
+    "createdAt": "2026-11-25T11:00:00-05:00",
+    "items": [
+      {
+        "slug": "waxed-cotton-field-jacket",
+        "size": "S",
+        "storeId": "fort-greene",
+        "qty": 1,
+        "collectedAt": "2026-11-27T11:15:00-05:00",
+        "id": "ST-TG38-1",
+        "preparedAt": "2026-11-25T18:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "slug": "check-wool-wrap-skirt",
+        "size": "M",
+        "storeId": "red-hook",
+        "qty": 1,
+        "collectedAt": null,
+        "id": "ST-TG38-2",
+        "preparedAt": "2026-11-25T18:00:00.000Z",
+        "releasedAt": "2026-11-27T18:00:00Z",
+        "cancelledAt": null
+      }
+    ],
+    "locale": "en"
+  },
+  {
+    "ref": "ST-N2V7",
+    "code": "k5h2sv",
+    "name": "June Chen",
+    "phone": "+1 (347) 555-0138",
+    "when": "Later this week",
+    "createdAt": "2026-12-06T13:00:00-05:00",
+    "items": [
+      {
+        "slug": "pleated-lambswool-skirt",
+        "size": "M",
+        "storeId": "greenpoint",
+        "qty": 1,
+        "collectedAt": null,
+        "id": "ST-N2V7-1",
+        "preparedAt": "2026-12-07T17:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      },
+      {
+        "slug": "flannel-straight-trousers",
+        "size": "S",
+        "storeId": "red-hook",
+        "qty": 1,
+        "collectedAt": null,
+        "id": "ST-N2V7-2",
+        "preparedAt": "2026-12-06T20:00:00.000Z",
+        "releasedAt": null,
+        "cancelledAt": null
+      }
+    ],
+    "locale": "es"
+  }
+]

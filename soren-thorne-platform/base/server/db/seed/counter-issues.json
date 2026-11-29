@@ -1,0 +1,387 @@
+{
+  "issues": [
+    {
+      "id": "I-500",
+      "shopId": "red-hook",
+      "title": "Ring about the coat sleeves",
+      "kind": "callback",
+      "ownerEmail": "maya@sorenandthorne.com",
+      "dueOn": "2026-11-08",
+      "reservationRef": null,
+      "status": "open",
+      "createdAt": "2026-11-06T16:40:00.000Z",
+      "updatedAt": "2026-11-06T16:40:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-501",
+      "shopId": "red-hook",
+      "title": "Match the oat knit label",
+      "kind": "piece",
+      "ownerEmail": "edda@sorenandthorne.com",
+      "dueOn": "2026-11-10",
+      "reservationRef": null,
+      "status": "open",
+      "createdAt": "2026-11-07T15:21:00.000Z",
+      "updatedAt": "2026-11-07T15:21:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-502",
+      "shopId": "red-hook",
+      "title": "Keep the parcel for Friday",
+      "kind": "hold-extension",
+      "ownerEmail": "maya@sorenandthorne.com",
+      "dueOn": "2026-11-14",
+      "reservationRef": "ST-3025",
+      "status": "open",
+      "createdAt": "2026-11-08T18:15:00.000Z",
+      "updatedAt": "2026-11-08T18:15:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-503",
+      "shopId": "red-hook",
+      "title": "Clear the back fitting room",
+      "kind": "handover",
+      "ownerEmail": "ruth@sorenandthorne.com",
+      "dueOn": "2026-11-16",
+      "reservationRef": null,
+      "status": "open",
+      "createdAt": "2026-11-09T17:09:00.000Z",
+      "updatedAt": "2026-11-09T17:09:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-504",
+      "shopId": "red-hook",
+      "title": "Recheck the scarf bag",
+      "kind": "piece",
+      "ownerEmail": "maya@sorenandthorne.com",
+      "dueOn": "2026-11-28",
+      "reservationRef": null,
+      "status": "resolved",
+      "createdAt": "2026-11-17T20:29:00.000Z",
+      "updatedAt": "2026-12-03T18:34:00.000Z",
+      "resolvedAt": "2026-12-03T18:34:00.000Z"
+    },
+    {
+      "id": "I-505",
+      "shopId": "red-hook",
+      "title": "Send the strap length",
+      "kind": "callback",
+      "ownerEmail": "edda@sorenandthorne.com",
+      "dueOn": "2026-11-17",
+      "reservationRef": null,
+      "status": "resolved",
+      "createdAt": "2026-11-06T15:47:00.000Z",
+      "updatedAt": "2026-11-11T20:49:00.000Z",
+      "resolvedAt": "2026-11-11T20:49:00.000Z"
+    },
+    {
+      "id": "I-510",
+      "shopId": "fort-greene",
+      "title": "Order another receipt roll",
+      "kind": "callback",
+      "ownerEmail": "jonas@sorenandthorne.com",
+      "dueOn": "2026-11-12",
+      "reservationRef": null,
+      "status": "open",
+      "createdAt": "2026-11-06T15:30:00.000Z",
+      "updatedAt": "2026-11-06T15:30:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-511",
+      "shopId": "fort-greene",
+      "title": "Find the missing blue hanger",
+      "kind": "piece",
+      "ownerEmail": "nora@sorenandthorne.com",
+      "dueOn": "2026-11-10",
+      "reservationRef": null,
+      "status": "open",
+      "createdAt": "2026-11-07T15:33:00.000Z",
+      "updatedAt": "2026-11-07T15:33:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-512",
+      "shopId": "fort-greene",
+      "title": "Hold the window skirt",
+      "kind": "hold-extension",
+      "ownerEmail": "jonas@sorenandthorne.com",
+      "dueOn": "2026-11-14",
+      "reservationRef": "ST-3094",
+      "status": "open",
+      "createdAt": "2026-11-08T15:42:00.000Z",
+      "updatedAt": "2026-11-08T15:42:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-513",
+      "shopId": "fort-greene",
+      "title": "Move the packing bench",
+      "kind": "handover",
+      "ownerEmail": "freja@sorenandthorne.com",
+      "dueOn": "2026-11-15",
+      "reservationRef": null,
+      "status": "open",
+      "createdAt": "2026-11-09T15:25:00.000Z",
+      "updatedAt": "2026-11-09T15:25:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-514",
+      "shopId": "fort-greene",
+      "title": "Check the belt buckle finish",
+      "kind": "piece",
+      "ownerEmail": "jonas@sorenandthorne.com",
+      "dueOn": "2026-11-26",
+      "reservationRef": null,
+      "status": "resolved",
+      "createdAt": "2026-11-18T19:24:00.000Z",
+      "updatedAt": "2026-12-03T19:01:00.000Z",
+      "resolvedAt": "2026-12-03T19:01:00.000Z"
+    },
+    {
+      "id": "I-515",
+      "shopId": "fort-greene",
+      "title": "Return the sample card",
+      "kind": "callback",
+      "ownerEmail": "nora@sorenandthorne.com",
+      "dueOn": "2026-11-18",
+      "reservationRef": null,
+      "status": "resolved",
+      "createdAt": "2026-11-06T14:41:00.000Z",
+      "updatedAt": "2026-11-11T18:27:00.000Z",
+      "resolvedAt": "2026-11-11T18:27:00.000Z"
+    },
+    {
+      "id": "I-520",
+      "shopId": "greenpoint",
+      "title": "Confirm the denim wash",
+      "kind": "callback",
+      "ownerEmail": "ines@sorenandthorne.com",
+      "dueOn": "2026-11-07",
+      "reservationRef": null,
+      "status": "open",
+      "createdAt": "2026-11-06T16:37:00.000Z",
+      "updatedAt": "2026-11-06T16:37:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-521",
+      "shopId": "greenpoint",
+      "title": "Trace the missing shoe box",
+      "kind": "piece",
+      "ownerEmail": "oona@sorenandthorne.com",
+      "dueOn": "2026-11-10",
+      "reservationRef": null,
+      "status": "open",
+      "createdAt": "2026-11-07T17:50:00.000Z",
+      "updatedAt": "2026-11-07T17:50:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-522",
+      "shopId": "greenpoint",
+      "title": "Keep the wrap for collection",
+      "kind": "hold-extension",
+      "ownerEmail": "ines@sorenandthorne.com",
+      "dueOn": "2026-11-14",
+      "reservationRef": "ST-3172",
+      "status": "open",
+      "createdAt": "2026-11-08T20:20:00.000Z",
+      "updatedAt": "2026-11-08T20:20:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-523",
+      "shopId": "greenpoint",
+      "title": "Replace the fitting-room hook",
+      "kind": "handover",
+      "ownerEmail": "tess@sorenandthorne.com",
+      "dueOn": "2026-11-15",
+      "reservationRef": null,
+      "status": "open",
+      "createdAt": "2026-11-09T16:34:00.000Z",
+      "updatedAt": "2026-11-09T16:34:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "I-524",
+      "shopId": "greenpoint",
+      "title": "Check the spare cardigan button",
+      "kind": "piece",
+      "ownerEmail": "ines@sorenandthorne.com",
+      "dueOn": "2026-11-28",
+      "reservationRef": null,
+      "status": "resolved",
+      "createdAt": "2026-11-17T20:42:00.000Z",
+      "updatedAt": "2026-12-03T18:02:00.000Z",
+      "resolvedAt": "2026-12-03T18:02:00.000Z"
+    },
+    {
+      "id": "I-525",
+      "shopId": "greenpoint",
+      "title": "Collect the borrowed umbrellas",
+      "kind": "callback",
+      "ownerEmail": "oona@sorenandthorne.com",
+      "dueOn": "2026-11-16",
+      "reservationRef": null,
+      "status": "resolved",
+      "createdAt": "2026-11-06T18:22:00.000Z",
+      "updatedAt": "2026-11-11T20:17:00.000Z",
+      "resolvedAt": "2026-11-11T20:17:00.000Z"
+    }
+  ],
+  "notes": [
+    {
+      "id": "I-500-1",
+      "issueId": "I-500",
+      "authorEmail": "maya@sorenandthorne.com",
+      "body": "The measurements are on the order pad. Ring after lunch.",
+      "createdAt": "2026-11-06T16:40:00.000Z"
+    },
+    {
+      "id": "I-500-2",
+      "issueId": "I-500",
+      "authorEmail": "maya@sorenandthorne.com",
+      "body": "The cuff is thirty-eight centimetres from the seam.",
+      "createdAt": "2026-11-12T15:26:00.000Z"
+    },
+    {
+      "id": "I-501-1",
+      "issueId": "I-501",
+      "authorEmail": "edda@sorenandthorne.com",
+      "body": "A loose label is by the mirror. Check it against the jumper on the back rail.",
+      "createdAt": "2026-11-07T15:21:00.000Z"
+    },
+    {
+      "id": "I-502-1",
+      "issueId": "I-502",
+      "authorEmail": "maya@sorenandthorne.com",
+      "body": "The customer agreed a Friday collection by phone.",
+      "createdAt": "2026-11-08T18:15:00.000Z"
+    },
+    {
+      "id": "I-503-1",
+      "issueId": "I-503",
+      "authorEmail": "ruth@sorenandthorne.com",
+      "body": "Return the three pairs from the fitting room to the rail.",
+      "createdAt": "2026-11-09T17:09:00.000Z"
+    },
+    {
+      "id": "I-504-1",
+      "issueId": "I-504",
+      "authorEmail": "maya@sorenandthorne.com",
+      "body": "Match the tissue label to the slip before closing.",
+      "createdAt": "2026-11-17T20:29:00.000Z"
+    },
+    {
+      "id": "I-505-1",
+      "issueId": "I-505",
+      "authorEmail": "edda@sorenandthorne.com",
+      "body": "The length is written on the tag inside the bag.",
+      "createdAt": "2026-11-06T15:47:00.000Z"
+    },
+    {
+      "id": "I-510-1",
+      "issueId": "I-510",
+      "authorEmail": "jonas@sorenandthorne.com",
+      "body": "The till has one roll left. The stationer can bring a box.",
+      "createdAt": "2026-11-06T15:30:00.000Z"
+    },
+    {
+      "id": "I-510-2",
+      "issueId": "I-510",
+      "authorEmail": "jonas@sorenandthorne.com",
+      "body": "The stationer confirmed the box will come on Friday.",
+      "createdAt": "2026-11-12T16:06:00.000Z"
+    },
+    {
+      "id": "I-511-1",
+      "issueId": "I-511",
+      "authorEmail": "nora@sorenandthorne.com",
+      "body": "The blue hanger belongs with the display jacket. Check behind the curtain.",
+      "createdAt": "2026-11-07T15:33:00.000Z"
+    },
+    {
+      "id": "I-512-1",
+      "issueId": "I-512",
+      "authorEmail": "jonas@sorenandthorne.com",
+      "body": "Keep the skirt with the till slip until the customer comes after work.",
+      "createdAt": "2026-11-08T15:42:00.000Z"
+    },
+    {
+      "id": "I-513-1",
+      "issueId": "I-513",
+      "authorEmail": "freja@sorenandthorne.com",
+      "body": "The bench is catching the stockroom door. Leave room for the driver.",
+      "createdAt": "2026-11-09T15:25:00.000Z"
+    },
+    {
+      "id": "I-514-1",
+      "issueId": "I-514",
+      "authorEmail": "jonas@sorenandthorne.com",
+      "body": "The customer asked whether the replacement buckle is brushed.",
+      "createdAt": "2026-11-18T19:24:00.000Z"
+    },
+    {
+      "id": "I-515-1",
+      "issueId": "I-515",
+      "authorEmail": "nora@sorenandthorne.com",
+      "body": "The swatch card is in the envelope beside the tape measure.",
+      "createdAt": "2026-11-06T14:41:00.000Z"
+    },
+    {
+      "id": "I-520-1",
+      "issueId": "I-520",
+      "authorEmail": "ines@sorenandthorne.com",
+      "body": "The customer asked about the darker wash on the side rail.",
+      "createdAt": "2026-11-06T16:37:00.000Z"
+    },
+    {
+      "id": "I-520-2",
+      "issueId": "I-520",
+      "authorEmail": "ines@sorenandthorne.com",
+      "body": "I put the dark swatch inside the denim sample book.",
+      "createdAt": "2026-11-12T22:55:00.000Z"
+    },
+    {
+      "id": "I-521-1",
+      "issueId": "I-521",
+      "authorEmail": "oona@sorenandthorne.com",
+      "body": "Check the bottom shelf for the box marked thirty-eight.",
+      "createdAt": "2026-11-07T17:50:00.000Z"
+    },
+    {
+      "id": "I-522-1",
+      "issueId": "I-522",
+      "authorEmail": "ines@sorenandthorne.com",
+      "body": "The customer rang from the train. Leave the wrap under the till.",
+      "createdAt": "2026-11-08T20:20:00.000Z"
+    },
+    {
+      "id": "I-523-1",
+      "issueId": "I-523",
+      "authorEmail": "tess@sorenandthorne.com",
+      "body": "The wall hook by the curtain has come loose.",
+      "createdAt": "2026-11-09T16:34:00.000Z"
+    },
+    {
+      "id": "I-524-1",
+      "issueId": "I-524",
+      "authorEmail": "ines@sorenandthorne.com",
+      "body": "The repair envelope is beside the kettle. Match the thread before phoning.",
+      "createdAt": "2026-11-17T20:42:00.000Z"
+    },
+    {
+      "id": "I-525-1",
+      "issueId": "I-525",
+      "authorEmail": "oona@sorenandthorne.com",
+      "body": "The window dresser left two umbrellas at the counter.",
+      "createdAt": "2026-11-06T18:22:00.000Z"
+    }
+  ]
+}

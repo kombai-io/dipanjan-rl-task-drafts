@@ -1,0 +1,92 @@
+[
+  {
+    "email": "maya@sorenandthorne.com",
+    "name": "Maya Lindqvist",
+    "shopId": "red-hook",
+    "role": "manager"
+  },
+  {
+    "email": "jonas@sorenandthorne.com",
+    "name": "Jonas Berg",
+    "shopId": "fort-greene",
+    "role": "manager"
+  },
+  {
+    "email": "ines@sorenandthorne.com",
+    "name": "Ines Holm",
+    "shopId": "greenpoint",
+    "role": "manager"
+  },
+  {
+    "email": "sofie@sorenandthorne.com",
+    "name": "Sofie Thorne",
+    "shopId": null,
+    "role": "owner"
+  },
+  {
+    "email": "kat@sorenandthorne.com",
+    "name": "Kat Delaney",
+    "shopId": null,
+    "role": "marketing"
+  },
+  {
+    "email": "theo@sorenandthorne.com",
+    "name": "Theo Marsh",
+    "shopId": null,
+    "role": "engineering"
+  },
+  {
+    "email": "edda@sorenandthorne.com",
+    "name": "Edda Wilson",
+    "shopId": "red-hook",
+    "role": "associate"
+  },
+  {
+    "email": "leila@sorenandthorne.com",
+    "name": "Leila Price",
+    "shopId": "red-hook",
+    "role": "associate"
+  },
+  {
+    "email": "ruth@sorenandthorne.com",
+    "name": "Ruth Kim",
+    "shopId": "red-hook",
+    "role": "associate"
+  },
+  {
+    "email": "nora@sorenandthorne.com",
+    "name": "Nora Bello",
+    "shopId": "fort-greene",
+    "role": "associate"
+  },
+  {
+    "email": "eli@sorenandthorne.com",
+    "name": "Eli Martin",
+    "shopId": "fort-greene",
+    "role": "associate"
+  },
+  {
+    "email": "freja@sorenandthorne.com",
+    "name": "Freja Holm",
+    "shopId": "fort-greene",
+    "role": "associate"
+  },
+  {
+    "email": "oona@sorenandthorne.com",
+    "name": "Oona Park",
+    "shopId": "greenpoint",
+    "role": "associate"
+  },
+  {
+    "email": "miriam@sorenandthorne.com",
+    "name": "Miriam Price",
+    "shopId": "greenpoint",
+    "role": "associate"
+  },
+  {
+    "email": "tess@sorenandthorne.com",
+    "name": "Tess Larsen",
+    "shopId": "greenpoint",
+    "role": "associate"
+  }
+]

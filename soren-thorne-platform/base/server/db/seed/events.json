@@ -1,0 +1,128 @@
+[
+  {
+    "date": "2026-11-12",
+    "time": "7pm",
+    "title": "Natural Wine 101: skin contact",
+    "shopId": "red-hook",
+    "note": "At the bar."
+  },
+  {
+    "date": "2026-11-13",
+    "time": "8pm",
+    "title": "Records at the bar w/ Hanne Vik",
+    "shopId": "red-hook",
+    "note": "Ambient and jazz, vinyl only."
+  },
+  {
+    "date": "2026-11-14",
+    "time": "12–6pm",
+    "title": "Trunk show: Fjeld AW26",
+    "shopId": "red-hook",
+    "note": "The full AW26 knitwear collection from Oslo, for one day only. Mulled wine from 3pm."
+  },
+  {
+    "date": "2026-11-19",
+    "time": "6pm",
+    "title": "Mending circle w/ Ingrid Moe",
+    "shopId": "greenpoint",
+    "note": "Bring something that needs darning."
+  },
+  {
+    "date": "2026-11-20",
+    "time": "7pm",
+    "title": "Jura night: a five-glass flight",
+    "shopId": "red-hook",
+    "note": "At the bar."
+  },
+  {
+    "date": "2026-11-21",
+    "time": "2pm",
+    "title": "Styling hour w/ Maren Aas",
+    "shopId": "greenpoint",
+    "note": "Maren brings the AW26 coats."
+  },
+  {
+    "date": "2026-11-26",
+    "time": "",
+    "title": "Closed for Thanksgiving",
+    "shopId": null,
+    "note": "All three shops are closed."
+  },
+  {
+    "date": "2026-11-28",
+    "time": "from 4pm",
+    "title": "Small Business Saturday: first glass on us",
+    "shopId": "red-hook",
+    "note": "At the bar."
+  },
+  {
+    "date": "2026-12-03",
+    "time": "7–11pm",
+    "title": "Late opening: knitwear repair evening",
+    "shopId": "greenpoint",
+    "note": "Bring a jumper that needs mending."
+  },
+  {
+    "date": "2026-12-05",
+    "time": "2pm",
+    "title": "Winter coats with Maren Aas",
+    "shopId": "fort-greene",
+    "note": "Maren will be on the floor with her wool coats. Bring a jumper to try underneath."
+  },
+  {
+    "date": "2026-12-10",
+    "time": "7pm",
+    "title": "Loire by the glass",
+    "shopId": "red-hook",
+    "note": "Four growers from the Loire on the list for the evening. Walk in at the bar."
+  },
+  {
+    "date": "2026-12-12",
+    "time": "1–5pm",
+    "title": "Kaare leather goods",
+    "shopId": "fort-greene",
+    "note": "Bags and small leather goods from the Copenhagen studio."
+  },
+  {
+    "date": "2026-12-17",
+    "time": "6pm",
+    "title": "Mending circle with Ingrid Moe",
+    "shopId": "greenpoint",
+    "note": "Bring a knit and any spare yarn you have. We’ll have needles at the table."
+  },
+  {
+    "date": "2027-01-07",
+    "time": "7pm",
+    "title": "An evening of chilled reds",
+    "shopId": "red-hook",
+    "note": "Gamay, Zweigelt and Mencía at the bar."
+  },
+  {
+    "date": "2027-01-09",
+    "time": "12–4pm",
+    "title": "Halden denim fitting",
+    "shopId": "fort-greene",
+    "note": "Jonas will have the straight and wide cuts out to try."
+  },
+  {
+    "date": "2027-01-14",
+    "time": "6pm",
+    "title": "Wool and water with Ingrid Moe",
+    "shopId": "greenpoint",
+    "note": "Ingrid demonstrates a cold wash and shows how to dry a jumper flat."
+  },
+  {
+    "date": "2027-01-21",
+    "time": "7pm",
+    "title": "Records with Hanne Vik",
+    "shopId": "red-hook",
+    "note": "Hanne brings a bag of ambient records. The bar is open as usual."
+  },
+  {
+    "date": "2027-01-23",
+    "time": "2–5pm",
+    "title": "A first look at Oda Linnea",
+    "shopId": "greenpoint",
+    "note": "A few early cotton shirts from Copenhagen, with both cuts to try on."
+  }
+]

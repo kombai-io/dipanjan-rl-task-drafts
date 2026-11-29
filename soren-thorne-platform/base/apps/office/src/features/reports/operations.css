@@ -1,0 +1,79 @@
+.office-operations-controls,
+.office-operations-links,
+.office-operations-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 20px;
+  margin-block: 16px;
+}
+
+.office-operations-links [aria-current='page'] {
+  font-weight: 650;
+}
+
+.office-operations-table {
+  overflow-x: auto;
+  margin: 16px 0 24px;
+}
+
+.office-operations-table caption {
+  text-align: left;
+  font-weight: 650;
+  padding-bottom: 8px;
+}
+
+.office-operations-table th,
+.office-operations-table td {
+  vertical-align: top;
+}
+
+.office-operations-table th button {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.office-operations-table th button:hover {
+  text-decoration: underline;
+}
+
+.office-operations-table time {
+  white-space: nowrap;
+}
+
+.office-operations-table ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.office-operations-table ul li + li {
+  margin-top: 4px;
+}
+
+.office-operations-profile {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  border-block: 1px solid var(--hair);
+  padding-block: 16px;
+  margin-bottom: 24px;
+}
+
+.office-operations-profile dt {
+  font-weight: 650;
+}
+
+.office-operations-profile dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.office-operations-history + .office-operations-history {
+  margin-top: 28px;
+}

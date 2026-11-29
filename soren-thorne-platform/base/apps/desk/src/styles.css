@@ -1,0 +1,1210 @@
+.desk-masthead {
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.desk-brand,
+.desk-staff {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  row-gap: 6px;
+}
+
+.desk-main {
+  width: 100%;
+}
+
+.desk-page-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding-block: 4px 18px;
+}
+
+.desk-page-head h1 {
+  margin-block: 2px 0;
+}
+
+.shell .staff-main .desk-page-head h1 {
+  margin-bottom: 0;
+}
+
+.desk-page-head > div:last-child:not(:first-child),
+.desk-page-head > a,
+.desk-page-head > button {
+  display: flex;
+  gap: 8px;
+}
+
+.desk-counter > p:first-child {
+  margin-bottom: 2px;
+}
+
+.desk-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 20px;
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.desk-summary a {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: start;
+  gap: 8px;
+  padding: 14px 18px 16px;
+  background: var(--bg);
+}
+
+.desk-summary a + a {
+  border-left: 1px solid var(--hair);
+}
+
+.desk-summary a:hover .micro {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.desk-count {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.desk-section {
+  margin-block: 0 32px;
+  scroll-margin-top: 16px;
+}
+
+.desk-table-scroll {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+.desk-table {
+  min-width: 630px;
+}
+
+.desk-table caption {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.desk-table th,
+.desk-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.desk-table thead th {
+  background: var(--field);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.desk-table th[scope='row'] {
+  font-weight: 400;
+}
+
+.desk-table th:first-child,
+.desk-table td:last-child {
+  white-space: nowrap;
+}
+
+.desk-empty {
+  margin-top: 8px;
+  padding-block: 10px;
+  border-block: 1px solid var(--hair);
+  color: var(--muted);
+}
+
+.desk-session-error {
+  margin-bottom: 12px;
+}
+
+.desk-sign-in {
+  padding-block: 24px;
+}
+
+.desk-feedback {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 580px) {
+  .desk-masthead {
+    gap: 12px;
+  }
+
+  .desk-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .desk-summary a {
+    padding-inline: 12px;
+  }
+}
+
+.desk-context {
+  margin: -24px -32px 20px;
+  padding: 10px 32px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--hair);
+}
+
+.desk-context:empty {
+  display: none;
+}
+
+.desk-counter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+  font-style: normal;
+}
+
+.desk-counter > p:first-child {
+  font-weight: 600;
+}
+
+.desk-counter > p + p {
+  color: var(--ink-2);
+}
+
+.desk-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.desk-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 16px;
+  margin-block: 8px 0;
+}
+
+.desk-facts dd {
+  margin: 0;
+}
+
+.desk-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+
+.desk-results,
+.desk-actions {
+  margin-top: 20px;
+}
+
+.desk-note-form,
+.desk-notes {
+  margin-block: 12px;
+}
+
+.desk-note-form {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: 40rem;
+}
+
+.desk-note-form textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--hair);
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.desk-notes,
+.desk-customer-list {
+  padding: 0;
+  list-style: none;
+}
+
+.desk-notes li,
+.desk-customer-list li {
+  display: grid;
+  gap: 4px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.desk-note-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.desk-summary.desk-summary-day {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  .desk-no-print {
+    display: none !important;
+  }
+
+  .desk-main,
+  .desk-masthead {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .desk-masthead,
+  .desk-context,
+  .desk-page-head {
+    padding-block: 0 8px;
+    margin-bottom: 8px;
+    min-height: 0;
+  }
+
+  .desk-page-head h1 {
+    font-size: 28pt;
+  }
+
+  .desk-table-scroll {
+    overflow: visible;
+  }
+
+  .desk-table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .desk-table thead {
+    display: table-header-group;
+  }
+
+  .desk-table tr {
+    break-inside: avoid;
+  }
+
+  .desk-table th,
+  .desk-table td {
+    padding: 4px 6px;
+  }
+
+  .desk-table th:first-child,
+  .desk-table td:last-child {
+    white-space: normal;
+  }
+}
+
+.desk-summary [aria-current='page'] {
+  background: var(--field);
+}
+
+.desk-summary [aria-current='page'] .micro {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.desk-skeleton {
+  padding-block: 12px 24px;
+  max-width: 100%;
+}
+
+.desk-skeleton-card {
+  width: min(100%, 360px);
+}
+
+.desk-skeleton i {
+  display: block;
+  border-top: 1px solid var(--hair);
+  height: 38px;
+  background: var(--field);
+}
+
+.desk-skeleton i:first-of-type {
+  height: 27px;
+  background: var(--surface);
+}
+
+.desk-skeleton > span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.desk-list-tools {
+  margin-block: 0 14px;
+}
+
+.desk-list-tools > .form-field:first-child {
+  min-width: min(100%, 240px);
+}
+
+.desk-empty-action,
+.desk-pager,
+.desk-contact,
+.desk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+}
+
+.desk-pager {
+  margin-block: 12px 20px;
+}
+
+.desk-pager > p {
+  min-width: 9ch;
+}
+
+.desk-sort {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.desk-sort:hover,
+.desk-sort:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.desk-tabs {
+  gap: 4px 22px;
+  margin-block: 0 18px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.desk-tabs a {
+  padding-block: 8px 10px;
+  color: var(--ink-2);
+}
+
+.desk-tabs a[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px var(--ink);
+}
+
+.desk-form-summary {
+  flex-basis: 100%;
+}
+
+.desk-confirm {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+.desk-toast {
+  padding: 8px 12px;
+  margin-block: 10px;
+  border-left: 3px solid var(--ink);
+  background: var(--surface);
+}
+
+.desk-overdue > * {
+  box-shadow: inset 0 0 0 9999px var(--wine-ink);
+}
+
+.desk-overdue > :first-child {
+  box-shadow:
+    inset 3px 0 var(--wine),
+    inset 0 0 0 9999px var(--wine-ink);
+}
+
+.desk-overdue-label,
+.desk-stock-low {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  margin-inline-start: 10px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.desk-overdue-label {
+  background: var(--wine-ink);
+  color: var(--wine);
+}
+
+.desk-stock-low {
+  background: var(--tag);
+  color: var(--ink-2);
+}
+
+.desk-print-only {
+  display: none;
+}
+
+@media print {
+  .desk-print-only {
+    display: block;
+  }
+}
+
+.desk-operation-line {
+  display: grid;
+  gap: 8px;
+  margin-block: 12px 16px;
+  padding: 12px 16px 16px;
+  border: 1px solid var(--hair);
+  min-width: 0;
+}
+.desk-operation-line legend {
+  padding-inline: 4px;
+  font-weight: 600;
+}
+.desk-problem {
+  padding: 10px 14px;
+  border-inline-start: 3px solid var(--ink);
+  margin-block: 8px 12px;
+}
+.desk-problem ul {
+  margin-block: 4px 0;
+}
+
+.desk-slip-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.desk-slip {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 42rem);
+  border: 1px solid var(--ink);
+  margin-block: 14px 24px;
+  padding: 16px 18px;
+  break-inside: avoid;
+}
+
+.desk-slip h2,
+.shell .staff-main .desk-slip h2 {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.desk-table.desk-slip-lines {
+  min-width: 0;
+}
+
+@media print {
+  body:has(.desk-slip-set) .desk-context,
+  .desk-slip-set .kit-print > header {
+    display: none;
+  }
+
+  .desk-slip {
+    padding: 10px 12px;
+    width: min(100%, 110mm);
+    margin-block: 0 8mm;
+  }
+}
+
+.desk-counter-form,
+.desk-main form:not([class]),
+.desk-note-form,
+.hem-intake {
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) minmax(0, 22rem);
+  justify-items: start;
+  align-items: start;
+  gap: 0 32px;
+  max-width: 60rem;
+}
+
+.desk-counter-form > *,
+.desk-main form:not([class]) > *,
+.desk-note-form > *,
+.hem-intake > * {
+  grid-column: 1;
+}
+
+/* The summary sits beside the fields, so showing or clearing it never moves them. */
+.desk-counter-form > .desk-problem,
+.desk-counter-form > [role='alert'],
+.desk-main form:not([class]) > :is(.desk-problem, [role='alert']),
+.desk-note-form > [role='alert'],
+.hem-intake > :is(.desk-problem, [role='alert']) {
+  grid-column: 2;
+  grid-row: 1 / span 40;
+  position: sticky;
+  top: 72px;
+}
+
+.desk-counter-form > .form-field {
+  width: min(100%, 30rem);
+}
+
+.desk-counter-form > .form-field textarea {
+  width: 100%;
+}
+
+.desk-counter-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-block: 12px 18px;
+  background: var(--hair);
+  border-block: 1px solid var(--hair);
+}
+
+.desk-counter-summary > div {
+  padding: 12px 16px;
+  background: var(--field);
+}
+
+.desk-counter-summary dd {
+  margin: 2px 0 0;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.desk-fields {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Record facts sit in panels above the work. */
+.desk-details > section {
+  padding: 16px 20px;
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+}
+
+.desk-details h2 {
+  margin-bottom: 10px;
+}
+
+@media print {
+  .desk-context {
+    margin: 0 0 8px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .desk-counter {
+    display: block;
+  }
+
+  .desk-counter > p:first-child {
+    font-weight: 400;
+  }
+
+  .shell .staff-main .desk-table-scroll {
+    border: 0;
+  }
+}
+
+/* A link back to the list above a record's title. */
+.desk-back {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--ink-2);
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-rule);
+  text-underline-offset: 3px;
+}
+
+.desk-back:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* Record facts: a panel of label and value pairs, as on the reservation page. */
+.desk-facts > div {
+  display: contents;
+}
+
+.desk-facts-panel {
+  min-width: 0;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+}
+
+.desk-details > .desk-facts-panel {
+  margin-bottom: 0;
+}
+
+.desk-facts-panel h2 {
+  margin-bottom: 10px;
+}
+
+.desk-facts dt {
+  color: var(--ink-2);
+}
+
+.desk-facts-panel .desk-facts {
+  gap: 6px 24px;
+  margin: 0;
+}
+
+/* Lists: the toolbar, the table and the pager sit in one panel. */
+.desk-list {
+  margin-block: 0 20px;
+  padding: 14px 20px 16px;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+}
+
+.desk-section .desk-list {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shell .staff-main .desk-list .desk-table-scroll,
+.shell .staff-main .desk-section .desk-table-scroll {
+  margin-top: 0;
+  border: 0;
+}
+
+.shell .staff-main .desk-list .desk-table-scroll thead th,
+.shell .staff-main .desk-section .desk-table-scroll thead th {
+  border-top: 1px solid var(--hair);
+}
+
+.desk-list > .desk-list-tools,
+.desk-section > .desk-list-tools {
+  margin-block: 0 14px;
+}
+
+.desk-list .desk-empty,
+.desk-section .desk-empty {
+  margin-top: 0;
+}
+
+.desk-list .desk-pager,
+.desk-section .desk-pager {
+  margin-block: 14px 0;
+}
+
+.desk-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.desk-section-head > h2 {
+  margin: 0;
+}
+
+.desk-list-tools > .desk-list-status {
+  align-self: flex-end;
+  margin-left: auto;
+  padding-bottom: 11px;
+  color: var(--ink-2);
+}
+
+/* Selects inside the pager match the other controls. */
+.shell .staff-main .desk-pager select {
+  min-height: 32px;
+  margin-left: 6px;
+}
+
+.shell .staff-main .desk-pager .btn-outline {
+  height: 32px;
+}
+
+/* Notes get a full-width field, with the form's message beside it. */
+.shell .staff-main form.desk-note-form {
+  grid-template-columns: minmax(0, 40rem) minmax(0, 18rem);
+  max-width: 60rem;
+}
+
+.desk-note-form > .form-field {
+  justify-self: stretch;
+}
+
+/* A field message gets the room it needs rather than an ellipsis. */
+.shell .desk-main form .form-field > [role='alert'] {
+  max-width: none;
+  overflow: visible;
+}
+
+/* Forms that pair short fields on one grid. */
+.desk-field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  width: min(100%, 30rem);
+}
+
+.desk-field-pair > .form-field,
+.shell .staff-main .desk-field-pair > .form-field:has(> input),
+.shell .staff-main .desk-field-pair > .form-field:has(> select) {
+  max-width: none;
+  min-width: 0;
+}
+
+.desk-counter-form > .form-field:has(> input, > select) {
+  width: min(100%, 30rem);
+}
+
+/* Sticky headers on long tables scroll with the page. */
+.shell .staff-main .desk-sticky .desk-table-scroll {
+  overflow: visible;
+}
+
+.shell .staff-main .desk-sticky thead th {
+  position: sticky;
+  top: var(--top-h);
+  z-index: 1;
+}
+
+/* Counts in a strip of hairline-divided figures, as on Today. */
+.desk-counter-summary {
+  gap: 0;
+  margin-block: 0 20px;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.desk-counter-summary > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  gap: 8px;
+  padding: 14px 18px 16px;
+  background: var(--bg);
+}
+
+.desk-counter-summary > * + * {
+  border-left: 1px solid var(--hair);
+}
+
+.desk-counter-summary dt {
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.desk-counter-summary dd {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Sub-navigation as tabs. */
+.desk-tabs a span,
+.desk-tabs button span {
+  margin-left: 6px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.desk-tabs button {
+  padding-block: 8px 10px;
+  color: var(--ink-2);
+}
+
+.desk-tabs button[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px var(--ink);
+}
+
+/* A short, muted note in a toolbar or beside an action. */
+.desk-hint {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.desk-form-row > .desk-hint {
+  align-self: center;
+}
+
+/* Stock: the list and the piece view. */
+.desk-stock-list tbody + tbody > tr:first-child > * {
+  border-top: 1px solid var(--hair);
+}
+
+.shell .staff-main .desk-stock-list tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.shell .staff-main .desk-stock-list tbody:hover > tr > * {
+  background: var(--field);
+}
+
+.shell .staff-main .desk-stock-list :is(th, td)[rowspan] {
+  vertical-align: top;
+  font-weight: 400;
+}
+
+.shell .staff-main .desk-stock-list tbody :is(td, th) {
+  padding-block: 6px;
+}
+
+.desk-stock-list .desk-piece-link {
+  display: inline;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-rule);
+  text-underline-offset: 3px;
+}
+
+.desk-stock-list .desk-piece-link:hover,
+.desk-stock-list .desk-piece-link:focus-visible {
+  text-decoration-color: var(--ink);
+}
+
+.desk-piece-brand {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.desk-recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-block: 0 14px;
+}
+
+.desk-recent a,
+.desk-recent button {
+  text-decoration: underline;
+  text-decoration-color: var(--ink-rule);
+  text-underline-offset: 3px;
+}
+
+.desk-piece-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-block: 0 14px;
+}
+
+.desk-piece-facts div {
+  display: grid;
+  gap: 2px;
+}
+
+.desk-piece-facts dt {
+  color: var(--ink-2);
+}
+
+.desk-piece-facts dd {
+  margin: 0;
+}
+
+/* The rail's date groups share column widths. */
+.desk-rail-table {
+  table-layout: fixed;
+}
+
+.desk-rail-table th:nth-child(1) {
+  width: 124px;
+}
+
+.desk-rail-table th:nth-child(2) {
+  width: 104px;
+}
+
+.desk-rail-table th:nth-child(3) {
+  width: 160px;
+}
+
+.desk-rail-table th:nth-child(5) {
+  width: 72px;
+}
+
+.desk-rail-table th:nth-child(6) {
+  width: 56px;
+}
+
+.desk-rail-table th:nth-child(7) {
+  width: 300px;
+}
+
+.desk-rail-day {
+  margin-top: 20px;
+}
+
+.desk-rail-day h3 {
+  margin-bottom: 8px;
+}
+
+/* Receiving and counting in a table. */
+.desk-entry-table .form-field {
+  gap: 0;
+}
+
+.desk-entry-table .form-field > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.shell .staff-main form .desk-entry-table .form-field {
+  max-width: none;
+  padding-bottom: 0;
+}
+
+.shell .staff-main form .desk-entry-table .form-field > [role='alert'] {
+  position: static;
+  margin-top: 4px;
+  white-space: normal;
+}
+
+.desk-entry-table input[type='number'] {
+  width: 96px;
+}
+
+/* Receiving keeps its columns put when a line's note field opens. */
+.desk-receive-table {
+  table-layout: fixed;
+}
+
+.desk-receive-table th:nth-child(2) {
+  width: 80px;
+}
+
+.desk-receive-table th:nth-child(3) {
+  width: 120px;
+}
+
+.desk-receive-table th:nth-child(4),
+.desk-receive-table th:nth-child(5) {
+  width: 128px;
+}
+
+.desk-receive-table th:nth-child(6) {
+  width: 300px;
+}
+
+.desk-entry-table textarea {
+  min-height: 36px;
+}
+
+.shell .staff-main form.desk-count-sheet .form-field > [role='alert'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.shell .staff-main .desk-count-sheet tbody td {
+  padding-block: 4px;
+}
+
+.shell .staff-main form.desk-table-form {
+  display: block;
+  max-width: none;
+}
+
+.desk-table-form > .desk-actions {
+  align-items: center;
+}
+
+.desk-table-form > .desk-actions > .desk-problem {
+  flex-basis: auto;
+  margin: 0;
+}
+
+.desk-group-row > th {
+  background: var(--bg);
+  font-weight: 600;
+}
+
+/* Wide record titles break before the subject. */
+.desk-page-head h1 small {
+  color: var(--ink-2);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+/* Text actions inside notes and threads. */
+.desk-inline-action {
+  margin-left: 8px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-rule);
+  text-underline-offset: 3px;
+}
+
+.desk-inline-action:hover {
+  text-decoration-color: var(--ink);
+}
+
+.desk-meta {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.desk-guest-email {
+  display: block;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.desk-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 2px 14px;
+}
+
+.desk-presets button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--field);
+  font-weight: 600;
+}
+
+.desk-amount {
+  width: min(100%, 30rem);
+}
+
+.desk-amount > .form-field {
+  position: relative;
+}
+
+.desk-amount > .form-field::before {
+  content: '$';
+  position: absolute;
+  bottom: 26px;
+  left: 11px;
+  color: var(--ink-2);
+  line-height: 20px;
+  pointer-events: none;
+}
+
+.shell .desk-amount input {
+  padding-left: 24px;
+}
+
+.desk-subhead {
+  margin-block: 4px 4px;
+  color: var(--ink-2);
+}
+
+.desk-qty {
+  font-variant-numeric: tabular-nums;
+}
+
+.desk-variance {
+  display: block;
+  font-size: 12px;
+}
+
+.desk-sign-in {
+  padding-block: 0;
+}
+
+.desk-sign-in form {
+  display: grid;
+  gap: 12px;
+}
+
+.shell .staff-main .desk-sign-in .form-field:has(> input) {
+  max-width: none;
+}
+
+.desk-sign-in .desk-sign-in-help {
+  margin-bottom: 14px;
+  color: var(--ink-2);
+}
+
+.desk-loading {
+  display: grid;
+  gap: 18px;
+}
+
+@media print {
+  .desk-list-tools,
+  .desk-back,
+  .desk-recent {
+    display: none !important;
+  }
+
+  .desk-list {
+    padding: 0;
+    border: 0;
+  }
+
+  body:has(.desk-slip-set) .shell-top {
+    display: none;
+  }
+}
+
+@media screen {
+  .desk-slip > header {
+    display: grid;
+    justify-content: start;
+    gap: 4px;
+  }
+}
+
+/* Signed out: the card fits its content. */
+.shell[data-sidebar='false'] .desk-main {
+  align-self: start;
+}
+
+.desk-form-row.desk-actions {
+  align-items: center;
+}
+
+.desk-list-tools + .desk-actions {
+  margin-block: 0 12px;
+}
+
+.desk-section .desk-notes > li:last-child {
+  border-bottom: 0;
+}

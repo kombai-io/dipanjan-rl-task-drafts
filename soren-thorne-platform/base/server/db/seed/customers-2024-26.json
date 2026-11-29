@@ -1,0 +1,2198 @@
+[
+  {
+    "id": "CU7",
+    "name": "Elin Park",
+    "email": "elin.park@example.org",
+    "phone": "+1 (718) 555-2428",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-06-14T16:17:00.000Z"
+  },
+  {
+    "id": "CU8",
+    "name": "Dora Lund",
+    "email": "dlund@example.com",
+    "phone": "+1 (917) 555-8233",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-06-21T16:21:00.000Z"
+  },
+  {
+    "id": "CU9",
+    "name": "Edith Noel",
+    "email": "noel.edith@example.org",
+    "phone": "+1 (917) 555-9217",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-06-28T19:27:00.000Z"
+  },
+  {
+    "id": "CU10",
+    "name": "Elise Price",
+    "email": "price.elise@example.com",
+    "phone": "+1 (718) 555-0657",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-05T17:29:00.000Z"
+  },
+  {
+    "id": "CU11",
+    "name": "Esme Shah",
+    "email": "eshah@example.net",
+    "phone": "+1 (347) 555-6069",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-12T16:35:00.000Z"
+  },
+  {
+    "id": "CU12",
+    "name": "Estelle Tan",
+    "email": "tan.estelle@example.com",
+    "phone": "+1 (929) 555-5831",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-19T18:17:00.000Z"
+  },
+  {
+    "id": "CU13",
+    "name": "Flora Wu",
+    "email": "flora.wu@example.org",
+    "phone": "+1 (646) 555-0995",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-26T16:32:00.000Z"
+  },
+  {
+    "id": "CU14",
+    "name": "Greta Ahmed",
+    "email": "gretaa@example.com",
+    "phone": "+1 (929) 555-5117",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-02T18:44:00.000Z"
+  },
+  {
+    "id": "CU15",
+    "name": "Harper Brooks",
+    "email": "brooks.harper@example.net",
+    "phone": "+1 (347) 555-0552",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-09T19:49:00.000Z"
+  },
+  {
+    "id": "CU16",
+    "name": "Hazel Costa",
+    "email": "hazelc@example.net",
+    "phone": "+1 (347) 555-7234",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-16T16:54:00.000Z"
+  },
+  {
+    "id": "CU17",
+    "name": "Iris Ellis",
+    "email": "iris.ellis@example.net",
+    "phone": "+1 (347) 555-5076",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-23T17:16:00.000Z"
+  },
+  {
+    "id": "CU18",
+    "name": "Isla Green",
+    "email": "isla.green@example.org",
+    "phone": "+1 (929) 555-5649",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-30T16:44:00.000Z"
+  },
+  {
+    "id": "CU19",
+    "name": "Ivy Jensen",
+    "email": "jensen.ivy@example.org",
+    "phone": "+1 (718) 555-9024",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-06T17:53:00.000Z"
+  },
+  {
+    "id": "CU20",
+    "name": "Janelle Larsen",
+    "email": "larsen.janelle@example.org",
+    "phone": "+1 (347) 555-5246",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-13T16:46:00.000Z"
+  },
+  {
+    "id": "CU21",
+    "name": "Jia Martin",
+    "email": "jmartin@example.org",
+    "phone": "+1 (347) 555-3160",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-20T16:33:00.000Z"
+  },
+  {
+    "id": "CU22",
+    "name": "Joana Ortiz",
+    "email": "ortiz.joana@example.com",
+    "phone": "+1 (347) 555-2768",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-27T17:19:00.000Z"
+  },
+  {
+    "id": "CU23",
+    "name": "Julia Reed",
+    "email": "juliar@example.net",
+    "phone": "+1 (646) 555-0796",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-04T18:46:00.000Z"
+  },
+  {
+    "id": "CU24",
+    "name": "Lara Silva",
+    "email": "lsilva@example.com",
+    "phone": "+1 (929) 555-9039",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-11T16:29:00.000Z"
+  },
+  {
+    "id": "CU25",
+    "name": "Lena Vogel",
+    "email": "lena.vogel@example.com",
+    "phone": "+1 (718) 555-8477",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-18T17:24:00.000Z"
+  },
+  {
+    "id": "CU26",
+    "name": "Leila Young",
+    "email": "lyoung@example.net",
+    "phone": "+1 (917) 555-6327",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-25T19:28:00.000Z"
+  },
+  {
+    "id": "CU27",
+    "name": "Liv Bell",
+    "email": "lbell@example.org",
+    "phone": "+1 (718) 555-3231",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-01T19:02:00.000Z"
+  },
+  {
+    "id": "CU28",
+    "name": "Louise Carter",
+    "email": "carter.louise@example.net",
+    "phone": "+1 (929) 555-7349",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-08T16:26:00.000Z"
+  },
+  {
+    "id": "CU29",
+    "name": "Luna Dale",
+    "email": "ldale@example.net",
+    "phone": "+1 (718) 555-1876",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-15T16:48:00.000Z"
+  },
+  {
+    "id": "CU30",
+    "name": "Margot Evans",
+    "email": "margote@example.com",
+    "phone": "+1 (718) 555-3936",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-22T16:24:00.000Z"
+  },
+  {
+    "id": "CU31",
+    "name": "Marta Hall",
+    "email": "hall.marta@example.org",
+    "phone": "+1 (917) 555-4706",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-29T16:54:00.000Z"
+  },
+  {
+    "id": "CU32",
+    "name": "Mia Khan",
+    "email": "miak@example.net",
+    "phone": "+1 (718) 555-0462",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-06T16:41:00.000Z"
+  },
+  {
+    "id": "CU33",
+    "name": "Mina Liu",
+    "email": "mliu@example.org",
+    "phone": "+1 (929) 555-2452",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-13T16:55:00.000Z"
+  },
+  {
+    "id": "CU34",
+    "name": "Nina Morales",
+    "email": "nmorales@example.com",
+    "phone": "+1 (347) 555-2296",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-20T16:28:00.000Z"
+  },
+  {
+    "id": "CU35",
+    "name": "Nora Park",
+    "email": "nora.park@example.com",
+    "phone": "+1 (347) 555-1800",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-27T16:46:00.000Z"
+  },
+  {
+    "id": "CU36",
+    "name": "Pia Ross",
+    "email": "pross@example.com",
+    "phone": "+1 (646) 555-0275",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-03T16:34:00.000Z"
+  },
+  {
+    "id": "CU37",
+    "name": "Rosa Stone",
+    "email": "stone.rosa@example.net",
+    "phone": "+1 (718) 555-0311",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-10T16:19:00.000Z"
+  },
+  {
+    "id": "CU38",
+    "name": "Rowan Watanabe",
+    "email": "rwatanabe@example.com",
+    "phone": "+1 (646) 555-4181",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-17T16:39:00.000Z"
+  },
+  {
+    "id": "CU39",
+    "name": "Signe Allen",
+    "email": "sallen@example.org",
+    "phone": "+1 (917) 555-2207",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-24T16:29:00.000Z"
+  },
+  {
+    "id": "CU40",
+    "name": "Simone Berg",
+    "email": "berg.simone@example.org",
+    "phone": "+1 (718) 555-2694",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-31T16:39:00.000Z"
+  },
+  {
+    "id": "CU41",
+    "name": "Sonia Clarke",
+    "email": "soniac@example.net",
+    "phone": "+1 (929) 555-7951",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-07T16:35:00.000Z"
+  },
+  {
+    "id": "CU42",
+    "name": "Tessa Diaz",
+    "email": "tessa.diaz@example.org",
+    "phone": "+1 (646) 555-2180",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-14T16:55:00.000Z"
+  },
+  {
+    "id": "CU43",
+    "name": "Vera Fox",
+    "email": "veraf@example.net",
+    "phone": "+1 (917) 555-4730",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-21T16:11:00.000Z"
+  },
+  {
+    "id": "CU44",
+    "name": "Willa Huang",
+    "email": "willah@example.net",
+    "phone": "+1 (347) 555-7964",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-28T16:16:00.000Z"
+  },
+  {
+    "id": "CU45",
+    "name": "Yara Kim",
+    "email": "ykim@example.com",
+    "phone": "+1 (929) 555-7118",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-07T16:13:00.000Z"
+  },
+  {
+    "id": "CU46",
+    "name": "Alma Martin",
+    "email": "amartin@example.net",
+    "phone": "+1 (917) 555-9160",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-14T18:04:00.000Z"
+  },
+  {
+    "id": "CU47",
+    "name": "Anika Ortiz",
+    "email": "anika.ortiz@example.com",
+    "phone": "+1 (646) 555-2337",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-21T16:18:00.000Z"
+  },
+  {
+    "id": "CU48",
+    "name": "Audrey Reed",
+    "email": "audrey.reed@example.org",
+    "phone": "+1 (929) 555-9107",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-28T19:50:00.000Z"
+  },
+  {
+    "id": "CU49",
+    "name": "Beatrice Silva",
+    "email": "beatrice.silva@example.org",
+    "phone": "+1 (646) 555-2212",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-04T19:44:00.000Z"
+  },
+  {
+    "id": "CU50",
+    "name": "Cecilia Vogel",
+    "email": "ceciliav@example.net",
+    "phone": "+1 (347) 555-4083",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-11T16:43:00.000Z"
+  },
+  {
+    "id": "CU51",
+    "name": "Clara Young",
+    "email": "clara.young@example.net",
+    "phone": "+1 (718) 555-1817",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-18T19:50:00.000Z"
+  },
+  {
+    "id": "CU52",
+    "name": "Daisy Bell",
+    "email": "dbell@example.com",
+    "phone": "+1 (929) 555-2321",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-25T18:11:00.000Z"
+  },
+  {
+    "id": "CU53",
+    "name": "Dora Carter",
+    "email": "dorac@example.org",
+    "phone": "+1 (929) 555-3836",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-02T18:18:00.000Z"
+  },
+  {
+    "id": "CU54",
+    "name": "Edith Dale",
+    "email": "edale@example.net",
+    "phone": "+1 (718) 555-4004",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-09T16:14:00.000Z"
+  },
+  {
+    "id": "CU55",
+    "name": "Elise Evans",
+    "email": "elise.evans@example.org",
+    "phone": "+1 (917) 555-5401",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-16T16:56:00.000Z"
+  },
+  {
+    "id": "CU56",
+    "name": "Esme Hall",
+    "email": "hall.esme@example.org",
+    "phone": "+1 (718) 555-1837",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-23T16:59:00.000Z"
+  },
+  {
+    "id": "CU57",
+    "name": "Estelle Khan",
+    "email": "estellek@example.net",
+    "phone": "+1 (929) 555-6084",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-30T17:03:00.000Z"
+  },
+  {
+    "id": "CU58",
+    "name": "Flora Liu",
+    "email": "liu.flora@example.org",
+    "phone": "+1 (917) 555-9669",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-06-06T17:54:00.000Z"
+  },
+  {
+    "id": "CU59",
+    "name": "Greta Morales",
+    "email": "morales.greta@example.org",
+    "phone": "+1 (929) 555-9112",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-06-13T18:36:00.000Z"
+  },
+  {
+    "id": "CU60",
+    "name": "Harper Park",
+    "email": "park.harper@example.org",
+    "phone": "+1 (917) 555-5549",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-06-20T17:38:00.000Z"
+  },
+  {
+    "id": "CU61",
+    "name": "Hazel Ross",
+    "email": "ross.hazel@example.net",
+    "phone": "+1 (646) 555-3547",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-06-27T16:05:00.000Z"
+  },
+  {
+    "id": "CU62",
+    "name": "Iris Stone",
+    "email": "iris.stone@example.net",
+    "phone": "+1 (646) 555-4520",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-07-04T16:01:00.000Z"
+  },
+  {
+    "id": "CU63",
+    "name": "Isla Watanabe",
+    "email": "watanabe.isla@example.com",
+    "phone": "+1 (718) 555-6187",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-07-11T18:29:00.000Z"
+  },
+  {
+    "id": "CU64",
+    "name": "Ivy Allen",
+    "email": "ivya@example.com",
+    "phone": "+1 (347) 555-3359",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-07-18T16:35:00.000Z"
+  },
+  {
+    "id": "CU65",
+    "name": "Janelle Berg",
+    "email": "berg.janelle@example.com",
+    "phone": "+1 (929) 555-8846",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-07-25T18:03:00.000Z"
+  },
+  {
+    "id": "CU66",
+    "name": "Jia Clarke",
+    "email": "jiac@example.com",
+    "phone": "+1 (646) 555-5848",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-08-01T19:22:00.000Z"
+  },
+  {
+    "id": "CU67",
+    "name": "Joana Diaz",
+    "email": "joana.diaz@example.com",
+    "phone": "+1 (347) 555-9256",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-08-08T16:42:00.000Z"
+  },
+  {
+    "id": "CU68",
+    "name": "Julia Fox",
+    "email": "jfox@example.net",
+    "phone": "+1 (646) 555-3644",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-08-15T16:27:00.000Z"
+  },
+  {
+    "id": "CU69",
+    "name": "Lara Huang",
+    "email": "lara.huang@example.org",
+    "phone": "+1 (347) 555-5333",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-08-22T17:17:00.000Z"
+  },
+  {
+    "id": "CU70",
+    "name": "Lena Kim",
+    "email": "lkim@example.org",
+    "phone": "+1 (718) 555-8456",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-08-29T18:01:00.000Z"
+  },
+  {
+    "id": "CU71",
+    "name": "Leila Lund",
+    "email": "lund.leila@example.net",
+    "phone": "+1 (646) 555-9998",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-09-05T17:17:00.000Z"
+  },
+  {
+    "id": "CU72",
+    "name": "Liv Noel",
+    "email": "noel.liv@example.org",
+    "phone": "+1 (917) 555-5167",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-09-12T16:06:00.000Z"
+  },
+  {
+    "id": "CU73",
+    "name": "Louise Price",
+    "email": "louisep@example.org",
+    "phone": "+1 (347) 555-9713",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-09-19T16:05:00.000Z"
+  },
+  {
+    "id": "CU74",
+    "name": "Luna Shah",
+    "email": "lshah@example.com",
+    "phone": "+1 (347) 555-5591",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-09-26T19:41:00.000Z"
+  },
+  {
+    "id": "CU75",
+    "name": "Margot Tan",
+    "email": "tan.margot@example.net",
+    "phone": "+1 (929) 555-6902",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-10-03T17:23:00.000Z"
+  },
+  {
+    "id": "CU76",
+    "name": "Marta Wu",
+    "email": "wu.marta@example.net",
+    "phone": "+1 (718) 555-1406",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-10-10T16:52:00.000Z"
+  },
+  {
+    "id": "CU77",
+    "name": "Mia Ahmed",
+    "email": "miaa@example.net",
+    "phone": "+1 (917) 555-6481",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-10-17T17:51:00.000Z"
+  },
+  {
+    "id": "CU78",
+    "name": "Mina Brooks",
+    "email": "mina.brooks@example.com",
+    "phone": "+1 (917) 555-4272",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-10-24T17:10:00.000Z"
+  },
+  {
+    "id": "CU79",
+    "name": "Nina Costa",
+    "email": "nina.costa@example.net",
+    "phone": "+1 (917) 555-9172",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-10-31T17:28:00.000Z"
+  },
+  {
+    "id": "CU80",
+    "name": "Nora Ellis",
+    "email": "nellis@example.net",
+    "phone": "+1 (347) 555-7630",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-11-07T16:26:00.000Z"
+  },
+  {
+    "id": "CU81",
+    "name": "Pia Green",
+    "email": "pgreen@example.net",
+    "phone": "+1 (718) 555-4784",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-11-14T16:21:00.000Z"
+  },
+  {
+    "id": "CU82",
+    "name": "Rosa Jensen",
+    "email": "rosa.jensen@example.net",
+    "phone": "+1 (929) 555-8464",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-11-21T16:35:00.000Z"
+  },
+  {
+    "id": "CU83",
+    "name": "Rowan Larsen",
+    "email": "rowan.larsen@example.net",
+    "phone": "+1 (646) 555-1455",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-11-28T16:22:00.000Z"
+  },
+  {
+    "id": "CU84",
+    "name": "Signe Martin",
+    "email": "signem@example.com",
+    "phone": "+1 (917) 555-6832",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-12-05T16:58:00.000Z"
+  },
+  {
+    "id": "CU85",
+    "name": "Simone Ortiz",
+    "email": "sortiz@example.net",
+    "phone": "+1 (929) 555-0413",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-12-12T16:03:00.000Z"
+  },
+  {
+    "id": "CU86",
+    "name": "Sonia Reed",
+    "email": "sonia.reed@example.org",
+    "phone": "+1 (646) 555-4496",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-12-19T16:25:00.000Z"
+  },
+  {
+    "id": "CU87",
+    "name": "Tessa Silva",
+    "email": "tessa.silva@example.com",
+    "phone": "+1 (917) 555-1004",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-12-26T16:03:00.000Z"
+  },
+  {
+    "id": "CU88",
+    "name": "Vera Vogel",
+    "email": "vera.vogel@example.org",
+    "phone": "+1 (347) 555-4341",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-01-02T16:54:00.000Z"
+  },
+  {
+    "id": "CU89",
+    "name": "Willa Young",
+    "email": "willay@example.com",
+    "phone": "+1 (646) 555-0892",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-01-09T16:24:00.000Z"
+  },
+  {
+    "id": "CU90",
+    "name": "Yara Bell",
+    "email": "yarab@example.org",
+    "phone": "+1 (646) 555-1850",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-01-16T16:26:00.000Z"
+  },
+  {
+    "id": "CU91",
+    "name": "Alma Clarke",
+    "email": "alma.clarke@example.com",
+    "phone": "+1 (646) 555-3659",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-01-23T16:44:00.000Z"
+  },
+  {
+    "id": "CU92",
+    "name": "Anika Diaz",
+    "email": "anika.diaz@example.org",
+    "phone": "+1 (917) 555-8457",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-01-30T16:51:00.000Z"
+  },
+  {
+    "id": "CU93",
+    "name": "Audrey Fox",
+    "email": "audreyf@example.com",
+    "phone": "+1 (718) 555-8215",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-02-06T16:32:00.000Z"
+  },
+  {
+    "id": "CU94",
+    "name": "Beatrice Huang",
+    "email": "bhuang@example.com",
+    "phone": "+1 (646) 555-2809",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-02-13T16:55:00.000Z"
+  },
+  {
+    "id": "CU95",
+    "name": "Cecilia Kim",
+    "email": "kim.cecilia@example.org",
+    "phone": "+1 (718) 555-9828",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-02-20T16:36:00.000Z"
+  },
+  {
+    "id": "CU96",
+    "name": "Clara Lund",
+    "email": "clund@example.org",
+    "phone": "+1 (917) 555-5472",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-02-27T16:16:00.000Z"
+  },
+  {
+    "id": "CU97",
+    "name": "Daisy Noel",
+    "email": "dnoel@example.org",
+    "phone": "+1 (718) 555-1192",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-03-06T16:51:00.000Z"
+  },
+  {
+    "id": "CU98",
+    "name": "Dora Price",
+    "email": "dprice@example.com",
+    "phone": "+1 (347) 555-4686",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-03-13T18:32:00.000Z"
+  },
+  {
+    "id": "CU99",
+    "name": "Edith Shah",
+    "email": "eshah@example.org",
+    "phone": "+1 (929) 555-0930",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-05-09T19:12:00.000Z"
+  },
+  {
+    "id": "CU100",
+    "name": "Elise Tan",
+    "email": "eliset@example.org",
+    "phone": "+1 (917) 555-4639",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-05-16T19:43:00.000Z"
+  },
+  {
+    "id": "CU101",
+    "name": "Esme Wu",
+    "email": "esme.wu@example.com",
+    "phone": "+1 (347) 555-9277",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-05-23T17:30:00.000Z"
+  },
+  {
+    "id": "CU102",
+    "name": "Estelle Ahmed",
+    "email": "estelle.ahmed@example.net",
+    "phone": "+1 (917) 555-5705",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-05-30T17:35:00.000Z"
+  },
+  {
+    "id": "CU103",
+    "name": "Flora Brooks",
+    "email": "flora.brooks@example.net",
+    "phone": "+1 (646) 555-4959",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-06-06T17:33:00.000Z"
+  },
+  {
+    "id": "CU104",
+    "name": "Greta Costa",
+    "email": "gcosta@example.org",
+    "phone": "+1 (929) 555-7654",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-06-13T16:34:00.000Z"
+  },
+  {
+    "id": "CU105",
+    "name": "Harper Ellis",
+    "email": "hellis@example.net",
+    "phone": "+1 (718) 555-7323",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-06-20T17:23:00.000Z"
+  },
+  {
+    "id": "CU106",
+    "name": "Hazel Green",
+    "email": "hgreen@example.com",
+    "phone": "+1 (929) 555-3771",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-06-27T16:17:00.000Z"
+  },
+  {
+    "id": "CU107",
+    "name": "Iris Jensen",
+    "email": "iris.jensen@example.net",
+    "phone": "+1 (347) 555-8872",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-04T16:46:00.000Z"
+  },
+  {
+    "id": "CU108",
+    "name": "Isla Larsen",
+    "email": "isla.larsen@example.net",
+    "phone": "+1 (929) 555-2994",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-11T17:58:00.000Z"
+  },
+  {
+    "id": "CU109",
+    "name": "Ivy Martin",
+    "email": "martin.ivy@example.org",
+    "phone": "+1 (917) 555-0644",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-18T18:36:00.000Z"
+  },
+  {
+    "id": "CU110",
+    "name": "Janelle Ortiz",
+    "email": "janelleo@example.net",
+    "phone": "+1 (347) 555-3641",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-25T17:33:00.000Z"
+  },
+  {
+    "id": "CU111",
+    "name": "Jia Reed",
+    "email": "reed.jia@example.com",
+    "phone": "+1 (917) 555-4234",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-01T17:58:00.000Z"
+  },
+  {
+    "id": "CU112",
+    "name": "Joana Silva",
+    "email": "silva.joana@example.com",
+    "phone": "+1 (718) 555-7366",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-08T19:14:00.000Z"
+  },
+  {
+    "id": "CU113",
+    "name": "Julia Vogel",
+    "email": "julia.vogel@example.net",
+    "phone": "+1 (929) 555-7199",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-15T18:32:00.000Z"
+  },
+  {
+    "id": "CU114",
+    "name": "Lara Young",
+    "email": "young.lara@example.com",
+    "phone": "+1 (718) 555-3961",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-22T18:38:00.000Z"
+  },
+  {
+    "id": "CU115",
+    "name": "Lena Bell",
+    "email": "lena.bell@example.org",
+    "phone": "+1 (347) 555-1882",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-29T16:18:00.000Z"
+  },
+  {
+    "id": "CU116",
+    "name": "Leila Carter",
+    "email": "leila.carter@example.net",
+    "phone": "+1 (917) 555-9327",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-05T17:03:00.000Z"
+  },
+  {
+    "id": "CU117",
+    "name": "Liv Dale",
+    "email": "livd@example.org",
+    "phone": "+1 (718) 555-7278",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-12T18:29:00.000Z"
+  },
+  {
+    "id": "CU118",
+    "name": "Louise Evans",
+    "email": "louise.evans@example.com",
+    "phone": "+1 (917) 555-1633",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-19T18:05:00.000Z"
+  },
+  {
+    "id": "CU119",
+    "name": "Luna Hall",
+    "email": "hall.luna@example.net",
+    "phone": "+1 (929) 555-7346",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-26T16:48:00.000Z"
+  },
+  {
+    "id": "CU120",
+    "name": "Margot Khan",
+    "email": "khan.margot@example.com",
+    "phone": "+1 (347) 555-8549",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-03T17:08:00.000Z"
+  },
+  {
+    "id": "CU121",
+    "name": "Marta Liu",
+    "email": "mliu@example.com",
+    "phone": "+1 (718) 555-7856",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-10T16:58:00.000Z"
+  },
+  {
+    "id": "CU122",
+    "name": "Mia Morales",
+    "email": "miam@example.com",
+    "phone": "+1 (917) 555-4922",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-17T16:14:00.000Z"
+  },
+  {
+    "id": "CU123",
+    "name": "Mina Park",
+    "email": "mina.park@example.com",
+    "phone": "+1 (917) 555-1529",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-24T16:38:00.000Z"
+  },
+  {
+    "id": "CU124",
+    "name": "Nina Ross",
+    "email": "nina.ross@example.net",
+    "phone": "+1 (347) 555-9499",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-31T18:38:00.000Z"
+  },
+  {
+    "id": "CU125",
+    "name": "Nora Stone",
+    "email": "stone.nora@example.com",
+    "phone": "+1 (929) 555-1726",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-07T16:42:00.000Z"
+  },
+  {
+    "id": "CU126",
+    "name": "Pia Watanabe",
+    "email": "piaw@example.com",
+    "phone": "+1 (917) 555-7557",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-14T16:43:00.000Z"
+  },
+  {
+    "id": "CU127",
+    "name": "Rosa Allen",
+    "email": "rosaa@example.org",
+    "phone": "+1 (718) 555-6728",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-21T16:56:00.000Z"
+  },
+  {
+    "id": "CU128",
+    "name": "Rowan Berg",
+    "email": "rberg@example.net",
+    "phone": "+1 (347) 555-7986",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-28T16:20:00.000Z"
+  },
+  {
+    "id": "CU129",
+    "name": "Signe Clarke",
+    "email": "sclarke@example.com",
+    "phone": "+1 (929) 555-2522",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-05T16:10:00.000Z"
+  },
+  {
+    "id": "CU130",
+    "name": "Simone Diaz",
+    "email": "sdiaz@example.org",
+    "phone": "+1 (646) 555-3824",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-12T16:33:00.000Z"
+  },
+  {
+    "id": "CU131",
+    "name": "Sonia Fox",
+    "email": "sonia.fox@example.org",
+    "phone": "+1 (917) 555-1762",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-19T16:55:00.000Z"
+  },
+  {
+    "id": "CU132",
+    "name": "Tessa Huang",
+    "email": "thuang@example.org",
+    "phone": "+1 (347) 555-5127",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-26T16:47:00.000Z"
+  },
+  {
+    "id": "CU133",
+    "name": "Vera Kim",
+    "email": "vkim@example.com",
+    "phone": "+1 (646) 555-7017",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-02T16:39:00.000Z"
+  },
+  {
+    "id": "CU134",
+    "name": "Willa Lund",
+    "email": "lund.willa@example.org",
+    "phone": "+1 (646) 555-6143",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-09T16:27:00.000Z"
+  },
+  {
+    "id": "CU135",
+    "name": "Yara Noel",
+    "email": "yara.noel@example.org",
+    "phone": "+1 (646) 555-9174",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-16T16:38:00.000Z"
+  },
+  {
+    "id": "CU136",
+    "name": "Alma Reed",
+    "email": "reed.alma@example.org",
+    "phone": "+1 (718) 555-6316",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-23T16:18:00.000Z"
+  },
+  {
+    "id": "CU137",
+    "name": "Anika Silva",
+    "email": "anika.silva@example.net",
+    "phone": "+1 (347) 555-5366",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-30T16:01:00.000Z"
+  },
+  {
+    "id": "CU138",
+    "name": "Audrey Vogel",
+    "email": "avogel@example.net",
+    "phone": "+1 (646) 555-1188",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-06T16:46:00.000Z"
+  },
+  {
+    "id": "CU139",
+    "name": "Beatrice Young",
+    "email": "beatrice.young@example.com",
+    "phone": "+1 (917) 555-2117",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-13T16:26:00.000Z"
+  },
+  {
+    "id": "CU140",
+    "name": "Cecilia Bell",
+    "email": "cbell@example.com",
+    "phone": "+1 (718) 555-5765",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-20T16:02:00.000Z"
+  },
+  {
+    "id": "CU141",
+    "name": "Clara Carter",
+    "email": "clara.carter@example.com",
+    "phone": "+1 (347) 555-4804",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-27T16:34:00.000Z"
+  },
+  {
+    "id": "CU142",
+    "name": "Daisy Dale",
+    "email": "daisy.dale@example.net",
+    "phone": "+1 (646) 555-9886",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-06T16:50:00.000Z"
+  },
+  {
+    "id": "CU143",
+    "name": "Dora Evans",
+    "email": "dorae@example.net",
+    "phone": "+1 (917) 555-9651",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-13T16:10:00.000Z"
+  },
+  {
+    "id": "CU144",
+    "name": "Edith Hall",
+    "email": "ehall@example.net",
+    "phone": "+1 (646) 555-7661",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-20T16:56:00.000Z"
+  },
+  {
+    "id": "CU145",
+    "name": "Elise Khan",
+    "email": "elise.khan@example.net",
+    "phone": "+1 (347) 555-5580",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-27T17:39:00.000Z"
+  },
+  {
+    "id": "CU146",
+    "name": "Esme Liu",
+    "email": "esmel@example.net",
+    "phone": "+1 (646) 555-1209",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-03T16:29:00.000Z"
+  },
+  {
+    "id": "CU147",
+    "name": "Estelle Morales",
+    "email": "emorales@example.com",
+    "phone": "+1 (646) 555-6874",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-10T18:24:00.000Z"
+  },
+  {
+    "id": "CU148",
+    "name": "Flora Park",
+    "email": "park.flora@example.org",
+    "phone": "+1 (347) 555-2268",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-17T19:41:00.000Z"
+  },
+  {
+    "id": "CU149",
+    "name": "Greta Ross",
+    "email": "greta.ross@example.net",
+    "phone": "+1 (646) 555-1479",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-24T19:08:00.000Z"
+  },
+  {
+    "id": "CU150",
+    "name": "Harper Stone",
+    "email": "harpers@example.org",
+    "phone": "+1 (917) 555-7840",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-01T16:58:00.000Z"
+  },
+  {
+    "id": "CU151",
+    "name": "Hazel Watanabe",
+    "email": "hwatanabe@example.org",
+    "phone": "+1 (917) 555-8790",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-08T16:48:00.000Z"
+  },
+  {
+    "id": "CU152",
+    "name": "Iris Allen",
+    "email": "irisa@example.net",
+    "phone": "+1 (347) 555-2881",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-15T16:08:00.000Z"
+  },
+  {
+    "id": "CU153",
+    "name": "Isla Berg",
+    "email": "islab@example.org",
+    "phone": "+1 (718) 555-2546",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-22T16:29:00.000Z"
+  },
+  {
+    "id": "CU154",
+    "name": "Ivy Clarke",
+    "email": "iclarke@example.com",
+    "phone": "+1 (646) 555-1075",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-29T16:56:00.000Z"
+  },
+  {
+    "id": "CU155",
+    "name": "Janelle Diaz",
+    "email": "janelle.diaz@example.org",
+    "phone": "+1 (929) 555-6836",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-06-05T17:30:00.000Z"
+  },
+  {
+    "id": "CU156",
+    "name": "Jia Fox",
+    "email": "fox.jia@example.com",
+    "phone": "+1 (929) 555-2033",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-06-12T16:01:00.000Z"
+  },
+  {
+    "id": "CU157",
+    "name": "Joana Huang",
+    "email": "huang.joana@example.org",
+    "phone": "+1 (929) 555-5726",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-06-19T16:56:00.000Z"
+  },
+  {
+    "id": "CU158",
+    "name": "Julia Kim",
+    "email": "juliak@example.org",
+    "phone": "+1 (347) 555-9836",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-06-26T19:11:00.000Z"
+  },
+  {
+    "id": "CU159",
+    "name": "Lara Lund",
+    "email": "llund@example.com",
+    "phone": "+1 (646) 555-5293",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-07-03T18:26:00.000Z"
+  },
+  {
+    "id": "CU160",
+    "name": "Lena Noel",
+    "email": "lena.noel@example.net",
+    "phone": "+1 (917) 555-8729",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-07-10T19:54:00.000Z"
+  },
+  {
+    "id": "CU161",
+    "name": "Leila Price",
+    "email": "lprice@example.net",
+    "phone": "+1 (347) 555-0258",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-07-17T16:21:00.000Z"
+  },
+  {
+    "id": "CU162",
+    "name": "Liv Shah",
+    "email": "liv.shah@example.com",
+    "phone": "+1 (917) 555-0741",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-07-24T17:47:00.000Z"
+  },
+  {
+    "id": "CU163",
+    "name": "Louise Tan",
+    "email": "louise.tan@example.org",
+    "phone": "+1 (917) 555-1383",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-07-31T16:41:00.000Z"
+  },
+  {
+    "id": "CU164",
+    "name": "Luna Wu",
+    "email": "lunaw@example.net",
+    "phone": "+1 (646) 555-6757",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-08-07T16:58:00.000Z"
+  },
+  {
+    "id": "CU165",
+    "name": "Margot Ahmed",
+    "email": "mahmed@example.net",
+    "phone": "+1 (646) 555-0563",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-08-14T16:52:00.000Z"
+  },
+  {
+    "id": "CU166",
+    "name": "Marta Brooks",
+    "email": "mbrooks@example.org",
+    "phone": "+1 (347) 555-8021",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-08-21T16:23:00.000Z"
+  },
+  {
+    "id": "CU167",
+    "name": "Mia Costa",
+    "email": "costa.mia@example.org",
+    "phone": "+1 (347) 555-2634",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-08-28T18:18:00.000Z"
+  },
+  {
+    "id": "CU168",
+    "name": "Mina Ellis",
+    "email": "mellis@example.com",
+    "phone": "+1 (347) 555-3336",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-09-04T19:17:00.000Z"
+  },
+  {
+    "id": "CU169",
+    "name": "Nina Green",
+    "email": "ngreen@example.org",
+    "phone": "+1 (718) 555-8634",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-09-11T18:20:00.000Z"
+  },
+  {
+    "id": "CU170",
+    "name": "Nora Jensen",
+    "email": "njensen@example.org",
+    "phone": "+1 (646) 555-1447",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-09-18T19:10:00.000Z"
+  },
+  {
+    "id": "CU171",
+    "name": "Pia Larsen",
+    "email": "larsen.pia@example.net",
+    "phone": "+1 (646) 555-9326",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-09-25T17:22:00.000Z"
+  },
+  {
+    "id": "CU172",
+    "name": "Rosa Martin",
+    "email": "rosam@example.com",
+    "phone": "+1 (718) 555-9933",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-10-02T16:46:00.000Z"
+  },
+  {
+    "id": "CU173",
+    "name": "Rowan Ortiz",
+    "email": "ortiz.rowan@example.net",
+    "phone": "+1 (929) 555-6620",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-10-09T16:40:00.000Z"
+  },
+  {
+    "id": "CU174",
+    "name": "Signe Reed",
+    "email": "signe.reed@example.org",
+    "phone": "+1 (646) 555-6019",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-10-16T16:05:00.000Z"
+  },
+  {
+    "id": "CU175",
+    "name": "Simone Silva",
+    "email": "ssilva@example.net",
+    "phone": "+1 (917) 555-8477",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-10-23T17:42:00.000Z"
+  },
+  {
+    "id": "CU176",
+    "name": "Sonia Vogel",
+    "email": "vogel.sonia@example.net",
+    "phone": "+1 (917) 555-2887",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-10-30T16:26:00.000Z"
+  },
+  {
+    "id": "CU177",
+    "name": "Tessa Young",
+    "email": "tyoung@example.com",
+    "phone": "+1 (718) 555-3062",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-11-06T16:20:00.000Z"
+  },
+  {
+    "id": "CU178",
+    "name": "Vera Bell",
+    "email": "vbell@example.net",
+    "phone": "+1 (347) 555-2215",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-11-13T16:29:00.000Z"
+  },
+  {
+    "id": "CU179",
+    "name": "Willa Carter",
+    "email": "willac@example.net",
+    "phone": "+1 (718) 555-3022",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-11-20T16:06:00.000Z"
+  },
+  {
+    "id": "CU180",
+    "name": "Yara Dale",
+    "email": "dale.yara@example.com",
+    "phone": "+1 (646) 555-7726",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-11-27T16:31:00.000Z"
+  },
+  {
+    "id": "CU181",
+    "name": "Alma Fox",
+    "email": "fox.alma@example.org",
+    "phone": "+1 (646) 555-3631",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-12-04T16:07:00.000Z"
+  },
+  {
+    "id": "CU182",
+    "name": "Anika Huang",
+    "email": "anikah@example.org",
+    "phone": "+1 (929) 555-2264",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-12-11T16:50:00.000Z"
+  },
+  {
+    "id": "CU183",
+    "name": "Audrey Kim",
+    "email": "audreyk@example.net",
+    "phone": "+1 (929) 555-6598",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-12-18T16:21:00.000Z"
+  },
+  {
+    "id": "CU184",
+    "name": "Beatrice Lund",
+    "email": "lund.beatrice@example.net",
+    "phone": "+1 (929) 555-7180",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-12-25T16:49:00.000Z"
+  },
+  {
+    "id": "CU185",
+    "name": "Cecilia Noel",
+    "email": "cnoel@example.com",
+    "phone": "+1 (929) 555-1642",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-01-01T16:19:00.000Z"
+  },
+  {
+    "id": "CU186",
+    "name": "Clara Price",
+    "email": "price.clara@example.org",
+    "phone": "+1 (917) 555-5027",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-01-08T16:51:00.000Z"
+  },
+  {
+    "id": "CU187",
+    "name": "Daisy Shah",
+    "email": "dshah@example.com",
+    "phone": "+1 (718) 555-8467",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-01-15T16:43:00.000Z"
+  },
+  {
+    "id": "CU188",
+    "name": "Dora Tan",
+    "email": "tan.dora@example.net",
+    "phone": "+1 (646) 555-8411",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-01-22T16:16:00.000Z"
+  },
+  {
+    "id": "CU189",
+    "name": "Edith Wu",
+    "email": "wu.edith@example.net",
+    "phone": "+1 (917) 555-8587",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-01-29T16:06:00.000Z"
+  },
+  {
+    "id": "CU190",
+    "name": "Elise Ahmed",
+    "email": "elisea@example.org",
+    "phone": "+1 (917) 555-5197",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-02-05T16:23:00.000Z"
+  },
+  {
+    "id": "CU191",
+    "name": "Esme Brooks",
+    "email": "esme.brooks@example.net",
+    "phone": "+1 (646) 555-9821",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-02-12T16:09:00.000Z"
+  },
+  {
+    "id": "CU192",
+    "name": "Estelle Costa",
+    "email": "estelle.costa@example.net",
+    "phone": "+1 (718) 555-2167",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-02-19T16:13:00.000Z"
+  },
+  {
+    "id": "CU193",
+    "name": "Flora Ellis",
+    "email": "ellis.flora@example.com",
+    "phone": "+1 (917) 555-9494",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-02-26T16:57:00.000Z"
+  },
+  {
+    "id": "CU194",
+    "name": "Greta Green",
+    "email": "green.greta@example.com",
+    "phone": "+1 (347) 555-7503",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-03-05T16:28:00.000Z"
+  },
+  {
+    "id": "CU195",
+    "name": "Harper Jensen",
+    "email": "harperj@example.net",
+    "phone": "+1 (646) 555-7332",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2026-03-12T16:20:00.000Z"
+  },
+  {
+    "id": "CU196",
+    "name": "Hazel Larsen",
+    "email": "hazel.larsen@example.com",
+    "phone": "+1 (347) 555-8882",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-05-08T17:27:00.000Z"
+  },
+  {
+    "id": "CU197",
+    "name": "Iris Martin",
+    "email": "irism@example.com",
+    "phone": "+1 (646) 555-9602",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-05-15T16:17:00.000Z"
+  },
+  {
+    "id": "CU198",
+    "name": "Isla Ortiz",
+    "email": "iortiz@example.net",
+    "phone": "+1 (917) 555-2388",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-05-22T16:25:00.000Z"
+  },
+  {
+    "id": "CU199",
+    "name": "Ivy Reed",
+    "email": "reed.ivy@example.com",
+    "phone": "+1 (929) 555-2129",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-05-29T16:21:00.000Z"
+  },
+  {
+    "id": "CU200",
+    "name": "Janelle Silva",
+    "email": "janelles@example.com",
+    "phone": "+1 (347) 555-8344",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-06-05T19:12:00.000Z"
+  },
+  {
+    "id": "CU201",
+    "name": "Jia Vogel",
+    "email": "jia.vogel@example.net",
+    "phone": "+1 (929) 555-7382",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-06-12T17:25:00.000Z"
+  },
+  {
+    "id": "CU202",
+    "name": "Joana Young",
+    "email": "joana.young@example.org",
+    "phone": "+1 (646) 555-6432",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-06-19T16:10:00.000Z"
+  },
+  {
+    "id": "CU203",
+    "name": "Julia Bell",
+    "email": "bell.julia@example.net",
+    "phone": "+1 (646) 555-7955",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-06-26T18:40:00.000Z"
+  },
+  {
+    "id": "CU204",
+    "name": "Lara Carter",
+    "email": "lara.carter@example.net",
+    "phone": "+1 (718) 555-3201",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-03T17:26:00.000Z"
+  },
+  {
+    "id": "CU205",
+    "name": "Lena Dale",
+    "email": "lena.dale@example.net",
+    "phone": "+1 (347) 555-3214",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-10T19:25:00.000Z"
+  },
+  {
+    "id": "CU206",
+    "name": "Leila Evans",
+    "email": "evans.leila@example.net",
+    "phone": "+1 (718) 555-5181",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-17T17:15:00.000Z"
+  },
+  {
+    "id": "CU207",
+    "name": "Liv Hall",
+    "email": "livh@example.net",
+    "phone": "+1 (646) 555-9267",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-24T17:30:00.000Z"
+  },
+  {
+    "id": "CU208",
+    "name": "Louise Khan",
+    "email": "louisek@example.com",
+    "phone": "+1 (929) 555-6194",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-07-31T18:46:00.000Z"
+  },
+  {
+    "id": "CU209",
+    "name": "Luna Liu",
+    "email": "lunal@example.org",
+    "phone": "+1 (917) 555-2793",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-07T19:55:00.000Z"
+  },
+  {
+    "id": "CU210",
+    "name": "Margot Morales",
+    "email": "mmorales@example.org",
+    "phone": "+1 (917) 555-1743",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-14T17:47:00.000Z"
+  },
+  {
+    "id": "CU211",
+    "name": "Marta Park",
+    "email": "mpark@example.org",
+    "phone": "+1 (929) 555-4812",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-21T17:05:00.000Z"
+  },
+  {
+    "id": "CU212",
+    "name": "Mia Ross",
+    "email": "mross@example.org",
+    "phone": "+1 (917) 555-9205",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-08-28T16:02:00.000Z"
+  },
+  {
+    "id": "CU213",
+    "name": "Mina Stone",
+    "email": "mina.stone@example.com",
+    "phone": "+1 (917) 555-7866",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-04T19:29:00.000Z"
+  },
+  {
+    "id": "CU214",
+    "name": "Nina Watanabe",
+    "email": "watanabe.nina@example.net",
+    "phone": "+1 (718) 555-7460",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-11T17:08:00.000Z"
+  },
+  {
+    "id": "CU215",
+    "name": "Nora Allen",
+    "email": "allen.nora@example.com",
+    "phone": "+1 (646) 555-4962",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-18T17:54:00.000Z"
+  },
+  {
+    "id": "CU216",
+    "name": "Pia Berg",
+    "email": "pia.berg@example.org",
+    "phone": "+1 (646) 555-2076",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-09-25T17:45:00.000Z"
+  },
+  {
+    "id": "CU217",
+    "name": "Rosa Clarke",
+    "email": "rosac@example.com",
+    "phone": "+1 (929) 555-3019",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-02T17:16:00.000Z"
+  },
+  {
+    "id": "CU218",
+    "name": "Rowan Diaz",
+    "email": "rowan.diaz@example.com",
+    "phone": "+1 (929) 555-8225",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-09T16:33:00.000Z"
+  },
+  {
+    "id": "CU219",
+    "name": "Signe Fox",
+    "email": "fox.signe@example.net",
+    "phone": "+1 (646) 555-4916",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-16T19:39:00.000Z"
+  },
+  {
+    "id": "CU220",
+    "name": "Simone Huang",
+    "email": "huang.simone@example.com",
+    "phone": "+1 (347) 555-5942",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-23T18:23:00.000Z"
+  },
+  {
+    "id": "CU221",
+    "name": "Sonia Kim",
+    "email": "soniak@example.net",
+    "phone": "+1 (929) 555-1496",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-10-30T16:18:00.000Z"
+  },
+  {
+    "id": "CU222",
+    "name": "Tessa Lund",
+    "email": "tessa.lund@example.com",
+    "phone": "+1 (917) 555-6147",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-06T16:14:00.000Z"
+  },
+  {
+    "id": "CU223",
+    "name": "Vera Noel",
+    "email": "vera.noel@example.org",
+    "phone": "+1 (347) 555-2914",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-13T16:53:00.000Z"
+  },
+  {
+    "id": "CU224",
+    "name": "Willa Price",
+    "email": "wprice@example.net",
+    "phone": "+1 (917) 555-5304",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-20T16:20:00.000Z"
+  },
+  {
+    "id": "CU225",
+    "name": "Yara Shah",
+    "email": "yara.shah@example.org",
+    "phone": "+1 (929) 555-9486",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-11-27T16:15:00.000Z"
+  },
+  {
+    "id": "CU226",
+    "name": "Alma Vogel",
+    "email": "vogel.alma@example.org",
+    "phone": "+1 (929) 555-3321",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-04T16:40:00.000Z"
+  },
+  {
+    "id": "CU227",
+    "name": "Anika Young",
+    "email": "young.anika@example.net",
+    "phone": "+1 (929) 555-6374",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-11T16:02:00.000Z"
+  },
+  {
+    "id": "CU228",
+    "name": "Audrey Bell",
+    "email": "audrey.bell@example.org",
+    "phone": "+1 (646) 555-8617",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-18T16:40:00.000Z"
+  },
+  {
+    "id": "CU229",
+    "name": "Beatrice Carter",
+    "email": "beatrice.carter@example.net",
+    "phone": "+1 (718) 555-4514",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2024-12-25T16:45:00.000Z"
+  },
+  {
+    "id": "CU230",
+    "name": "Cecilia Dale",
+    "email": "cecilia.dale@example.com",
+    "phone": "+1 (347) 555-6199",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-01T16:24:00.000Z"
+  },
+  {
+    "id": "CU231",
+    "name": "Clara Evans",
+    "email": "cevans@example.org",
+    "phone": "+1 (929) 555-1559",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-08T16:11:00.000Z"
+  },
+  {
+    "id": "CU232",
+    "name": "Daisy Hall",
+    "email": "hall.daisy@example.com",
+    "phone": "+1 (917) 555-1637",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-15T16:02:00.000Z"
+  },
+  {
+    "id": "CU233",
+    "name": "Dora Khan",
+    "email": "dora.khan@example.org",
+    "phone": "+1 (347) 555-9823",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-22T16:24:00.000Z"
+  },
+  {
+    "id": "CU234",
+    "name": "Edith Liu",
+    "email": "eliu@example.org",
+    "phone": "+1 (917) 555-0997",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-01-29T16:54:00.000Z"
+  },
+  {
+    "id": "CU235",
+    "name": "Elise Morales",
+    "email": "elise.morales@example.com",
+    "phone": "+1 (718) 555-2596",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-05T16:40:00.000Z"
+  },
+  {
+    "id": "CU236",
+    "name": "Esme Park",
+    "email": "esmep@example.net",
+    "phone": "+1 (917) 555-0397",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-12T16:08:00.000Z"
+  },
+  {
+    "id": "CU237",
+    "name": "Estelle Ross",
+    "email": "esteller@example.com",
+    "phone": "+1 (347) 555-9015",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-19T16:47:00.000Z"
+  },
+  {
+    "id": "CU238",
+    "name": "Flora Stone",
+    "email": "fstone@example.net",
+    "phone": "+1 (347) 555-7247",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-02-26T16:05:00.000Z"
+  },
+  {
+    "id": "CU239",
+    "name": "Greta Watanabe",
+    "email": "gwatanabe@example.org",
+    "phone": "+1 (347) 555-8541",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-05T16:22:00.000Z"
+  },
+  {
+    "id": "CU240",
+    "name": "Harper Allen",
+    "email": "harper.allen@example.com",
+    "phone": "+1 (929) 555-9161",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-12T16:47:00.000Z"
+  },
+  {
+    "id": "CU241",
+    "name": "Hazel Berg",
+    "email": "berg.hazel@example.com",
+    "phone": "+1 (347) 555-2600",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-19T18:13:00.000Z"
+  },
+  {
+    "id": "CU242",
+    "name": "Iris Clarke",
+    "email": "iris.clarke@example.org",
+    "phone": "+1 (718) 555-3301",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-03-26T18:50:00.000Z"
+  },
+  {
+    "id": "CU243",
+    "name": "Isla Diaz",
+    "email": "islad@example.com",
+    "phone": "+1 (646) 555-7310",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-02T18:58:00.000Z"
+  },
+  {
+    "id": "CU244",
+    "name": "Ivy Fox",
+    "email": "fox.ivy@example.net",
+    "phone": "+1 (646) 555-9644",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-09T19:55:00.000Z"
+  },
+  {
+    "id": "CU245",
+    "name": "Janelle Huang",
+    "email": "jhuang@example.net",
+    "phone": "+1 (917) 555-5063",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-16T17:50:00.000Z"
+  },
+  {
+    "id": "CU246",
+    "name": "Jia Kim",
+    "email": "jkim@example.org",
+    "phone": "+1 (917) 555-7401",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-23T19:56:00.000Z"
+  },
+  {
+    "id": "CU247",
+    "name": "Joana Lund",
+    "email": "joanal@example.com",
+    "phone": "+1 (347) 555-0533",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-04-30T16:38:00.000Z"
+  },
+  {
+    "id": "CU248",
+    "name": "Julia Noel",
+    "email": "julian@example.net",
+    "phone": "+1 (929) 555-2207",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-07T19:15:00.000Z"
+  },
+  {
+    "id": "CU249",
+    "name": "Lara Price",
+    "email": "larap@example.com",
+    "phone": "+1 (646) 555-2935",
+    "locale": "es",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-14T16:27:00.000Z"
+  },
+  {
+    "id": "CU250",
+    "name": "Lena Shah",
+    "email": "shah.lena@example.com",
+    "phone": "+1 (929) 555-7242",
+    "locale": "en",
+    "homeShop": "red-hook",
+    "joinedAt": "2025-05-21T16:28:00.000Z"
+  }
+]

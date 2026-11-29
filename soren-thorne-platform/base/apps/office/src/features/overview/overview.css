@@ -1,0 +1,39 @@
+.office-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0 20px;
+}
+.office-overview h2 {
+  margin-bottom: 10px;
+}
+.office-overview ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.office-overview li a {
+  color: var(--ink-2);
+}
+.office-overview li a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.office-overview li strong {
+  display: inline-block;
+  min-width: 2.5ch;
+  margin-right: 6px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+}
+.office-overview-pending {
+  color: var(--muted);
+}
+.office-overview p {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 13px;
+}

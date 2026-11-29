@@ -1,0 +1,47 @@
+.event-rsvp {
+  border-top: 1px solid var(--hair);
+  padding-block: 1.25rem;
+  margin-block: 1.25rem;
+}
+.event-rsvp form {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 0.75rem;
+}
+.event-rsvp form .btn {
+  justify-self: start;
+}
+.event-signup-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.event-signup-fields input {
+  padding: 0.4rem;
+  border: 1px solid var(--hair);
+}
+.event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+.event-booking > p {
+  margin-top: 0.25rem;
+}
+.event-booking-list > li {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--hair);
+}
+.event-manage .event-booking {
+  margin-block: 0.75rem 1.5rem;
+}
+.event-manage {
+  padding-block: clamp(28px, 5vw, 68px) 2.5rem;
+}
+@media (max-width: 560px) {
+  .event-signup-fields {
+    grid-template-columns: 1fr;
+  }
+}

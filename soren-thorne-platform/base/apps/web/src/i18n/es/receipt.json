@@ -1,0 +1,32 @@
+{
+  "title": "Recibo {{receipt}}",
+  "back": "Volver a las compras en tienda",
+  "missing": "No encontramos este recibo. Revisa el número de móvil de tu perfil.",
+  "receiptError": "No pudimos cargar este recibo.",
+  "returnsTitle": "Devoluciones y cambios",
+  "returnsError": "No pudimos cargar las devoluciones de este recibo.",
+  "returnsEmpty": "No se ha devuelto ni cambiado ninguna prenda de este recibo.",
+  "returnPolicy": "Consulta la política de devoluciones",
+  "outcomeType": "Resultado de la devolución",
+  "allOutcomes": "Todos los resultados",
+  "outcome": {
+    "refund": "Reembolso",
+    "exchange": "Cambio",
+    "credit": "Crédito en tienda"
+  },
+  "condition": {
+    "as-new": "Como nueva",
+    "worn": "Usada",
+    "damaged": "Dañada"
+  },
+  "replacement": "Cambiada por",
+  "creditEnding": "Saldo en una tarjeta regalo que termina en {{ending}}.",
+  "payments": "Forma de pago",
+  "payment": {
+    "cash": "Efectivo",
+    "card": "Tarjeta",
+    "apple-pay": "Apple Pay",
+    "gift-card": "Tarjeta regalo"
+  },
+  "pieces": "Prendas del recibo"
+}

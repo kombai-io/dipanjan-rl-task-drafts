@@ -1,0 +1,449 @@
+.work-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.work-controls label,
+.work-editor label {
+  display: grid;
+  gap: 0.35rem;
+}
+.work-editor {
+  display: grid;
+  gap: 1rem;
+  max-width: 52rem;
+  margin-block: 1rem;
+}
+.work-skeleton {
+  display: grid;
+  gap: 0.6rem;
+  margin-block: 1rem;
+  max-width: 60rem;
+}
+.work-skeleton i {
+  display: block;
+  background: var(--hair);
+  height: 1.75rem;
+}
+.work-panel {
+  margin-block: 1.5rem;
+  overflow-x: auto;
+}
+.work-panel table {
+  width: 100%;
+}
+.work-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.work-figures {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.work-figures dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+/* Buttons that read as links, and rows of buttons at their own width. */
+.work-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-rule);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.work-link-button:hover {
+  text-decoration-color: var(--ink);
+}
+.work-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.work-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-bottom: 16px;
+}
+.work-panel-head > :last-child {
+  margin-left: auto;
+}
+.work-panel-head p {
+  color: var(--ink-2);
+}
+.work-panel-head [tabindex='-1']:focus {
+  outline: none;
+}
+.shell .staff-main .work-shift-editor form.work-editor {
+  max-width: none;
+}
+.work-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+.shell .staff-main .panel .work-fields .form-field {
+  max-width: none;
+}
+.work-fields .form-field:has(textarea) {
+  grid-column: span 2;
+}
+.work-fields input,
+.work-fields select,
+.work-fields textarea {
+  width: 100%;
+}
+
+/* The rota: the week as a seven-column grid, with the hours beside it. */
+.work-week-nav {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.shell .staff-main .work-week-nav .form-field {
+  width: 170px;
+}
+.work-rota {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 0 20px;
+  align-items: start;
+}
+.work-week > h2 {
+  margin-bottom: 12px;
+}
+.work-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+}
+.work-week-grid > section {
+  min-width: 0;
+  border-left: 1px solid var(--hair);
+}
+.work-week-grid > section:first-child {
+  border-left: 0;
+}
+.shell .staff-main .work-week-grid h3 {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--hair);
+  background: var(--field);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.shell .staff-main .work-week-grid [aria-current='date'] h3 {
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 var(--ink);
+}
+.work-week-grid ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-shift {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding: 10px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.work-shift-time {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.work-shift-duty {
+  color: var(--muted);
+}
+.work-shift[data-selected] {
+  background: var(--field);
+}
+.work-shift:last-child {
+  border-bottom: 0;
+}
+.work-shift .status-pill {
+  height: auto;
+  min-height: 22px;
+  margin-top: 4px;
+  padding-block: 3px;
+  line-height: 16px;
+  white-space: normal;
+}
+.work-week-empty {
+  padding: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.work-week > p {
+  margin-top: 12px;
+}
+.shell .staff-main .work-hours caption {
+  padding: 0 0 12px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.shell .staff-main .work-hours tbody th {
+  font-weight: 400;
+}
+.work-hours tfoot :is(th, td) {
+  padding: 10px 12px;
+  border-top: 1px solid var(--ink-rule);
+  font-weight: 600;
+  text-align: left;
+}
+.work-cover {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+.work-cover h3 {
+  margin-bottom: 10px;
+}
+.work-cover-state p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.work-cover blockquote {
+  margin: 8px 0 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--hair);
+  color: var(--ink-2);
+}
+/* Newsletter: a letter opens into a full-width row under its summary. */
+.work-disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.work-disclosure svg {
+  flex: none;
+  transform: rotate(-90deg);
+  transition: transform 0.15s var(--ease);
+}
+.work-disclosure[aria-expanded='true'] svg {
+  transform: none;
+}
+.shell .staff-main .work-letters tr[data-open] > td {
+  border-bottom: 0;
+}
+.shell .staff-main .work-letters .work-letter-detail > td {
+  padding: 4px 12px 20px;
+}
+.shell .staff-main .work-letters tbody tr.work-letter-detail:hover > * {
+  background: none;
+}
+.work-letter-detail > td > div {
+  width: 0;
+  min-width: 100%;
+}
+.work-letter-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.work-letter {
+  font-variant-numeric: normal;
+  padding: 16px 18px;
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  background: var(--bg);
+}
+.work-letter-edition {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.shell .staff-main .work-letter h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.work-letter-body {
+  max-width: 62ch;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.shell .staff-main form.work-editor.work-composer {
+  max-width: none;
+}
+.work-composer > h2 {
+  margin-bottom: 4px;
+}
+.work-editions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.work-editions fieldset {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.shell .staff-main .work-editions legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.shell .staff-main .work-composer .work-editions .form-field {
+  max-width: none;
+}
+.work-editions :is(input, textarea) {
+  width: 100%;
+}
+.work-composer h2:focus {
+  outline: none;
+}
+
+/* System: each entry's record, and its changes in a sheet beside the log. */
+.work-record {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+dialog.overlay.work-change-sheet {
+  width: min(600px, 100%);
+  height: 100dvh;
+  margin: 0 0 0 auto;
+  overflow-y: auto;
+  border-width: 0 0 0 1px;
+}
+dialog.overlay.work-change-sheet::backdrop {
+  background: var(--scrim);
+}
+.work-change {
+  display: grid;
+  gap: 16px;
+}
+.work-change-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding-block: 12px;
+  border-block: 1px solid var(--hair);
+}
+.work-change-facts dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.work-change-facts dd {
+  margin: 2px 0 0;
+}
+.work-diff {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.shell .staff-main .work-diff caption {
+  padding: 0 0 8px;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+}
+.shell .staff-main .work-diff :is(th, td) {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--hair);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.shell .staff-main .work-diff tbody th {
+  width: 32%;
+  font-weight: 500;
+}
+.work-retention {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 20px;
+  align-items: start;
+}
+.work-retention h2,
+.work-runs > h2 {
+  margin-bottom: 10px;
+}
+.work-retention .panel > p {
+  margin-bottom: 10px;
+  color: var(--ink-2);
+}
+@media (max-width: 75rem) {
+  .work-rota {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-hours {
+    max-width: 26rem;
+  }
+}
+@media (max-width: 48rem) {
+  .work-week-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-week-grid > section {
+    border-left: 0;
+  }
+  .work-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-fields .form-field:has(textarea) {
+    grid-column: auto;
+  }
+  .work-editions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  .work-controls,
+  .office-nav,
+  .work-no-print {
+    display: none !important;
+  }
+  .work-panel {
+    overflow: visible;
+  }
+  .work-rota {
+    display: block;
+  }
+  .work-hours {
+    max-width: 26rem;
+    margin-top: 16px;
+  }
+  .work-link-button {
+    text-decoration: none;
+  }
+  .shell .staff-main .work-week-grid [aria-current='date'] h3 {
+    box-shadow: none;
+  }
+}

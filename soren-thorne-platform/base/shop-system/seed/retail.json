@@ -1,0 +1,7231 @@
+{
+  "deliveries": [
+    {
+      "id": "DL-8120",
+      "brand": "Fjeld",
+      "po": "PO-2025-0410",
+      "shopId": "red-hook",
+      "expectedAt": "2025-03-07",
+      "recordedAt": "2025-03-07T13:01:00.000Z",
+      "receivedAt": "2025-03-07T16:36:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8120-1",
+          "slug": "brushed-alpaca-crewneck",
+          "size": "L",
+          "expected": 3,
+          "received": 4,
+          "damaged": 0,
+          "note": "One extra in the bottom carton."
+        },
+        {
+          "id": "DL-8120-2",
+          "slug": "lambswool-scarf",
+          "size": "One size",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8121",
+      "brand": "Atelier Holm",
+      "po": "PO-2025-0411",
+      "shopId": "red-hook",
+      "expectedAt": "2025-03-13",
+      "recordedAt": "2025-03-13T14:45:00.000Z",
+      "receivedAt": "2025-03-13T19:51:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8121-1",
+          "slug": "cashmere-polo-jumper",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8121-2",
+          "slug": "cashmere-gloves",
+          "size": "One size",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8122",
+      "brand": "Lykke Studio",
+      "po": "PO-2025-0412",
+      "shopId": "red-hook",
+      "expectedAt": "2025-03-19",
+      "recordedAt": "2025-03-19T14:49:00.000Z",
+      "receivedAt": "2025-03-19T19:03:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8122-1",
+          "slug": "ribbed-merino-rollneck",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8122-2",
+          "slug": "heavy-jersey-tee",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8123",
+      "brand": "Maren Aas",
+      "po": "PO-2025-0413",
+      "shopId": "red-hook",
+      "expectedAt": "2025-03-25",
+      "recordedAt": "2025-03-25T14:45:00.000Z",
+      "receivedAt": "2025-03-25T19:12:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8123-1",
+          "slug": "double-faced-wool-coat",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8123-2",
+          "slug": "double-faced-wool-coat",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8124",
+      "brand": "Varde",
+      "po": "PO-2025-0414",
+      "shopId": "red-hook",
+      "expectedAt": "2025-04-01",
+      "recordedAt": "2025-04-01T14:27:00.000Z",
+      "receivedAt": "2025-04-01T18:37:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8124-1",
+          "slug": "quilted-liner-jacket",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8124-2",
+          "slug": "waxed-cotton-field-jacket",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8125",
+      "brand": "Nord & Vale",
+      "po": "PO-2025-0415",
+      "shopId": "red-hook",
+      "expectedAt": "2025-04-07",
+      "recordedAt": "2025-04-07T14:01:00.000Z",
+      "receivedAt": "2025-04-07T16:56:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8125-1",
+          "slug": "pleated-wool-trousers",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8125-2",
+          "slug": "flannel-straight-trousers",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8126",
+      "brand": "Halden",
+      "po": "PO-2025-0416",
+      "shopId": "red-hook",
+      "expectedAt": "2025-04-13",
+      "recordedAt": "2025-04-13T12:36:00.000Z",
+      "receivedAt": "2025-04-13T16:05:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8126-1",
+          "slug": "wide-leg-selvedge-jeans",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8126-2",
+          "slug": "cropped-selvedge-jeans",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8127",
+      "brand": "Oda Linnea",
+      "po": "PO-2025-0417",
+      "shopId": "red-hook",
+      "expectedAt": "2025-04-20",
+      "recordedAt": "2025-04-20T14:43:00.000Z",
+      "receivedAt": "2025-04-20T16:15:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8127-1",
+          "slug": "oversized-poplin-shirt",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8127-2",
+          "slug": "striped-cotton-shirt-ink",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8128",
+      "brand": "Sølvi",
+      "po": "PO-2025-0418",
+      "shopId": "red-hook",
+      "expectedAt": "2025-04-26",
+      "recordedAt": "2025-04-26T14:10:00.000Z",
+      "receivedAt": "2025-04-26T18:01:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8128-1",
+          "slug": "bias-cut-silk-skirt",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8128-2",
+          "slug": "bias-cut-silk-slip-dress",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8129",
+      "brand": "Tove Mira",
+      "po": "PO-2025-0419",
+      "shopId": "red-hook",
+      "expectedAt": "2025-05-02",
+      "recordedAt": "2025-05-02T14:57:00.000Z",
+      "receivedAt": "2025-05-02T18:47:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8129-1",
+          "slug": "fine-knit-midi-dress",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8129-2",
+          "slug": "merino-column-dress-ochre",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8130",
+      "brand": "Ingrid Moe",
+      "po": "PO-2025-0420",
+      "shopId": "red-hook",
+      "expectedAt": "2025-05-09",
+      "recordedAt": "2025-05-09T14:30:00.000Z",
+      "receivedAt": "2025-05-09T16:32:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8130-1",
+          "slug": "boxy-merino-cardigan",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8130-2",
+          "slug": "merino-boatneck",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8131",
+      "brand": "Studio Rønne",
+      "po": "PO-2025-0421",
+      "shopId": "red-hook",
+      "expectedAt": "2025-05-15",
+      "recordedAt": "2025-05-15T14:18:00.000Z",
+      "receivedAt": "2025-05-15T16:22:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8131-1",
+          "slug": "check-wool-wrap-skirt",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8131-2",
+          "slug": "check-wool-wrap-skirt",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8132",
+      "brand": "Lykke Studio",
+      "po": "PO-2025-0422",
+      "shopId": "red-hook",
+      "expectedAt": "2025-05-21",
+      "recordedAt": "2025-05-21T14:14:00.000Z",
+      "receivedAt": "2025-05-21T16:55:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8132-1",
+          "slug": "breton-long-sleeve",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8132-2",
+          "slug": "breton-long-sleeve",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8133",
+      "brand": "Kaare",
+      "po": "PO-2025-0423",
+      "shopId": "red-hook",
+      "expectedAt": "2025-05-28",
+      "recordedAt": "2025-05-28T14:36:00.000Z",
+      "receivedAt": "2025-05-28T16:45:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8133-1",
+          "slug": "suede-shoulder-bag",
+          "size": "One size",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8133-2",
+          "slug": "suede-card-holder",
+          "size": "One size",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8134",
+      "brand": "Brumm",
+      "po": "PO-2025-0424",
+      "shopId": "red-hook",
+      "expectedAt": "2025-06-03",
+      "recordedAt": "2025-06-03T14:56:00.000Z",
+      "receivedAt": "2025-06-03T17:23:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8134-1",
+          "slug": "leather-mary-janes",
+          "size": "37",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8134-2",
+          "slug": "leather-loafers",
+          "size": "38",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8135",
+      "brand": "Fjeld",
+      "po": "PO-2025-0425",
+      "shopId": "red-hook",
+      "expectedAt": "2025-06-09",
+      "recordedAt": "2025-06-09T14:07:00.000Z",
+      "receivedAt": "2025-06-09T18:53:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8135-1",
+          "slug": "lambswool-scarf",
+          "size": "One size",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8135-2",
+          "slug": "lambswool-fisherman-jumper",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8136",
+      "brand": "Atelier Holm",
+      "po": "PO-2025-0426",
+      "shopId": "red-hook",
+      "expectedAt": "2025-06-15",
+      "recordedAt": "2025-06-15T13:52:00.000Z",
+      "receivedAt": "2025-06-15T17:53:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8136-1",
+          "slug": "cashmere-crewneck",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8136-2",
+          "slug": "cashmere-gloves",
+          "size": "One size",
+          "expected": 5,
+          "received": 6,
+          "damaged": 0,
+          "note": "Another piece was folded under the tissue."
+        }
+      ]
+    },
+    {
+      "id": "DL-8137",
+      "brand": "Fjeld",
+      "po": "PO-2025-0427",
+      "shopId": "red-hook",
+      "expectedAt": "2025-06-22",
+      "recordedAt": "2025-06-22T15:23:00.000Z",
+      "receivedAt": "2025-06-22T16:51:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8137-1",
+          "slug": "lambswool-fisherman-jumper",
+          "size": "L",
+          "expected": 5,
+          "received": 6,
+          "damaged": 0,
+          "note": "Another piece was folded under the tissue."
+        },
+        {
+          "id": "DL-8137-2",
+          "slug": "lambswool-scarf-chalk",
+          "size": "One size",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8138",
+      "brand": "Ingrid Moe",
+      "po": "PO-2025-0428",
+      "shopId": "red-hook",
+      "expectedAt": "2025-06-28",
+      "recordedAt": "2025-06-28T14:06:00.000Z",
+      "receivedAt": "2025-06-28T16:06:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8138-1",
+          "slug": "merino-knit-vest",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8138-2",
+          "slug": "merino-knit-vest",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8139",
+      "brand": "Lykke Studio",
+      "po": "PO-2025-0429",
+      "shopId": "red-hook",
+      "expectedAt": "2025-07-04",
+      "recordedAt": "2025-07-04T14:34:00.000Z",
+      "receivedAt": "2025-07-04T16:28:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8139-1",
+          "slug": "ribbed-merino-cardigan",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8139-2",
+          "slug": "ribbed-merino-cardigan",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8140",
+      "brand": "Maren Aas",
+      "po": "PO-2025-0430",
+      "shopId": "red-hook",
+      "expectedAt": "2025-07-11",
+      "recordedAt": "2025-07-11T14:11:00.000Z",
+      "receivedAt": "2025-07-11T19:36:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8140-1",
+          "slug": "unlined-wool-wrap-coat",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8140-2",
+          "slug": "unlined-wool-wrap-coat",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8141",
+      "brand": "Varde",
+      "po": "PO-2025-0431",
+      "shopId": "red-hook",
+      "expectedAt": "2025-07-17",
+      "recordedAt": "2025-07-17T14:50:00.000Z",
+      "receivedAt": "2025-07-17T16:42:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8141-1",
+          "slug": "waxed-cotton-field-jacket",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8141-2",
+          "slug": "padded-gilet",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8142",
+      "brand": "Varde",
+      "po": "PO-2025-0432",
+      "shopId": "red-hook",
+      "expectedAt": "2025-07-23",
+      "recordedAt": "2025-07-23T14:57:00.000Z",
+      "receivedAt": "2025-07-23T16:17:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8142-1",
+          "slug": "padded-gilet",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8142-2",
+          "slug": "cord-collar-smock",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8143",
+      "brand": "Nord & Vale",
+      "po": "PO-2025-0433",
+      "shopId": "red-hook",
+      "expectedAt": "2025-07-30",
+      "recordedAt": "2025-07-30T14:39:00.000Z",
+      "receivedAt": "2025-07-30T16:04:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8143-1",
+          "slug": "flannel-straight-trousers",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8143-2",
+          "slug": "tapered-drill-trousers",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8144",
+      "brand": "Nord & Vale",
+      "po": "PO-2025-0434",
+      "shopId": "red-hook",
+      "expectedAt": "2025-08-05",
+      "recordedAt": "2025-08-05T14:27:00.000Z",
+      "receivedAt": "2025-08-05T16:11:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8144-1",
+          "slug": "cotton-drill-wide-trousers",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8144-2",
+          "slug": "pleated-wool-trousers",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8145",
+      "brand": "Halden",
+      "po": "PO-2025-0435",
+      "shopId": "red-hook",
+      "expectedAt": "2025-08-11",
+      "recordedAt": "2025-08-11T15:51:00.000Z",
+      "receivedAt": "2025-08-11T16:48:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8145-1",
+          "slug": "straight-raw-selvedge-jeans",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8145-2",
+          "slug": "straight-raw-selvedge-jeans-pewter",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8146",
+      "brand": "Studio Rønne",
+      "po": "PO-2025-0436",
+      "shopId": "red-hook",
+      "expectedAt": "2025-08-18",
+      "recordedAt": "2025-08-18T14:02:00.000Z",
+      "receivedAt": "2025-08-18T15:10:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8146-1",
+          "slug": "check-wool-trousers",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8146-2",
+          "slug": "check-wool-trousers-moss",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8147",
+      "brand": "Oda Linnea",
+      "po": "PO-2025-0437",
+      "shopId": "red-hook",
+      "expectedAt": "2025-08-24",
+      "recordedAt": "2025-08-24T14:33:00.000Z",
+      "receivedAt": "2025-08-24T19:35:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8147-1",
+          "slug": "linen-overshirt",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8147-2",
+          "slug": "striped-cotton-shirt-ink",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8148",
+      "brand": "Oda Linnea",
+      "po": "PO-2025-0438",
+      "shopId": "red-hook",
+      "expectedAt": "2025-08-30",
+      "recordedAt": "2025-08-30T14:03:00.000Z",
+      "receivedAt": "2025-08-30T19:42:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8148-1",
+          "slug": "striped-cotton-shirt",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8148-2",
+          "slug": "linen-camp-shirt",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8149",
+      "brand": "Lykke Studio",
+      "po": "PO-2025-0439",
+      "shopId": "red-hook",
+      "expectedAt": "2025-09-05",
+      "recordedAt": "2025-09-05T14:44:00.000Z",
+      "receivedAt": "2025-09-05T17:23:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8149-1",
+          "slug": "heavy-jersey-tee",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8149-2",
+          "slug": "ribbed-merino-rollneck",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8150",
+      "brand": "Sølvi",
+      "po": "PO-2025-0440",
+      "shopId": "red-hook",
+      "expectedAt": "2025-09-12",
+      "recordedAt": "2025-09-12T14:06:00.000Z",
+      "receivedAt": "2025-09-12T16:31:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8150-1",
+          "slug": "silk-camisole",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8150-2",
+          "slug": "silk-camisole-berry",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8151",
+      "brand": "Sølvi",
+      "po": "PO-2025-0441",
+      "shopId": "red-hook",
+      "expectedAt": "2025-09-18",
+      "recordedAt": "2025-09-18T14:35:00.000Z",
+      "receivedAt": "2025-09-18T19:23:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8151-1",
+          "slug": "bias-cut-silk-slip-dress",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8151-2",
+          "slug": "bias-cut-silk-slip-dress-slate",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8152",
+      "brand": "Tove Mira",
+      "po": "PO-2025-0442",
+      "shopId": "red-hook",
+      "expectedAt": "2025-09-24",
+      "recordedAt": "2025-09-24T14:37:00.000Z",
+      "receivedAt": "2025-09-24T16:14:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8152-1",
+          "slug": "merino-column-dress",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8152-2",
+          "slug": "merino-column-dress",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8153",
+      "brand": "Studio Rønne",
+      "po": "PO-2025-0443",
+      "shopId": "red-hook",
+      "expectedAt": "2025-10-01",
+      "recordedAt": "2025-10-01T14:45:00.000Z",
+      "receivedAt": "2025-10-01T16:14:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8153-1",
+          "slug": "pleated-lambswool-skirt",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8153-2",
+          "slug": "pleated-lambswool-skirt",
+          "size": "M",
+          "expected": 7,
+          "received": 8,
+          "damaged": 0,
+          "note": "One more than the packing slip."
+        }
+      ]
+    },
+    {
+      "id": "DL-8154",
+      "brand": "Kaare",
+      "po": "PO-2025-0444",
+      "shopId": "red-hook",
+      "expectedAt": "2025-10-07",
+      "recordedAt": "2025-10-07T14:49:00.000Z",
+      "receivedAt": "2025-10-07T18:58:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8154-1",
+          "slug": "leather-tote",
+          "size": "One size",
+          "expected": 7,
+          "received": 8,
+          "damaged": 0,
+          "note": "One more than the packing slip."
+        },
+        {
+          "id": "DL-8154-2",
+          "slug": "fold-top-pouch",
+          "size": "One size",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8155",
+      "brand": "Kaare",
+      "po": "PO-2025-0445",
+      "shopId": "red-hook",
+      "expectedAt": "2025-10-13",
+      "recordedAt": "2025-10-13T17:00:00.000Z",
+      "receivedAt": "2025-10-13T18:42:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8155-1",
+          "slug": "suede-card-holder",
+          "size": "One size",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8155-2",
+          "slug": "suede-shoulder-bag",
+          "size": "One size",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8156",
+      "brand": "Brumm",
+      "po": "PO-2025-0446",
+      "shopId": "red-hook",
+      "expectedAt": "2025-10-20",
+      "recordedAt": "2025-10-20T17:58:00.000Z",
+      "receivedAt": "2025-10-20T18:02:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8156-1",
+          "slug": "leather-loafers",
+          "size": "37",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8156-2",
+          "slug": "suede-ballet-flats",
+          "size": "38",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8157",
+      "brand": "Brumm",
+      "po": "PO-2025-0447",
+      "shopId": "red-hook",
+      "expectedAt": "2025-10-26",
+      "recordedAt": "2025-10-26T15:26:00.000Z",
+      "receivedAt": "2025-10-26T16:29:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8157-1",
+          "slug": "suede-ballet-flats",
+          "size": "37",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8157-2",
+          "slug": "leather-mary-janes-ink",
+          "size": "38",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8158",
+      "brand": "Fjeld",
+      "po": "PO-2025-0448",
+      "shopId": "red-hook",
+      "expectedAt": "2025-11-01",
+      "recordedAt": "2025-11-01T14:12:00.000Z",
+      "receivedAt": "2025-11-01T18:04:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8158-1",
+          "slug": "alpaca-beanie",
+          "size": "One size",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8158-2",
+          "slug": "lambswool-scarf-chalk",
+          "size": "One size",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8159",
+      "brand": "Atelier Holm",
+      "po": "PO-2025-0449",
+      "shopId": "red-hook",
+      "expectedAt": "2025-11-08",
+      "recordedAt": "2025-11-08T13:41:00.000Z",
+      "receivedAt": "2025-11-08T16:37:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8159-1",
+          "slug": "cashmere-gloves",
+          "size": "One size",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8159-2",
+          "slug": "cashmere-polo-jumper",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8160",
+      "brand": "Ingrid Moe",
+      "po": "PO-2025-0450",
+      "shopId": "red-hook",
+      "expectedAt": "2025-11-14",
+      "recordedAt": "2025-11-14T14:03:00.000Z",
+      "receivedAt": "2025-11-14T16:46:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8160-1",
+          "slug": "boxy-merino-cardigan-moss",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8160-2",
+          "slug": "merino-boatneck",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8161",
+      "brand": "Brumm",
+      "po": "PO-2025-0451",
+      "shopId": "red-hook",
+      "expectedAt": "2025-11-20",
+      "recordedAt": "2025-11-20T14:04:00.000Z",
+      "receivedAt": "2025-11-20T16:08:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8161-1",
+          "slug": "leather-mary-janes-ink",
+          "size": "37",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8161-2",
+          "slug": "leather-mary-janes",
+          "size": "38",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8162",
+      "brand": "Fjeld",
+      "po": "PO-2025-0452",
+      "shopId": "red-hook",
+      "expectedAt": "2025-11-26",
+      "recordedAt": "2025-11-26T13:20:00.000Z",
+      "receivedAt": "2025-11-26T16:01:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8162-1",
+          "slug": "lambswool-scarf-chalk",
+          "size": "One size",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8162-2",
+          "slug": "lambswool-scarf",
+          "size": "One size",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8163",
+      "brand": "Fjeld",
+      "po": "PO-2025-0453",
+      "shopId": "red-hook",
+      "expectedAt": "2025-12-03",
+      "recordedAt": "2025-12-03T13:45:00.000Z",
+      "receivedAt": "2025-12-03T16:34:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8163-1",
+          "slug": "lambswool-fisherman-jumper-berry",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8163-2",
+          "slug": "lambswool-fisherman-jumper",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8164",
+      "brand": "Ingrid Moe",
+      "po": "PO-2025-0454",
+      "shopId": "red-hook",
+      "expectedAt": "2025-12-09",
+      "recordedAt": "2025-12-09T14:53:00.000Z",
+      "receivedAt": "2025-12-09T16:40:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8164-1",
+          "slug": "merino-knit-vest-slate",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8164-2",
+          "slug": "merino-knit-vest-slate",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8165",
+      "brand": "Maren Aas",
+      "po": "PO-2025-0455",
+      "shopId": "red-hook",
+      "expectedAt": "2025-12-15",
+      "recordedAt": "2025-12-15T14:20:00.000Z",
+      "receivedAt": "2025-12-15T18:38:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8165-1",
+          "slug": "unlined-wool-wrap-coat-ochre",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8165-2",
+          "slug": "unlined-wool-wrap-coat-ochre",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8166",
+      "brand": "Nord & Vale",
+      "po": "PO-2025-0456",
+      "shopId": "red-hook",
+      "expectedAt": "2025-12-22",
+      "recordedAt": "2025-12-22T14:45:00.000Z",
+      "receivedAt": "2025-12-22T20:50:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8166-1",
+          "slug": "cotton-drill-wide-trousers-bark",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8166-2",
+          "slug": "cotton-drill-wide-trousers",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8167",
+      "brand": "Halden",
+      "po": "PO-2025-0457",
+      "shopId": "red-hook",
+      "expectedAt": "2025-12-28",
+      "recordedAt": "2025-12-28T15:27:00.000Z",
+      "receivedAt": "2025-12-28T16:20:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8167-1",
+          "slug": "straight-raw-selvedge-jeans-pewter",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8167-2",
+          "slug": "wide-leg-selvedge-jeans",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8168",
+      "brand": "Studio Rønne",
+      "po": "PO-2026-0458",
+      "shopId": "red-hook",
+      "expectedAt": "2026-01-03",
+      "recordedAt": "2026-01-03T14:54:00.000Z",
+      "receivedAt": "2026-01-03T16:58:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8168-1",
+          "slug": "check-wool-trousers-moss",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8168-2",
+          "slug": "check-wool-trousers",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8169",
+      "brand": "Oda Linnea",
+      "po": "PO-2026-0459",
+      "shopId": "red-hook",
+      "expectedAt": "2026-01-10",
+      "recordedAt": "2026-01-10T14:38:00.000Z",
+      "receivedAt": "2026-01-10T16:44:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8169-1",
+          "slug": "striped-cotton-shirt-ink",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8169-2",
+          "slug": "oversized-poplin-shirt",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8170",
+      "brand": "Lykke Studio",
+      "po": "PO-2026-0460",
+      "shopId": "red-hook",
+      "expectedAt": "2026-01-16",
+      "recordedAt": "2026-01-16T14:46:00.000Z",
+      "receivedAt": "2026-01-16T16:35:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8170-1",
+          "slug": "heavy-jersey-tee-chalk",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8170-2",
+          "slug": "heavy-jersey-tee",
+          "size": "M",
+          "expected": 4,
+          "received": 5,
+          "damaged": 0,
+          "note": "Label says three; counted four together."
+        }
+      ]
+    },
+    {
+      "id": "DL-8171",
+      "brand": "Sølvi",
+      "po": "PO-2026-0461",
+      "shopId": "red-hook",
+      "expectedAt": "2026-01-22",
+      "recordedAt": "2026-01-22T14:45:00.000Z",
+      "receivedAt": "2026-01-22T16:40:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8171-1",
+          "slug": "silk-camisole-berry",
+          "size": "L",
+          "expected": 4,
+          "received": 5,
+          "damaged": 0,
+          "note": "Label says three; counted four together."
+        },
+        {
+          "id": "DL-8171-2",
+          "slug": "silk-camisole-berry",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8172",
+      "brand": "Sølvi",
+      "po": "PO-2026-0462",
+      "shopId": "red-hook",
+      "expectedAt": "2026-01-29",
+      "recordedAt": "2026-01-29T14:55:00.000Z",
+      "receivedAt": "2026-01-29T16:10:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8172-1",
+          "slug": "bias-cut-silk-slip-dress-slate",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8172-2",
+          "slug": "bias-cut-silk-slip-dress-slate",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8173",
+      "brand": "Tove Mira",
+      "po": "PO-2026-0463",
+      "shopId": "red-hook",
+      "expectedAt": "2026-02-04",
+      "recordedAt": "2026-02-04T13:27:00.000Z",
+      "receivedAt": "2026-02-04T16:51:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8173-1",
+          "slug": "merino-column-dress-ochre",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8173-2",
+          "slug": "merino-column-dress-ochre",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8174",
+      "brand": "Kaare",
+      "po": "PO-2026-0464",
+      "shopId": "red-hook",
+      "expectedAt": "2026-02-10",
+      "recordedAt": "2026-02-10T13:11:00.000Z",
+      "receivedAt": "2026-02-10T16:49:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8174-1",
+          "slug": "leather-tote-bark",
+          "size": "One size",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8174-2",
+          "slug": "leather-tote",
+          "size": "One size",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8175",
+      "brand": "Kaare",
+      "po": "PO-2026-0465",
+      "shopId": "red-hook",
+      "expectedAt": "2026-02-17",
+      "recordedAt": "2026-02-17T14:33:00.000Z",
+      "receivedAt": "2026-02-17T16:41:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8175-1",
+          "slug": "suede-card-holder-pewter",
+          "size": "One size",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8175-2",
+          "slug": "suede-card-holder",
+          "size": "One size",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8176",
+      "brand": "Brumm",
+      "po": "PO-2026-0466",
+      "shopId": "red-hook",
+      "expectedAt": "2026-02-23",
+      "recordedAt": "2026-02-23T14:30:00.000Z",
+      "receivedAt": "2026-02-23T16:27:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8176-1",
+          "slug": "leather-loafers-moss",
+          "size": "37",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8176-2",
+          "slug": "leather-loafers",
+          "size": "38",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8177",
+      "brand": "Brumm",
+      "po": "PO-2026-0467",
+      "shopId": "red-hook",
+      "expectedAt": "2026-03-01",
+      "recordedAt": "2026-03-01T13:07:00.000Z",
+      "receivedAt": "2026-03-01T15:59:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8177-1",
+          "slug": "suede-ballet-flats-ink",
+          "size": "37",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8177-2",
+          "slug": "suede-ballet-flats",
+          "size": "38",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8178",
+      "brand": "Fjeld",
+      "po": "PO-2026-0468",
+      "shopId": "red-hook",
+      "expectedAt": "2026-03-07",
+      "recordedAt": "2026-03-07T14:24:00.000Z",
+      "receivedAt": "2026-03-07T16:20:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8178-1",
+          "slug": "alpaca-beanie-chalk",
+          "size": "One size",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8178-2",
+          "slug": "alpaca-beanie",
+          "size": "One size",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8179",
+      "brand": "Atelier Holm",
+      "po": "PO-2026-0469",
+      "shopId": "red-hook",
+      "expectedAt": "2026-03-14",
+      "recordedAt": "2026-03-14T14:07:00.000Z",
+      "receivedAt": "2026-03-14T17:42:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8179-1",
+          "slug": "cashmere-gloves-berry",
+          "size": "One size",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8179-2",
+          "slug": "cashmere-polo-jumper",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8180",
+      "brand": "Ingrid Moe",
+      "po": "PO-2026-0470",
+      "shopId": "red-hook",
+      "expectedAt": "2026-03-20",
+      "recordedAt": "2026-03-20T14:42:00.000Z",
+      "receivedAt": "2026-03-20T16:45:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8180-1",
+          "slug": "split-hem-merino-pullover",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8180-2",
+          "slug": "merino-knit-vest",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8181",
+      "brand": "Ingrid Moe",
+      "po": "PO-2026-0471",
+      "shopId": "red-hook",
+      "expectedAt": "2026-03-26",
+      "recordedAt": "2026-03-26T14:32:00.000Z",
+      "receivedAt": "2026-03-26T16:52:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8181-1",
+          "slug": "merino-boatneck",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8181-2",
+          "slug": "boxy-merino-cardigan-moss",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8182",
+      "brand": "Lykke Studio",
+      "po": "PO-2026-0472",
+      "shopId": "red-hook",
+      "expectedAt": "2026-04-02",
+      "recordedAt": "2026-04-02T14:54:00.000Z",
+      "receivedAt": "2026-04-02T16:15:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8182-1",
+          "slug": "merino-pointelle-shell",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8182-2",
+          "slug": "heavy-jersey-tee",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8183",
+      "brand": "Vinter Atelier",
+      "po": "PO-2026-0473",
+      "shopId": "red-hook",
+      "expectedAt": "2026-04-08",
+      "recordedAt": "2026-04-08T14:11:00.000Z",
+      "receivedAt": "2026-04-08T16:03:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8183-1",
+          "slug": "seed-stitch-jumper",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8183-2",
+          "slug": "seed-stitch-jumper",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8184",
+      "brand": "Maren Aas",
+      "po": "PO-2026-0474",
+      "shopId": "red-hook",
+      "expectedAt": "2026-04-14",
+      "recordedAt": "2026-04-14T14:01:00.000Z",
+      "receivedAt": "2026-04-14T16:27:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8184-1",
+          "slug": "short-collar-coat",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8184-2",
+          "slug": "unlined-wool-wrap-coat",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8185",
+      "brand": "Saga Ström",
+      "po": "PO-2026-0475",
+      "shopId": "red-hook",
+      "expectedAt": "2026-04-21",
+      "recordedAt": "2026-04-21T14:06:00.000Z",
+      "receivedAt": "2026-04-21T16:02:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8185-1",
+          "slug": "collarless-wool-jacket",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8185-2",
+          "slug": "collarless-wool-jacket",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8186",
+      "brand": "Varde",
+      "po": "PO-2026-0476",
+      "shopId": "red-hook",
+      "expectedAt": "2026-04-27",
+      "recordedAt": "2026-04-27T15:00:00.000Z",
+      "receivedAt": "2026-04-27T15:48:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8186-1",
+          "slug": "cord-collar-smock",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8186-2",
+          "slug": "cord-collar-smock",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8187",
+      "brand": "Nord & Vale",
+      "po": "PO-2026-0477",
+      "shopId": "red-hook",
+      "expectedAt": "2026-05-03",
+      "recordedAt": "2026-05-03T13:39:00.000Z",
+      "receivedAt": "2026-05-03T16:11:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8187-1",
+          "slug": "tapered-drill-trousers",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8187-2",
+          "slug": "cotton-drill-wide-trousers-bark",
+          "size": "M",
+          "expected": 6,
+          "received": 7,
+          "damaged": 0,
+          "note": "The inner pack contains one extra."
+        }
+      ]
+    },
+    {
+      "id": "DL-8188",
+      "brand": "Halden",
+      "po": "PO-2026-0478",
+      "shopId": "red-hook",
+      "expectedAt": "2026-05-10",
+      "recordedAt": "2026-05-10T15:27:00.000Z",
+      "receivedAt": "2026-05-10T16:44:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8188-1",
+          "slug": "cropped-selvedge-jeans",
+          "size": "L",
+          "expected": 6,
+          "received": 7,
+          "damaged": 0,
+          "note": "The inner pack contains one extra."
+        },
+        {
+          "id": "DL-8188-2",
+          "slug": "straight-raw-selvedge-jeans",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8189",
+      "brand": "Elm & Iris",
+      "po": "PO-2026-0479",
+      "shopId": "red-hook",
+      "expectedAt": "2026-05-16",
+      "recordedAt": "2026-05-16T14:34:00.000Z",
+      "receivedAt": "2026-05-16T19:07:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8189-1",
+          "slug": "pleat-back-shirt",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8189-2",
+          "slug": "pleat-back-shirt",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8190",
+      "brand": "Oda Linnea",
+      "po": "PO-2026-0480",
+      "shopId": "red-hook",
+      "expectedAt": "2026-05-22",
+      "recordedAt": "2026-05-22T14:24:00.000Z",
+      "receivedAt": "2026-05-22T16:34:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8190-1",
+          "slug": "linen-camp-shirt",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8190-2",
+          "slug": "linen-overshirt",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8191",
+      "brand": "Sølvi",
+      "po": "PO-2026-0481",
+      "shopId": "red-hook",
+      "expectedAt": "2026-05-28",
+      "recordedAt": "2026-05-28T14:58:00.000Z",
+      "receivedAt": "2026-05-28T19:04:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8191-1",
+          "slug": "gathered-silk-blouse",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8191-2",
+          "slug": "bias-cut-silk-slip-dress",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8192",
+      "brand": "Sølvi",
+      "po": "PO-2026-0482",
+      "shopId": "red-hook",
+      "expectedAt": "2026-06-04",
+      "recordedAt": "2026-06-04T14:05:00.000Z",
+      "receivedAt": "2026-06-04T16:23:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8192-1",
+          "slug": "bias-panel-skirt",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8192-2",
+          "slug": "silk-camisole-berry",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8193",
+      "brand": "Tove Mira",
+      "po": "PO-2026-0483",
+      "shopId": "red-hook",
+      "expectedAt": "2026-06-10",
+      "recordedAt": "2026-06-10T14:58:00.000Z",
+      "receivedAt": "2026-06-10T16:02:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8193-1",
+          "slug": "rib-cuff-column-dress",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8193-2",
+          "slug": "merino-column-dress-ochre",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8194",
+      "brand": "Kaare",
+      "po": "PO-2026-0484",
+      "shopId": "red-hook",
+      "expectedAt": "2026-06-16",
+      "recordedAt": "2026-06-16T14:27:00.000Z",
+      "receivedAt": "2026-06-16T18:04:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8194-1",
+          "slug": "fold-top-pouch",
+          "size": "One size",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8194-2",
+          "slug": "leather-tote-bark",
+          "size": "One size",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8195",
+      "brand": "Brumm",
+      "po": "PO-2026-0485",
+      "shopId": "red-hook",
+      "expectedAt": "2026-06-23",
+      "recordedAt": "2026-06-23T14:13:00.000Z",
+      "receivedAt": "2026-06-23T17:50:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8195-1",
+          "slug": "strap-flat",
+          "size": "37",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8195-2",
+          "slug": "strap-flat",
+          "size": "38",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8196",
+      "brand": "Atelier Holm",
+      "po": "PO-2026-0486",
+      "shopId": "red-hook",
+      "expectedAt": "2026-06-29",
+      "recordedAt": "2026-06-29T18:02:00.000Z",
+      "receivedAt": "2026-06-29T18:05:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8196-1",
+          "slug": "ribbed-cashmere-mitts",
+          "size": "One size",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8196-2",
+          "slug": "cashmere-gloves",
+          "size": "One size",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8197",
+      "brand": "Sund Væv",
+      "po": "PO-2026-0487",
+      "shopId": "red-hook",
+      "expectedAt": "2026-07-05",
+      "recordedAt": "2026-07-05T14:21:00.000Z",
+      "receivedAt": "2026-07-05T18:06:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8197-1",
+          "slug": "herringbone-wrap",
+          "size": "One size",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8197-2",
+          "slug": "herringbone-wrap",
+          "size": "One size",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8198",
+      "brand": "Sund Væv",
+      "po": "PO-2026-0488",
+      "shopId": "red-hook",
+      "expectedAt": "2026-07-12",
+      "recordedAt": "2026-07-12T12:59:00.000Z",
+      "receivedAt": "2026-07-12T16:29:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8198-1",
+          "slug": "woven-neck-square",
+          "size": "One size",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8198-2",
+          "slug": "woven-neck-square",
+          "size": "One size",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8199",
+      "brand": "Sund Væv",
+      "po": "PO-2026-0489",
+      "shopId": "red-hook",
+      "expectedAt": "2026-07-18",
+      "recordedAt": "2026-07-18T14:55:00.000Z",
+      "receivedAt": "2026-07-18T16:27:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8199-1",
+          "slug": "brushed-shoulder-stole",
+          "size": "One size",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8199-2",
+          "slug": "brushed-shoulder-stole",
+          "size": "One size",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8200",
+      "brand": "Fjeld",
+      "po": "PO-2026-0490",
+      "shopId": "red-hook",
+      "expectedAt": "2026-07-24",
+      "recordedAt": "2026-07-24T14:42:00.000Z",
+      "receivedAt": "2026-07-24T17:54:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8200-1",
+          "slug": "brushed-alpaca-crewneck",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8200-2",
+          "slug": "lambswool-scarf-chalk",
+          "size": "One size",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8201",
+      "brand": "Atelier Holm",
+      "po": "PO-2026-0491",
+      "shopId": "red-hook",
+      "expectedAt": "2026-07-31",
+      "recordedAt": "2026-07-31T14:21:00.000Z",
+      "receivedAt": "2026-07-31T17:34:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8201-1",
+          "slug": "cashmere-polo-jumper",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8201-2",
+          "slug": "cashmere-gloves",
+          "size": "One size",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8202",
+      "brand": "Lykke Studio",
+      "po": "PO-2026-0492",
+      "shopId": "red-hook",
+      "expectedAt": "2026-08-06",
+      "recordedAt": "2026-08-06T14:31:00.000Z",
+      "receivedAt": "2026-08-06T17:26:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8202-1",
+          "slug": "ribbed-merino-rollneck",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8202-2",
+          "slug": "merino-pointelle-shell",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8203",
+      "brand": "Maren Aas",
+      "po": "PO-2026-0493",
+      "shopId": "red-hook",
+      "expectedAt": "2026-08-12",
+      "recordedAt": "2026-08-12T14:29:00.000Z",
+      "receivedAt": "2026-08-12T16:12:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8203-1",
+          "slug": "double-faced-wool-coat",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8203-2",
+          "slug": "double-faced-wool-coat",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8204",
+      "brand": "Varde",
+      "po": "PO-2026-0494",
+      "shopId": "red-hook",
+      "expectedAt": "2026-08-18",
+      "recordedAt": "2026-08-18T14:22:00.000Z",
+      "receivedAt": "2026-08-18T17:28:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8204-1",
+          "slug": "quilted-liner-jacket",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8204-2",
+          "slug": "waxed-cotton-field-jacket",
+          "size": "M",
+          "expected": 3,
+          "received": 4,
+          "damaged": 0,
+          "note": "One extra in the bottom carton."
+        }
+      ]
+    },
+    {
+      "id": "DL-8205",
+      "brand": "Nord & Vale",
+      "po": "PO-2026-0495",
+      "shopId": "red-hook",
+      "expectedAt": "2026-08-25",
+      "recordedAt": "2026-08-25T14:58:00.000Z",
+      "receivedAt": "2026-08-25T16:01:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8205-1",
+          "slug": "pleated-wool-trousers",
+          "size": "L",
+          "expected": 3,
+          "received": 4,
+          "damaged": 0,
+          "note": "One extra in the bottom carton."
+        },
+        {
+          "id": "DL-8205-2",
+          "slug": "flannel-straight-trousers",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8206",
+      "brand": "Halden",
+      "po": "PO-2026-0496",
+      "shopId": "red-hook",
+      "expectedAt": "2026-08-31",
+      "recordedAt": "2026-08-31T16:13:00.000Z",
+      "receivedAt": "2026-08-31T19:49:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8206-1",
+          "slug": "wide-leg-selvedge-jeans",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8206-2",
+          "slug": "cropped-selvedge-jeans",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8207",
+      "brand": "Oda Linnea",
+      "po": "PO-2026-0497",
+      "shopId": "red-hook",
+      "expectedAt": "2026-09-06",
+      "recordedAt": "2026-09-06T12:05:00.000Z",
+      "receivedAt": "2026-09-06T16:15:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8207-1",
+          "slug": "oversized-poplin-shirt",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8207-2",
+          "slug": "striped-cotton-shirt-ink",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8208",
+      "brand": "Sølvi",
+      "po": "PO-2026-0498",
+      "shopId": "red-hook",
+      "expectedAt": "2026-09-13",
+      "recordedAt": "2026-09-13T15:34:00.000Z",
+      "receivedAt": "2026-09-13T19:30:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8208-1",
+          "slug": "bias-cut-silk-skirt",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8208-2",
+          "slug": "gathered-silk-blouse",
+          "size": "M",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8209",
+      "brand": "Tove Mira",
+      "po": "PO-2026-0499",
+      "shopId": "red-hook",
+      "expectedAt": "2026-09-19",
+      "recordedAt": "2026-09-19T14:36:00.000Z",
+      "receivedAt": "2026-09-19T17:01:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8209-1",
+          "slug": "fine-knit-midi-dress",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8209-2",
+          "slug": "merino-column-dress-ochre",
+          "size": "M",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8210",
+      "brand": "Ingrid Moe",
+      "po": "PO-2026-0500",
+      "shopId": "red-hook",
+      "expectedAt": "2026-09-25",
+      "recordedAt": "2026-09-25T14:17:00.000Z",
+      "receivedAt": "2026-09-25T16:26:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8210-1",
+          "slug": "boxy-merino-cardigan",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8210-2",
+          "slug": "merino-knit-vest",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8211",
+      "brand": "Studio Rønne",
+      "po": "PO-2026-0501",
+      "shopId": "red-hook",
+      "expectedAt": "2026-10-02",
+      "recordedAt": "2026-10-02T14:20:00.000Z",
+      "receivedAt": "2026-10-02T17:22:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8211-1",
+          "slug": "check-wool-wrap-skirt",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8211-2",
+          "slug": "check-wool-wrap-skirt",
+          "size": "M",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8212",
+      "brand": "Lykke Studio",
+      "po": "PO-2026-0502",
+      "shopId": "red-hook",
+      "expectedAt": "2026-10-08",
+      "recordedAt": "2026-10-08T14:23:00.000Z",
+      "receivedAt": "2026-10-08T18:56:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8212-1",
+          "slug": "breton-long-sleeve",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8212-2",
+          "slug": "heavy-jersey-tee",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8213",
+      "brand": "Kaare",
+      "po": "PO-2026-0503",
+      "shopId": "red-hook",
+      "expectedAt": "2026-10-14",
+      "recordedAt": "2026-10-14T14:22:00.000Z",
+      "receivedAt": "2026-10-14T16:13:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8213-1",
+          "slug": "suede-shoulder-bag",
+          "size": "One size",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8213-2",
+          "slug": "suede-card-holder-pewter",
+          "size": "One size",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8214",
+      "brand": "Brumm",
+      "po": "PO-2026-0504",
+      "shopId": "red-hook",
+      "expectedAt": "2026-10-21",
+      "recordedAt": "2026-10-21T14:42:00.000Z",
+      "receivedAt": "2026-10-21T16:22:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8214-1",
+          "slug": "leather-mary-janes",
+          "size": "37",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8214-2",
+          "slug": "leather-loafers-moss",
+          "size": "38",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8215",
+      "brand": "Fjeld",
+      "po": "PO-2026-0505",
+      "shopId": "red-hook",
+      "expectedAt": "2026-10-27",
+      "recordedAt": "2026-10-27T14:32:00.000Z",
+      "receivedAt": "2026-10-27T16:17:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8215-1",
+          "slug": "lambswool-scarf",
+          "size": "One size",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8215-2",
+          "slug": "lambswool-fisherman-jumper-berry",
+          "size": "M",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8216",
+      "brand": "Atelier Holm",
+      "po": "PO-2026-0506",
+      "shopId": "red-hook",
+      "expectedAt": "2026-11-02",
+      "recordedAt": "2026-11-02T14:35:00.000Z",
+      "receivedAt": "2026-11-02T17:05:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8216-1",
+          "slug": "cashmere-crewneck",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8216-2",
+          "slug": "cashmere-gloves",
+          "size": "One size",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8217",
+      "brand": "Fjeld",
+      "po": "PO-2026-0507",
+      "shopId": "red-hook",
+      "expectedAt": "2026-11-09",
+      "recordedAt": "2026-11-09T14:51:00.000Z",
+      "receivedAt": "2026-11-09T16:11:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8217-1",
+          "slug": "lambswool-fisherman-jumper",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8217-2",
+          "slug": "brushed-alpaca-crewneck",
+          "size": "M",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8218",
+      "brand": "Lykke Studio",
+      "po": "PO-2026-0508",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-10-03",
+      "recordedAt": "2026-10-03T14:14:00.000Z",
+      "receivedAt": "2026-10-03T16:08:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8218-1",
+          "slug": "ribbed-merino-cardigan",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8219",
+      "brand": "Studio Rønne",
+      "po": "PO-2026-0509",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-10-05",
+      "recordedAt": "2026-10-05T14:04:00.000Z",
+      "receivedAt": "2026-10-05T18:27:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8219-1",
+          "slug": "check-wool-trousers",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8220",
+      "brand": "Studio Rønne",
+      "po": "PO-2026-0510",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-10-07",
+      "recordedAt": "2026-10-07T14:07:00.000Z",
+      "receivedAt": "2026-10-07T16:31:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8220-1",
+          "slug": "pleated-lambswool-skirt",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8221",
+      "brand": "Ingrid Moe",
+      "po": "PO-2026-0511",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-10-09",
+      "recordedAt": "2026-10-09T14:57:00.000Z",
+      "receivedAt": "2026-10-09T19:09:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8221-1",
+          "slug": "boxy-merino-cardigan-moss",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8222",
+      "brand": "Halden",
+      "po": "PO-2026-0512",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-10-11",
+      "recordedAt": "2026-10-11T12:32:00.000Z",
+      "receivedAt": "2026-10-11T16:52:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8222-1",
+          "slug": "straight-raw-selvedge-jeans-pewter",
+          "size": "L",
+          "expected": 5,
+          "received": 6,
+          "damaged": 0,
+          "note": "Another piece was folded under the tissue."
+        }
+      ]
+    },
+    {
+      "id": "DL-8223",
+      "brand": "Kaare",
+      "po": "PO-2026-0513",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-10-13",
+      "recordedAt": "2026-10-13T14:27:00.000Z",
+      "receivedAt": "2026-10-13T17:59:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8223-1",
+          "slug": "leather-tote-bark",
+          "size": "One size",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8224",
+      "brand": "Ingrid Moe",
+      "po": "PO-2026-0514",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-10-15",
+      "recordedAt": "2026-10-15T14:42:00.000Z",
+      "receivedAt": "2026-10-15T16:58:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8224-1",
+          "slug": "merino-boatneck",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8225",
+      "brand": "Halden",
+      "po": "PO-2026-0515",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-10-17",
+      "recordedAt": "2026-10-17T14:05:00.000Z",
+      "receivedAt": "2026-10-17T16:07:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8225-1",
+          "slug": "cropped-selvedge-jeans",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8226",
+      "brand": "Brumm",
+      "po": "PO-2026-0516",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-10-19",
+      "recordedAt": "2026-10-19T14:42:00.000Z",
+      "receivedAt": "2026-10-19T16:43:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8226-1",
+          "slug": "strap-flat",
+          "size": "37",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8227",
+      "brand": "Lykke Studio",
+      "po": "PO-2026-0517",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-10-21",
+      "recordedAt": "2026-10-21T14:42:00.000Z",
+      "receivedAt": "2026-10-21T16:22:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8227-1",
+          "slug": "ribbed-merino-rollneck",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8228",
+      "brand": "Tove Mira",
+      "po": "PO-2026-0518",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-10-23",
+      "recordedAt": "2026-10-23T14:30:00.000Z",
+      "receivedAt": "2026-10-23T16:32:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8228-1",
+          "slug": "fine-knit-midi-dress",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8229",
+      "brand": "Atelier Holm",
+      "po": "PO-2026-0519",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-10-25",
+      "recordedAt": "2026-10-25T13:08:00.000Z",
+      "receivedAt": "2026-10-25T16:17:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8229-1",
+          "slug": "cashmere-crewneck",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8230",
+      "brand": "Nord & Vale",
+      "po": "PO-2026-0520",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-10-27",
+      "recordedAt": "2026-10-27T14:32:00.000Z",
+      "receivedAt": "2026-10-27T16:17:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8230-1",
+          "slug": "flannel-straight-trousers",
+          "size": "L",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8231",
+      "brand": "Sølvi",
+      "po": "PO-2026-0521",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-10-29",
+      "recordedAt": "2026-10-29T14:20:00.000Z",
+      "receivedAt": "2026-10-29T16:09:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8231-1",
+          "slug": "silk-camisole",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8232",
+      "brand": "Brumm",
+      "po": "PO-2026-0522",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-10-31",
+      "recordedAt": "2026-10-31T14:26:00.000Z",
+      "receivedAt": "2026-10-31T16:18:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8232-1",
+          "slug": "suede-ballet-flats",
+          "size": "37",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8233",
+      "brand": "Ingrid Moe",
+      "po": "PO-2026-0523",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-11-02",
+      "recordedAt": "2026-11-02T14:35:00.000Z",
+      "receivedAt": "2026-11-02T17:05:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8233-1",
+          "slug": "merino-knit-vest-slate",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8234",
+      "brand": "Sølvi",
+      "po": "PO-2026-0524",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-11-04",
+      "recordedAt": "2026-11-04T13:54:00.000Z",
+      "receivedAt": "2026-11-04T16:18:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8234-1",
+          "slug": "silk-camisole-berry",
+          "size": "L",
+          "expected": 7,
+          "received": 7,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8235",
+      "brand": "Fjeld",
+      "po": "PO-2026-0525",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-11-06",
+      "recordedAt": "2026-11-06T14:18:00.000Z",
+      "receivedAt": "2026-11-06T16:17:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8235-1",
+          "slug": "alpaca-beanie-chalk",
+          "size": "One size",
+          "expected": 3,
+          "received": 3,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8236",
+      "brand": "Saga Ström",
+      "po": "PO-2026-0526",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-11-08",
+      "recordedAt": "2026-11-08T13:41:00.000Z",
+      "receivedAt": "2026-11-08T16:59:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8236-1",
+          "slug": "collarless-wool-jacket",
+          "size": "L",
+          "expected": 4,
+          "received": 4,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8237",
+      "brand": "Sølvi",
+      "po": "PO-2026-0527",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-11-10",
+      "recordedAt": "2026-11-10T13:16:00.000Z",
+      "receivedAt": "2026-11-10T16:37:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8237-1",
+          "slug": "bias-panel-skirt",
+          "size": "L",
+          "expected": 5,
+          "received": 5,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8238",
+      "brand": "Fjeld",
+      "po": "PO-2026-0528",
+      "shopId": "red-hook",
+      "expectedAt": "2026-11-18",
+      "recordedAt": "2026-11-18T13:49:00.000Z",
+      "receivedAt": "2026-11-18T16:24:00.000Z",
+      "receivedVia": "desk",
+      "lines": [
+        {
+          "id": "DL-8238-1",
+          "slug": "lambswool-fisherman-jumper-berry",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8239",
+      "brand": "Fjeld",
+      "po": "PO-2026-0528",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-11-18",
+      "recordedAt": "2026-11-18T13:49:00.000Z",
+      "receivedAt": "2026-11-18T17:43:00.000Z",
+      "receivedVia": "till",
+      "lines": [
+        {
+          "id": "DL-8239-1",
+          "slug": "lambswool-fisherman-jumper-berry",
+          "size": "L",
+          "expected": 6,
+          "received": 6,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8240",
+      "brand": "Ingrid Moe",
+      "po": "PO-2026-0530",
+      "shopId": "red-hook",
+      "expectedAt": "2026-12-10",
+      "recordedAt": "2026-11-12T13:17:00.000Z",
+      "receivedAt": null,
+      "receivedVia": null,
+      "lines": [
+        {
+          "id": "DL-8240-1",
+          "slug": "boxy-merino-cardigan-moss",
+          "size": "L",
+          "expected": 3,
+          "received": 0,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8240-2",
+          "slug": "merino-knit-vest-slate",
+          "size": "M",
+          "expected": 4,
+          "received": 0,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8241",
+      "brand": "Brumm",
+      "po": "PO-2026-0531",
+      "shopId": "red-hook",
+      "expectedAt": "2026-12-14",
+      "recordedAt": "2026-11-12T13:17:00.000Z",
+      "receivedAt": null,
+      "receivedVia": null,
+      "lines": [
+        {
+          "id": "DL-8241-1",
+          "slug": "leather-mary-janes-ink",
+          "size": "37",
+          "expected": 4,
+          "received": 0,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8242",
+      "brand": "Fjeld",
+      "po": "PO-2026-0532",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-12-10",
+      "recordedAt": "2026-11-12T13:17:00.000Z",
+      "receivedAt": null,
+      "receivedVia": null,
+      "lines": [
+        {
+          "id": "DL-8242-1",
+          "slug": "lambswool-scarf-chalk",
+          "size": "One size",
+          "expected": 5,
+          "received": 0,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8243",
+      "brand": "Ingrid Moe",
+      "po": "PO-2026-0533",
+      "shopId": "fort-greene",
+      "expectedAt": "2026-12-14",
+      "recordedAt": "2026-11-12T13:17:00.000Z",
+      "receivedAt": null,
+      "receivedVia": null,
+      "lines": [
+        {
+          "id": "DL-8243-1",
+          "slug": "merino-knit-vest-slate",
+          "size": "L",
+          "expected": 6,
+          "received": 0,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8243-2",
+          "slug": "boxy-merino-cardigan-moss",
+          "size": "M",
+          "expected": 7,
+          "received": 0,
+          "damaged": 0,
+          "note": ""
+        },
+        {
+          "id": "DL-8243-3",
+          "slug": "split-hem-merino-pullover",
+          "size": "S",
+          "expected": 3,
+          "received": 0,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8244",
+      "brand": "Nord & Vale",
+      "po": "PO-2026-0534",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-12-10",
+      "recordedAt": "2026-11-12T13:17:00.000Z",
+      "receivedAt": null,
+      "receivedVia": null,
+      "lines": [
+        {
+          "id": "DL-8244-1",
+          "slug": "cotton-drill-wide-trousers-bark",
+          "size": "L",
+          "expected": 7,
+          "received": 0,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DL-8245",
+      "brand": "Halden",
+      "po": "PO-2026-0535",
+      "shopId": "greenpoint",
+      "expectedAt": "2026-12-14",
+      "recordedAt": "2026-11-12T13:17:00.000Z",
+      "receivedAt": null,
+      "receivedVia": null,
+      "lines": [
+        {
+          "id": "DL-8245-1",
+          "slug": "straight-raw-selvedge-jeans-pewter",
+          "size": "L",
+          "expected": 3,
+          "received": 0,
+          "damaged": 0,
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "counts": [
+    {
+      "id": "CC-601",
+      "shopId": "red-hook",
+      "at": "2025-04-05T15:33:00.000Z",
+      "lines": [
+        {
+          "slug": "brushed-alpaca-crewneck",
+          "size": "S",
+          "expected": 1,
+          "counted": 2
+        },
+        {
+          "slug": "double-faced-wool-coat",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "wide-leg-selvedge-jeans",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "fine-knit-midi-dress",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "breton-long-sleeve",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "lambswool-scarf",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "merino-knit-vest",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "waxed-cotton-field-jacket",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        }
+      ]
+    },
+    {
+      "id": "CC-602",
+      "shopId": "red-hook",
+      "at": "2025-05-05T15:20:00.000Z",
+      "lines": [
+        {
+          "slug": "check-wool-wrap-skirt",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "leather-mary-janes",
+          "size": "37",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "lambswool-fisherman-jumper",
+          "size": "S",
+          "expected": 1,
+          "counted": 2
+        },
+        {
+          "slug": "unlined-wool-wrap-coat",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "check-wool-trousers",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "heavy-jersey-tee",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "merino-column-dress",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        }
+      ]
+    },
+    {
+      "id": "CC-603",
+      "shopId": "red-hook",
+      "at": "2025-06-05T15:06:00.000Z",
+      "lines": [
+        {
+          "slug": "padded-gilet",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "straight-raw-selvedge-jeans",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "bias-cut-silk-slip-dress",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "leather-tote",
+          "size": "One size",
+          "expected": 1,
+          "counted": 2
+        },
+        {
+          "slug": "suede-ballet-flats",
+          "size": "37",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "boxy-merino-cardigan-moss",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "lambswool-fisherman-jumper-berry",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        }
+      ]
+    },
+    {
+      "id": "CC-604",
+      "shopId": "red-hook",
+      "at": "2025-07-05T15:26:00.000Z",
+      "lines": [
+        {
+          "slug": "pleated-lambswool-skirt",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "leather-loafers",
+          "size": "38",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "cashmere-gloves",
+          "size": "One size",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "lambswool-scarf-chalk",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "unlined-wool-wrap-coat-ochre",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "check-wool-trousers-moss",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "silk-camisole-berry",
+          "size": "XS",
+          "expected": 2,
+          "counted": 3
+        },
+        {
+          "slug": "leather-tote-bark",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        }
+      ]
+    },
+    {
+      "id": "CC-605",
+      "shopId": "red-hook",
+      "at": "2025-08-05T15:49:00.000Z",
+      "lines": [
+        {
+          "slug": "merino-knit-vest-slate",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "straight-raw-selvedge-jeans-pewter",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "heavy-jersey-tee-chalk",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "merino-column-dress-ochre",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "leather-loafers-moss",
+          "size": "37",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "cashmere-gloves-berry",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "merino-pointelle-shell",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "collarless-wool-jacket",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        }
+      ]
+    },
+    {
+      "id": "CC-606",
+      "shopId": "red-hook",
+      "at": "2025-09-05T15:51:00.000Z",
+      "lines": [
+        {
+          "slug": "suede-card-holder-pewter",
+          "size": "One size",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "alpaca-beanie-chalk",
+          "size": "One size",
+          "expected": 2,
+          "counted": 3
+        },
+        {
+          "slug": "merino-boatneck",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "short-collar-coat",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "tapered-drill-trousers",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "linen-camp-shirt",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "rib-cuff-column-dress",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "ribbed-cashmere-mitts",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        }
+      ]
+    },
+    {
+      "id": "CC-607",
+      "shopId": "red-hook",
+      "at": "2025-10-05T14:46:00.000Z",
+      "lines": [
+        {
+          "slug": "cord-collar-smock",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "pleat-back-shirt",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "bias-panel-skirt",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "strap-flat",
+          "size": "37",
+          "expected": 0,
+          "counted": 1
+        },
+        {
+          "slug": "woven-neck-square",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "cashmere-polo-jumper",
+          "size": "S",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "quilted-liner-jacket",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "oversized-poplin-shirt",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        }
+      ]
+    },
+    {
+      "id": "CC-608",
+      "shopId": "red-hook",
+      "at": "2025-11-05T15:14:00.000Z",
+      "lines": [
+        {
+          "slug": "herringbone-wrap",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "brushed-alpaca-crewneck",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "double-faced-wool-coat",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "wide-leg-selvedge-jeans",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "fine-knit-midi-dress",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "breton-long-sleeve",
+          "size": "XS",
+          "expected": 2,
+          "counted": 3
+        },
+        {
+          "slug": "lambswool-scarf",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "merino-knit-vest",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        }
+      ]
+    },
+    {
+      "id": "CC-609",
+      "shopId": "red-hook",
+      "at": "2025-12-05T15:22:00.000Z",
+      "lines": [
+        {
+          "slug": "bias-cut-silk-skirt",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "check-wool-wrap-skirt",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "leather-mary-janes",
+          "size": "37",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "lambswool-fisherman-jumper",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "unlined-wool-wrap-coat",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "check-wool-trousers",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "heavy-jersey-tee",
+          "size": "XS",
+          "expected": 2,
+          "counted": 3
+        }
+      ]
+    },
+    {
+      "id": "CC-610",
+      "shopId": "red-hook",
+      "at": "2026-01-05T16:36:00.000Z",
+      "lines": [
+        {
+          "slug": "ribbed-merino-cardigan",
+          "size": "XS",
+          "expected": 0,
+          "counted": 1
+        },
+        {
+          "slug": "padded-gilet",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "straight-raw-selvedge-jeans",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "bias-cut-silk-slip-dress",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "leather-tote",
+          "size": "One size",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "suede-ballet-flats",
+          "size": "37",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "boxy-merino-cardigan-moss",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        }
+      ]
+    },
+    {
+      "id": "CC-611",
+      "shopId": "red-hook",
+      "at": "2026-02-05T15:31:00.000Z",
+      "lines": [
+        {
+          "slug": "silk-camisole",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "pleated-lambswool-skirt",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "leather-loafers",
+          "size": "38",
+          "expected": 1,
+          "counted": 2
+        },
+        {
+          "slug": "cashmere-gloves",
+          "size": "One size",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "lambswool-scarf-chalk",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "unlined-wool-wrap-coat-ochre",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "check-wool-trousers-moss",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "silk-camisole-berry",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        }
+      ]
+    },
+    {
+      "id": "CC-612",
+      "shopId": "red-hook",
+      "at": "2026-03-05T15:46:00.000Z",
+      "lines": [
+        {
+          "slug": "leather-mary-janes-ink",
+          "size": "37",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "merino-knit-vest-slate",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "straight-raw-selvedge-jeans-pewter",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "heavy-jersey-tee-chalk",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "merino-column-dress-ochre",
+          "size": "XS",
+          "expected": 0,
+          "counted": 1
+        },
+        {
+          "slug": "leather-loafers-moss",
+          "size": "37",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "cashmere-gloves-berry",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "merino-pointelle-shell",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        }
+      ]
+    },
+    {
+      "id": "CC-613",
+      "shopId": "red-hook",
+      "at": "2026-04-05T12:02:00.000Z",
+      "lines": [
+        {
+          "slug": "bias-cut-silk-slip-dress-slate",
+          "size": "S",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "suede-card-holder-pewter",
+          "size": "One size",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "alpaca-beanie-chalk",
+          "size": "One size",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "merino-boatneck",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "short-collar-coat",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "tapered-drill-trousers",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "linen-camp-shirt",
+          "size": "XS",
+          "expected": 0,
+          "counted": 1
+        },
+        {
+          "slug": "rib-cuff-column-dress",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        }
+      ]
+    },
+    {
+      "id": "CC-614",
+      "shopId": "red-hook",
+      "at": "2026-05-05T15:13:00.000Z",
+      "lines": [
+        {
+          "slug": "seed-stitch-jumper",
+          "size": "XS",
+          "expected": 3,
+          "counted": 3
+        },
+        {
+          "slug": "cord-collar-smock",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "pleat-back-shirt",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "bias-panel-skirt",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "strap-flat",
+          "size": "37",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "woven-neck-square",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "cashmere-polo-jumper",
+          "size": "S",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "quilted-liner-jacket",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        }
+      ]
+    },
+    {
+      "id": "CC-615",
+      "shopId": "red-hook",
+      "at": "2026-06-05T15:26:00.000Z",
+      "lines": [
+        {
+          "slug": "fold-top-pouch",
+          "size": "One size",
+          "expected": 3,
+          "counted": 3
+        },
+        {
+          "slug": "herringbone-wrap",
+          "size": "One size",
+          "expected": 0,
+          "counted": 1
+        },
+        {
+          "slug": "brushed-alpaca-crewneck",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "double-faced-wool-coat",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "wide-leg-selvedge-jeans",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "fine-knit-midi-dress",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "breton-long-sleeve",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "lambswool-scarf",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        }
+      ]
+    },
+    {
+      "id": "CC-616",
+      "shopId": "red-hook",
+      "at": "2026-07-05T14:34:00.000Z",
+      "lines": [
+        {
+          "slug": "pleated-wool-trousers",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "bias-cut-silk-skirt",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "check-wool-wrap-skirt",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "leather-mary-janes",
+          "size": "37",
+          "expected": 1,
+          "counted": 2
+        },
+        {
+          "slug": "lambswool-fisherman-jumper",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "unlined-wool-wrap-coat",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "check-wool-trousers",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        }
+      ]
+    },
+    {
+      "id": "CC-617",
+      "shopId": "red-hook",
+      "at": "2026-08-05T15:23:00.000Z",
+      "lines": [
+        {
+          "slug": "cashmere-crewneck",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "ribbed-merino-cardigan",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "padded-gilet",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "straight-raw-selvedge-jeans",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "bias-cut-silk-slip-dress",
+          "size": "S",
+          "expected": 1,
+          "counted": 2
+        },
+        {
+          "slug": "leather-tote",
+          "size": "One size",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "suede-ballet-flats",
+          "size": "37",
+          "expected": 0,
+          "counted": 0
+        }
+      ]
+    },
+    {
+      "id": "CC-618",
+      "shopId": "red-hook",
+      "at": "2026-09-05T15:13:00.000Z",
+      "lines": [
+        {
+          "slug": "linen-overshirt",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "silk-camisole",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "pleated-lambswool-skirt",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "leather-loafers",
+          "size": "38",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "cashmere-gloves",
+          "size": "One size",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "lambswool-scarf-chalk",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "unlined-wool-wrap-coat-ochre",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "check-wool-trousers-moss",
+          "size": "XS",
+          "expected": 2,
+          "counted": 3
+        }
+      ]
+    },
+    {
+      "id": "CC-619",
+      "shopId": "red-hook",
+      "at": "2026-10-05T16:33:00.000Z",
+      "lines": [
+        {
+          "slug": "alpaca-beanie",
+          "size": "One size",
+          "expected": 0,
+          "counted": 1
+        },
+        {
+          "slug": "leather-mary-janes-ink",
+          "size": "37",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "merino-knit-vest-slate",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "straight-raw-selvedge-jeans-pewter",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "heavy-jersey-tee-chalk",
+          "size": "S",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "merino-column-dress-ochre",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "leather-loafers-moss",
+          "size": "37",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "cashmere-gloves-berry",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        }
+      ]
+    },
+    {
+      "id": "CC-620",
+      "shopId": "red-hook",
+      "at": "2026-11-05T15:22:00.000Z",
+      "lines": [
+        {
+          "slug": "striped-cotton-shirt-ink",
+          "size": "XS",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "bias-cut-silk-slip-dress-slate",
+          "size": "S",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "suede-card-holder-pewter",
+          "size": "One size",
+          "expected": 1,
+          "counted": 2
+        },
+        {
+          "slug": "alpaca-beanie-chalk",
+          "size": "One size",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "merino-boatneck",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "short-collar-coat",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "tapered-drill-trousers",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "linen-camp-shirt",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        }
+      ]
+    },
+    {
+      "id": "CC-621",
+      "shopId": "red-hook",
+      "at": "2026-12-05T15:11:00.000Z",
+      "lines": [
+        {
+          "slug": "split-hem-merino-pullover",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "seed-stitch-jumper",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "cord-collar-smock",
+          "size": "XS",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "pleat-back-shirt",
+          "size": "XS",
+          "expected": 1,
+          "counted": 1
+        },
+        {
+          "slug": "bias-panel-skirt",
+          "size": "S",
+          "expected": 1,
+          "counted": 2
+        },
+        {
+          "slug": "strap-flat",
+          "size": "38",
+          "expected": 2,
+          "counted": 2
+        },
+        {
+          "slug": "woven-neck-square",
+          "size": "One size",
+          "expected": 0,
+          "counted": 0
+        },
+        {
+          "slug": "leather-mary-janes-ink",
+          "size": "38",
+          "expected": 1,
+          "counted": 1
+        }
+      ]
+    }
+  ],
+  "returns": [
+    {
+      "id": "RT-1040",
+      "at": "2026-10-03T18:35:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9010",
+      "lines": [
+        {
+          "lineId": "P-9010-1",
+          "slug": "breton-long-sleeve",
+          "size": "S",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "Too long in the sleeve.",
+          "unitPrice": 95
+        }
+      ],
+      "outcome": {
+        "kind": "credit"
+      },
+      "amountCents": 9500,
+      "creditCard": "GC-0D38E35F72"
+    },
+    {
+      "id": "RT-1041",
+      "at": "2026-10-05T16:13:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9011",
+      "lines": [
+        {
+          "lineId": "P-9011-1",
+          "slug": "heavy-jersey-tee",
+          "size": "S",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The collar sits too high.",
+          "unitPrice": 65
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 6500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 6500
+        }
+      ]
+    },
+    {
+      "id": "RT-1042",
+      "at": "2026-10-06T18:56:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9012",
+      "lines": [
+        {
+          "lineId": "P-9012-1",
+          "slug": "heavy-jersey-tee",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The cut was wider than expected.",
+          "unitPrice": 65
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 6500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 6500
+        }
+      ]
+    },
+    {
+      "id": "RT-1043",
+      "at": "2026-10-07T20:46:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9013",
+      "lines": [
+        {
+          "lineId": "P-9013-1",
+          "slug": "suede-card-holder",
+          "size": "One size",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "Needs room for another layer.",
+          "unitPrice": 85
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 8500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 8500
+        }
+      ]
+    },
+    {
+      "id": "RT-1044",
+      "at": "2026-10-08T18:12:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9014",
+      "lines": [
+        {
+          "lineId": "P-9014-1",
+          "slug": "boxy-merino-cardigan-moss",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The pocket sits uncomfortably.",
+          "unitPrice": 230
+        }
+      ],
+      "outcome": {
+        "kind": "credit"
+      },
+      "amountCents": 23000,
+      "creditCard": "GC-0D38E35F73"
+    },
+    {
+      "id": "RT-1045",
+      "at": "2026-10-09T19:48:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9015",
+      "lines": [
+        {
+          "lineId": "P-9015-1",
+          "slug": "cotton-drill-wide-trousers-bark",
+          "size": "L",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "Too long in the sleeve.",
+          "unitPrice": 225
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 22500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 22500
+        }
+      ]
+    },
+    {
+      "id": "RT-1046",
+      "at": "2026-10-11T19:24:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9016",
+      "lines": [
+        {
+          "lineId": "P-9016-1",
+          "slug": "merino-column-dress-ochre",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The cuffs cover the hands.",
+          "unitPrice": 395
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 39500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 39500
+        }
+      ]
+    },
+    {
+      "id": "RT-1047",
+      "at": "2026-10-12T16:23:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9017",
+      "lines": [
+        {
+          "lineId": "P-9017-1",
+          "slug": "split-hem-merino-pullover",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "A gift in the wrong size.",
+          "unitPrice": 245
+        }
+      ],
+      "outcome": {
+        "kind": "exchange",
+        "slug": "split-hem-merino-pullover",
+        "size": "S",
+        "qty": 1
+      },
+      "amountCents": 24500
+    },
+    {
+      "id": "RT-1048",
+      "at": "2026-10-13T19:53:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9018",
+      "lines": [
+        {
+          "lineId": "P-9018-1",
+          "slug": "bias-panel-skirt",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The waist was tight at home.",
+          "unitPrice": 275
+        }
+      ],
+      "outcome": {
+        "kind": "credit"
+      },
+      "amountCents": 27500,
+      "creditCard": "GC-0D38E35F74"
+    },
+    {
+      "id": "RT-1049",
+      "at": "2026-10-15T21:01:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9019",
+      "lines": [
+        {
+          "lineId": "P-9019-1",
+          "slug": "fold-top-pouch",
+          "size": "One size",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The recipient already has one.",
+          "unitPrice": 115
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 11500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 11500
+        }
+      ]
+    },
+    {
+      "id": "RT-1050",
+      "at": "2026-10-16T18:09:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9020",
+      "lines": [
+        {
+          "lineId": "P-9020-1",
+          "slug": "breton-long-sleeve",
+          "size": "S",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The neckline was too low.",
+          "unitPrice": 95
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 9500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 9500
+        }
+      ]
+    },
+    {
+      "id": "RT-1051",
+      "at": "2026-10-17T16:09:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9021",
+      "lines": [
+        {
+          "lineId": "P-9021-1",
+          "slug": "breton-long-sleeve",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The shoulders pull when seated.",
+          "unitPrice": 95
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 9500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 9500
+        }
+      ]
+    },
+    {
+      "id": "RT-1052",
+      "at": "2026-10-20T16:23:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9022",
+      "lines": [
+        {
+          "lineId": "P-9022-1",
+          "slug": "lambswool-scarf",
+          "size": "One size",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The length was too short.",
+          "unitPrice": 145
+        }
+      ],
+      "outcome": {
+        "kind": "credit"
+      },
+      "amountCents": 14500,
+      "creditCard": "GC-0D38E35F75"
+    },
+    {
+      "id": "RT-1053",
+      "at": "2026-10-20T18:17:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9023",
+      "lines": [
+        {
+          "lineId": "P-9023-1",
+          "slug": "heavy-jersey-tee",
+          "size": "S",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The cuffs cover the hands.",
+          "unitPrice": 65
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 6500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 6500
+        }
+      ]
+    },
+    {
+      "id": "RT-1054",
+      "at": "2026-10-21T16:58:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9024",
+      "lines": [
+        {
+          "lineId": "P-9024-1",
+          "slug": "heavy-jersey-tee",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The shoulders pull when seated.",
+          "unitPrice": 65
+        }
+      ],
+      "outcome": {
+        "kind": "exchange",
+        "slug": "heavy-jersey-tee",
+        "size": "S",
+        "qty": 1
+      },
+      "amountCents": 6500
+    },
+    {
+      "id": "RT-1055",
+      "at": "2026-10-23T15:50:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9025",
+      "lines": [
+        {
+          "lineId": "P-9025-1",
+          "slug": "boxy-merino-cardigan-moss",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "Would prefer the other colour.",
+          "unitPrice": 230
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 23000,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 23000
+        }
+      ]
+    },
+    {
+      "id": "RT-1056",
+      "at": "2026-10-24T20:59:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9026",
+      "lines": [
+        {
+          "lineId": "P-9026-1",
+          "slug": "merino-knit-vest-slate",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The pocket sits uncomfortably.",
+          "unitPrice": 175
+        }
+      ],
+      "outcome": {
+        "kind": "credit"
+      },
+      "amountCents": 17500,
+      "creditCard": "GC-0D38E35F76"
+    },
+    {
+      "id": "RT-1057",
+      "at": "2026-10-25T18:36:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9027",
+      "lines": [
+        {
+          "lineId": "P-9027-1",
+          "slug": "leather-loafers-moss",
+          "size": "38",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The length was too short.",
+          "unitPrice": 325
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 32500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 32500
+        }
+      ]
+    },
+    {
+      "id": "RT-1058",
+      "at": "2026-10-27T18:30:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9028",
+      "lines": [
+        {
+          "lineId": "P-9028-1",
+          "slug": "suede-ballet-flats-ink",
+          "size": "37",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The waist was tight at home.",
+          "unitPrice": 290
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 29000,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 29000
+        }
+      ]
+    },
+    {
+      "id": "RT-1059",
+      "at": "2026-10-28T21:02:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9029",
+      "lines": [
+        {
+          "lineId": "P-9029-1",
+          "slug": "collarless-wool-jacket",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The collar sits too high.",
+          "unitPrice": 385
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 38500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 38500
+        }
+      ]
+    },
+    {
+      "id": "RT-1060",
+      "at": "2026-10-29T23:10:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9030",
+      "lines": [
+        {
+          "lineId": "P-9030-1",
+          "slug": "bias-panel-skirt",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The length was too short.",
+          "unitPrice": 275
+        }
+      ],
+      "outcome": {
+        "kind": "credit"
+      },
+      "amountCents": 27500,
+      "creditCard": "GC-0D38E35F77"
+    },
+    {
+      "id": "RT-1061",
+      "at": "2026-10-31T20:31:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9031",
+      "lines": [
+        {
+          "lineId": "P-9031-1",
+          "slug": "cashmere-polo-jumper",
+          "size": "S",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "Bought two sizes to try on.",
+          "unitPrice": 340
+        }
+      ],
+      "outcome": {
+        "kind": "exchange",
+        "slug": "cashmere-polo-jumper",
+        "size": "M",
+        "qty": 1
+      },
+      "amountCents": 34000
+    },
+    {
+      "id": "RT-1062",
+      "at": "2026-11-02T18:07:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9032",
+      "lines": [
+        {
+          "lineId": "P-9032-1",
+          "slug": "breton-long-sleeve",
+          "size": "S",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The recipient already has one.",
+          "unitPrice": 95
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 9500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 9500
+        }
+      ]
+    },
+    {
+      "id": "RT-1063",
+      "at": "2026-11-03T19:43:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9033",
+      "lines": [
+        {
+          "lineId": "P-9033-1",
+          "slug": "breton-long-sleeve",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The cuffs cover the hands.",
+          "unitPrice": 95
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 9500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 9500
+        }
+      ]
+    },
+    {
+      "id": "RT-1064",
+      "at": "2026-11-04T18:21:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9034",
+      "lines": [
+        {
+          "lineId": "P-9034-1",
+          "slug": "heavy-jersey-tee",
+          "size": "S",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The hem fell below the knee.",
+          "unitPrice": 65
+        }
+      ],
+      "outcome": {
+        "kind": "credit"
+      },
+      "amountCents": 6500,
+      "creditCard": "GC-0D38E35F78"
+    },
+    {
+      "id": "RT-1065",
+      "at": "2026-11-05T20:04:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9035",
+      "lines": [
+        {
+          "lineId": "P-9035-1",
+          "slug": "heavy-jersey-tee",
+          "size": "S",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The cloth was heavier than expected.",
+          "unitPrice": 65
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 6500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 6500
+        }
+      ]
+    },
+    {
+      "id": "RT-1066",
+      "at": "2026-11-06T18:25:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9036",
+      "lines": [
+        {
+          "lineId": "P-9036-1",
+          "slug": "lambswool-fisherman-jumper-berry",
+          "size": "L",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The pocket sits uncomfortably.",
+          "unitPrice": 265
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 26500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 26500
+        }
+      ]
+    },
+    {
+      "id": "RT-1067",
+      "at": "2026-11-08T17:55:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9037",
+      "lines": [
+        {
+          "lineId": "P-9037-1",
+          "slug": "boxy-merino-cardigan-moss",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "Would prefer the other colour.",
+          "unitPrice": 230
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 23000,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 23000
+        }
+      ]
+    },
+    {
+      "id": "RT-1068",
+      "at": "2026-11-09T15:19:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9038",
+      "lines": [
+        {
+          "lineId": "P-9038-1",
+          "slug": "silk-camisole-berry",
+          "size": "M",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "Too close across the back.",
+          "unitPrice": 165
+        }
+      ],
+      "outcome": {
+        "kind": "credit"
+      },
+      "amountCents": 16500,
+      "creditCard": "GC-0D38E35F79"
+    },
+    {
+      "id": "RT-1069",
+      "at": "2026-11-10T17:31:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9039",
+      "lines": [
+        {
+          "lineId": "P-9039-1",
+          "slug": "leather-loafers-moss",
+          "size": "38",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "Needs room for another layer.",
+          "unitPrice": 325
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 32500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 32500
+        }
+      ]
+    },
+    {
+      "id": "RT-1070",
+      "at": "2026-11-12T17:08:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9040",
+      "lines": [
+        {
+          "lineId": "P-9040-1",
+          "slug": "merino-boatneck",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "Too long in the sleeve.",
+          "unitPrice": 195
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 19500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 19500
+        }
+      ]
+    },
+    {
+      "id": "RT-1071",
+      "at": "2026-11-13T20:57:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9041",
+      "lines": [
+        {
+          "lineId": "P-9041-1",
+          "slug": "cropped-selvedge-jeans",
+          "size": "S",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The neckline was too low.",
+          "unitPrice": 245
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 24500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 24500
+        }
+      ]
+    },
+    {
+      "id": "RT-1072",
+      "at": "2026-11-14T18:25:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9042",
+      "lines": [
+        {
+          "lineId": "P-9042-1",
+          "slug": "merino-knit-vest-slate",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "Needs room for another layer.",
+          "unitPrice": 175
+        }
+      ],
+      "outcome": {
+        "kind": "credit"
+      },
+      "amountCents": 17500,
+      "creditCard": "GC-0D38E35F7A"
+    },
+    {
+      "id": "RT-1073",
+      "at": "2026-11-17T19:52:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9043",
+      "lines": [
+        {
+          "lineId": "P-9043-1",
+          "slug": "heavy-jersey-tee-chalk",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The collar sits too high.",
+          "unitPrice": 65
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 6500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 6500
+        }
+      ]
+    },
+    {
+      "id": "RT-1074",
+      "at": "2026-11-17T21:57:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9044",
+      "lines": [
+        {
+          "lineId": "P-9044-1",
+          "slug": "cashmere-gloves-berry",
+          "size": "One size",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "A gift in the wrong size.",
+          "unitPrice": 120
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 12000,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 12000
+        }
+      ]
+    },
+    {
+      "id": "RT-1075",
+      "at": "2026-11-18T18:05:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9045",
+      "lines": [
+        {
+          "lineId": "P-9045-1",
+          "slug": "rib-cuff-column-dress",
+          "size": "M",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "Too close across the back.",
+          "unitPrice": 310
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 31000,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 31000
+        }
+      ]
+    },
+    {
+      "id": "RT-1076",
+      "at": "2026-11-20T21:02:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9046",
+      "lines": [
+        {
+          "lineId": "P-9046-1",
+          "slug": "heavy-jersey-tee-chalk",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The cut was wider than expected.",
+          "unitPrice": 65
+        }
+      ],
+      "outcome": {
+        "kind": "credit"
+      },
+      "amountCents": 6500,
+      "creditCard": "GC-0D38E35F7B"
+    },
+    {
+      "id": "RT-1077",
+      "at": "2026-11-21T16:22:00.000Z",
+      "shopId": "fort-greene",
+      "purchaseId": "P-9047",
+      "lines": [
+        {
+          "lineId": "P-9047-1",
+          "slug": "split-hem-merino-pullover",
+          "size": "S",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The hem fell below the knee.",
+          "unitPrice": 245
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 24500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 24500
+        }
+      ]
+    },
+    {
+      "id": "RT-1078",
+      "at": "2026-11-22T17:51:00.000Z",
+      "shopId": "greenpoint",
+      "purchaseId": "P-9048",
+      "lines": [
+        {
+          "lineId": "P-9048-1",
+          "slug": "striped-cotton-shirt-ink",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The recipient already has one.",
+          "unitPrice": 175
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 17500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 17500
+        }
+      ]
+    },
+    {
+      "id": "RT-1079",
+      "at": "2026-11-24T22:13:00.000Z",
+      "shopId": "red-hook",
+      "purchaseId": "P-9049",
+      "lines": [
+        {
+          "lineId": "P-9049-1",
+          "slug": "merino-knit-vest-slate",
+          "size": "XS",
+          "qty": 1,
+          "condition": "as-new",
+          "reason": "The shoulders pull when seated.",
+          "unitPrice": 175
+        }
+      ],
+      "outcome": {
+        "kind": "refund"
+      },
+      "amountCents": 17500,
+      "payments": [
+        {
+          "method": "card",
+          "amountCents": 17500
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "number": "GC-0D38E35F40",
+      "pin": "2101",
+      "amountCents": 5000,
+      "issuedAt": "2025-04-03T16:04:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Elin Park",
+      "recipient": "Esme Shah",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F40-i",
+          "at": "2025-04-03T16:04:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F41",
+      "pin": "2192",
+      "amountCents": 7500,
+      "issuedAt": "2025-04-15T17:28:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Dora Lund",
+      "recipient": "Estelle Tan",
+      "message": "For a warm layer this winter.",
+      "history": [
+        {
+          "id": "GC-0D38E35F41-i",
+          "at": "2025-04-15T17:28:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 7500
+        },
+        {
+          "id": "GC-0D38E35F41-u",
+          "at": "2025-04-19T19:45:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 2500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F42",
+      "pin": "2283",
+      "amountCents": 10000,
+      "issuedAt": "2025-04-27T18:44:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Edith Noel",
+      "recipient": "Flora Wu",
+      "message": "Happy anniversary!",
+      "history": [
+        {
+          "id": "GC-0D38E35F42-i",
+          "at": "2025-04-27T18:44:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 10000
+        },
+        {
+          "id": "GC-0D38E35F42-u",
+          "at": "2025-05-01T17:51:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 3333
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F43",
+      "pin": "2374",
+      "amountCents": 12500,
+      "issuedAt": "2025-05-09T16:01:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Elise Price",
+      "recipient": "Greta Ahmed",
+      "message": "See you at the counter on Saturday.",
+      "history": [
+        {
+          "id": "GC-0D38E35F43-i",
+          "at": "2025-05-09T16:01:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 12500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F44",
+      "pin": "2465",
+      "amountCents": 15000,
+      "issuedAt": "2025-05-21T16:26:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Esme Shah",
+      "recipient": "Harper Brooks",
+      "message": "Choose something you'll wear often.",
+      "history": [
+        {
+          "id": "GC-0D38E35F44-i",
+          "at": "2025-05-21T16:26:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 15000
+        },
+        {
+          "id": "GC-0D38E35F44-u",
+          "at": "2025-05-25T19:51:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F45",
+      "pin": "2556",
+      "amountCents": 17500,
+      "issuedAt": "2025-06-02T19:55:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Estelle Tan",
+      "recipient": "Hazel Costa",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F45-i",
+          "at": "2025-06-02T19:55:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 17500
+        },
+        {
+          "id": "GC-0D38E35F45-u",
+          "at": "2025-06-06T18:39:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 5833
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F46",
+      "pin": "2647",
+      "amountCents": 20000,
+      "issuedAt": "2025-06-14T18:26:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Flora Wu",
+      "recipient": "Iris Ellis",
+      "message": "For your first day in the studio.",
+      "history": [
+        {
+          "id": "GC-0D38E35F46-i",
+          "at": "2025-06-14T18:26:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 20000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F47",
+      "pin": "2738",
+      "amountCents": 22500,
+      "issuedAt": "2025-06-26T18:41:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Greta Ahmed",
+      "recipient": "Isla Green",
+      "message": "For the wool coat you liked.",
+      "history": [
+        {
+          "id": "GC-0D38E35F47-i",
+          "at": "2025-06-26T18:41:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 22500
+        },
+        {
+          "id": "GC-0D38E35F47-u",
+          "at": "2025-06-30T18:47:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 7500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F48",
+      "pin": "2829",
+      "amountCents": 25000,
+      "issuedAt": "2025-07-08T18:53:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Harper Brooks",
+      "recipient": "Ivy Jensen",
+      "message": "For our next trip to Brooklyn.",
+      "history": [
+        {
+          "id": "GC-0D38E35F48-i",
+          "at": "2025-07-08T18:53:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 25000
+        },
+        {
+          "id": "GC-0D38E35F48-u",
+          "at": "2025-07-12T16:12:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 8333
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F49",
+      "pin": "2920",
+      "amountCents": 5000,
+      "issuedAt": "2025-07-20T16:27:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Hazel Costa",
+      "recipient": "Janelle Larsen",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F49-i",
+          "at": "2025-07-20T16:27:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F4A",
+      "pin": "3011",
+      "amountCents": 7500,
+      "issuedAt": "2025-08-01T16:41:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Iris Ellis",
+      "recipient": "Jia Martin",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F4A-i",
+          "at": "2025-08-01T16:41:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 7500
+        },
+        {
+          "id": "GC-0D38E35F4A-u",
+          "at": "2025-08-05T17:24:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 2500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F4B",
+      "pin": "3102",
+      "amountCents": 10000,
+      "issuedAt": "2025-08-13T16:10:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Isla Green",
+      "recipient": "Joana Ortiz",
+      "message": "Happy birthday, with love.",
+      "history": [
+        {
+          "id": "GC-0D38E35F4B-i",
+          "at": "2025-08-13T16:10:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 10000
+        },
+        {
+          "id": "GC-0D38E35F4B-u",
+          "at": "2025-08-17T19:56:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 3333
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F4C",
+      "pin": "3193",
+      "amountCents": 12500,
+      "issuedAt": "2025-08-25T15:09:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Ivy Jensen",
+      "recipient": "Julia Reed",
+      "message": "Thank you for everything.",
+      "history": [
+        {
+          "id": "GC-0D38E35F4C-i",
+          "at": "2025-08-25T15:09:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 12500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F4D",
+      "pin": "3284",
+      "amountCents": 15000,
+      "issuedAt": "2025-09-06T16:21:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Janelle Larsen",
+      "recipient": "Lara Silva",
+      "message": "For your first day in the studio.",
+      "history": [
+        {
+          "id": "GC-0D38E35F4D-i",
+          "at": "2025-09-06T16:21:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 15000
+        },
+        {
+          "id": "GC-0D38E35F4D-u",
+          "at": "2025-09-10T18:50:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F4E",
+      "pin": "3375",
+      "amountCents": 17500,
+      "issuedAt": "2025-09-18T18:17:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Jia Martin",
+      "recipient": "Lena Vogel",
+      "message": "Dinner on me after the shop.",
+      "history": [
+        {
+          "id": "GC-0D38E35F4E-i",
+          "at": "2025-09-18T18:17:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 17500
+        },
+        {
+          "id": "GC-0D38E35F4E-u",
+          "at": "2025-09-22T19:07:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 5833
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F4F",
+      "pin": "3466",
+      "amountCents": 20000,
+      "issuedAt": "2025-09-30T16:39:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Joana Ortiz",
+      "recipient": "Leila Young",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F4F-i",
+          "at": "2025-09-30T16:39:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 20000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F50",
+      "pin": "3557",
+      "amountCents": 22500,
+      "issuedAt": "2025-10-12T16:31:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Julia Reed",
+      "recipient": "Liv Bell",
+      "message": "A small thank-you for looking after us.",
+      "history": [
+        {
+          "id": "GC-0D38E35F50-i",
+          "at": "2025-10-12T16:31:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 22500
+        },
+        {
+          "id": "GC-0D38E35F50-u",
+          "at": "2025-10-16T16:15:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 7500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F51",
+      "pin": "3648",
+      "amountCents": 25000,
+      "issuedAt": "2025-10-24T16:16:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Lara Silva",
+      "recipient": "Louise Carter",
+      "message": "Choose something you'll wear often.",
+      "history": [
+        {
+          "id": "GC-0D38E35F51-i",
+          "at": "2025-10-24T16:16:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 25000
+        },
+        {
+          "id": "GC-0D38E35F51-u",
+          "at": "2025-10-28T17:38:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 8333
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F52",
+      "pin": "3739",
+      "amountCents": 5000,
+      "issuedAt": "2025-11-05T16:04:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Lena Vogel",
+      "recipient": "Luna Dale",
+      "message": "Dinner on me after the shop.",
+      "history": [
+        {
+          "id": "GC-0D38E35F52-i",
+          "at": "2025-11-05T16:04:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F53",
+      "pin": "3830",
+      "amountCents": 7500,
+      "issuedAt": "2025-11-17T18:07:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Leila Young",
+      "recipient": "Margot Evans",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F53-i",
+          "at": "2025-11-17T18:07:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 7500
+        },
+        {
+          "id": "GC-0D38E35F53-u",
+          "at": "2025-11-21T17:38:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 2500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F54",
+      "pin": "3921",
+      "amountCents": 10000,
+      "issuedAt": "2025-11-29T16:59:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Liv Bell",
+      "recipient": "Marta Hall",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F54-i",
+          "at": "2025-11-29T16:59:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 10000
+        },
+        {
+          "id": "GC-0D38E35F54-u",
+          "at": "2025-12-03T17:40:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 3333
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F55",
+      "pin": "4012",
+      "amountCents": 12500,
+      "issuedAt": "2025-12-11T16:34:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Louise Carter",
+      "recipient": "Mia Khan",
+      "message": "Thinking of you today.",
+      "history": [
+        {
+          "id": "GC-0D38E35F55-i",
+          "at": "2025-12-11T16:34:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 12500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F56",
+      "pin": "4103",
+      "amountCents": 15000,
+      "issuedAt": "2025-12-23T16:12:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Luna Dale",
+      "recipient": "Mina Liu",
+      "message": "Happy anniversary!",
+      "history": [
+        {
+          "id": "GC-0D38E35F56-i",
+          "at": "2025-12-23T16:12:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 15000
+        },
+        {
+          "id": "GC-0D38E35F56-u",
+          "at": "2025-12-27T20:24:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F57",
+      "pin": "4194",
+      "amountCents": 17500,
+      "issuedAt": "2026-01-04T14:52:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Margot Evans",
+      "recipient": "Nina Morales",
+      "message": "For our next trip to Brooklyn.",
+      "history": [
+        {
+          "id": "GC-0D38E35F57-i",
+          "at": "2026-01-04T14:52:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 17500
+        },
+        {
+          "id": "GC-0D38E35F57-u",
+          "at": "2026-01-08T17:10:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 5833
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F58",
+      "pin": "4285",
+      "amountCents": 20000,
+      "issuedAt": "2026-01-16T16:08:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Marta Hall",
+      "recipient": "Nora Park",
+      "message": "Welcome to the neighbourhood!",
+      "history": [
+        {
+          "id": "GC-0D38E35F58-i",
+          "at": "2026-01-16T16:08:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 20000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F59",
+      "pin": "4376",
+      "amountCents": 22500,
+      "issuedAt": "2026-01-28T16:44:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Mia Khan",
+      "recipient": "Pia Ross",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F59-i",
+          "at": "2026-01-28T16:44:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 22500
+        },
+        {
+          "id": "GC-0D38E35F59-u",
+          "at": "2026-02-01T19:38:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 7500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F5A",
+      "pin": "4467",
+      "amountCents": 25000,
+      "issuedAt": "2026-02-09T16:50:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Mina Liu",
+      "recipient": "Rosa Stone",
+      "message": "For a warm layer this winter.",
+      "history": [
+        {
+          "id": "GC-0D38E35F5A-i",
+          "at": "2026-02-09T16:50:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 25000
+        },
+        {
+          "id": "GC-0D38E35F5A-u",
+          "at": "2026-02-13T18:53:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 8333
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F5B",
+      "pin": "4558",
+      "amountCents": 5000,
+      "issuedAt": "2026-02-21T16:57:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Nina Morales",
+      "recipient": "Rowan Watanabe",
+      "message": "See you at the counter on Saturday.",
+      "history": [
+        {
+          "id": "GC-0D38E35F5B-i",
+          "at": "2026-02-21T16:57:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F5C",
+      "pin": "4649",
+      "amountCents": 7500,
+      "issuedAt": "2026-03-05T16:21:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Nora Park",
+      "recipient": "Signe Allen",
+      "message": "Happy birthday, with love.",
+      "history": [
+        {
+          "id": "GC-0D38E35F5C-i",
+          "at": "2026-03-05T16:21:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 7500
+        },
+        {
+          "id": "GC-0D38E35F5C-u",
+          "at": "2026-03-09T19:14:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 2500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F5D",
+      "pin": "4740",
+      "amountCents": 10000,
+      "issuedAt": "2026-03-17T18:54:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Pia Ross",
+      "recipient": "Simone Berg",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F5D-i",
+          "at": "2026-03-17T18:54:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 10000
+        },
+        {
+          "id": "GC-0D38E35F5D-u",
+          "at": "2026-03-21T18:04:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 3333
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F5E",
+      "pin": "4831",
+      "amountCents": 12500,
+      "issuedAt": "2026-03-29T18:17:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Rosa Stone",
+      "recipient": "Sonia Clarke",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F5E-i",
+          "at": "2026-03-29T18:17:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 12500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F5F",
+      "pin": "4922",
+      "amountCents": 15000,
+      "issuedAt": "2026-04-10T17:56:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Rowan Watanabe",
+      "recipient": "Tessa Diaz",
+      "message": "For our next trip to Brooklyn.",
+      "history": [
+        {
+          "id": "GC-0D38E35F5F-i",
+          "at": "2026-04-10T17:56:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 15000
+        },
+        {
+          "id": "GC-0D38E35F5F-u",
+          "at": "2026-04-14T18:46:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F60",
+      "pin": "5013",
+      "amountCents": 17500,
+      "issuedAt": "2026-04-22T16:06:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Signe Allen",
+      "recipient": "Vera Fox",
+      "message": "Have a lovely visit.",
+      "history": [
+        {
+          "id": "GC-0D38E35F60-i",
+          "at": "2026-04-22T16:06:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 17500
+        },
+        {
+          "id": "GC-0D38E35F60-u",
+          "at": "2026-04-26T18:05:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 5833
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F61",
+      "pin": "5104",
+      "amountCents": 20000,
+      "issuedAt": "2026-05-04T15:54:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Simone Berg",
+      "recipient": "Willa Huang",
+      "message": "See you at the counter on Saturday.",
+      "history": [
+        {
+          "id": "GC-0D38E35F61-i",
+          "at": "2026-05-04T15:54:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 20000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F62",
+      "pin": "5195",
+      "amountCents": 22500,
+      "issuedAt": "2026-05-16T17:11:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Sonia Clarke",
+      "recipient": "Yara Kim",
+      "message": "Have a lovely visit.",
+      "history": [
+        {
+          "id": "GC-0D38E35F62-i",
+          "at": "2026-05-16T17:11:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 22500
+        },
+        {
+          "id": "GC-0D38E35F62-u",
+          "at": "2026-05-20T18:04:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 7500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F63",
+      "pin": "5286",
+      "amountCents": 25000,
+      "issuedAt": "2026-05-28T18:25:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Tessa Diaz",
+      "recipient": "Alma Martin",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F63-i",
+          "at": "2026-05-28T18:25:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 25000
+        },
+        {
+          "id": "GC-0D38E35F63-u",
+          "at": "2026-06-01T14:58:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 8333
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F64",
+      "pin": "5377",
+      "amountCents": 5000,
+      "issuedAt": "2026-06-09T17:03:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Vera Fox",
+      "recipient": "Anika Ortiz",
+      "message": "Dinner on me after the shop.",
+      "history": [
+        {
+          "id": "GC-0D38E35F64-i",
+          "at": "2026-06-09T17:03:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F65",
+      "pin": "5468",
+      "amountCents": 7500,
+      "issuedAt": "2026-06-21T16:14:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Willa Huang",
+      "recipient": "Audrey Reed",
+      "message": "Happy birthday, with love.",
+      "history": [
+        {
+          "id": "GC-0D38E35F65-i",
+          "at": "2026-06-21T16:14:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 7500
+        },
+        {
+          "id": "GC-0D38E35F65-u",
+          "at": "2026-06-25T16:03:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 2500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F66",
+      "pin": "5559",
+      "amountCents": 10000,
+      "issuedAt": "2026-07-03T17:45:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Yara Kim",
+      "recipient": "Beatrice Silva",
+      "message": "Thinking of you today.",
+      "history": [
+        {
+          "id": "GC-0D38E35F66-i",
+          "at": "2026-07-03T17:45:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 10000
+        },
+        {
+          "id": "GC-0D38E35F66-u",
+          "at": "2026-07-07T17:07:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 3333
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F67",
+      "pin": "5650",
+      "amountCents": 12500,
+      "issuedAt": "2026-07-15T18:20:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Alma Martin",
+      "recipient": "Cecilia Vogel",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F67-i",
+          "at": "2026-07-15T18:20:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 12500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F68",
+      "pin": "5741",
+      "amountCents": 15000,
+      "issuedAt": "2026-07-27T14:34:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Anika Ortiz",
+      "recipient": "Clara Young",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F68-i",
+          "at": "2026-07-27T14:34:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 15000
+        },
+        {
+          "id": "GC-0D38E35F68-u",
+          "at": "2026-07-31T19:27:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F69",
+      "pin": "5832",
+      "amountCents": 17500,
+      "issuedAt": "2026-08-08T17:39:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Audrey Reed",
+      "recipient": "Daisy Bell",
+      "message": "Congratulations on the move.",
+      "history": [
+        {
+          "id": "GC-0D38E35F69-i",
+          "at": "2026-08-08T17:39:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 17500
+        },
+        {
+          "id": "GC-0D38E35F69-u",
+          "at": "2026-08-12T18:08:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 5833
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F6A",
+      "pin": "5923",
+      "amountCents": 20000,
+      "issuedAt": "2026-08-20T16:02:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Beatrice Silva",
+      "recipient": "Dora Carter",
+      "message": "With love from both of us.",
+      "history": [
+        {
+          "id": "GC-0D38E35F6A-i",
+          "at": "2026-08-20T16:02:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 20000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F6B",
+      "pin": "6014",
+      "amountCents": 22500,
+      "issuedAt": "2026-09-01T16:06:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Cecilia Vogel",
+      "recipient": "Edith Dale",
+      "message": "Choose something you'll wear often.",
+      "history": [
+        {
+          "id": "GC-0D38E35F6B-i",
+          "at": "2026-09-01T16:06:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 22500
+        },
+        {
+          "id": "GC-0D38E35F6B-u",
+          "at": "2026-09-05T19:12:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 7500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F6C",
+      "pin": "6105",
+      "amountCents": 25000,
+      "issuedAt": "2026-09-13T18:20:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Clara Young",
+      "recipient": "Elise Evans",
+      "message": "Thinking of you today.",
+      "history": [
+        {
+          "id": "GC-0D38E35F6C-i",
+          "at": "2026-09-13T18:20:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 25000
+        },
+        {
+          "id": "GC-0D38E35F6C-u",
+          "at": "2026-09-17T17:37:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 8333
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F6D",
+      "pin": "6196",
+      "amountCents": 5000,
+      "issuedAt": "2026-09-25T16:21:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "till",
+      "buyer": "Daisy Bell",
+      "recipient": "Esme Hall",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F6D-i",
+          "at": "2026-09-25T16:21:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F6E",
+      "pin": "6287",
+      "amountCents": 7500,
+      "issuedAt": "2026-10-07T16:20:00.000Z",
+      "issuedShop": "fort-greene",
+      "issuedVia": "desk",
+      "buyer": "Dora Carter",
+      "recipient": "Estelle Khan",
+      "message": "For a warm layer this winter.",
+      "history": [
+        {
+          "id": "GC-0D38E35F6E-i",
+          "at": "2026-10-07T16:20:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "issued",
+          "amountCents": 7500
+        },
+        {
+          "id": "GC-0D38E35F6E-u",
+          "at": "2026-10-11T19:27:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 2500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F6F",
+      "pin": "6378",
+      "amountCents": 10000,
+      "issuedAt": "2026-10-19T15:48:00.000Z",
+      "issuedShop": "greenpoint",
+      "issuedVia": "desk",
+      "buyer": "Edith Dale",
+      "recipient": "Flora Liu",
+      "message": "Thank you for everything.",
+      "history": [
+        {
+          "id": "GC-0D38E35F6F-i",
+          "at": "2026-10-19T15:48:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "issued",
+          "amountCents": 10000
+        },
+        {
+          "id": "GC-0D38E35F6F-u",
+          "at": "2026-10-23T17:35:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 3333
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F70",
+      "pin": "6469",
+      "amountCents": 12500,
+      "issuedAt": "2026-10-31T16:03:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "desk",
+      "buyer": "Elise Evans",
+      "recipient": "Greta Morales",
+      "message": "A small thank-you for looking after us.",
+      "history": [
+        {
+          "id": "GC-0D38E35F70-i",
+          "at": "2026-10-31T16:03:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 12500
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F71",
+      "pin": "6560",
+      "amountCents": 15000,
+      "issuedAt": "2026-11-12T16:41:00.000Z",
+      "issuedShop": "fort-greene",
+      "issuedVia": "desk",
+      "buyer": "Esme Hall",
+      "recipient": "Harper Park",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F71-i",
+          "at": "2026-11-12T16:41:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "issued",
+          "amountCents": 15000
+        },
+        {
+          "id": "GC-0D38E35F71-u",
+          "at": "2026-11-16T18:09:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 5000
+        }
+      ]
+    },
+    {
+      "number": "GC-0D38E35F72",
+      "pin": "6651",
+      "amountCents": 9500,
+      "issuedAt": "2026-10-03T18:35:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "desk",
+      "buyer": "Shop credit",
+      "recipient": "Edith Noel",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F72-i",
+          "at": "2026-10-03T18:35:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 9500
+        },
+        {
+          "id": "GC-0D38E35F72-u",
+          "at": "2026-10-07T18:01:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 3166
+        }
+      ],
+      "buyerPhone": "9175559217"
+    },
+    {
+      "number": "GC-0D38E35F73",
+      "pin": "6742",
+      "amountCents": 23000,
+      "issuedAt": "2026-10-08T18:12:00.000Z",
+      "issuedShop": "fort-greene",
+      "issuedVia": "desk",
+      "buyer": "Shop credit",
+      "recipient": "Flora Wu",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F73-i",
+          "at": "2026-10-08T18:12:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "issued",
+          "amountCents": 23000
+        }
+      ],
+      "buyerPhone": "6465550995"
+    },
+    {
+      "number": "GC-0D38E35F74",
+      "pin": "6833",
+      "amountCents": 27500,
+      "issuedAt": "2026-10-13T19:53:00.000Z",
+      "issuedShop": "greenpoint",
+      "issuedVia": "desk",
+      "buyer": "Shop credit",
+      "recipient": "Iris Ellis",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F74-i",
+          "at": "2026-10-13T19:53:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "issued",
+          "amountCents": 27500
+        },
+        {
+          "id": "GC-0D38E35F74-u",
+          "at": "2026-10-17T18:20:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 9166
+        }
+      ],
+      "buyerPhone": "3475555076"
+    },
+    {
+      "number": "GC-0D38E35F75",
+      "pin": "6924",
+      "amountCents": 14500,
+      "issuedAt": "2026-10-20T16:23:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "desk",
+      "buyer": "Shop credit",
+      "recipient": "Jia Martin",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F75-i",
+          "at": "2026-10-20T16:23:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 14500
+        },
+        {
+          "id": "GC-0D38E35F75-u",
+          "at": "2026-10-24T19:03:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 4833
+        }
+      ],
+      "buyerPhone": "3475553160"
+    },
+    {
+      "number": "GC-0D38E35F76",
+      "pin": "7015",
+      "amountCents": 17500,
+      "issuedAt": "2026-10-24T20:59:00.000Z",
+      "issuedShop": "fort-greene",
+      "issuedVia": "desk",
+      "buyer": "Shop credit",
+      "recipient": "Lena Vogel",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F76-i",
+          "at": "2026-10-24T20:59:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "issued",
+          "amountCents": 17500
+        }
+      ],
+      "buyerPhone": "7185558477"
+    },
+    {
+      "number": "GC-0D38E35F77",
+      "pin": "7106",
+      "amountCents": 27500,
+      "issuedAt": "2026-10-29T23:10:00.000Z",
+      "issuedShop": "greenpoint",
+      "issuedVia": "desk",
+      "buyer": "Shop credit",
+      "recipient": "Luna Dale",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F77-i",
+          "at": "2026-10-29T23:10:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "issued",
+          "amountCents": 27500
+        },
+        {
+          "id": "GC-0D38E35F77-u",
+          "at": "2026-11-02T17:34:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "used",
+          "amountCents": 9166
+        }
+      ],
+      "buyerPhone": "7185551876"
+    },
+    {
+      "number": "GC-0D38E35F78",
+      "pin": "7197",
+      "amountCents": 6500,
+      "issuedAt": "2026-11-04T18:21:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "desk",
+      "buyer": "Shop credit",
+      "recipient": "Mina Liu",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F78-i",
+          "at": "2026-11-04T18:21:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 6500
+        },
+        {
+          "id": "GC-0D38E35F78-u",
+          "at": "2026-11-08T18:05:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 2166
+        }
+      ],
+      "buyerPhone": "9295552452"
+    },
+    {
+      "number": "GC-0D38E35F79",
+      "pin": "7288",
+      "amountCents": 16500,
+      "issuedAt": "2026-11-09T15:19:00.000Z",
+      "issuedShop": "fort-greene",
+      "issuedVia": "desk",
+      "buyer": "Shop credit",
+      "recipient": "Rosa Stone",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F79-i",
+          "at": "2026-11-09T15:19:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "issued",
+          "amountCents": 16500
+        }
+      ],
+      "buyerPhone": "7185550311"
+    },
+    {
+      "number": "GC-0D38E35F7A",
+      "pin": "7379",
+      "amountCents": 17500,
+      "issuedAt": "2026-11-14T18:25:00.000Z",
+      "issuedShop": "greenpoint",
+      "issuedVia": "desk",
+      "buyer": "Shop credit",
+      "recipient": "Sonia Clarke",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F7A-i",
+          "at": "2026-11-14T18:25:00.000Z",
+          "shopId": "greenpoint",
+          "kind": "issued",
+          "amountCents": 17500
+        },
+        {
+          "id": "GC-0D38E35F7A-u",
+          "at": "2026-11-18T18:06:00.000Z",
+          "shopId": "red-hook",
+          "kind": "used",
+          "amountCents": 5833
+        }
+      ],
+      "buyerPhone": "9295557951"
+    },
+    {
+      "number": "GC-0D38E35F7B",
+      "pin": "7470",
+      "amountCents": 6500,
+      "issuedAt": "2026-11-20T21:02:00.000Z",
+      "issuedShop": "red-hook",
+      "issuedVia": "desk",
+      "buyer": "Shop credit",
+      "recipient": "Yara Kim",
+      "message": "",
+      "history": [
+        {
+          "id": "GC-0D38E35F7B-i",
+          "at": "2026-11-20T21:02:00.000Z",
+          "shopId": "red-hook",
+          "kind": "issued",
+          "amountCents": 6500
+        },
+        {
+          "id": "GC-0D38E35F7B-u",
+          "at": "2026-11-24T18:03:00.000Z",
+          "shopId": "fort-greene",
+          "kind": "used",
+          "amountCents": 2166
+        }
+      ],
+      "buyerPhone": "9295557118"
+    }
+  ]
+}

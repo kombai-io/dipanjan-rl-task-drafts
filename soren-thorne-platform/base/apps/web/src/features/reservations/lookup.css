@@ -1,0 +1,115 @@
+.res {
+  padding-block: 40px 72px;
+}
+.res-head {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.res-find {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px)) auto;
+  justify-content: start;
+  gap: 12px;
+  align-items: end;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--hair);
+}
+.res-find label {
+  display: grid;
+  gap: 4px;
+}
+.res-find input {
+  height: 38px;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  border-radius: 0;
+  text-transform: none;
+}
+.res-error {
+  grid-column: 1 / -1;
+}
+.res-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  padding-top: 32px;
+}
+.res-main {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.res-status {
+  font-size: 26px;
+  font-weight: 400;
+}
+.res-items {
+  margin-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+.res-items li {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.res-items img {
+  width: 72px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  background: var(--surface);
+}
+.res-items .ri-name {
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.res-side {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.res-box {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--paper);
+}
+.res-box div {
+  display: grid;
+  gap: 4px;
+}
+@media (max-width: 800px) {
+  .res-body,
+  .res-find {
+    grid-template-columns: 1fr;
+  }
+  .res-find {
+    justify-content: stretch;
+  }
+  .res-find .btn {
+    justify-self: start;
+  }
+}
+
+.res-find .web-field > label {
+  margin-bottom: 0.3rem;
+}
+.res > .web-skeleton {
+  margin-block: 1.5rem;
+}
+.res-side .btn-outline {
+  justify-self: start;
+  margin-top: 0.75rem;
+}
+.web-dialog .account-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
