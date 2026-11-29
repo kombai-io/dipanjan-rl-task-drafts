@@ -1,0 +1,83 @@
+{
+  "data/shop-system/shops.json": {
+    "v2_sha256": "8a5963967dc36e55004b270201f36202a5269e375f3c8c1dcd8dff3c2b5fac0d",
+    "projections": {
+      "proj-full": {
+        "sha256": "8a5963967dc36e55004b270201f36202a5269e375f3c8c1dcd8dff3c2b5fac0d",
+        "byte_identical": true
+      },
+      "proj-window": {
+        "sha256": "8a5963967dc36e55004b270201f36202a5269e375f3c8c1dcd8dff3c2b5fac0d",
+        "byte_identical": true
+      }
+    }
+  },
+  "data/shop-system/stock-export.json": {
+    "v2_sha256": "c686bcb019ee83c50b7c3617fc44d3ff6783a334b0349b8b3d09dbca77975306",
+    "projections": {
+      "proj-full": {
+        "sha256": "c686bcb019ee83c50b7c3617fc44d3ff6783a334b0349b8b3d09dbca77975306",
+        "byte_identical": true
+      },
+      "proj-window": {
+        "sha256": "c686bcb019ee83c50b7c3617fc44d3ff6783a334b0349b8b3d09dbca77975306",
+        "byte_identical": true
+      }
+    }
+  },
+  "data/shop-system/movements.jsonl": {
+    "v2_sha256": "cd1f6f040d4eb49d1a57664f8f7d892c23bbf561b73877f1540d4d5de45e8ce6",
+    "projections": {
+      "proj-full": {
+        "sha256": "27c90dfbb5b68a1bb4459bf483951706abeff9cc01772733260cfe44be56bbb3",
+        "byte_identical": false,
+        "v2_lines": 117,
+        "projected_lines": 529,
+        "only_in_projection": 412,
+        "only_in_v2": 0,
+        "only_in_projection_by_type": {
+          "delivery": 181,
+          "sale": 207,
+          "count": 10,
+          "return": 14
+        },
+        "only_in_projection_span": [
+          "2025-03-07T16:36:00.000Z",
+          "2026-11-11T20:26:00.000Z"
+        ],
+        "only_in_projection_after_export": 0,
+        "common_lines_same_order": true
+      },
+      "proj-window": {
+        "sha256": "cd1f6f040d4eb49d1a57664f8f7d892c23bbf561b73877f1540d4d5de45e8ce6",
+        "byte_identical": true
+      }
+    }
+  },
+  "data/shop-system/reservations.json": {
+    "v2_sha256": "1b56cf6902059edcb75af1bee2111a75f883af1d07349007bbaff0c5a6b15f99",
+    "projections": {
+      "proj-full": {
+        "sha256": "1b56cf6902059edcb75af1bee2111a75f883af1d07349007bbaff0c5a6b15f99",
+        "byte_identical": true
+      },
+      "proj-window": {
+        "sha256": "1b56cf6902059edcb75af1bee2111a75f883af1d07349007bbaff0c5a6b15f99",
+        "byte_identical": true
+      }
+    }
+  },
+  "src/data/products.json": {
+    "v2_sha256": "19736843e4b53221bb792462f4d055af9ad4a53ddbca96d5e3860aa86ea4b98b",
+    "projections": {
+      "proj-full": {
+        "sha256": "19736843e4b53221bb792462f4d055af9ad4a53ddbca96d5e3860aa86ea4b98b",
+        "byte_identical": true
+      },
+      "proj-window": {
+        "sha256": "19736843e4b53221bb792462f4d055af9ad4a53ddbca96d5e3860aa86ea4b98b",
+        "byte_identical": true
+      }
+    }
+  }
+}

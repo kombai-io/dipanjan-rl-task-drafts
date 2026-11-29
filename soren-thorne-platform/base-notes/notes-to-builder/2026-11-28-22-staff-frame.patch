@@ -1,0 +1,2222 @@
+diff --git a/apps/desk/src/DeskApp.tsx b/apps/desk/src/DeskApp.tsx
+index 4444df0..6e61cc6 100644
+--- a/apps/desk/src/DeskApp.tsx
++++ b/apps/desk/src/DeskApp.tsx
+@@ -1,7 +1,7 @@
+ import { useEffect, useRef, useState, type FormEvent } from 'react';
+ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+ import { useLocation, useNavigate } from 'react-router-dom';
+-import { Button, Input } from '@st/ui';
++import { Button, Input, StaffShell } from '@st/ui';
+ import { now } from '@st/shared/browser-clock';
+ import { localStamp } from '@st/shared/time';
+ import {
+@@ -13,7 +13,7 @@ import {
+   type DeskSession,
+ } from './api.ts';
+ import { DeskSkeleton } from './DeskParts.tsx';
+-import { DeskWorkspace } from './DeskWorkspace.tsx';
++import { DeskNavigation, DeskWorkspace } from './DeskWorkspace.tsx';
+ import { deskDataKey } from './desk-data.ts';
+ import { routes } from './routes.ts';
+ 
+@@ -125,13 +125,11 @@ export function DeskApp() {
+   const showingDesk = user && !deepLink;
+ 
+   return (
+-    <>
+-      <header className="staff-header desk-masthead">
+-        <div className="desk-brand">
+-          <strong>Søren &amp; Thorne</strong>
+-          <span className="micro">Shop Desk</span>
+-        </div>
+-        {showingDesk && (
++    <StaffShell
++      title="Shop Desk"
++      mainClassName="desk-main"
++      account={
++        showingDesk ? (
+           <div className="desk-staff desk-no-print">
+             <span>
+               {user.name}{' '}
+@@ -141,70 +139,68 @@ export function DeskApp() {
+               Sign out
+             </Button>
+           </div>
+-        )}
+-      </header>
+-      <main className="staff-main desk-main">
+-        {logout.isError && (
+-          <p role="alert" className="desk-session-error">
+-            {logout.error.message}
+-          </p>
+-        )}
+-        {session.isPending ? (
+-          <DeskSkeleton label="Loading your session…" layout="card" />
+-        ) : session.isError ? (
+-          <div className="desk-feedback">
+-            <p role="alert">{session.error.message}</p>
+-            <Button variant="outline" onClick={() => void session.refetch()}>
+-              Try again
+-            </Button>
+-          </div>
+-        ) : devLoginUnavailable ? (
+-          <h1>Page not found</h1>
+-        ) : showingDesk ? (
+-          <DeskWorkspace at={at} pathname={pathname} user={user} />
+-        ) : (
+-          <section className="desk-sign-in">
+-            <h1>Sign in</h1>
+-            {expired && (
+-              <p role="status">Your Desk session ended after inactivity. Sign in to continue.</p>
+-            )}
+-            {session.data?.developmentLogin ? (
+-              <form onSubmit={submit} noValidate>
+-                {(emailError || login.isError) && (
+-                  <p role="alert">
+-                    {emailError ? 'Check your work email below.' : login.error?.message}
+-                  </p>
+-                )}
+-                <Input
+-                  label="Work email"
+-                  name="email"
+-                  type="email"
+-                  autoComplete="username"
+-                  value={emailDraft ?? linkEmail ?? ''}
+-                  required
+-                  maxLength={254}
+-                  error={
+-                    emailError ||
+-                    (login.error instanceof DeskRequestError
+-                      ? login.error.fields?.email
+-                      : undefined)
+-                  }
+-                  onBlur={(event) => validateEmail(event.target.value)}
+-                  onChange={(event) => {
+-                    setEmailDraft(event.target.value);
+-                    setEmailError('');
+-                  }}
+-                />
+-                <Button type="submit" disabled={login.isPending}>
+-                  {login.isPending ? 'Signing in…' : 'Sign in'}
+-                </Button>
+-              </form>
+-            ) : (
+-              <p>Contact your manager for access.</p>
+-            )}
+-          </section>
+-        )}
+-      </main>
+-    </>
++        ) : undefined
++      }
++      nav={showingDesk ? <DeskNavigation pathname={pathname} /> : undefined}
++    >
++      {logout.isError && (
++        <p role="alert" className="desk-session-error">
++          {logout.error.message}
++        </p>
++      )}
++      {session.isPending ? (
++        <DeskSkeleton label="Loading your session…" layout="card" />
++      ) : session.isError ? (
++        <div className="desk-feedback">
++          <p role="alert">{session.error.message}</p>
++          <Button variant="outline" onClick={() => void session.refetch()}>
++            Try again
++          </Button>
++        </div>
++      ) : devLoginUnavailable ? (
++        <h1>Page not found</h1>
++      ) : showingDesk ? (
++        <DeskWorkspace at={at} pathname={pathname} user={user} />
++      ) : (
++        <section className="desk-sign-in">
++          <h1>Sign in</h1>
++          {expired && (
++            <p role="status">Your Desk session ended after inactivity. Sign in to continue.</p>
++          )}
++          {session.data?.developmentLogin ? (
++            <form onSubmit={submit} noValidate>
++              {(emailError || login.isError) && (
++                <p role="alert">
++                  {emailError ? 'Check your work email below.' : login.error?.message}
++                </p>
++              )}
++              <Input
++                label="Work email"
++                name="email"
++                type="email"
++                autoComplete="username"
++                value={emailDraft ?? linkEmail ?? ''}
++                required
++                maxLength={254}
++                error={
++                  emailError ||
++                  (login.error instanceof DeskRequestError ? login.error.fields?.email : undefined)
++                }
++                onBlur={(event) => validateEmail(event.target.value)}
++                onChange={(event) => {
++                  setEmailDraft(event.target.value);
++                  setEmailError('');
++                }}
++              />
++              <Button type="submit" disabled={login.isPending}>
++                {login.isPending ? 'Signing in…' : 'Sign in'}
++              </Button>
++            </form>
++          ) : (
++            <p>Contact your manager for access.</p>
++          )}
++        </section>
++      )}
++    </StaffShell>
+   );
+ }
+diff --git a/apps/desk/src/DeskWorkspace.tsx b/apps/desk/src/DeskWorkspace.tsx
+index 316fa48..152fe49 100644
+--- a/apps/desk/src/DeskWorkspace.tsx
++++ b/apps/desk/src/DeskWorkspace.tsx
+@@ -5,6 +5,7 @@ import {
+ } from './features/requests/CustomerRequests.tsx';
+ import { useRef } from 'react';
+ import { NavLink } from 'react-router-dom';
++import { NavGroup, NavIcon, type NavIconName } from '@st/ui';
+ import { CounterHours, RequestFeedback } from './DeskParts.tsx';
+ import { useDeskData, type CounterResponse } from './desk-data.ts';
+ import type { Staff } from './api.ts';
+@@ -30,22 +31,81 @@ import { CustomerPage, CustomersPage } from './features/customers/CustomersPage.
+ import { DayPage, HoldRailPage, PicklistPage } from './features/reports/Reports.tsx';
+ 
+ const navigation = [
+-  ['today', 'Today'],
+-  ['stock', 'Stock'],
+-  ['deliveries', 'Deliveries'],
+-  ['counts', 'Counts'],
+-  ['returns', 'Returns'],
+-  ['giftCards', 'Gift cards'],
+-  ['issues', 'Issues'],
+-  ['requests', 'Customer requests'],
+-  ['deskEvents', 'Events'],
+-  ['hems', 'Hems'],
+-  ['customers', 'Customers'],
+-  ['rail', 'Hold rail'],
+-  ['day', 'End of day'],
+-  ['picklist', 'Pick list'],
++  [
++    'Counter',
++    [
++      ['today', 'Today'],
++      ['rail', 'Hold rail'],
++      ['picklist', 'Pick list'],
++      ['day', 'End of day'],
++    ],
++  ],
++  [
++    'Back room',
++    [
++      ['stock', 'Stock'],
++      ['deliveries', 'Deliveries'],
++      ['counts', 'Counts'],
++    ],
++  ],
++  [
++    'Service',
++    [
++      ['customers', 'Customers'],
++      ['requests', 'Customer requests'],
++      ['returns', 'Returns'],
++      ['giftCards', 'Gift cards'],
++      ['hems', 'Hems'],
++    ],
++  ],
++  [
++    'Shift',
++    [
++      ['issues', 'Issues'],
++      ['deskEvents', 'Events'],
++    ],
++  ],
+ ] as const;
+ 
++const deskIcons: Record<(typeof navigation)[number][1][number][0], NavIconName> = {
++  today: 'today',
++  rail: 'rail',
++  picklist: 'picklist',
++  day: 'day',
++  stock: 'stock',
++  deliveries: 'deliveries',
++  counts: 'counts',
++  customers: 'customers',
++  requests: 'requests',
++  returns: 'returns',
++  giftCards: 'giftCards',
++  hems: 'hems',
++  issues: 'issues',
++  deskEvents: 'events',
++};
++
++export function DeskNavigation({ pathname }: { pathname: string }) {
++  return (
++    <nav className="shell-nav desk-no-print" aria-label="Shop Desk">
++      {navigation.map(([group, links]) => (
++        <NavGroup key={group} label={group}>
++          {links.map(([key, label]) => (
++            <NavLink
++              key={key}
++              to={routes.url(key)}
++              end={key === 'today'}
++              aria-current={pathname === '/' && key === 'today' ? 'page' : undefined}
++            >
++              <NavIcon name={deskIcons[key]} />
++              {label}
++            </NavLink>
++          ))}
++        </NavGroup>
++      ))}
++    </nav>
++  );
++}
++
+ export function DeskWorkspace({ at, pathname, user }: { at: Date; pathname: string; user: Staff }) {
+   const area = useRef<HTMLDivElement>(null);
+   useDeskShortcuts(area);
+@@ -59,18 +119,6 @@ export function DeskWorkspace({ at, pathname, user }: { at: Date; pathname: stri
+   return (
+     <>
+       <div className="desk-context">
+-        <nav className="desk-nav desk-no-print" aria-label="Shop Desk">
+-          {navigation.map(([key, label]) => (
+-            <NavLink
+-              key={key}
+-              to={routes.url(key)}
+-              end={key === 'today'}
+-              aria-current={pathname === '/' && key === 'today' ? 'page' : undefined}
+-            >
+-              {label}
+-            </NavLink>
+-          ))}
+-        </nav>
+         {counter.data && <CounterHours counter={counter.data.counter} />}
+         <RequestFeedback
+           pending={counter.isPending}
+diff --git a/apps/desk/src/features/hems/hems.css b/apps/desk/src/features/hems/hems.css
+index dd48d8c..e446b48 100644
+--- a/apps/desk/src/features/hems/hems.css
++++ b/apps/desk/src/features/hems/hems.css
+@@ -32,3 +32,55 @@
+     display: none;
+   }
+ }
++.desk-page-head .hem-actions {
++  margin: 0;
++  align-items: center;
++  gap: 8px;
++}
++.desk-page-head .hem-actions a {
++  display: inline-flex;
++  align-items: center;
++  height: 36px;
++  padding: 0 14px;
++  border: 1px solid var(--ink-rule);
++  border-radius: 3px;
++  font-weight: 500;
++}
++.desk-page-head .hem-actions a:hover {
++  background: var(--field);
++}
++nav.hem-actions {
++  gap: 4px 22px;
++  margin-block: 0 18px;
++  border-bottom: 1px solid var(--hair);
++}
++nav.hem-actions button {
++  padding-block: 8px 10px;
++  color: var(--ink-2);
++}
++nav.hem-actions button[aria-pressed='true'] {
++  color: var(--ink);
++  font-weight: 600;
++  text-decoration: none;
++  box-shadow: inset 0 -2px var(--ink);
++}
++.hem-controls {
++  align-items: flex-end;
++  margin-block: 0 14px;
++}
++.hem-controls > label {
++  display: grid;
++  gap: 5px;
++  color: var(--ink-2);
++  font-size: 13px;
++  font-weight: 500;
++}
++.hem-controls > label input {
++  width: 240px;
++  min-height: 36px;
++  padding: 6px 10px;
++  border: 1px solid var(--ink-rule);
++  border-radius: 3px;
++  color: var(--ink);
++  font-size: 14px;
++}
+diff --git a/apps/desk/src/styles.css b/apps/desk/src/styles.css
+index 03a6205..66cd697 100644
+--- a/apps/desk/src/styles.css
++++ b/apps/desk/src/styles.css
+@@ -13,23 +13,31 @@
+ }
+ 
+ .desk-main {
+-  margin-inline: auto;
++  width: 100%;
+ }
+ 
+ .desk-page-head {
+   display: flex;
+-  align-items: start;
++  align-items: end;
+   justify-content: space-between;
+   flex-wrap: wrap;
+-  gap: 16px 32px;
+-  padding-block: 12px 26px;
++  gap: 12px 32px;
++  padding-block: 4px 18px;
+ }
+ 
+ .desk-page-head h1 {
+-  margin-block: 4px 0;
+-  font-size: clamp(36px, 4.3vw, 64px);
+-  line-height: 1;
+-  letter-spacing: -0.03em;
++  margin-block: 2px 0;
++}
++
++.shell .staff-main .desk-page-head h1 {
++  margin-bottom: 0;
++}
++
++.desk-page-head > div:last-child:not(:first-child),
++.desk-page-head > a,
++.desk-page-head > button {
++  display: flex;
++  gap: 8px;
+ }
+ 
+ .desk-counter > p:first-child {
+@@ -39,26 +47,33 @@
+ .desk-summary {
+   display: grid;
+   grid-template-columns: repeat(4, minmax(0, 1fr));
+-  gap: 2px;
+-  margin-bottom: 34px;
+-  border-block: 1px solid var(--ink);
++  margin-bottom: 20px;
++  border: 1px solid var(--hair);
++  border-radius: 3px;
++  overflow: hidden;
+ }
+ 
+ .desk-summary a {
+   display: flex;
+-  flex-direction: column;
+-  justify-content: end;
+-  gap: 4px;
+-  padding: 14px 16px;
+-  background: var(--field);
++  flex-direction: column-reverse;
++  justify-content: start;
++  gap: 8px;
++  padding: 14px 18px 16px;
++  background: var(--bg);
+ }
+ 
+-.desk-summary a:hover {
+-  background: var(--surface);
++.desk-summary a + a {
++  border-left: 1px solid var(--hair);
++}
++
++.desk-summary a:hover .micro {
++  text-decoration: underline;
++  text-underline-offset: 3px;
+ }
+ 
+ .desk-count {
+-  font-size: 34px;
++  font-size: 28px;
++  font-weight: 500;
+   line-height: 1;
+   font-variant-numeric: tabular-nums;
+ }
+@@ -144,43 +159,37 @@
+ }
+ 
+ .desk-context {
+-  display: flex;
+-  align-items: flex-start;
+-  justify-content: space-between;
+-  flex-wrap: wrap;
+-  gap: 16px 32px;
+-  margin-bottom: 20px;
+-  padding-bottom: 16px;
+-  border-bottom: 1px solid var(--ink);
++  margin: -24px -32px 20px;
++  padding: 10px 32px;
++  background: var(--bg);
++  border-bottom: 1px solid var(--hair);
+ }
+ 
+-.desk-nav {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 6px 20px;
++.desk-context:empty {
++  display: none;
+ }
+ 
+-.desk-nav a {
+-  display: block;
+-  padding-block: 6px;
+-  white-space: nowrap;
++.desk-counter {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: baseline;
++  gap: 2px 18px;
++  font-style: normal;
+ }
+ 
+-.desk-nav a:hover,
+-.desk-nav a[aria-current='page'] {
+-  text-decoration: underline;
+-  text-underline-offset: 4px;
++.desk-counter > p:first-child {
++  font-weight: 600;
+ }
+ 
+-.desk-counter {
+-  font-style: normal;
++.desk-counter > p + p {
++  color: var(--ink-2);
+ }
+ 
+ .desk-details {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+-  gap: 16px 32px;
+-  margin-bottom: 26px;
++  gap: 16px 20px;
++  margin-bottom: 20px;
+ }
+ 
+ .desk-facts {
+@@ -326,8 +335,12 @@
+ }
+ 
+ .desk-summary [aria-current='page'] {
+-  background: var(--surface);
+-  box-shadow: inset 0 -3px var(--ink);
++  background: var(--field);
++}
++
++.desk-summary [aria-current='page'] .micro {
++  color: var(--ink);
++  font-weight: 600;
+ }
+ 
+ .desk-skeleton {
+@@ -357,7 +370,7 @@
+ }
+ 
+ .desk-list-tools {
+-  margin-block: 16px;
++  margin-block: 0 14px;
+ }
+ 
+ .desk-list-tools > .form-field:first-child {
+@@ -408,15 +421,19 @@
+ }
+ 
+ .desk-tabs {
+-  margin-block: 20px;
++  gap: 4px 22px;
++  margin-block: 0 18px;
+   border-bottom: 1px solid var(--hair);
+ }
+ 
+ .desk-tabs a {
+-  padding-block: 6px 8px;
++  padding-block: 8px 10px;
++  color: var(--ink-2);
+ }
+ 
+ .desk-tabs a[aria-current='page'] {
++  color: var(--ink);
++  font-weight: 600;
+   box-shadow: inset 0 -2px var(--ink);
+ }
+ 
+@@ -437,16 +454,39 @@
+   background: var(--surface);
+ }
+ 
+-.desk-overdue {
+-  background: var(--field);
++.desk-overdue > * {
++  box-shadow: inset 0 0 0 9999px var(--wine-ink);
++}
++
++.desk-overdue > :first-child {
++  box-shadow:
++    inset 3px 0 var(--wine),
++    inset 0 0 0 9999px var(--wine-ink);
+ }
+ 
+ .desk-overdue-label,
+ .desk-stock-low {
++  display: inline-flex;
++  align-items: center;
++  height: 20px;
+   margin-inline-start: 10px;
+-  padding-inline: 4px;
+-  border: 1px solid var(--hair);
+-  font-size: 0.75rem;
++  padding: 0 8px;
++  border-radius: 10px;
++  font-size: 12px;
++  font-weight: 500;
++  font-family: var(--sans);
++  letter-spacing: 0;
++  text-transform: none;
++}
++
++.desk-overdue-label {
++  background: var(--wine-ink);
++  color: var(--wine);
++}
++
++.desk-stock-low {
++  background: var(--tag);
++  color: var(--ink-2);
+ }
+ 
+ .desk-print-only {
+@@ -500,8 +540,11 @@
+   break-inside: avoid;
+ }
+ 
+-.desk-slip h2 {
++.desk-slip h2,
++.shell .staff-main .desk-slip h2 {
+   font-size: clamp(22px, 3vw, 34px);
++  font-weight: 400;
++  letter-spacing: normal;
+ }
+ 
+ .desk-table.desk-slip-lines {
+@@ -521,11 +564,35 @@
+   }
+ }
+ 
+-.desk-counter-form {
++.desk-counter-form,
++.desk-main form:not([class]),
++.desk-note-form,
++.hem-intake {
+   display: grid;
++  grid-template-columns: minmax(0, 30rem) minmax(0, 22rem);
+   justify-items: start;
+-  gap: 12px;
+-  max-width: 42rem;
++  align-items: start;
++  gap: 0 32px;
++  max-width: 60rem;
++}
++
++.desk-counter-form > *,
++.desk-main form:not([class]) > *,
++.desk-note-form > *,
++.hem-intake > * {
++  grid-column: 1;
++}
++
++/* The summary sits beside the fields, so showing or clearing it never moves them. */
++.desk-counter-form > .desk-problem,
++.desk-counter-form > [role='alert'],
++.desk-main form:not([class]) > :is(.desk-problem, [role='alert']),
++.desk-note-form > [role='alert'],
++.hem-intake > :is(.desk-problem, [role='alert']) {
++  grid-column: 2;
++  grid-row: 1 / span 40;
++  position: sticky;
++  top: 72px;
+ }
+ 
+ .desk-counter-form > .form-field {
+@@ -564,3 +631,34 @@
+   padding: 0;
+   border: 0;
+ }
++
++/* Record facts sit in panels above the work. */
++.desk-details > section {
++  padding: 16px 20px;
++  border: 1px solid var(--hair);
++  border-radius: 3px;
++}
++
++.desk-details h2 {
++  margin-bottom: 10px;
++}
++
++@media print {
++  .desk-context {
++    margin: 0 0 8px;
++    padding: 0 0 8px;
++    border-bottom: 1px solid var(--ink);
++  }
++
++  .desk-counter {
++    display: block;
++  }
++
++  .desk-counter > p:first-child {
++    font-weight: 400;
++  }
++
++  .shell .staff-main .desk-table-scroll {
++    border: 0;
++  }
++}
+diff --git a/apps/office/src/features/messages/DeliveryHistory.tsx b/apps/office/src/features/messages/DeliveryHistory.tsx
+index c241099..56217ec 100644
+--- a/apps/office/src/features/messages/DeliveryHistory.tsx
++++ b/apps/office/src/features/messages/DeliveryHistory.tsx
+@@ -1,3 +1,4 @@
++import { OfficeDate } from '../reports/operations-ui.tsx';
+ import { useWorkParams } from '../work/work-params.ts';
+ import { useParams, Link } from 'react-router-dom';
+ import { Timeline, DataTable, Button } from '@st/ui';
+@@ -84,7 +85,12 @@ export function Suppressions() {
+             columns={[
+               { key: 'recipient', label: 'Recipient', value: (r) => r.recipient },
+               { key: 'reason', label: 'Reason', value: (r) => r.reason },
+-              { key: 'at', label: 'Suppressed at', value: (r) => r.at },
++              {
++                key: 'at',
++                label: 'Suppressed at',
++                value: (r) => r.at,
++                render: (r) => <OfficeDate at={r.at} withTime />,
++              },
+               {
+                 key: 'messageId',
+                 label: 'Message',
+diff --git a/apps/office/src/features/work/NewsletterPage.tsx b/apps/office/src/features/work/NewsletterPage.tsx
+index b120792..c534d14 100644
+--- a/apps/office/src/features/work/NewsletterPage.tsx
++++ b/apps/office/src/features/work/NewsletterPage.tsx
+@@ -1,3 +1,4 @@
++import { OfficeDate } from '../reports/operations-ui.tsx';
+ import { useState } from 'react';
+ import { Button, Select, Input, Textarea, DataTable } from '@st/ui';
+ import { shopTime } from '@st/shared/time';
+@@ -216,7 +217,12 @@ export function NewsletterPage() {
+                       </details>
+                     ),
+                   },
+-                  { key: 'sendAt', label: 'Send time', value: (r) => r.sendAt ?? '—' },
++                  {
++                    key: 'sendAt',
++                    label: 'Send time',
++                    value: (r) => r.sendAt ?? '—',
++                    render: (r) => (r.sendAt ? <OfficeDate at={r.sendAt} withTime /> : '—'),
++                  },
+                   { key: 'state', label: 'Status', value: (r) => r.state },
+                   { key: 'segment', label: 'Language', value: (r) => r.segment },
+                   { key: 'audience', label: 'Audience', value: (r) => r.audience },
+diff --git a/apps/office/src/features/work/Retention.tsx b/apps/office/src/features/work/Retention.tsx
+index 4a88b71..0d69fe4 100644
+--- a/apps/office/src/features/work/Retention.tsx
++++ b/apps/office/src/features/work/Retention.tsx
+@@ -1,3 +1,4 @@
++import { OfficeDate } from '../reports/operations-ui.tsx';
+ import { useState, type FormEvent } from 'react';
+ import { retentionAge, type RetentionSheet } from '@st/shared/contracts/retention';
+ import { Input, Button, ConfirmDialog } from '@st/ui';
+@@ -32,7 +33,11 @@ export function Retention({ openArchive }: { openArchive: () => void }) {
+                 empty="No runs."
+                 columns={[
+                   { label: 'Month', value: (r) => r.month },
+-                  { label: 'Run time', value: (r) => r.at },
++                  {
++                    label: 'Run time',
++                    value: (r) => r.at,
++                    content: (r) => <OfficeDate at={r.at} withTime />,
++                  },
+                   { label: 'Cutoff', value: (r) => r.before },
+                   { label: 'Age in days', value: (r) => r.days },
+                   { label: 'Entries archived', value: (r) => r.archived },
+diff --git a/apps/office/src/features/work/RotaPage.tsx b/apps/office/src/features/work/RotaPage.tsx
+index 79c98de..67163a6 100644
+--- a/apps/office/src/features/work/RotaPage.tsx
++++ b/apps/office/src/features/work/RotaPage.tsx
+@@ -11,6 +11,12 @@ import {
+   useWorkForm,
+   useWorkAction,
+ } from './OfficeWork.tsx';
++
++const rotaShops = [
++  ['red-hook', 'Red Hook'],
++  ['fort-greene', 'Fort Greene'],
++  ['greenpoint', 'Greenpoint'],
++] as const;
+ type Slot = RotaSheet['shifts'][number];
+ function ShiftEditor({
+   slot,
+@@ -188,9 +194,11 @@ export function RotaPage() {
+             update({ shop: e.target.value });
+           }}
+         >
+-          <option value="red-hook">Red Hook</option>
+-          <option value="fort-greene">Fort Greene</option>
+-          <option value="greenpoint">Greenpoint</option>
++          {rotaShops.map(([id, name]) => (
++            <option key={id} value={id}>
++              {name}
++            </option>
++          ))}
+         </Select>
+         <Button onClick={() => select('new')}>Add shift</Button>
+         <Button variant="outline" onClick={() => window.print()}>
+@@ -201,7 +209,12 @@ export function RotaPage() {
+         {(sheet) => (
+           <>
+             <Calendar
+-              label={'Week of ' + sheet.week + ' · ' + sheet.shop}
++              label={
++                'Week of ' +
++                sheet.week +
++                ' · ' +
++                (rotaShops.find(([id]) => id === sheet.shop)?.[1] ?? sheet.shop)
++              }
+               week={sheet.week}
+               entries={sheet.shifts.map((s) => ({
+                 id: s.id,
+diff --git a/apps/office/src/features/work/SystemPage.tsx b/apps/office/src/features/work/SystemPage.tsx
+index 8836cdd..a303865 100644
+--- a/apps/office/src/features/work/SystemPage.tsx
++++ b/apps/office/src/features/work/SystemPage.tsx
+@@ -1,3 +1,4 @@
++import { OfficeDate } from '../reports/operations-ui.tsx';
+ import { Retention } from './Retention.tsx';
+ import { useState } from 'react';
+ import {
+@@ -114,7 +115,12 @@ export function SystemPage() {
+                   columns={[
+                     { key: 'kind', label: 'Job', value: (r) => r.kind },
+                     { key: 'attempts', label: 'Attempts', value: (r) => r.attempts },
+-                    { key: 'time', label: 'Run time', value: (r) => r.runAt },
++                    {
++                      key: 'time',
++                      label: 'Run time',
++                      value: (r) => r.runAt,
++                      render: (r) => <OfficeDate at={r.runAt} withTime />,
++                    },
+                     {
+                       key: 'lastError',
+                       sortable: false,
+@@ -249,7 +255,12 @@ export function SystemPage() {
+                   getKey={(r) => String(r.id)}
+                   empty="No activity matches the selected filters."
+                   columns={[
+-                    { key: 'at', label: 'Time', value: (r) => r.at },
++                    {
++                      key: 'at',
++                      label: 'Time',
++                      value: (r) => r.at,
++                      render: (r) => <OfficeDate at={r.at} withTime />,
++                    },
+                     { key: 'actor', label: 'Person', value: (r) => r.actor },
+                     { key: 'action', label: 'Action', value: (r) => r.action },
+                     {
+diff --git a/apps/office/src/features/work/work.css b/apps/office/src/features/work/work.css
+index 0d85fde..990a873 100644
+--- a/apps/office/src/features/work/work.css
++++ b/apps/office/src/features/work/work.css
+@@ -24,7 +24,7 @@
+ }
+ .work-skeleton i {
+   display: block;
+-  background: var(--line);
++  background: var(--hair);
+   height: 1.75rem;
+ }
+ .work-panel {
+diff --git a/apps/office/src/main.tsx b/apps/office/src/main.tsx
+index e4e90e4..bdd1315 100644
+--- a/apps/office/src/main.tsx
++++ b/apps/office/src/main.tsx
+@@ -12,8 +12,8 @@ import { EventAttendance } from './features/work/EventAttendance.tsx';
+ import type { ComponentType } from 'react';
+ import { createRoot } from 'react-dom/client';
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+-import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
+-import { StaffEntry } from '@st/ui';
++import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
++import { NavGroup, NavIcon, StaffEntry, type NavIconName } from '@st/ui';
+ import '@st/ui/styles.css';
+ import { routes } from './routes.ts';
+ import {
+@@ -81,35 +81,92 @@ const pages = {
+ } satisfies Record<keyof typeof routes.paths, ComponentType>;
+ 
+ const links = [
+-  ['products', 'Catalog'],
+-  ['journal', 'Content'],
+-  ['customers', 'Customers'],
+-  ['reports', 'Reports'],
+-  ['preview', 'Message preview'],
+-  ['sendLog', 'Send log'],
+-  ['staff', 'Staff'],
+-  ['newsletter', 'Newsletter'],
+-  ['rota', 'Rota'],
+-  ['system', 'System'],
++  [
++    '',
++    [
++      ['products', 'Catalog'],
++      ['journal', 'Content'],
++      ['customers', 'Customers'],
++      ['reports', 'Reports'],
++    ],
++  ],
++  [
++    'Communications',
++    [
++      ['preview', 'Message preview'],
++      ['sendLog', 'Send log'],
++      ['newsletter', 'Newsletter'],
++    ],
++  ],
++  [
++    'Team',
++    [
++      ['staff', 'Staff'],
++      ['rota', 'Rota'],
++    ],
++  ],
++  ['Settings', [['system', 'System']]],
+ ] as const;
+ 
++const hubs: Partial<Record<keyof typeof routes.paths, (path: string) => boolean>> = {
++  products: (path) => path === '/' || path === '/office' || path.startsWith('/office/catalog'),
++  journal: (path) => path.startsWith('/office/content'),
++  customers: (path) => path.startsWith('/office/customers'),
++  reports: (path) => path.startsWith('/office/reports'),
++  sendLog: (path) =>
++    path.startsWith('/office/messages') && !path.startsWith('/office/messages/preview'),
++  staff: (path) => path.startsWith('/office/staff') && !path.startsWith('/office/staff/rota'),
++};
++
++const officeIcons: Record<(typeof links)[number][1][number][0], NavIconName> = {
++  products: 'catalog',
++  journal: 'content',
++  customers: 'customers',
++  reports: 'reports',
++  preview: 'preview',
++  sendLog: 'sendLog',
++  newsletter: 'newsletter',
++  staff: 'staff',
++  rota: 'rota',
++  system: 'system',
++};
++
++function OfficeNav({ role }: { role: string }) {
++  const { pathname } = useLocation();
++  return (
++    <nav className="shell-nav" aria-label="Back office">
++      {links.map(([group, items]) => {
++        const shown = items.filter(
++          ([key]) => key !== 'system' || ['owner', 'engineering', 'developer'].includes(role),
++        );
++        return shown.length ? (
++          <NavGroup key={group} label={group || undefined}>
++            {shown.map(([key, label]) => (
++              <Link
++                key={key}
++                to={routes.url(key)}
++                aria-current={
++                  (hubs[key]?.(pathname) ?? pathname.startsWith(routes.url(key)))
++                    ? 'page'
++                    : undefined
++                }
++              >
++                <NavIcon name={officeIcons[key]} />
++                {label}
++              </Link>
++            ))}
++          </NavGroup>
++        ) : null;
++      })}
++    </nav>
++  );
++}
++
+ function Workspace() {
+   return (
+-    <StaffEntry area="office">
+-      {(staff) => (
++    <StaffEntry area="office" nav={(staff) => <OfficeNav role={staff.role} />}>
++      {() => (
+         <>
+-          <nav className="office-nav" aria-label="Back office">
+-            {links
+-              .filter(
+-                ([key]) =>
+-                  key !== 'system' || ['owner', 'engineering', 'developer'].includes(staff.role),
+-              )
+-              .map(([key, label]) => (
+-                <NavLink key={key} className="link-under" to={routes.url(key)}>
+-                  {label}
+-                </NavLink>
+-              ))}
+-          </nav>
+           <Routes>
+             <Route path="/" element={<ProductsPage />} />
+             {(Object.keys(pages) as (keyof typeof pages)[]).map((key) => {
+diff --git a/docs/engineering/STYLING.md b/docs/engineering/STYLING.md
+index 7e94ee1..5dbe410 100644
+--- a/docs/engineering/STYLING.md
++++ b/docs/engineering/STYLING.md
+@@ -264,7 +264,7 @@ Scroll a wide table within its own container. A sticky header keeps columns iden
+ .kit-scroll th {
+   padding: 0.7rem;
+   text-align: left;
+-  border-bottom: 1px solid var(--line);
++  border-bottom: 1px solid var(--hair);
+ }
+ .kit-scroll [data-density='compact'] :is(td, th) {
+   padding: 0.3rem;
+@@ -272,7 +272,7 @@ Scroll a wide table within its own container. A sticky header keeps columns iden
+ .kit-scroll thead {
+   position: sticky;
+   top: 0;
+-  background: var(--bg);
++  background: var(--field);
+   z-index: 1;
+ }
+ .kit-scroll th button {
+@@ -299,26 +299,33 @@ Group the four queue summaries as related counts with links to their lists. Tabu
+ .desk-summary {
+   display: grid;
+   grid-template-columns: repeat(4, minmax(0, 1fr));
+-  gap: 2px;
+-  margin-bottom: 34px;
+-  border-block: 1px solid var(--ink);
++  margin-bottom: 20px;
++  border: 1px solid var(--hair);
++  border-radius: 3px;
++  overflow: hidden;
+ }
+ 
+ .desk-summary a {
+   display: flex;
+-  flex-direction: column;
+-  justify-content: end;
+-  gap: 4px;
+-  padding: 14px 16px;
+-  background: var(--field);
++  flex-direction: column-reverse;
++  justify-content: start;
++  gap: 8px;
++  padding: 14px 18px 16px;
++  background: var(--bg);
++}
++
++.desk-summary a + a {
++  border-left: 1px solid var(--hair);
+ }
+ 
+-.desk-summary a:hover {
+-  background: var(--surface);
++.desk-summary a:hover .micro {
++  text-decoration: underline;
++  text-underline-offset: 3px;
+ }
+ 
+ .desk-count {
+-  font-size: 34px;
++  font-size: 28px;
++  font-weight: 500;
+   line-height: 1;
+   font-variant-numeric: tabular-nums;
+ }
+@@ -356,14 +363,16 @@ Use a bar chart for groups and a line chart for a time series. Supply ordered, l
+ .kit-chart svg {
+   max-width: 100%;
+   width: 100%;
+-  height: auto;
++  height: 220px;
++}
++.kit-bar {
++  fill: var(--wine);
+ }
+-.kit-bar,
+ .kit-dot {
+   fill: var(--ink);
+ }
+ .kit-baseline {
+-  stroke: var(--line);
++  stroke: var(--hair);
+ }
+ .kit-line {
+   stroke: var(--ink);
+@@ -500,14 +509,16 @@ The chart uses the width of its figure. Both the plotted points and the line use
+ .kit-chart svg {
+   max-width: 100%;
+   width: 100%;
+-  height: auto;
++  height: 220px;
++}
++.kit-bar {
++  fill: var(--wine);
+ }
+-.kit-bar,
+ .kit-dot {
+   fill: var(--ink);
+ }
+ .kit-baseline {
+-  stroke: var(--line);
++  stroke: var(--hair);
+ }
+ .kit-line {
+   stroke: var(--ink);
+@@ -530,7 +541,7 @@ Open a trading report with a short date range. Compare the chart caption and the
+ }
+ .kit-week > section {
+   padding: 0.5rem;
+-  border: 1px solid var(--line);
++  border: 1px solid var(--hair);
+   overflow-wrap: anywhere;
+ }
+ ```
+diff --git a/docs/pages/ui/work-controls.md b/docs/pages/ui/work-controls.md
+index 9310122..f019182 100644
+--- a/docs/pages/ui/work-controls.md
++++ b/docs/pages/ui/work-controls.md
+@@ -55,3 +55,11 @@ Place the slip or rota inside the printable section. The print action opens the
+ ## ConfirmDialog
+ 
+ Use a specific title, action and cancel label. Show the pending state while the server commits the change. The surrounding page preserves the original selection on cancel.
++
++## StaffShell and NavGroup
++
++The Shop Desk and the back office share one frame: a top bar with the app's name, the person signed in and Sign out, a sidebar of links and the page. Pass the navigation once someone is signed in. The sign-in page has no sidebar or account. Group related links under a short label, and keep each link's text as the page it opens.
++
++## NavIcon
++
++Each sidebar link can carry one icon from the set. The link's text names the page, so the icon is hidden from screen readers.
+diff --git a/packages/ui/src/StaffEntry.tsx b/packages/ui/src/StaffEntry.tsx
+index e4df81e..7d9ccff 100644
+--- a/packages/ui/src/StaffEntry.tsx
++++ b/packages/ui/src/StaffEntry.tsx
+@@ -2,13 +2,16 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+ import { useQuery, useQueryClient } from '@tanstack/react-query';
+ import { apiPath } from '@st/shared/browser-clock';
+ import { Button, Input } from './controls.tsx';
++import { StaffShell } from './StaffShell.tsx';
+ 
+ type Staff = { name: string; email: string; role: string; shopId: string | null };
+ export function StaffEntry({
+   area,
++  nav,
+   children,
+ }: {
+   area: 'desk' | 'office';
++  nav?: (user: Staff) => ReactNode;
+   children(user: Staff): ReactNode;
+ }) {
+   const title = area === 'desk' ? 'Shop Desk' : 'Back office';
+@@ -62,41 +65,62 @@ export function StaffEntry({
+         <h1>Page not found</h1>
+       </main>
+     );
++  async function signOut() {
++    setBusy(true);
++    setError('');
++    try {
++      const response = await fetch(apiPath('/api/' + area + '/logout'), { method: 'POST' });
++      if (!response.ok && response.status !== 401)
++        throw new Error('Could not sign out. Try again.');
++      client.setQueryData(key, { user: null, developmentLogin: session.data?.developmentLogin });
++    } catch (e) {
++      setError(e instanceof Error ? e.message : 'Could not sign out. Try again.');
++    } finally {
++      setBusy(false);
++    }
++  }
+   function submit(event: FormEvent<HTMLFormElement>) {
+     event.preventDefault();
+     void signIn(String(new FormData(event.currentTarget).get('email')));
+   }
++  const user = session.data?.user;
+   return (
+-    <>
+-      <header className="staff-header">
+-        <strong>Søren &amp; Thorne</strong>
+-        <span>{title}</span>
+-        {session.data?.user && <span>{session.data.user.name}</span>}
+-      </header>
+-      <main className="staff-main">
+-        {session.isPending ? (
+-          <p role="status">Loading…</p>
+-        ) : session.isError ? (
+-          <p role="alert">{session.error.message}</p>
+-        ) : session.data?.user ? (
+-          children(session.data.user)
+-        ) : (
++    <StaffShell
++      title={title}
++      nav={user && nav ? nav(user) : undefined}
++      account={
++        user ? (
+           <>
+-            <h1>Sign in</h1>
+-            {session.data?.developmentLogin ? (
+-              <form onSubmit={submit}>
+-                <Input label="Work email" name="email" type="email" autoComplete="email" required />
+-                <Button type="submit" disabled={busy}>
+-                  Sign in
+-                </Button>
+-              </form>
+-            ) : (
+-              <p>Contact your manager for access.</p>
+-            )}
++            <span>{user.name}</span>
++            <Button variant="outline" disabled={busy} onClick={() => void signOut()}>
++              Sign out
++            </Button>
+           </>
+-        )}
+-        {error && <p role="alert">{error}</p>}
+-      </main>
+-    </>
++        ) : undefined
++      }
++    >
++      {session.isPending ? (
++        <p role="status">Loading…</p>
++      ) : session.isError ? (
++        <p role="alert">{session.error.message}</p>
++      ) : session.data?.user ? (
++        children(session.data.user)
++      ) : (
++        <>
++          <h1>Sign in</h1>
++          {session.data?.developmentLogin ? (
++            <form onSubmit={submit}>
++              <Input label="Work email" name="email" type="email" autoComplete="email" required />
++              <Button type="submit" disabled={busy}>
++                Sign in
++              </Button>
++            </form>
++          ) : (
++            <p>Contact your manager for access.</p>
++          )}
++        </>
++      )}
++      {error && <p role="alert">{error}</p>}
++    </StaffShell>
+   );
+ }
+diff --git a/packages/ui/src/StaffShell.test.tsx b/packages/ui/src/StaffShell.test.tsx
+new file mode 100644
+index 0000000..f6c9a6e
+--- /dev/null
++++ b/packages/ui/src/StaffShell.test.tsx
+@@ -0,0 +1,45 @@
++// @vitest-environment jsdom
++import { afterEach, expect, it } from 'vitest';
++import { cleanup, render, screen } from '@testing-library/react';
++import { NavGroup, NavIcon, StaffShell } from './StaffShell.tsx';
++afterEach(cleanup);
++it('frames the page with the app name, the person and the sidebar', () => {
++  render(
++    <StaffShell
++      title="Back office"
++      account={<button type="button">Sign out</button>}
++      nav={
++        <nav aria-label="Back office">
++          <NavGroup label="Team">
++            <a href="/office/staff">
++              <NavIcon name="staff" />
++              Staff
++            </a>
++          </NavGroup>
++        </nav>
++      }
++    >
++      <h1>Staff</h1>
++    </StaffShell>,
++  );
++  expect(screen.getByText('Back office', { selector: 'span' })).toBeTruthy();
++  expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy();
++  expect(screen.getByRole('link', { name: 'Staff' })).toBeTruthy();
++  expect(screen.getByText('Team')).toBeTruthy();
++  expect(screen.getByRole('main').textContent).toBe('Staff');
++  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
++});
++it('leaves out the sidebar and the account when signed out', () => {
++  const { container } = render(
++    <StaffShell title="Shop Desk">
++      <h1>Sign in</h1>
++    </StaffShell>,
++  );
++  expect(container.querySelector('.shell')!.getAttribute('data-sidebar')).toBe('false');
++  expect(container.querySelector('.shell-side')).toBeNull();
++  expect(container.querySelector('.shell-account')).toBeNull();
++});
++it('hides link icons from assistive technology', () => {
++  const { container } = render(<NavIcon name="today" />);
++  expect(container.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
++});
+diff --git a/packages/ui/src/StaffShell.tsx b/packages/ui/src/StaffShell.tsx
+new file mode 100644
+index 0000000..48bc5c1
+--- /dev/null
++++ b/packages/ui/src/StaffShell.tsx
+@@ -0,0 +1,99 @@
++import type { ReactNode } from 'react';
++import {
++  Boxes,
++  CalendarDays,
++  CalendarRange,
++  ChartColumn,
++  CircleAlert,
++  ClipboardCheck,
++  ClipboardList,
++  Contact,
++  FileText,
++  Gift,
++  ListTodo,
++  Mail,
++  Newspaper,
++  PackageOpen,
++  PhoneCall,
++  Scissors,
++  Send,
++  Settings,
++  Shirt,
++  Sunset,
++  Tag,
++  Undo2,
++  Users,
++} from 'lucide-react';
++
++const navIcons = {
++  today: ListTodo,
++  rail: Shirt,
++  picklist: ClipboardList,
++  day: Sunset,
++  stock: Boxes,
++  deliveries: PackageOpen,
++  counts: ClipboardCheck,
++  customers: Users,
++  requests: PhoneCall,
++  returns: Undo2,
++  giftCards: Gift,
++  hems: Scissors,
++  issues: CircleAlert,
++  events: CalendarDays,
++  catalog: Tag,
++  content: FileText,
++  reports: ChartColumn,
++  preview: Mail,
++  sendLog: Send,
++  newsletter: Newspaper,
++  staff: Contact,
++  rota: CalendarRange,
++  system: Settings,
++} as const;
++
++export type NavIconName = keyof typeof navIcons;
++
++/** The icon beside a sidebar link. Decorative: the link's text names it. */
++export function NavIcon({ name }: { name: NavIconName }) {
++  const Shape = navIcons[name];
++  return <Shape aria-hidden="true" focusable="false" strokeWidth={1.75} />;
++}
++
++/** The frame for the staff apps: a top bar, an optional sidebar and the page. */
++export function StaffShell({
++  title,
++  account,
++  nav,
++  children,
++  mainClassName = '',
++}: {
++  title: string;
++  account?: ReactNode;
++  nav?: ReactNode;
++  children: ReactNode;
++  mainClassName?: string;
++}) {
++  return (
++    <div className="shell" data-sidebar={nav ? 'true' : 'false'}>
++      <header className="staff-header shell-top">
++        <div className="shell-brand">
++          <strong>Søren &amp; Thorne</strong>
++          <span className="micro">{title}</span>
++        </div>
++        {account && <div className="shell-account">{account}</div>}
++      </header>
++      {nav && <div className="shell-side">{nav}</div>}
++      <main className={['staff-main', mainClassName].join(' ').trim()}>{children}</main>
++    </div>
++  );
++}
++
++/** A labelled group of links in the sidebar. */
++export function NavGroup({ label, children }: { label?: string; children: ReactNode }) {
++  return (
++    <div className="shell-group">
++      {label && <p className="shell-group-label micro">{label}</p>}
++      {children}
++    </div>
++  );
++}
+diff --git a/packages/ui/src/index.ts b/packages/ui/src/index.ts
+index 162546e..dce94f2 100644
+--- a/packages/ui/src/index.ts
++++ b/packages/ui/src/index.ts
+@@ -11,3 +11,4 @@ export * from './CSV.tsx';
+ export * from './Calendar.tsx';
+ export * from './Charts.tsx';
+ export * from './Photograph.tsx';
++export * from './StaffShell.tsx';
+diff --git a/packages/ui/src/staff.css b/packages/ui/src/staff.css
+index 4a29783..e029f83 100644
+--- a/packages/ui/src/staff.css
++++ b/packages/ui/src/staff.css
+@@ -1,11 +1,9 @@
++/* ---------- Staff apps: the Shop Desk and the back office ---------- */
+ .staff-header {
+   display: flex;
++  align-items: center;
++  justify-content: space-between;
+   gap: 24px;
+-  padding: 18px var(--gutter);
+-  border-bottom: 1px solid var(--ink);
+-}
+-.staff-header > :last-child:not(:nth-child(2)) {
+-  margin-left: auto;
+ }
+ .staff-main {
+   padding: 28px var(--gutter);
+@@ -29,3 +27,699 @@
+   text-align: left;
+   padding-block: 12px;
+ }
++
++/* The frame: a top bar, a sidebar and the page on a light canvas. */
++.shell {
++  --side-w: 236px;
++  --top-h: 56px;
++  display: grid;
++  grid-template-columns: var(--side-w) minmax(0, 1fr);
++  grid-template-rows: var(--top-h) minmax(0, 1fr);
++  min-height: 100vh;
++  background: var(--bg);
++}
++.shell[data-sidebar='false'] {
++  grid-template-columns: minmax(0, 1fr);
++}
++.shell-top {
++  grid-column: 1 / -1;
++  position: sticky;
++  top: 0;
++  z-index: 5;
++  height: var(--top-h);
++  padding: 0 20px;
++  background: var(--ink);
++  color: var(--bg);
++}
++.shell-brand,
++.shell-account {
++  display: flex;
++  align-items: center;
++  gap: 14px;
++  min-width: 0;
++}
++.shell-brand strong {
++  font-size: 15px;
++  font-weight: 600;
++  letter-spacing: -0.01em;
++}
++.shell-brand .micro {
++  padding-left: 14px;
++  border-left: 1px solid var(--ink-2);
++  color: var(--sold);
++}
++.shell-account .micro {
++  color: var(--sold);
++}
++.shell .shell-account .btn-outline {
++  border-color: var(--ink-2);
++  background: transparent;
++  color: var(--bg);
++}
++.shell .shell-account .btn-outline:hover {
++  background: var(--ink-2);
++  color: var(--bg);
++}
++.shell-side {
++  position: sticky;
++  top: var(--top-h);
++  align-self: start;
++  height: calc(100vh - var(--top-h));
++  overflow-y: auto;
++  padding: 18px 12px 28px;
++  border-right: 1px solid var(--hair);
++}
++.shell-nav {
++  display: grid;
++  gap: 18px;
++}
++.shell-group {
++  display: grid;
++  gap: 1px;
++}
++.shell-group-label {
++  padding: 0 10px 6px;
++  color: var(--muted);
++}
++.shell-nav a {
++  display: flex;
++  align-items: center;
++  gap: 10px;
++  padding: 6px 10px;
++  border-radius: 2px;
++  color: var(--ink-2);
++  font-size: 14px;
++  white-space: nowrap;
++}
++.shell-nav a svg {
++  flex: none;
++  width: 16px;
++  height: 16px;
++  color: var(--muted);
++}
++.shell-nav a:hover {
++  background: var(--field);
++  color: var(--ink);
++}
++.shell-nav a[aria-current='page'] {
++  background: var(--field);
++  color: var(--ink);
++  font-weight: 600;
++}
++.shell-nav a[aria-current='page'] svg {
++  color: var(--ink);
++}
++.shell .staff-main {
++  min-width: 0;
++  max-width: none;
++  padding: 24px 32px 56px;
++}
++.shell[data-sidebar='false'] .staff-main {
++  width: min(100%, 520px);
++  margin: 48px auto;
++  padding: 28px 32px;
++  background: var(--bg);
++  border: 1px solid var(--hair);
++}
++
++/* Type, on screen only: printed slips and lists keep their own sizes. */
++@media screen {
++  .shell .staff-main h1 {
++    margin-bottom: 16px;
++    font-size: 24px;
++    font-weight: 600;
++    line-height: 1.2;
++    letter-spacing: -0.015em;
++  }
++  .shell .staff-main h2,
++  .shell .staff-main .h-section {
++    font-size: 15px;
++    font-weight: 600;
++    line-height: 1.35;
++    letter-spacing: -0.005em;
++  }
++  .shell .staff-main h3 {
++    font-size: 14px;
++    font-weight: 600;
++  }
++  .shell .staff-main .micro {
++    color: var(--ink-2);
++  }
++}
++
++/* Panels: the white cards that hold lists, tables and forms. */
++.panel,
++.shell .kit-table,
++.shell .desk-section {
++  margin-block: 0 20px;
++  padding: 16px 20px;
++  background: var(--bg);
++  border: 1px solid var(--hair);
++  border-radius: 3px;
++}
++.shell .kit-table > h3,
++.shell .desk-section > h2 {
++  margin-bottom: 12px;
++}
++
++/* Tables */
++.shell .staff-main table {
++  font-size: 13.5px;
++  font-variant-numeric: tabular-nums;
++}
++.shell .staff-main thead th {
++  padding: 9px 12px;
++  background: var(--field);
++  border-block: 1px solid var(--hair);
++  color: var(--ink-2);
++  font-family: var(--mono);
++  font-size: 10.5px;
++  font-weight: 500;
++  letter-spacing: 0.04em;
++  text-transform: uppercase;
++  white-space: nowrap;
++  text-align: left;
++}
++.shell .staff-main tbody td,
++.shell .staff-main tbody th {
++  padding: 10px 12px;
++  border-bottom: 1px solid var(--hair);
++  vertical-align: middle;
++  text-align: left;
++}
++.shell .staff-main tbody tr:hover > * {
++  background: var(--field);
++}
++.shell .staff-main tbody tr:last-child > * {
++  border-bottom: 0;
++}
++.shell .staff-main tbody a:not(.btn):not(.btn-outline) {
++  font-weight: 500;
++  text-decoration: underline;
++  text-decoration-color: var(--ink-rule);
++  text-underline-offset: 3px;
++}
++.shell .staff-main tbody a:not(.btn):not(.btn-outline):hover {
++  text-decoration-color: var(--ink);
++}
++
++/* Fields and buttons, sized for a work tool. */
++.shell .form-field {
++  gap: 5px;
++}
++.shell .form-field > label,
++.shell .check-field,
++.shell legend {
++  color: var(--ink-2);
++  font-size: 13px;
++  font-weight: 500;
++}
++.shell .form-field input,
++.shell .form-field select,
++.shell .form-field textarea,
++.shell .staff-main select {
++  min-height: 36px;
++  padding: 6px 10px;
++  border: 1px solid var(--ink-rule);
++  border-radius: 3px;
++  background: var(--bg);
++  color: var(--ink);
++  font-size: 14px;
++}
++.shell .form-field input:hover,
++.shell .form-field select:hover,
++.shell .form-field textarea:hover {
++  border-color: var(--muted);
++}
++.shell .form-field input:focus-visible,
++.shell .form-field select:focus-visible,
++.shell .form-field textarea:focus-visible {
++  outline: 0;
++  border-color: var(--ink);
++  box-shadow: 0 0 0 1px var(--ink);
++}
++.shell .form-field [aria-invalid='true'] {
++  border-color: var(--wine);
++}
++.shell .form-field [role='alert'] {
++  color: var(--wine);
++  font-size: 13px;
++}
++.shell .btn {
++  height: 36px;
++  padding: 0 16px;
++  border-radius: 3px;
++  font-size: 14px;
++  font-weight: 500;
++}
++.shell .btn-outline {
++  height: 36px;
++  padding: 0 14px;
++  border: 1px solid var(--ink-rule);
++  border-radius: 3px;
++  background: var(--bg);
++  color: var(--ink);
++  font-size: 14px;
++  font-weight: 500;
++}
++.shell .btn-outline:hover {
++  background: var(--field);
++  border-color: var(--muted);
++  color: var(--ink);
++}
++.shell .btn-outline:disabled {
++  color: var(--sold);
++  cursor: not-allowed;
++}
++
++/* Tabs: the sub-navigation under a page title. */
++.shell .office-record-nav,
++.shell .office-operations-links {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 4px 22px;
++  margin-block: 0 18px;
++  border-bottom: 1px solid var(--hair);
++}
++.shell .office-record-nav a,
++.shell .office-operations-links a {
++  padding-block: 8px 10px;
++  background: none;
++  color: var(--ink-2);
++}
++.shell .office-record-nav a:hover,
++.shell .office-operations-links a:hover {
++  color: var(--ink);
++}
++.shell .office-record-nav a[aria-current='page'],
++.shell .office-record-nav a[aria-selected='true'],
++.shell .office-operations-links a[aria-current='page'] {
++  color: var(--ink);
++  font-weight: 600;
++  box-shadow: inset 0 -2px var(--ink);
++}
++/* A hub page with nothing but its links shows them as cards. */
++.shell .office-operations-links:last-child {
++  display: grid;
++  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
++  gap: 12px;
++  border: 0;
++}
++.shell .office-operations-links:last-child a {
++  display: flex;
++  justify-content: space-between;
++  align-items: center;
++  padding: 18px 20px;
++  background: var(--bg);
++  border: 1px solid var(--hair);
++  border-radius: 3px;
++  color: var(--ink);
++  font-weight: 500;
++}
++.shell .office-operations-links:last-child a:hover {
++  border-color: var(--sold);
++}
++/* Button groups used as tool switches. */
++.shell nav[aria-label='System tools'],
++.shell .work-controls {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: flex-end;
++  gap: 8px;
++  margin-block: 0 16px;
++}
++.shell nav[aria-label='System tools'] .btn,
++.shell nav[aria-label='Newsletter tools'] .btn {
++  background: var(--bg);
++  color: var(--ink);
++  box-shadow: inset 0 0 0 1px var(--ink-rule);
++}
++.shell nav[aria-label='System tools'] .btn:hover,
++.shell nav[aria-label='Newsletter tools'] .btn:hover {
++  background: var(--field);
++}
++
++/* Kit tables: the toolbar sits in the panel, captions repeat the heading. */
++.shell .kit-table-tools {
++  margin-block: 0 12px;
++}
++.shell .kit-table caption {
++  position: absolute;
++  width: 1px;
++  height: 1px;
++  overflow: hidden;
++  clip-path: inset(50%);
++}
++.shell .kit-popover > button {
++  display: inline-flex;
++  align-items: center;
++  height: 36px;
++  padding: 0 14px;
++  border: 1px solid var(--ink-rule);
++  border-radius: 3px;
++  background: var(--bg);
++  font-size: 14px;
++  font-weight: 500;
++}
++.shell .kit-popover > button:hover {
++  background: var(--field);
++}
++.shell .kit-popover > [role='region'],
++.shell .kit-popover > [role='menu'] {
++  right: 0;
++  min-width: 220px;
++  border-radius: 3px;
++  box-shadow: 0 6px 20px var(--ink-rule);
++}
++.shell .kit-scroll {
++  border: 1px solid var(--hair);
++  border-radius: 3px;
++}
++.shell .kit-scroll thead th {
++  border-top: 0;
++}
++.shell .kit-pagination {
++  padding-block: 12px 0;
++  color: var(--ink-2);
++}
++
++/* Field groups, filters and charts. */
++.shell .staff-main .form-field:has(> input:not([type='checkbox'], [type='radio'], [type='file'])),
++.shell .staff-main .form-field:has(> select) {
++  max-width: 420px;
++}
++.shell .staff-main fieldset.kit-dates {
++  margin: 0;
++  padding: 0;
++  border: 0;
++  background: none;
++  align-items: flex-end;
++}
++.shell .staff-main fieldset.kit-dates > legend {
++  float: left;
++  width: 100%;
++  margin-bottom: 4px;
++  padding: 0;
++}
++.shell .staff-main td .btn,
++.shell .staff-main td .btn-outline {
++  height: 28px;
++  padding: 0 10px;
++  background: var(--bg);
++  color: var(--ink);
++  box-shadow: inset 0 0 0 1px var(--ink-rule);
++  border: 0;
++  font-size: 13px;
++}
++.shell .staff-main td .btn:hover,
++.shell .staff-main td .btn-outline:hover {
++  background: var(--field);
++}
++.shell .kit-chart {
++  margin-block: 12px 20px;
++  padding: 16px 20px;
++  background: var(--bg);
++  border: 1px solid var(--hair);
++  border-radius: 3px;
++}
++.shell .kit-chart figcaption {
++  margin-bottom: 8px;
++  font-weight: 600;
++}
++.shell .kit-bar {
++  transform-box: fill-box;
++  transform-origin: 50% 100%;
++  transform: scaleX(0.4);
++}
++
++/* Filter bars: the controls above a list, in one panel. */
++.shell .kit-filter,
++.shell .office-operations-controls {
++  margin-block: 0 16px;
++  padding: 12px 16px 14px;
++  background: var(--bg);
++  border: 1px solid var(--hair);
++  border-radius: 3px;
++}
++.shell .kit-filter > div,
++.shell .office-operations-controls {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: flex-end;
++  gap: 12px 16px;
++}
++.shell .kit-filter > div > .form-field,
++.shell .office-operations-controls > .form-field {
++  width: 200px;
++}
++.shell .kit-filter ul {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 6px;
++  margin-top: 12px;
++}
++.shell .kit-filter ul button {
++  height: 26px;
++  padding: 0 10px;
++  border-radius: 13px;
++  background: var(--field);
++  font-size: 12.5px;
++}
++.shell .kit-filter ul li:last-child button {
++  background: none;
++  text-decoration: underline;
++  text-underline-offset: 3px;
++}
++
++/* Desk tables that sit outside a section get their own frame. */
++.shell .staff-main .desk-table-scroll {
++  border: 1px solid var(--hair);
++  border-radius: 3px;
++}
++.shell .desk-section .desk-table-scroll {
++  border: 0;
++}
++.shell .staff-main .desk-table-scroll thead th {
++  border-top: 0;
++}
++.shell .desk-section .desk-table-scroll thead th {
++  border-top: 1px solid var(--hair);
++}
++
++/* Forms: toolbars sit in a row, editors get room, plain forms stay readable. */
++.shell .staff-main form {
++  max-width: 40rem;
++}
++.shell
++  .staff-main
++  form:is(
++    .desk-form-row,
++    .office-operations-controls,
++    .work-controls,
++    .office-message-controls,
++    .hem-controls
++  ) {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: flex-end;
++  gap: 12px;
++  max-width: none;
++}
++.shell .staff-main form:is(.office-record-editor, .work-editor, .work-panel, .office-record-form) {
++  max-width: 64rem;
++}
++.shell .staff-main form.desk-counter-form {
++  max-width: 60rem;
++}
++.shell textarea {
++  font: inherit;
++}
++.shell .form-field textarea {
++  width: 100%;
++  min-height: 88px;
++  line-height: 1.45;
++}
++
++.shell
++  .staff-main
++  form:is(
++    .desk-form-row,
++    .office-operations-controls,
++    .work-controls,
++    .office-message-controls,
++    .hem-controls
++  )
++  > .form-field:has(
++    > input:not([type='checkbox'], [type='radio'], [type='date'], [type='number'])
++  ) {
++  min-width: 260px;
++}
++.shell .staff-main td time.mono {
++  white-space: nowrap;
++}
++
++/* Field messages have a reserved line, so showing or clearing one never moves the form
++   under the pointer. Toolbars are left out: their fields sit in one row. */
++.shell
++  .staff-main
++  form:not(
++    .desk-form-row,
++    .office-operations-controls,
++    .work-controls,
++    .office-message-controls,
++    .hem-controls
++  )
++  .form-field {
++  position: relative;
++  padding-bottom: 18px;
++}
++.shell
++  .staff-main
++  form:not(
++    .desk-form-row,
++    .office-operations-controls,
++    .work-controls,
++    .office-message-controls,
++    .hem-controls
++  )
++  .form-field
++  > [role='alert'] {
++  position: absolute;
++  bottom: 1px;
++  left: 0;
++  max-width: 100%;
++  overflow: hidden;
++  font-size: 12.5px;
++  line-height: 16px;
++  white-space: nowrap;
++  text-overflow: ellipsis;
++}
++.shell
++  .staff-main
++  form:not(
++    .desk-form-row,
++    .office-operations-controls,
++    .work-controls,
++    .office-message-controls,
++    .hem-controls
++  ) {
++  row-gap: 4px;
++}
++
++/* In a toolbar, a field message hangs under its field and a form message follows the
++   button, so neither moves the row. */
++.shell
++  .staff-main
++  form:is(
++    .desk-form-row,
++    .office-operations-controls,
++    .work-controls,
++    .office-message-controls,
++    .hem-controls
++  ) {
++  margin-bottom: 22px;
++}
++.shell
++  .staff-main
++  form:is(
++    .desk-form-row,
++    .office-operations-controls,
++    .work-controls,
++    .office-message-controls,
++    .hem-controls
++  )
++  .form-field {
++  position: relative;
++}
++.shell
++  .staff-main
++  form:is(
++    .desk-form-row,
++    .office-operations-controls,
++    .work-controls,
++    .office-message-controls,
++    .hem-controls
++  )
++  .form-field
++  > [role='alert'] {
++  position: absolute;
++  top: 100%;
++  left: 0;
++  margin-top: 2px;
++  font-size: 12.5px;
++  line-height: 16px;
++  white-space: nowrap;
++}
++.shell
++  .staff-main
++  form:is(
++    .desk-form-row,
++    .office-operations-controls,
++    .work-controls,
++    .office-message-controls,
++    .hem-controls
++  )
++  > [role='alert'] {
++  order: 99;
++  align-self: center;
++  color: var(--wine);
++  font-size: 13px;
++}
++
++/* Status labels */
++.status-pill {
++  display: inline-flex;
++  align-items: center;
++  gap: 6px;
++  height: 22px;
++  padding: 0 8px;
++  border-radius: 11px;
++  background: var(--field);
++  color: var(--ink-2);
++  font-size: 12px;
++  font-weight: 500;
++  white-space: nowrap;
++}
++.status-pill::before {
++  content: '';
++  width: 6px;
++  height: 6px;
++  border-radius: 50%;
++  background: currentColor;
++}
++.status-pill[data-tone='warn'] {
++  background: var(--wine-ink);
++  color: var(--wine);
++}
++.status-pill[data-tone='note'] {
++  background: var(--tag);
++  color: var(--ink-2);
++}
++
++@media print {
++  .shell {
++    display: block;
++    background: none;
++  }
++  .shell-side,
++  .shell-account {
++    display: none;
++  }
++  .shell-top {
++    position: static;
++    height: auto;
++    padding: 0 0 8px;
++    background: none;
++    color: var(--ink);
++    border-bottom: 1px solid var(--ink);
++  }
++  .shell .staff-main {
++    padding: 0;
++  }
++  .panel,
++  .shell .kit-table,
++  .shell .desk-section {
++    padding: 0;
++    border: 0;
++  }
++}
+diff --git a/packages/ui/src/styles.css b/packages/ui/src/styles.css
+index 990a2ed..1936635 100644
+--- a/packages/ui/src/styles.css
++++ b/packages/ui/src/styles.css
+@@ -72,6 +72,14 @@ ol {
+ [hidden] {
+   display: none !important;
+ }
++.sr-only {
++  position: absolute;
++  width: 1px;
++  height: 1px;
++  overflow: hidden;
++  clip-path: inset(50%);
++  white-space: nowrap;
++}
+ :focus-visible {
+   outline: 1.5px solid var(--ink);
+   outline-offset: 2px;
+diff --git a/packages/ui/src/work.css b/packages/ui/src/work.css
+index fe200c9..1f755ba 100644
+--- a/packages/ui/src/work.css
++++ b/packages/ui/src/work.css
+@@ -26,7 +26,7 @@
+ .kit-choice [role='listbox'] {
+   background: var(--bg);
+   color: var(--ink);
+-  border: 1px solid var(--line);
++  border: 1px solid var(--hair);
+   padding: 0.75rem;
+ }
+ .kit-choice small,
+@@ -46,7 +46,7 @@
+ .kit-scroll th {
+   padding: 0.7rem;
+   text-align: left;
+-  border-bottom: 1px solid var(--line);
++  border-bottom: 1px solid var(--hair);
+ }
+ .kit-scroll [data-density='compact'] :is(td, th) {
+   padding: 0.3rem;
+@@ -54,7 +54,7 @@
+ .kit-scroll thead {
+   position: sticky;
+   top: 0;
+-  background: var(--bg);
++  background: var(--field);
+   z-index: 1;
+ }
+ .kit-scroll th button {
+@@ -64,7 +64,7 @@
+ .kit-table-skeleton div {
+   height: 1.5rem;
+   margin-block: 0.5rem;
+-  background: var(--line);
++  background: var(--hair);
+ }
+ .kit-filter ul,
+ .kit-steps,
+@@ -78,7 +78,7 @@
+ }
+ .kit-timeline {
+   padding-inline-start: 1.25rem;
+-  border-inline-start: 1px solid var(--line);
++  border-inline-start: 1px solid var(--hair);
+ }
+ .kit-timeline li {
+   padding-block: 0.5rem;
+@@ -141,7 +141,7 @@
+ }
+ .kit-week > section {
+   padding: 0.5rem;
+-  border: 1px solid var(--line);
++  border: 1px solid var(--hair);
+   overflow-wrap: anywhere;
+ }
+ .kit-chart {
+@@ -150,14 +150,16 @@
+ .kit-chart svg {
+   max-width: 100%;
+   width: 100%;
+-  height: auto;
++  height: 220px;
++}
++.kit-bar {
++  fill: var(--wine);
+ }
+-.kit-bar,
+ .kit-dot {
+   fill: var(--ink);
+ }
+ .kit-baseline {
+-  stroke: var(--line);
++  stroke: var(--hair);
+ }
+ .kit-line {
+   stroke: var(--ink);
+@@ -168,7 +170,7 @@
+   display: grid;
+   gap: 0.5rem;
+   padding: 1rem;
+-  border: 1px dashed var(--line);
++  border: 1px dashed var(--hair);
+ }
+ .kit-file [data-dragging='true'] {
+   outline: 2px solid var(--ink);

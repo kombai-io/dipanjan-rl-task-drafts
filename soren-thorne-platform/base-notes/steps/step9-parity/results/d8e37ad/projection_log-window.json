@@ -1,0 +1,63 @@
+{
+  "v3": "v3",
+  "window": true,
+  "checks": {
+    "carried_products": 40,
+    "carried_isNew": 21,
+    "autumn_products": 40,
+    "autumn_overlapping_carried": [],
+    "catalog_order_length": 80,
+    "catalog_order_missing": [],
+    "carried_relative_order_kept": true,
+    "export_rows_carried": 40,
+    "carried_missing_from_export": [],
+    "export_rows_not_in_catalog": [],
+    "movements_assembled": 1525,
+    "movements_on_carried_by_source": {
+      "movements-history.json": 412,
+      "movements.jsonl": 117
+    },
+    "movements_on_carried_after_export_by_source": {
+      "movements.jsonl": 117
+    },
+    "movements_on_carried_before_export_by_type": {
+      "delivery": 181,
+      "sale": 207,
+      "count": 10,
+      "return": 14
+    },
+    "reservations_assembled": 158,
+    "reservations_on_carried_by_source": {
+      "reservations.json": 7
+    },
+    "reservations_on_carried_refs": [
+      "ST-K8LJ",
+      "ST-W61P",
+      "ST-H7B3",
+      "ST-4KQ2",
+      "ST-9MDX",
+      "ST-TG38",
+      "ST-N2V7"
+    ],
+    "reservations_with_mixed_lines": [],
+    "duplicate_refs": []
+  },
+  "dropped": {
+    "reservation": {
+      "locale": 7
+    },
+    "line": {
+      "id": 11,
+      "preparedAt": 11,
+      "releasedAt": 11,
+      "cancelledAt": 11
+    }
+  },
+  "written": {
+    "shops": 5,
+    "export_rows": 40,
+    "movements": 117,
+    "reservations": 7,
+    "products": 40
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "baseline": "baseline/facts.json",
+  "candidate": "out/neg-N3/facts.json",
+  "facts_json_identical_except_generatedFrom": false,
+  "units": 138,
+  "units_matching": 136,
+  "invariants_candidate": 122,
+  "invariants_candidate_passing": 122,
+  "invariants_same_text_and_order": true,
+  "facts_md_identical": false,
+  "mismatches": [
+    {
+      "clock": "sat-14-nov-2pm",
+      "kind": "listings",
+      "name": "L-all",
+      "match": false,
+      "missing": null
+    },
+    {
+      "clock": "sun-6-dec-3pm",
+      "kind": "listings",
+      "name": "L-S",
+      "match": false,
+      "missing": null
+    }
+  ],
+  "invariant_differences": [],
+  "by_kind": {
+    "exportedAt": [
+      1,
+      1
+    ],
+    "capture": [
+      1,
+      1
+    ],
+    "decoys": [
+      1,
+      1
+    ],
+    "shopRecords": [
+      3,
+      3
+    ],
+    "sat-14-nov-2pm shops": [
+      3,
+      3
+    ],
+    "sat-14-nov-2pm stockChangedSinceExport": [
+      1,
+      1
+    ],
+    "sat-14-nov-2pm listingCounts": [
+      1,
+      1
+    ],
+    "sat-14-nov-2pm listings": [
+      1,
+      2
+    ],
+    "sat-14-nov-2pm products": [
+      7,
+      7
+    ],
+    "sat-14-nov-2pm scenarios": [
+      13,
+      13
+    ],
+    "sat-14-nov-2pm reservations": [
+      7,
+      7
+    ],
+    "sat-14-nov-2pm carts": [
+      4,
+      4
+    ],
+    "wed-25-nov-2pm shops": [
+      3,
+      3
+    ],
+    "wed-25-nov-2pm stockChangedSinceExport": [
+      1,
+      1
+    ],
+    "wed-25-nov-2pm listingCounts": [
+      1,
+      1
+    ],
+    "wed-25-nov-2pm products": [
+      2,
+      2
+    ],
+    "wed-25-nov-2pm scenarios": [
+      13,
+      13
+    ],
+    "wed-25-nov-2pm reservations": [
+      7,
+      7
+    ],
+    "wed-25-nov-2pm carts": [
+      4,
+      4
+    ],
+    "sun-6-dec-3pm shops": [
+      3,
+      3
+    ],
+    "sun-6-dec-3pm stockChangedSinceExport": [
+      1,
+      1
+    ],
+    "sun-6-dec-3pm listingCounts": [
+      1,
+      1
+    ],
+    "sun-6-dec-3pm listings": [
+      1,
+      2
+    ],
+    "sun-6-dec-3pm products": [
+      2,
+      2
+    ],
+    "sun-6-dec-3pm scenarios": [
+      13,
+      13
+    ],
+    "sun-6-dec-3pm reservations": [
+      7,
+      7
+    ],
+    "sun-6-dec-3pm carts": [
+      4,
+      4
+    ],
+    "sat-14-nov-530pm shops": [
+      3,
+      3
+    ],
+    "sat-14-nov-530pm stockChangedSinceExport": [
+      1,
+      1
+    ],
+    "sat-14-nov-530pm listingCounts": [
+      1,
+      1
+    ],
+    "sat-14-nov-530pm products": [
+      1,
+      1
+    ],
+    "sat-14-nov-530pm scenarios": [
+      13,
+      13
+    ],
+    "sat-14-nov-530pm reservations": [
+      7,
+      7
+    ],
+    "sat-14-nov-530pm carts": [
+      4,
+      4
+    ]
+  }
+}

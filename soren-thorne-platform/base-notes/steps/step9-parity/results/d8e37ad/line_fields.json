@@ -1,0 +1,145 @@
+{
+  "reservations": 7,
+  "lines": 11,
+  "failed": 0,
+  "rows": [
+    {
+      "line": "ST-K8LJ-1",
+      "shop": "fort-greene",
+      "preparedAt": "2026-11-14T17:00:00.000Z",
+      "readyFromPickupWindow": "2026-11-14T17:00:00.000Z",
+      "preparedOk": true,
+      "releasedAt": "2026-11-16T17:00:00Z",
+      "releaseMovements": [
+        "2026-11-16T17:00:00Z"
+      ],
+      "releasedOk": true,
+      "cancelledAt": null,
+      "cancelledOk": true
+    },
+    {
+      "line": "ST-W61P-1",
+      "shop": "red-hook",
+      "preparedAt": "2026-11-10T22:00:00.000Z",
+      "readyFromPickupWindow": "2026-11-10T22:00:00.000Z",
+      "preparedOk": true,
+      "releasedAt": null,
+      "releaseMovements": [],
+      "releasedOk": true,
+      "cancelledAt": null,
+      "cancelledOk": true
+    },
+    {
+      "line": "ST-H7B3-1",
+      "shop": "fort-greene",
+      "preparedAt": "2026-11-14T17:15:00.000Z",
+      "readyFromPickupWindow": "2026-11-14T17:15:00.000Z",
+      "preparedOk": true,
+      "releasedAt": null,
+      "releaseMovements": [],
+      "releasedOk": true,
+      "cancelledAt": null,
+      "cancelledOk": true
+    },
+    {
+      "line": "ST-H7B3-2",
+      "shop": "red-hook",
+      "preparedAt": "2026-11-14T18:00:00.000Z",
+      "readyFromPickupWindow": "2026-11-14T18:00:00.000Z",
+      "preparedOk": true,
+      "releasedAt": null,
+      "releaseMovements": [],
+      "releasedOk": true,
+      "cancelledAt": null,
+      "cancelledOk": true
+    },
+    {
+      "line": "ST-4KQ2-1",
+      "shop": "red-hook",
+      "preparedAt": "2026-11-14T18:30:00.000Z",
+      "readyFromPickupWindow": "2026-11-14T18:30:00.000Z",
+      "preparedOk": true,
+      "releasedAt": null,
+      "releaseMovements": [],
+      "releasedOk": true,
+      "cancelledAt": null,
+      "cancelledOk": true
+    },
+    {
+      "line": "ST-9MDX-1",
+      "shop": "red-hook",
+      "preparedAt": "2026-11-14T20:00:00.000Z",
+      "readyFromPickupWindow": "2026-11-14T20:00:00.000Z",
+      "preparedOk": true,
+      "releasedAt": null,
+      "releaseMovements": [],
+      "releasedOk": true,
+      "cancelledAt": null,
+      "cancelledOk": true
+    },
+    {
+      "line": "ST-9MDX-2",
+      "shop": "greenpoint",
+      "preparedAt": "2026-11-15T17:00:00.000Z",
+      "readyFromPickupWindow": "2026-11-15T17:00:00.000Z",
+      "preparedOk": true,
+      "releasedAt": "2026-11-17T17:00:00Z",
+      "releaseMovements": [
+        "2026-11-17T17:00:00Z"
+      ],
+      "releasedOk": true,
+      "cancelledAt": null,
+      "cancelledOk": true
+    },
+    {
+      "line": "ST-TG38-1",
+      "shop": "fort-greene",
+      "preparedAt": "2026-11-25T18:00:00.000Z",
+      "readyFromPickupWindow": "2026-11-25T18:00:00.000Z",
+      "preparedOk": true,
+      "releasedAt": null,
+      "releaseMovements": [],
+      "releasedOk": true,
+      "cancelledAt": null,
+      "cancelledOk": true
+    },
+    {
+      "line": "ST-TG38-2",
+      "shop": "red-hook",
+      "preparedAt": "2026-11-25T18:00:00.000Z",
+      "readyFromPickupWindow": "2026-11-25T18:00:00.000Z",
+      "preparedOk": true,
+      "releasedAt": "2026-11-27T18:00:00Z",
+      "releaseMovements": [
+        "2026-11-27T18:00:00Z"
+      ],
+      "releasedOk": true,
+      "cancelledAt": null,
+      "cancelledOk": true
+    },
+    {
+      "line": "ST-N2V7-1",
+      "shop": "greenpoint",
+      "preparedAt": "2026-12-07T17:00:00.000Z",
+      "readyFromPickupWindow": "2026-12-07T17:00:00.000Z",
+      "preparedOk": true,
+      "releasedAt": null,
+      "releaseMovements": [],
+      "releasedOk": true,
+      "cancelledAt": null,
+      "cancelledOk": true
+    },
+    {
+      "line": "ST-N2V7-2",
+      "shop": "red-hook",
+      "preparedAt": "2026-12-06T20:00:00.000Z",
+      "readyFromPickupWindow": "2026-12-06T20:00:00.000Z",
+      "preparedOk": true,
+      "releasedAt": null,
+      "releaseMovements": [],
+      "releasedOk": true,
+      "cancelledAt": null,
+      "cancelledOk": true
+    }
+  ]
+}
