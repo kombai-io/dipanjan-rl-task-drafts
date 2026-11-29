@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Runs the public-repo scan on what's staged (PUBLISHING.md, section 1).
+exec "$(git rev-parse --show-toplevel)/tools/check-public" --staged

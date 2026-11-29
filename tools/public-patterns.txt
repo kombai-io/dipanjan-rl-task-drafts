@@ -1,0 +1,9 @@
+/Users/[A-Za-z]
+/home/[a-z]+/
+/private/(tmp|var)/[A-Za-z0-9]
+/var/folders/[A-Za-z0-9]
+claude\.ai/(code|artifact|chat|share|project)
+docs\.google\.com/
+drive\.google\.com/
+(sk-ant-|ghp_|gho_|ghs_|github_pat_|xox[bp]-|AKIA)[A-Za-z0-9_-]{12,}
+-----BEGIN [A-Z ]*PRIVATE KEY-----

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Runs the public-repo scan on the commit message (PUBLISHING.md, section 1).
+exec "$(git rev-parse --show-toplevel)/tools/check-public" --msg "$1"

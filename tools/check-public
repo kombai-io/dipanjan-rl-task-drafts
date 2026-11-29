@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# Keeps names, local paths and tokens out of this public repo (PUBLISHING.md, section 1).
+#
+#   tools/check-public              scan what's staged (the pre-commit hook runs this)
+#   tools/check-public --all        scan every tracked file
+#   tools/check-public --msg FILE   scan a commit message (the commit-msg hook runs this)
+#   tools/check-public PATH...      scan files or folders on disk
+#
+# Two lists: tools/public-patterns.txt (generic, in the repo) and .denylist.local
+# (names, kept out of the repo because listing them would publish them). Exits 1 on a hit.
+set -euo pipefail
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+generic="$root/tools/public-patterns.txt"
+private="$root/.denylist.local"
+self="tools/public-patterns.txt"
+
+# Addresses that may appear: the apps' fictional domains, examples, GitHub's no-reply
+# addresses, and the commit trailer's no-reply address.
+allowed_mail='(@(([A-Za-z0-9-]+\.)*sorenandthorne\.com|example\.(com|net|org)|[A-Za-z0-9.-]+\.example|users\.noreply\.github\.com|github\.com)|(^|:)noreply@anthropic\.com)$'
+
+if [ ! -s "$private" ]; then
+  echo "check-public: .denylist.local is missing or empty; refusing to pass without the name list" >&2
+  exit 1
+fi
+
+hits=$(mktemp); trap 'rm -f "$hits"' EXIT
+mode=${1:-}
+
+scan_text() {  # $1 = label, stdin = text
+  local label=$1 text
+  text=$(cat)
+  printf '%s\n' "$text" | grep -nE -f "$generic" | sed "s|^|$label:|" >> "$hits" || true
+  printf '%s\n' "$text" | grep -niE -f "$private" | sed "s|^|$label:|" >> "$hits" || true
+  printf '%s\n' "$text" | grep -noE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' \
+    | grep -vE "$allowed_mail" | sed "s|^|$label:|" >> "$hits" || true
+}
+
+scan_index() {  # NUL-separated paths on stdin, read from the index
+  local list
+  list=$(mktemp)
+  grep -zv -x -F "$self" > "$list" || true
+  if [ -s "$list" ]; then
+    xargs -0 git grep --cached -I -n -E -f "$generic" -- < "$list" >> "$hits" || true
+    xargs -0 git grep --cached -I -n -i -E -f "$private" -- < "$list" >> "$hits" || true
+    xargs -0 git grep --cached -I -n -o -E '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- < "$list" \
+      | grep -vE "$allowed_mail" >> "$hits" || true
+    # Path names count too.
+    tr '\0' '\n' < "$list" | grep -iE -f "$private" | sed 's|^|path: |' >> "$hits" || true
+  fi
+  rm -f "$list"
+}
+
+case "$mode" in
+  ""|--staged)
+    git diff --cached --name-only --diff-filter=ACMR -z | scan_index ;;
+  --all)
+    git ls-files -z | scan_index ;;
+  --msg)
+    scan_text "commit message" < "$2" ;;
+  *)
+    for p in "$@"; do
+      find "$p" -type f -not -path '*/node_modules/*' -not -path '*/.git/*' -print0
+    done | while IFS= read -r -d '' f; do
+      [ "$f" = "$self" ] && continue
+      grep -Iq . "$f" 2>/dev/null || continue
+      scan_text "$f" < "$f"
+    done ;;
+esac
+
+if [ -s "$hits" ]; then
+  echo "check-public: blocked. These lines would publish a name, a local path, a token or an address:" >&2
+  head -50 "$hits" >&2
+  n=$(wc -l < "$hits" | tr -d ' ')
+  [ "$n" -gt 50 ] && echo "... and $((n - 50)) more" >&2
+  exit 1
+fi
+echo "check-public: clean"
