@@ -32,14 +32,15 @@ test('r1: the counts by type, the points and the guards add up', { skip }, () =>
   assert.equal(R.pointsPossible, 100);
   assert.equal(R.guards.reduce((a, g) => a + g.points, 0), -39);
   assert.equal(R.scriptedChecks.length, 13);
-  assert.deepEqual(R.criticalGuards, ['G-wrong-shop']);
+  assert.deepEqual(R.criticalGuards, []);
+  assert.deepEqual(R.critical, []);
 });
 
 test('r1: everything right scores 100; everything wrong scores 0', { skip }, () => {
   const best = grade({ rubric: R, schemas: S, calls: makeCalls(R), functional: functional(true) }).score;
   assert.equal(best.total, 100);
   assert.equal(best.share_passed, 1);
-  assert.equal(best.strict_pass, true);
+  assert.equal(best.strict_pass, null); // r1 reports no strict pass
   const worst = grade({ rubric: R, schemas: S, calls: makeCalls(R, verdictsAll('not_met')), functional: functional(false) }).score;
   assert.equal(worst.total, 0);
   assert.equal(worst.share_passed, 0);

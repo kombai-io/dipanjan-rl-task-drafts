@@ -42,3 +42,10 @@
 - **The per-check grounding review (A3) and the full section A** come once the rubric settles.
 - **The scorer's README** still describes Task 1 v3; it's rewritten before packaging (C7).
 - **The reference solution** is paused; A9 and the oracle wait for it.
+
+## Before the first judged run (2026-11-29)
+
+From the harness's offline check of the judged path on the clean floor:
+- **DG-in** is in the functional script at B (committed with r1) and fails on the floor. The offline check read the clean floor `8009e9a`, which ran before 3.6, so it had no B result; a new floor has one.
+- **The judge is pinned:** `judge.model` opus, `judge.effort` medium in [harness_entry_r1.json](harness_entry_r1.json), as Task 1 v3 and the Harbor verifier judge.
+- **No strict pass in r1.** It has no critical checks, and G-wrong-shop not firing on a run that changed nothing says nothing, so `strict_pass` is null (scoring.md §4). G-wrong-shop stays a 5-point guard, no longer labelled critical.

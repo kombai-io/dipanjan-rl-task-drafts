@@ -297,7 +297,8 @@ export function scoreRun({ rubric, answers, unjudged = [], blocked = [], diff = 
     share_passed: scored ? round(checksMet / counted.length, 4) : null,
     checks_met: scored ? round(checksMet, 3) : null,
     checks: rubric.checks.length,
-    strict_pass: scored ? Object.values(strict).every(Boolean) : null,
+    // No critical items (r1): no strict pass to report, rather than a vacuous "yes".
+    strict_pass: scored && Object.keys(strict).length ? Object.values(strict).every(Boolean) : null,
     critical: strict,
     guards_fired: fired,
     groups_zeroed: [...zeroed].map(([group, reason]) => ({ group, reason })),

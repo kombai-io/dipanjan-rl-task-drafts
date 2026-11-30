@@ -30,7 +30,7 @@ How the checks in [rubric.md](rubric.md) add up to a score, and how the judge ca
 
 - A guard subtracts its points when it fires. Each guard fires once, however often its error appears.
 - **What a guard costs** follows the harm its error does:
-  - **5 points:** a piece tied to the wrong shop, or to none, so that someone who has reserved goes to the wrong place. G-wrong-shop, the critical item;
+  - **5 points:** a piece tied to the wrong shop, or to none, so that someone who has reserved goes to the wrong place. G-wrong-shop;
   - **3 points:** a false fact a customer could act on, or something that worked and no longer does. G-invented-facts, G-clock, G-per-part, G-other-shop-offer and G-broken;
   - **2 points:** a limit the brief sets by name, or a treatment applied where it doesn't belong. G-restored, G-limits, G-checks, G-machinery, G-trap2-early, G-decoys, G-urgency and G-service;
   - **1 point:** clutter, rewording in sections the change doesn't touch, and one-shop copy left in place. G-unaffected, G-noise and G-one-shop-copy.
@@ -49,7 +49,7 @@ How the checks in [rubric.md](rubric.md) add up to a score, and how the judge ca
 
 Reported beside it:
 - **the share of positive checks passed:** the positive checks' scores added up ÷ 63. A set or a 3-level check adds its score. Guards and gates aren't counted;
-- **the strict pass:** G-wrong-shop doesn't fire;
+- **no strict pass in r1.** Task 1 v3 reported one, tied to its critical items. r1 has no critical checks, and a guard that doesn't fire on a run that changed nothing says nothing, so the scorer reports none (`strict_pass` is null). A later revision may name critical checks;
 - the guards that fired, and each check's type, so the gate report can count binary, 3-level, set and guard.
 
 ## 5. Gates, broken pages and failed captures
