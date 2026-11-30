@@ -1,6 +1,6 @@
 ---
 description: "Re-score an existing pilot run with a fresh blind judge, without re-running the task or the capture, to measure judge noise. Use this whenever the user asks to rejudge, re-score or judge a run again. Usage: /rejudge <run folder>"
-argument-hint: "runs/<run folder>"
+argument-hint: "<run folder name>"
 allowed-tools: Agent, Bash(node tools/pilot.mjs:*)
 ---
 
@@ -8,7 +8,7 @@ allowed-tools: Agent, Bash(node tools/pilot.mjs:*)
 
 This scores a finished run a second time: the same screenshots, the same rubric the run was first scored against (its own copy, not today's task file), and a fresh `judge` that knows nothing about the first score. The difference between judgments is the judge noise. You are only the dispatcher.
 
-It works the same for a run on any site. Everything it needs is in the run's own folder, so a run whose task, or whole site, has since been taken out of `harness.json` can be re-judged too, and so can a run recorded before runs named their site (those are Søren & Thorne runs).
+It works the same for a run on any site. Everything it needs is in the run's own workspace (`_runs/<run>/`, where the screenshots are), so a run whose task, or whole site, has since been taken out of `harness.json` can be re-judged too. A run whose workspace has been cleared can't: its committed record holds no screenshots. The new judgment is added to the run's record and committed.
 
 Arguments: $ARGUMENTS
 
@@ -22,9 +22,9 @@ Arguments: $ARGUMENTS
 
 ## Steps
 
-1. `node tools/pilot.mjs rejudge <run folder>`. The run folder is what the user gave: `runs/<name>`, or just the name. If they gave none, ask which run and stop. For a folder-format run, add `--current` only if the user asked to judge it with today's judge prompt and rubric instead of the run's own copy.
+1. `node tools/pilot.mjs rejudge <run folder>`. The run folder is what the user gave: its name, `_runs/<name>`, or the path of its record. If they gave none, ask which run and stop. For a folder-format run, add `--current` only if the user asked to judge it with today's judge prompt and rubric instead of the run's own copy.
 2. Dispatch the **judge** it describes, and wait for it to finish. A folder-format run prints several `check-judge` calls: make them all in one message, and wait for every one. If `rejudge-record` prints another `DISPATCH`, do the same and run it again.
-3. `node tools/pilot.mjs rejudge-record <run folder>`. It checks the score, saves it as `eval/rejudge-<k>/`, adds a "Re-judgments" table to the run's RUN.md, and commits.
+3. `node tools/pilot.mjs rejudge-record <run folder>`. It checks the score, saves it as `eval/rejudge-<k>/`, adds a "Re-judgments" table to the run's RUN.md, updates the judge-spread row of its gate table, and commits the record.
 
 If the user asked for several judgments, repeat the three steps that many times, one after another.
 
@@ -39,4 +39,4 @@ How to read the script's output:
 
 ## Report
 
-Tell the user each judgment's total next to the original, the range across all of them, which items changed verdict, and the judge's effort, as the script printed them, together with any `check` line. Point to `runs/<run>/RUN.md`. Don't add your own view of which judgment is right unless the user asks.
+Tell the user each judgment's total next to the original, the range across all of them, which items changed verdict, and the judge's effort, as the script printed them, together with any `check` line. Point to the run's record (`apps/<app>/tasks/<task>/runs/<run>/RUN.md`), as the script printed it. A `PUBLISH BLOCKED` stop means the public scan refused the record: relay it and stop. Don't add your own view of which judgment is right unless the user asks.

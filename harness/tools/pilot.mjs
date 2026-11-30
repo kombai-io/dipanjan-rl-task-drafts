@@ -87,7 +87,7 @@ import { runFunctional, functionalSummary } from './lib/atscale/functional.mjs';
 const say = (...lines) => console.log(lines.join('\n'));
 const AGENTS = ['task-runner', 'capture', 'judge'];
 // A run is finished once it is scored, dropped, or recorded with its evidence and no score (a
-// stack task with no judge yet, such as step 10's placeholder).
+// stack task with no judge yet, such as the placeholder task).
 const DONE = ['scored', 'dropped', 'recorded'];
 
 // ------------------------------------------------------------------- state
@@ -1735,7 +1735,7 @@ async function recordDir(state) {
 //            agents for whatever the script left
 //   stage    merges the capture logs; runs the functional layer at every clock on fresh stacks;
 //            stops the stacks; then stages the judge calls (a task with a judge) or records the
-//            evidence with no score (a task without one, such as step 10's placeholder)
+//            evidence with no score (a task without one, such as the placeholder task)
 
 /**
  * A stack task's files, from committed state. The task folder, its judge-call builder and its scorer
@@ -1970,7 +1970,7 @@ function finishEvidence(state, note = null) {
   stopStacks(state);
   clearActive(state.run);
   const reason = note ?? (state.placeholder
-    ? 'a placeholder task: it has no rubric, so nothing is judged or scored (step 11 writes them)'
+    ? 'a placeholder task: it has no rubric, so nothing is judged or scored'
     : 'the task has no "judge" in harness.json yet, so nothing is judged or scored');
   const score = {
     format: 'evidence', task: state.task, variant: '', judged: false, total: null, reason,

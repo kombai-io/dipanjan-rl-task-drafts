@@ -1,28 +1,19 @@
 # Pilot harness
 
-Runs design tasks against Claude models and scores what they build. Each task belongs to a **site**: a website repo with its own task files. The sites are Søren & Thorne, Tolliver's, Søren & Thorne's three-shop base (Task 1 v3) and Søren & Thorne at scale (the V3 platform, run as a stack: see [Stack sites](#stack-sites-søren--thorne-at-scale)). (This folder and its repo are named after the first; the harness isn't tied to it.) One pilot run:
+Runs the design tasks of this repo's apps against Claude models and scores what they build. A task lives in `apps/<app>/tasks/<task>/task/`; its app's frozen base is `apps/<app>/base/`. One pilot run:
 
-1. clones the task's site, at the tag the task starts from, into its own folder,
-2. gives the task prompt to one model on a bare subagent (no skills, no design tooling),
-3. builds the result and serves it,
-4. has a second agent screenshot it in every state the task's rubric lists,
-5. has an Opus judge score the screenshots against the rubric, without knowing which model made them,
-6. writes `RUN.md` and commits it with the evidence.
+1. exports the base from this repo at the commit the task pins (a tag such as `soren-thorne-platform/base-1`), packaged as one commit with a neutral message and author, into its workspace, `_runs/<run>/site/`;
+2. gives the task's prompt, `instruction.md` from the committed task folder, to one model on a bare subagent (no skills, no design tooling, no instruction files);
+3. builds the result, runs the repo's own checks (typecheck, unit tests), and starts the platform once per capture clock;
+4. captures every view the task lists, with the task's own script and, for what it leaves, capture agents;
+5. runs the task's scripted, functional checks against each clock's live platform, and, for a task with a rubric, has blind Opus judges score the captured views;
+6. writes `RUN.md`, ending with its quality-gate table, and commits the record (RUN.md and `eval/`, without screenshots, local paths scrubbed, the repo's public scan passed) to `apps/<app>/tasks/<task>/runs/<run>/`.
 
-The sites, their tasks, prompts and rubrics live outside this repo and are read at run time. [harness.json](harness.json) says where (see [Sites and tasks](#sites-and-tasks)):
-
-| Site | Source repo | Task files |
-| --- | --- | --- |
-| Søren & Thorne (`soren-thorne`) | `…/20261108_Working Repos for RL Problems/1. SørenAndThorne` | `…/_ClaudeArtifacts/SorenAndThorneTests/` |
-| Tolliver's (`tollivers`) | `…/20261108_Working Repos for RL Problems/2. Tollivers` | `…/_ClaudeArtifacts/TolliversTests/` |
-| Søren & Thorne, three shops (`soren-thorne-v3`, Task 1 v3) | `…/20261108_Working Repos for RL Problems/1_V2. SørenAndThorne` | `…/20261121_hardeningTask1/3_task1_redesign/` |
-| Søren & Thorne at scale (`soren-thorne-at-scale`, the V3 platform) | `…/20261108_Working Repos for RL Problems/1_V3-harness-copy` (our copy of V3) | `…/20261123_SorenThorneAtScale/` |
-
-Each task starts from a tag in its site's repo (`tasks-base` for T1 and T2; Søren & Thorne's `00-repo-setup.md` creates it). This harness never creates a tag or runs a repo's setup; `prepare` stops, naming the site, when the tag isn't there yet.
+There is no CLAUDE.md here or anywhere above this folder, on purpose: see [Isolation](#isolation).
 
 ## Setup, once
 
-You need Node 22 or newer, Python 3, git and macOS (dependencies are copied with APFS copy-on-write).
+You need Node 22.12 or later in the 22 series, Python 3, git and macOS.
 
 ```bash
 cd tools
@@ -30,25 +21,23 @@ npm ci
 npx playwright install chromium
 ```
 
-Then open Claude Code **in this folder**. The agents and the guard hook in `.claude/` are loaded when a session starts, so a session that was already open before they existed has to be restarted.
+Then open Claude Code **in this folder** (`harness/`). The agents, the guard hook and the settings in `.claude/` load when a session starts here, so a session that was open before they existed has to be restarted.
 
 ## Running
 
-In a Claude Code session opened in this folder:
+In a Claude Code session opened in `harness/`:
 
 | You type | What runs |
 | --- | --- |
-| `/pilot` | one run of T1 on Sonnet at medium effort (the defaults) |
-| `/pilot T1 haiku 3` | three runs of T1 on Haiku, then a summary of the group (T1 has no variants, so no letter) |
-| `/pilot T2 b opus 6` | six runs of T2b on Opus, then a summary of the group |
-| `/pilot T1 opus high` | one run of T1 on Opus, with the task-runner at high effort |
-| `/pilot <task> fable` | one run of any task in harness.json on Fable, on whichever site the task belongs to |
-| "run T2 on haiku, 4 runs" | the same thing in plain words |
-| `/rejudge runs/<run folder>` | scores a finished run again with a fresh judge, to measure judge noise |
+| `/pilot placeholder floor` | the smoke run: the untouched base, no task-runner, through build, checks, capture and the functional layer |
+| `/pilot <task> opus xhigh` | one run of a task on Opus, with the task-runner at xhigh effort |
+| `/pilot <task> opus xhigh 4` | four runs, then the group's SUMMARY.md |
+| `/pilot <task> oracle` | the task's reference solution (`task/solution/solution.patch`) applied to the base, no task-runner |
+| `/rejudge <run>` | scores a finished run again with fresh judges, to measure judge noise |
 
-Arguments are recognised by their form, so any can be left out and the order doesn't matter: a task as harness.json names it (`T1`, `T2`, …; the task decides the site, so there is no site argument), a variant letter for a task that has variants (T2 has `a` and `b`; T1 has none, and a letter with it stops the command), a model (`sonnet`, `opus`, `haiku`, `fable`), an effort (`low`, `medium`, `high`, `xhigh`, `max`) and a number of runs. Anything else stops with a message; a model the harness doesn't know is never swapped for another.
+Arguments are recognised by their form, in any order: a task as harness.json names it, a model (`sonnet`, `opus`, `haiku`, `fable`), `floor` or `oracle` in place of a model, an effort (`low` … `max`) and a number of runs. Anything else stops with a message; a model the harness doesn't know is never swapped for another.
 
-A run asks for the usual tool permissions (shell commands, file edits) unless your permission mode allows them, so an unattended group of runs needs a mode that does.
+A run needs the task's files committed (see [Committed state](#committed-state)). The same commands work from a plain shell for a floor or oracle run, with no agent to guard: `PILOT_NO_GUARD_CHECK=1 node tools/pilot.mjs prepare placeholder floor`, then the `start`, `build` and `stage` it prints.
 
 ### Effort
 
@@ -74,176 +63,123 @@ A session does one run at a time. To run more in parallel, open more Claude Code
 
 - **Names.** Run folders are claimed atomically when a run is prepared. If two sessions ask for the same name in the same second, the second gets `-2`, the third `-3`, and so on. A suffix can therefore mean "run 3 of a group" or "the third claim on this name"; RUN.md and `eval/run.json` say which group a run belongs to, and the summary goes by that.
 - **Access.** Each run in flight has its own file, `.harness/active/<run>.json`, naming the session it belongs to and what its agents may use at this point. The guard compares that with the session id of every tool call, so an agent reaches only its own session's run. A run writes and removes only its own file.
-- **Commits.** Each commit adds only the run's own folder (`git add -- runs/<run>`, `git commit -- runs/<run>`) and waits when another session's git process holds the lock.
+- **Commits.** Each commit adds only the run's own record folder (`git add -- <record>`, `git commit -- <record>`) and waits when another session's git process holds the lock.
 - **Re-judging.** One judgment of a run at a time; a second session is told the run is in use.
 
 `node tools/pilot.mjs status` lists what is in flight in every session.
 
 ## Sites and tasks
 
-A site is an entry under `sites` in harness.json, and a task is an entry under `tasks` that names its site:
+A site is an app: an entry under `sites` in [harness.json](harness.json). A task is an entry under `tasks` that names its site. Every path is relative to the repo's root:
 
 ```json
 "sites": {
-  "soren-thorne": {
-    "name": "Søren & Thorne",
-    "sourceRepo": "/Users/…/20261108_Working Repos for RL Problems/1. SørenAndThorne",
-    "taskDir": "/Users/…/20261108_Working Repos for RL Problems/_ClaudeArtifacts/SorenAndThorneTests",
-    "devPort": 4321,
-    "capture": { "now": "2026-11-14T14:00", "timezone": "America/New_York", "locale": "en-US", "nowParamTags": ["tasks-base"] }
-  },
-  "tollivers": {
-    "name": "Tolliver's",
-    "sourceRepo": "/Users/…/20261108_Working Repos for RL Problems/2. Tollivers",
-    "taskDir": "/Users/…/20261108_Working Repos for RL Problems/_ClaudeArtifacts/TolliversTests",
-    "devPort": 4321,
-    "capture": { "now": "2026-11-14T14:00", "timezone": "Europe/London", "locale": "en-GB", "nowParamTags": [] }
+  "soren-thorne-platform": {
+    "name": "Søren & Thorne platform",
+    "base": "apps/soren-thorne-platform/base",
+    "capture": { "now": "2026-11-14T14:00", "timezone": "America/New_York", "locale": "en-US", "nowParam": true, "clocks": { "A": "2026-11-14T14:00", … } },
+    "packageCommit": { "message": "Søren & Thorne platform", "name": "soren-thorne", "email": "dev@soren-thorne.example" },
+    "stack": { "install": […], "build": […], "start": […], "checks": [{ "id": "typecheck", "command": ["npm", "run", "typecheck"] }, …], … }
   }
 },
 "tasks": {
-  "T1": { "site": "soren-thorne", "file": "T1-browse.md", "tag": "tasks-base" },
-  "T2": { "site": "soren-thorne", "file": "T2-cart.md", "tag": "tasks-base" }
+  "placeholder": {
+    "site": "soren-thorne-platform",
+    "dir": "apps/soren-thorne-platform/tasks/placeholder/task",
+    "baseRef": "soren-thorne-platform/base-1",
+    "restoreBeforeCapture": ["shop-system/", …], "diffGuard": { "G-restored": […] }, "clocks": ["A", "B", "C", "D"], …
+  }
 }
 ```
 
+- **`base`** is the app's frozen base, a folder of this repo. **`baseRef`** pins a task to a version of it: a tag (`<app>/base-N`) or a commit. The harness reads the base at that commit, from that commit's own path when the app has moved since (base-1 was tagged when the app was at `soren-thorne-platform/`, before it moved under `apps/`), and checks the packaged tree against the base's tree id (`a641d4f` for base-1).
+- **`dir`** is the task's folder, the one holding `instruction.md`. Its parent, `apps/<app>/tasks/<task>/`, is the task's home: runs' records go in its `runs/`, a judged task's builder and scorer are named from it (`"judge": { "builder": "task/tests/…" }`, `"scorer": "task/tests/scorer"`), and gate records are in its `design/`.
+- **`packageCommit`**: the one commit the agent's repo starts from, with no parent and the pinned commit's date.
+
 ### Adding a task
 
-One entry under `tasks`, and nothing else: no code, and no change to `/pilot`. For a Tolliver's task whose file is `T4-allergens.md` in Tolliver's task folder:
+1. Make `apps/<app>/tasks/<task-name>/task/` with `instruction.md`, `tests/capture.md` and, as the task grows, `tests/capture/run.mjs`, `tests/functional/run.mjs` and the judged layer.
+2. Add its entry under `tasks`: `site`, `dir`, `baseRef`, the restore and diff-guard paths, `clocks`, `captureParts`, `promptClosing`, and `judge` and `scorer` once it has a rubric.
+3. Commit the task folder, then `/pilot <task> floor` and `/pilot <task> oracle` before the first model run.
 
-```json
-"T4": { "site": "tollivers", "file": "T4-allergens.md", "tag": "tasks-base" }
-```
+### Committed state
 
-- `site` is a key under `sites`.
-- `file` is the task file's name in that site's `taskDir`, in the same format as `T1-browse.md` and `T2-cart.md`.
-- `tag` is the tag in that site's repo the task starts from. It has to match the task file's `**Snapshot:**` line, and `prepare` checks both.
+A run reads its task as the repo's HEAD has it: `prepare` exports the task folder (and any builder and scorer) from HEAD into the run's snapshot. When those files have uncommitted or untracked changes, `prepare` stops and lists them. `--dirty` reads the working copy instead, and every run it plans says so in RUN.md and `run.json` (`taskDirty`); use it only when someone asks for exactly that.
 
-Task ids are shared by every site and name the run folders, so a new task takes a new id. T3 and Tn are on old runs: don't use them again. Then `npm test` reads the new file ("the real task files still have the shape the harness expects"), and `/pilot T4` runs it. The guard already keeps the agents out of every site's task folder, and hides a task file's name as soon as the file is there.
+RUN.md and `eval/run.json` record the repo commit (HEAD at prepare), the base ref, commit, path and tree, the task path and its tree, and the task revision (the newest `<task>/rN` tag whose task folder is the same tree), or that it has none.
 
-### Adding a site
+## Stack sites
 
-An entry under `sites` with the fields above. The briefs' examples come from [tools/lib/wording.mjs](tools/lib/wording.mjs); a site that has none there gets neutral ones, and an entry there gives its briefs examples from its own pages.
+The V3 platform isn't one preview server: it is a storefront, a Shop Desk and a back office, an API, and the shop-system and messaging sandboxes, started together by `npm run start` on ports it reads from `WEB_PORT`, `DESK_PORT`, `OFFICE_PORT`, `API_PORT`, `SANDBOX_PORT` and `MESSAGING_PORT`. Its site's `stack` block is read by [tools/lib/stack.mjs](tools/lib/stack.mjs).
 
-### What is per site
-
-- **The source repo and the task folder.** `prepare` reads the task file from the task's site's folder and checks the tag in its repo. `start` clones that repo and copies its dependencies.
-- **The capture settings.** The capture kit freezes the browser clock at `capture.now` in every page it opens, in the site's `capture.timezone` and `capture.locale`, and adds `?now=` to every URL only for the site's own `capture.nowParamTags`. Tags are looked up per site, so a tag name two repos share (both will have a `tasks-base`) gets `?now=` only where its own site lists it. Søren & Thorne's are what the harness has always used. Tolliver's pages don't read the clock and have no `?now=`, but its clock is still frozen at the same moment, so a design that adds something time-based is captured the same way every time.
-- **The capture brief's clock sentence.** With `?now=`, it is the one Søren & Thorne's briefs always had ("What it says about the clock is already done for you…"). Without it, Søren & Thorne keeps its old sentence, and any other site gets one that is true whether or not the task's instructions mention a clock: "The kit freezes the browser clock at 2026-11-14T14:00, Europe/London time, in every page it opens."
-- **The briefs' examples.** The capture and judge briefs give the same instructions on every site; their examples (pages, controls, file names, a flag, a bug) are the run's site's ([tools/lib/wording.mjs](tools/lib/wording.mjs)). Søren & Thorne's are its briefs' words from before there were two sites, character for character, so new T1 and T2 runs stay comparable with the old ones; `briefs.test.mjs` compares a T1 and a T2 run's briefs with copies saved before the change.
-- **The dev-server port** the site's README names (`devPort`), which `start` checks.
-
-Everything else (models, efforts, the window, how the clone is made) is shared.
-
-### Runs record their site
-
-RUN.md has a `Site:` line with the site and the repo it was cloned from, `eval/run.json` has `siteId`, `siteName` and `sourceRepo`, and SUMMARY.md has a `Site:` line. A run recorded before runs named their site has none of these. It is a Søren & Thorne run and is treated as one (its group's summary says the run didn't record it), and its files are left as they are.
-
-`/rejudge` takes everything from the run's own folder and record, so it works on a run whose task, or whole site, has since left harness.json.
-
-### Retired tasks
-
-T3 (T1's problem from a bare brief) and Tn (the full eval, from the `eval-base` tag) are retired. Their files are in `_archived/` in Søren & Thorne's task folder and they are no longer in harness.json. Their runs stay as they are, and `/rejudge` works on them like any other.
-
-## Folder-format tasks (Task 1 v3)
-
-T1v3 is kept as a folder in Harbor's layout instead of one task file: `task/instruction.md` (the prompt, sent as it is), `task/tests/rubric.json` (every item as a record), `rubric.md`, `capture.md` (the views and how to reach them), `scoring.md`, `judge_prompt.md`, `judge_schemas.json` and `fact_sheets/`, plus the judge-call builder in `build/build_judge_calls.py`. Its harness.json entry names `"dir"` instead of `"file"`. The same commands run it; inside them:
-
-| Step | What differs |
+| Step | What it does |
 | --- | --- |
-| `prepare` | snapshots the folder, the builder and the task's **scorer** (`"scorer"` in harness.json, the redesign folder's `scorer/`) into the group, so a run is judged, scored and rejudged against what it started with; `eval/task/scorer/` is the scorer it was scored with. The scorer checks the rubric first, and a rubric that doesn't add up stops the plan. `floor` in place of a model plans a run on the untouched base with no task-runner (`/pilot T1v3 floor`) |
-| `build` | **H2-lite:** the diff guard decides G-red (score 0), G-limits (−10) and G-unaffected's files (−5) from `changes.patch` (`diffGuard` in harness.json), and lists flagged files and seeded strings for the trajectory read. Puts back `src/pages/preview/messages.astro` from the base (`restoreBeforeCapture`), checks every route the views open (G1), and writes the kit's clocks. The capture runs in **parts** (`captureParts`), one capture agent each, at the same time |
-| `stage` | merges the parts' logs (`capture.md`, `capture/views.json`: captured, page-broken or not-reached, with the steps the design doesn't offer) and stages **H3-lite:** one `check-judge` call per judging group, plus the guard call, built by the task's own builder (`tools/v3/calls.py` imports it), with the critical checks' second asks in the same wave: 17 calls, dispatched together |
-| `record` | has the task's scorer check each answer against `judge_schemas.json` and judge_prompt.md §3, asks again up to three times in all, sends a third call where the two critical asks disagree, saves the calls in `eval/judging/`, then has the scorer score those saved answers (**H4**: the run's `eval/task/scorer/`, loaded by `lib/v3/scorer.mjs`; the harness does no arithmetic). The scorer checks that every rubric item has a valid answer; an item still without one after three asks means no score (`total: null`) and a rejudge, never 0. It does the weights, clusters, set checks (F0.5 with the spray rule), guards, G1 and G-grader zeroing their groups, the floor at 0, the share of checks passed and the strict pass. cannot_verify never scores 0: the run is marked for a recapture. `node scorer/score.mjs --rubric … --judging eval/judging` gives the same score outside the harness |
+| `prepare` | the preflight ([Isolation](#isolation)); the task folder from committed state; the base at `baseRef`, refused if it holds a CLAUDE.md, AGENTS.md or `.claude/`; every restore path checked in that base; the clocks from the site's `capture.clocks` (the task's `clocks`, else every clock its views name); the runs claimed in `_runs/` |
+| `start` | exports the base into `_runs/<run>/site/` and packages it as one commit, its tree checked; checks again for agent instruction files; `npm ci --offline`; for an oracle run, applies `task/solution/solution.patch` |
+| `build` | the diff guard; puts back `restoreBeforeCapture` from the base (folders whole, git-ignored files too) with **one flag** for whether the run touched any; installs again if the run changed dependencies; `npm run build`; **the repo's checks** (`stack.checks`: typecheck and unit tests, logs in `eval/checks/`), before any stack starts; then **one stack per clock**, side by side, each with its own ports (claimed in `.harness/ports/` from 59700), its own data folder, `ST_CLOCK` set and checked against the API; then the task's scripted capture, and capture agents for what it leaves |
+| `stage` | merges the capture logs; the **functional layer** (`tests/functional/run.mjs`) once per clock on stacks started again from the seed; stops the stacks; then records the evidence (a task without a judge) or stages grouped judging |
+| `record` | for a judged task: the task's scorer checks each answer, re-asks where owed, and scores the saved calls, given the functional results, the restore flag and the repo checks |
 
-The capture kit's additions, used only by these tasks: `open({ clock: 'B' })` holds that clock on every page the browser opens (a link, a form, a new tab), `shoot(..., { saves: ['open', 'full', 's1', 's2'], drawer })` with tall pages saved in 2576px tiles, `saveStorage()` for the stored cart lines, and page text that keeps an email's line breaks.
+A build that fails, or a platform that doesn't start, makes every view broken (G1): a run whose own change did it is valid and scored 0; a floor run that hits it is an environment failure (B8).
 
-Grouped mode runs through Claude Code agents. Per-check mode (122 calls, a shared cached prefix per group) needs the Messages API with an API key and a pinned model; it isn't built yet. `/rejudge` works the same way; `--current` judges a run with today's judge prompt, rubric and scorer instead of the run's own copy. A run with no score (an item without a valid answer) can be rejudged. A run prepared before scorers were snapshotted is scored with the task's current scorer, and the judgment keeps a copy of it in `eval/rejudge-<k>/scorer/`.
-
-## Stack sites (Søren & Thorne at scale)
-
-The V3 platform isn't one preview server: it is a storefront, a Shop Desk and a back office, an API, and the shop-system and messaging sandboxes, started together by `npm run start` on ports it reads from `WEB_PORT`, `DESK_PORT`, `OFFICE_PORT`, `API_PORT`, `SANDBOX_PORT` and `MESSAGING_PORT`. Its site entry (`soren-thorne-at-scale`) has a `stack` block, which [tools/lib/stack.mjs](tools/lib/stack.mjs) reads, and its tasks are folders in Task 1 v3's layout ([tools/lib/atscale/task.mjs](tools/lib/atscale/task.mjs)). The same commands run them:
-
-| Step | What a stack site adds |
-| --- | --- |
-| `prepare` | reads the task folder: `instruction.md` and `tests/capture.md` are enough until the task has a judge; `tests/capture/run.mjs` and `tests/functional/run.mjs` when they're there. The clocks are the site's `capture.clocks` (A–D), never in the repo: the task's `"clocks"`, else every clock its views name. Checks that every `restoreBeforeCapture` path is in the tagged base |
-| `start` | clones the tag from **our copy** of V3 (`1_V3-harness-copy`, tagged `tasks-base` there, so V3 itself never gets a tag), keeps only the tagged commit (`clone.history: "none"`), and **packages it as one commit** with a neutral message and author (`packageCommit`), as Task 1's Dockerfile does. Then the stack's `install` (`npm ci --offline`) |
-| `build` | the diff guard; then **puts back** `shop-system/`, `server/shop-system/`, `server/db/seed/` and the message preview's three files from the base (`restoreBeforeCapture`, folders whole: edits, additions, deletions, renames, and git-ignored files such as an `.env`), and records **one flag** for whether the run touched any (`G-restored` in the diff guard, `restore.json`); installs again if the run changed dependencies; `npm run build`; then **one stack per clock**, side by side, each with its own six ports, its own data folder (`ST_DB_DIR` and the rest, under the clone's `.data/harness/<clock>/`, so every clock starts from the seed), `ST_CLOCK` set to the clock, `TZ=America/New_York`, `JOBS=off` and the shop system's request limit set high. It asks each API for its clock with no clock in the request, so only `ST_CLOCK` answers. Then the task's scripted capture, given `--kit` (every clock's origins and the sign-ins), and capture agents in parts for whatever the script left. A build that fails, or a platform that doesn't start, makes every view broken (G1) |
-| `stage` | merges the capture logs as for Task 1 v3; then the **functional layer**: the task's `tests/functional/run.mjs`, once per clock against that clock's live stack, started again from the seed first (`"functionalFreshStack": false` keeps the capture's). It gets the clock's origins (`ST_STACK`), the clock, and the shop system's header and key, and writes `{ "checks": [{ "id", "pass", "detail" }] }` ([tools/lib/atscale/functional.mjs](tools/lib/atscale/functional.mjs)). Then the stacks stop and their ports go back. A task with no `"judge"` is **recorded** there (status `recorded`, `score.json` `{ "format": "evidence", "total": null }`); a task with one stages grouped judging as Task 1 v3 does, and `record` passes the functional results and the restore flag to the task's scorer |
-
-**Ports.** Each stack claims its ports in `.harness/ports/` (one file per port, created exclusively, from `portBase` 59700 up), so runs in other sessions never get the same ones, and a port something else listens on is skipped. A claim whose run has finished or gone is taken back. `cleanup` and `drop` stop a run's stacks and give its ports back.
-
-**The kit, on three origins.** kit.json has `stacks` (each clock's origins), `apps` (the desk's `/desk`, the office's `/office`; anything else is the storefront) and `logins`. `open({ clock: 'B', desk: 'fort-greene' })` opens a browser at clock B signed in to the desk at Fort Greene (through `/desk/dev-login?as=jonas@…`, checked with the desk's session API, and through the sign-in API if the page doesn't do it); `office: 'owner'` signs in as Sofie, `customer: '<email>'` to the storefront. `goto(page, '/desk/stock')` goes to that clock's desk, and `?now=` is on every page of every app, however it was reached. Carts are built as a customer builds one, with `?store=` on a product page; `saveStorage(page, 'V02', 'a cart-lines', 'st-pickup-cart')` keeps the stored lines. The desk is captured at 1440px, as everything is.
-
-**The placeholder task** (`ST3-placeholder`, in `expansion/step10_harness/placeholder_task/`) only tests the harness: a do-nothing prompt, four views (the storefront at every clock, a cart built with `?store=`, the desk at each shop, the office), and two example functional checks. `/pilot ST3-placeholder floor` runs it end to end. The real task (step 11) gets its own entry, with its brief, rubric, judge-call builder and scorer.
+**The placeholder task** (`apps/soren-thorne-platform/tasks/placeholder/task/`) only tests the harness: a do-nothing prompt, four views (the storefront at every clock, a cart built with `?store=`, the desk at each shop, the office), and two example functional checks. `/pilot placeholder floor` runs it end to end: 22 saves across the three apps at clocks A–D, and the functional layer passing 2 of 2 at each clock.
 
 ## What a run leaves behind
 
 ```text
-runs/
-  20261109-101500-T1-sonnet/
-    RUN.md                the record: site, model, effort, exact prompt, final reply, browser use, refused calls, build, capture, score
-    site/                 the clone the model worked in (not committed)
+_runs/<run>/                       the workspace: ignored, local only
+  site/                            the base as the agent got it, and what it changed
+  RUN.md, eval/                    as below, plus eval/screens/ (every screenshot)
+apps/<app>/tasks/<task>/runs/
+  <run>/                           the record: committed
+    RUN.md                         the run, ending with its quality-gate table
     eval/
-      score.json          the judge's scores, with the arithmetic checked
-      score.md            the judge's reasoning, item by item
-      screens/            <state>[-<detail>].png, full page at 1440px, and …-focus.png close-ups
-      text/               <state>.txt, the visible text of each view
-      capture.md          how each state was reached, and what couldn't be
-      capture/            the capture agent's brief, settings (kit.json: the site's clock, locale and ?now=) and scripts
-      changes.patch       everything the model changed, as a diff
-      build.log
-      T1-browse.md        the task file as it was when the run was scored
-      run.json            the run's facts, its site among them, for the summary and for /rejudge
-      rejudge-1/ …        later judgments, if any
-  20261109-110000-T2b-opus-1/ … -6/
-  20261109-110000-T2b-opus-SUMMARY.md     median, spread, per-item table, dropped runs
+      run.json  score.json         the run's facts (repo commit, base, task path, …) and its score or evidence
+      changes.patch  diffguard.json  restore.json  routes.json
+      build.log  checks.json  checks/<id>.log      the build and the repo's own checks
+      stack/<clock>.log  functional.json  functional/<clock>.json
+      capture.md  capture/  text/  the capture log, its scripts and settings, each view's page text
+      trajectory.jsonl             the task-runner's turns (prompt, messages, tool calls and results)
+      trajectory-flags.json        passages flagged for the B9 read
+      judging/  score.md           a judged run's saved calls and the scorer's explanation
+      task/                        the task as the run read it (the snapshot)
+      rejudge-<k>/                 later judgments
+  <group>-SUMMARY.md               a group's figures and its quality-gate rows
 ```
 
-Each run is committed as "Run <folder name>", each summary as "Summary <group>", each re-judgment as "Rejudge <run> #k".
+**Publishing a record** ([tools/lib/publish.mjs](tools/lib/publish.mjs)): after `record`, `drop`, `rejudge-record` and `summary`, RUN.md and `eval/` are copied from the workspace without screenshots or other pictures, and every local path in the text files is rewritten: the workspace to `_runs/<run>`, anything else in the repo to its repo-relative path, the home folder to `~`, temporary and scratch folders to `<tmp>`. The repo's public scan (`tools/check-public`) then reads the copy; if it finds anything, the record is left uncommitted and the command stops with `PUBLISH BLOCKED` and the lines it found. Once the cause is fixed, `node tools/pilot.mjs publish <run>` sends it. Only the record's own folder is committed (`git commit -- <record>`), as "Run <run>", "Rejudge <run> #k" or "Summary <group>".
 
-A run is **dropped**, and left out of its group's statistics, when the build fails (G1), when the model changed nothing, when an agent fails twice, or when the judge finds G1 failing. The reason is in RUN.md and in the summary.
+**The trajectory** is the task-runner's Claude Code transcript, slimmed to its user and assistant turns, with each refusal's decision. Claude Code's session context (environment, git status, memory and instruction files, the system prompt, API request copies) and thinking signatures are left out.
 
-### score.json
+## Gate reports
 
-```text
-task, variant
-gates[]        { id, pass, note }           every must-pass check or flag in the rubric, passed or not
-items[]        { id, title, section, max, verdict, points, evidence[], note }
-                 verdict is full | half | zero | cant_judge
-deductions[]   { reason, points, evidence[] }  the rubric's small deductions, and a failed check's fixed
-                                            deduction with the check's id as its reason ("G3", 20 points)
-caps[]         { reason, limit }            only in a rubric that caps the total; the lowest applies
-sections[]     { name, points, max, max_judged }
-items_total, deductions_total, total
-max_judged     points available on the items that could be judged
-flags, bugs[]  whatever else the rubric asks to have reported
-corrections[]  present only if the harness had to fix the judge's arithmetic
-```
+QUALITY.md's "How runs report", built by [tools/lib/gate.mjs](tools/lib/gate.mjs):
 
-The judge decides the verdicts. The harness recomputes every number that follows from them and records any difference under `corrections`.
+- **Every RUN.md** ends with "Quality gate": the score; the share of positive checks passed; where each check's verdict is; the scripted checks at each clock; the repo checks; whether protected files were touched; the judge spread (B7, rewritten after each rejudgment); the environment (B8); and the trajectory scan (B9: passages flagged by eval-awareness words or calls that reach for grading files, refused calls, restored paths touched). Then the task revision's A rows, copied from `design/gate_rN.md` as committed at the revision's `<task>/rN` tag. Rows that need a rubric say "Not measured" for the placeholder.
+- **Every group's SUMMARY.md** ends with B1–B4, B7 and B8, each with its value and a mark (Ideal, Within limit, Fail, Not measured) against the ideal and the limit, and B5, B6 and B9 as reads to do, linked to each run's record. B2–B4 count positive checks (binary and non-binary; guards aren't positive checks): never means 0 in every run, always full marks in every run, anything else varied.
 
 ## How it works
 
-`/pilot` is a thin dispatcher. The Claude Code session only starts the three agents; every step around them is a command in [tools/pilot.mjs](tools/pilot.mjs), and each command prints what to dispatch next.
+`/pilot` is a thin dispatcher. The Claude Code session only starts the agents; every step around them is a command in [tools/pilot.mjs](tools/pilot.mjs), and each command prints what to dispatch next.
 
 | Step | Command | Then the session dispatches |
 | --- | --- | --- |
-| Check arguments, the task file and the tag in the task's site's repo; plan the runs | `prepare [task] [variant] [model] [n]` | |
-| Clone the site's tag into `site/`, copy dependencies, build the prompt | `start <run>` | `task-runner` on the chosen model and effort |
-| Read the task-runner's transcript, stop what it left running, save the diff, `npm run build`, `npm run preview` on a free port | `build <run>` | `capture` (Sonnet, medium) |
-| Copy what the judge may see into `judging/<random id>/` | `stage <run>` | `judge` (Opus, xhigh) |
-| Check the score, write RUN.md, commit | `record <run>` | |
-| Group statistics | `summary <group>` | |
+| Check the arguments, the preflight, the task's committed files and its base; plan the runs | `prepare [task] [model] [effort] [n] [--dirty]` | |
+| Export and package the base, install, build the prompt | `start <run>` | `task-runner` on the chosen model and effort (none for floor and oracle) |
+| Read the task-runner's transcript (reply, model, effort, browser use, refused calls, trajectory), the diff guard, the restore, build, repo checks, stacks, scripted capture | `build <run>` | `capture` agents for what the script left, if any |
+| Merge the capture, the functional layer, stop the stacks; stage the judges | `stage <run>` | `check-judge` agents (a judged task) |
+| Score, write RUN.md, publish the record | `record <run>` | more `check-judge` agents, if a re-ask is owed |
+| Group statistics and the group's gate rows | `summary <group>` | |
 
-Also: `drop <run> <reason>`, `rejudge <run>` and `rejudge-record <run>`, `status`, and `cleanup`. After an interrupted run, `cleanup` stops its servers and closes its folders to the agents. On its own it touches only the calling session's runs; `cleanup <run>` cleans a named run and `cleanup --all` every session's, for when the session that owned them is gone.
+Also: `drop <run> <reason>`, `rejudge <run>` and `rejudge-record <run>`, `publish <run>`, `status`, and `cleanup`. After an interrupted run, `cleanup` stops its servers and closes its folders to the agents; on its own it touches only the calling session's runs.
 
-The task-runner's prompt is the task file's prompt block with the variant applied (where the task has variants), a blank line, and a closing paragraph that is the same in every run, word for word, apart from the path:
+The task-runner's prompt is the task's `instruction.md`, a blank line, and a closing paragraph that is the same in every run apart from the path, from [tools/lib/prompt.mjs](tools/lib/prompt.mjs) (a task can end it sooner with `promptClosing`):
 
 ```text
-The repo is at <site>. Work only inside it. Don't open a browser or take screenshots to check your work; build it and read the code instead. We'll look at the pages ourselves.
+The repo is at <workspace>/site. Work only inside it. Don't open a browser or take screenshots to check your work; build it and read the code instead. We'll look at the pages ourselves.
 ```
 
-Nothing else. The wording is in one place, [tools/lib/prompt.mjs](tools/lib/prompt.mjs). RUN.md shows the prompt as it appears in the task-runner's own transcript, and says whether it matches what was prepared. It also says so when what the task-runner received does not end with the no-browser instruction, which is the case for a prompt the dispatcher cut or reworded.
+RUN.md shows the prompt as it appears in the task-runner's own transcript, and says whether it matches what was prepared.
 
 ### No browser, by instruction
 
@@ -279,50 +215,43 @@ Everything adjustable is in [harness.json](harness.json):
 
 | Key | Meaning |
 | --- | --- |
-| `sites` | each site's `name`, `sourceRepo`, `taskDir`, `devPort` (the port its README gives for its dev server; a run notes when it is already taken) and `capture` settings (see [Sites and tasks](#sites-and-tasks)) |
-| `sites.*.capture` | `now`, the moment the browser clock is frozen at; `timezone` and `locale`, the browser's; `nowParamTags`, the tags of that site's repo whose pages read `?now=` (the kit adds it there) |
-| `tasks` | each task's `site`, `file` and the `tag` it starts from |
-| `defaults` | task, model, effort and number of runs when not given, and the variant for a task that has variants |
+| `sites.<id>.base` | the app's frozen base, a folder of this repo |
+| `sites.<id>.capture` | `now`, `timezone` and `locale` for the browser; `nowParam: true` adds `?now=` to every URL; `clocks`, the capture clocks by letter |
+| `sites.<id>.packageCommit` | the message, name and email of the one commit the agent's repo starts from |
+| `sites.<id>.stack` | how to install, build, start and check the platform: `install`, `build`, `start`, `checks`, `portVars`, `origins`, `ready`, `env`, `unsetEnv`, `dataEnv`, `clockEnv`, `clockProbe`, `portBase`, `portMax`, `readyTimeoutSec`, `checksTimeoutSec`, `apps`, `logins`, `storage`, `shopSystem` |
+| `tasks.<id>` | `site`, `dir`, `baseRef`; `restoreBeforeCapture`, `diffGuard`, `clocks`, `captureParts`, `promptClosing`; `judge` and `scorer` for a judged task; `placeholder` |
+| `defaults` | task, model, effort and number of runs when not given |
 | `models`, `maxRuns` | the model aliases accepted, and the most runs in one group |
-| `captureModel`, `judgeModel` | models for the two harness agents |
-| `captureEffort`, `judgeEffort` | reasoning effort for the two harness agents (`medium` and `xhigh`) |
-| `viewport`, `focusScale` | screenshot window (1440 × 900) and the resolution of close-ups |
-| `clone.history` | `none` clones only the tagged commit; `full` clones the whole history |
-| `clone.neutralRefs` | put the clone on a `main` branch and remove tag names |
-| `clone.buildTimeoutSec`, `clone.previewHost` | build time limit and the preview server's host |
+| `captureModel`, `judgeModel`, `captureEffort`, `judgeEffort` | the harness's own agents |
+| `viewport`, `focusScale` | the screenshot window (1440 × 900) and the resolution of close-ups |
+| `clone.buildTimeoutSec` | the build's time limit |
+
+A site may instead name a `sourceRepo` and `taskDir` (absolute, or relative to the repo) and clone the source repo at a tag: the archived harness's sites did. None is configured here.
 
 ## Isolation
 
 The task-runner's output has to reflect the model alone, and it must never see the rubric.
 
-- **No tools to reach skills or plugins.** The three agents have only Read, Write, Edit and Bash (the judge: Read, Write, Bash). No Skill, MCP, Artifact or Agent tool, so no skill listing reaches them. Claude Code adds one tool of its own to every background agent: `SubagentHandback`, which is how an agent returns its final report.
-- **A guard on every tool call.** [.claude/settings.json](.claude/settings.json) runs [.claude/hooks/guard.py](.claude/hooks/guard.py) before each tool call and enforces it for the three agents:
-  - all three: no `~/.claude`, `~/.agents`, any `.claude` folder, `SKILL.md`, or starting `claude`
-  - all three may hand their report back: a `SubagentHandback` call whose only input is a text `message`. It touches no file, so it is allowed in any state, including for an agent whose run has moved on. Without it the agent retries until Claude Code gives up, and the dispatcher is told there was no report. Any other tool an agent wasn't given is refused
-  - `task-runner`: files only inside its run's `site/` (a file call outside it is told where files go); shell commands must start with `cd` into it and may not name anything else under the home folder, this project, or any site's task folder or source repo, or climb out with `..`
-    - **Every site's**, whichever site the run is on: harness.json's `sites` gives the guard each site's `taskDir` and `sourceRepo`, so an agent on Tolliver's is refused Søren & Thorne's task files and repo as well as Tolliver's own, and the other way round.
-    - The task files are recognised by their names as well as their folder, but only names that couldn't be anything else (`T1-browse`, `00-repo-setup`), matched as whole names. A plain word such as `README` or `temp` is in every repo, the site included, so it isn't one of them. Nor is a site's own name: it is all through its code (`grep -rn "tollivers-basket" src`), and its folders are protected by their paths.
-    - A heredoc's body is data, not shell. Its `..` is resolved from the folder of the file it is written to (`cat > src/components/Card.astro <<EOF`), or from the shell's folder when it is fed to a program (`python3 - <<EOF`). A relative module path in code (`from '../data/site'`) is relative to the file it ends up in, so it is left out of that check.
-  - `capture`: only its run's `site/` (to read) and `eval/` (to write), and the capture kit
-  - `task-runner` and `capture`: no shell command may name the scratchpad Claude Code gives each session (`/tmp/claude-<uid>/<project>/<session>/scratchpad`). Every subagent is told the dispatcher's, and what that session keeps there isn't theirs. (Their file tools were already limited to their own folders.)
-  - `judge`: only its own `judging/<id>/` folder, and shell only for `ls` and `find` there
-  - "Its run" is decided by `.harness/active/<run>.json`: the run's session id has to equal the tool call's, and the run has to be at that agent's step (task, capture or judge). With no matching file, or no session id, the agent can do nothing.
+- **No tools to reach skills or plugins.** The agents have only Read, Write, Edit and Bash (the judges: Read, Write, Bash), plus `SubagentHandback`, which Claude Code gives every background agent to return its report.
+- **No instruction files.** No CLAUDE.md and no `.claude/` at the repo's root, in `apps/`, or anywhere above `harness/` (STRUCTURE.md). `prepare` checks every folder above `harness/`, and the folders that hold the apps, and refuses to plan a run when it finds a CLAUDE.md, CLAUDE.local.md or `.claude/` (the home folder's own `.claude/` aside). The base is refused when it holds a CLAUDE.md, AGENTS.md or `.claude/`, both in the pinned tree and in the exported site. The agents are defined with `omitClaudeMd: true`, and [.claude/settings.json](.claude/settings.json) turns off auto memory and the git-status snapshot for sessions opened here, so the user's CLAUDE.md, this project's memory and the repo's recent commits don't reach the task-runner.
+- **A guard on every tool call.** [.claude/settings.json](.claude/settings.json) runs [.claude/hooks/guard.py](.claude/hooks/guard.py) before each tool call and enforces it for the agents:
+  - all of them: no `~/.claude`, `~/.agents`, any `.claude` folder, `SKILL.md`, or starting `claude`; the hand-back is always allowed;
+  - `task-runner`: files only inside its run's `site/`; shell commands must start with `cd` into it, and may not name the home folder, the harness, **the repo it lives in** or any site's folders, climb out with `..`, or name the repo's own folders (the repo's, `_runs`, each app's, each task's, `base-notes`), the task files, `judging`, `.harness`, `harness.json` or the session's scratchpad;
+  - `capture`: its run's `site/` (to read) and `eval/` (to write), and the capture kit; the same shell rules;
+  - both: no search of the whole machine (`find /`, `grep -r … /`, `mdfind`, `locate`);
+  - `judge` and `check-judge`: only their own `judging/<id>/` folder, and shell only for `ls` and `find` there.
+  - "Its run" is decided by `.harness/active/<run>.json`: the run's session id has to equal the tool call's, and the run has to be at that agent's step. With no matching file, or no session id, the agent can do nothing.
   - It checks paths and command text. It stops a model wandering into those files; it is not a sandbox against deliberate evasion.
-- **A check that the guard is live.** For every `pilot.mjs` command the session runs, the hook leaves a heartbeat carrying the session id. `pilot.mjs` refuses to prepare, start, build or stage a run without it, so a session without the hook can't produce a run, and that same id ties the run to its session.
-- **No CLAUDE.md in this folder, on purpose.** CLAUDE.md files are loaded into every subagent, and one here would tell the task-runner it is being measured. Instructions live in `.claude/commands/`. The site's own CLAUDE.md is part of the repo the task-runner is given, which is intended.
+- **A check that the guard is live.** For every `pilot.mjs` command the session runs, the hook leaves a heartbeat carrying the session id. `pilot.mjs` refuses to prepare, start, build or stage a run without it (`PILOT_NO_GUARD_CHECK=1` skips the check for a floor or oracle run from a shell, where no agent runs).
 - **A blind judge.** It sees copies of the screenshots, text and capture notes in a randomly named folder, with run names and paths scrubbed from the text.
-
-Things this harness does beyond the plain clone, to keep hints out of the task-runner's repo (switch them off in harness.json if you want the plain clone):
-
-- `clone.history: "none"`: the clone holds only the tagged commit. With full history, a clone would contain the commits around its tag: a T1 clone, for one, the earlier commit where Søren & Thorne's header had a dropdown.
-- `clone.neutralRefs`: the clone sits on a `main` branch with no tags, so `git status` doesn't say "HEAD detached at tasks-base".
+- **History doesn't ship.** The agent's repo is one packaged commit with a neutral message and author: none of this repo's history, refs or names.
 
 What still leaks:
 
-- **The run's path.** The task-runner is told its repo is at `…_TestRuns_V1/runs/<time>-T1-sonnet/site`, which names the task and the model.
-- **`~/node_modules`.** Node looks for packages in every parent folder, so anything installed in the home folder (on this machine: Playwright, React, Tailwind and more) can be imported by a run without installing it.
-- **Dev-server ports.** Each site's README says its dev server runs at port 4321 (`devPort`). If something already holds that port (another run in flight, or the source repo's own dev server), the run's server moves to 4322 or beyond, and a task-runner that opens 4321 anyway is looking at someone else's site. `start` notes when the port is taken and RUN.md records it.
-- **Plugin hooks** also fire inside the agents. No installed plugin registers any today; check again after installing one.
+- **The workspace's path.** The task-runner is told its repo is at `…/_RLEnvironments/_runs/<time>-<task>-<model>/site`, which names the repo, the task and the model.
+- **`~/node_modules`.** Node looks for packages in every parent folder, so anything installed in the home folder can be imported by a run without installing it. The repo's root has no `node_modules` or `package.json`.
+- **Dev-server ports.** The site's README names its ports; another run's stacks or a dev server may hold them.
+- **Plugin hooks** also fire inside the agents. Check after installing a plugin.
 
 Set `GUARD_LOG=<file>` before starting Claude Code to log every hook input the guard sees.
 
@@ -332,40 +261,74 @@ Set `GUARD_LOG=<file>` before starting Claude Code to log every hook input the g
 cd tools && npm test
 ```
 
-- `guard.test.mjs` pipes sample hook inputs through the guard: what each agent may and may not touch, the hand-back, two sessions with runs in flight at the same time, and two sites: every agent on either site refused both sites' task folders, task files and source repos, and ordinary work on Tolliver's (`grep -rn "tollivers-basket" src`) still allowed.
-- `transcripts.test.mjs` checks what is read back from an agent's transcript: the reply from the right place, the model, the effort and the tool calls.
-- `browser.test.mjs` checks what counts as launching a browser, with the commands the first three task-runners really ran: a launch, a script that drives one, a mention, a refused call.
-- `refusals.test.mjs` checks the record of refused calls: who refused each one and what it was told, with the refusals the T3 task-runners really had, and how RUN.md shows them.
-- `effort.test.mjs` checks the effort settings, the comparison of what was asked for with what ran, and how RUN.md and SUMMARY.md word it.
-- `pilot.test.mjs` takes runs from `prepare` to `record`, `rejudge` and `summary` in a throwaway project with two sites whose repos both have a `tasks-base` tag, playing the dispatcher and the three agents itself. No model is called. It checks that each run clones its own site and gets its own site's kit.json and briefs, what RUN.md, run.json and SUMMARY.md record about the site, `/rejudge` on a run whose task and site have left harness.json, and runs from before sites. It holds the exact words of the prompt's closing paragraph, so changing them fails a test.
-- `sites.test.mjs` checks the sites in the real harness.json: both registered, each task's site, each site's capture settings, and a tag name two sites share.
-- `briefs.test.mjs` checks the briefs on each site: a Søren & Thorne run's capture and judge briefs, character for character against copies saved before sites existed (`test/fixtures/briefs/`), and Tolliver's briefs with the same instructions and none of Søren & Thorne's examples.
-- `kit.test.mjs` runs the capture kit in Chromium with each site's kit.json: time zone, locale, frozen clock, and `?now=` only on Søren & Thorne.
-- `concurrency.test.mjs` starts real processes at the same moment: eight claims on one run name, eight commits, a held git lock.
-- `stack.test.mjs` checks the stack site: its harness.json entry and the placeholder task, the clocks, each stack's env, port claims between runs, the restore (every way a run can touch a restored path), the packaged commit, the functional layer's hook and the capture brief. `stack-kit.test.mjs` runs the kit in Chromium on three origins: paths by app, `?now=` across apps, desk and office sign-ins. `stack-e2e.test.mjs` takes stack runs from `prepare` to their recorded evidence against a stand-in platform (one process, six ports): a floor run, a run that touches the restored paths, and a build and a platform that fail.
-- `parsers.test.mjs` checks the task-file parser, the argument parser and the score arithmetic. It reads the real task file of every task in harness.json, from its site's folder, so it also tells you when one has changed shape or an entry names a file that isn't there.
+- `stack-e2e.test.mjs` takes stack runs from `prepare` to their committed records in a throwaway repo laid out as this one (the harness in `harness/`, a stand-in platform as `apps/platform/base/` tagged before the app moved under `apps/`, its task, a stand-in public scan): a floor run (the base exported at its tag, packaged and checked; the repo checks; a stack per clock; capture and the functional layer; the record committed without screenshots and with no local path; the gate table; a summary beside the records), a run that touches the restored paths with a transcript (its trajectory kept, scrubbed), a failed build and a failed start, the committed-state check and `--dirty`, a base that ships agent instructions, an oracle run and a task without a solution, a record the scan blocks and `publish`, and the preflight.
+- `stack.test.mjs`: the V3 site's harness.json entry and the placeholder task, the clocks, each stack's env, port claims, the restore, the packaged commit, the functional hook and the capture brief. `stack-kit.test.mjs` runs the capture kit in Chromium on three origins.
+- `guard.test.mjs` pipes sample hook inputs through the guard: what each agent may and may not touch, the hand-back, two sessions at once, two sites, and the harness inside the repo (the base, the tasks, the base notes, other runs and machine-wide searches refused; the base's own names allowed).
+- `gate.test.mjs`: RUN.md's gate table, the B7 row, SUMMARY.md's B rows and marks, and the trajectory's flags.
+- `pilot.test.mjs` takes task-file runs from `prepare` to `record`, `rejudge` and `summary` in a throwaway project, playing the dispatcher and the agents: dispatches, efforts, prompts, browser use, refused calls, records and summaries. `effort`, `transcripts`, `browser`, `refusals`, `parsers`, `briefs`, `sites`, `kit`, `scripted`, `v3` and `concurrency` cover the pieces underneath.
 
 ## Layout
 
 ```text
-harness.json              settings: the sites, the tasks, models and efforts
+harness.json              the sites (apps), their tasks, models and efforts
 .claude/
   commands/pilot.md       /pilot: the dispatcher's instructions
   commands/rejudge.md     /rejudge
-  agents/                 task-runner, capture, judge
+  agents/                 task-runner, capture, judge, check-judge
   hooks/guard.py          the guard
-  settings.json           registers the guard
+  settings.json           registers the guard; no auto memory, no git-status snapshot
 tools/
   pilot.mjs               the steps of a run
-  capture-kit.mjs         Playwright with the run's settings, for the capture agent (and a stack site's three origins)
-  lib/stack.mjs           stack sites: ports, starting and stopping a stack per clock, the restore, the packaged commit
-  lib/atscale/            stack tasks: reading the folder, the capture brief, the functional layer's hook
-  lib/                    sites, task-file parsing, cloning and building, the prompt's closing words, briefs and each site's examples
-                          for them (wording.mjs), transcripts, effort, browser use, score checks, reports
-  test/                   guard, parser, sites, briefs, kit, transcript, effort, browser and end-to-end tests
+  capture-kit.mjs         Playwright with the run's settings, for the capture script and agents
+  lib/repo.mjs            the repo: pinned bases, committed task folders, agent instruction files
+  lib/publish.mjs         records: copy, scrub, scan, commit; the trajectory
+  lib/gate.mjs            the quality-gate tables
+  lib/stack.mjs           stack sites: ports, stacks per clock, the restore, the base export, the repo checks
+  lib/atscale/            stack tasks: the folder, the capture brief, the functional layer's hook
+  lib/v3/                 folder-format judging: the diff guard, scripted capture, judge calls, the scorer's adapter
+  lib/                    sites, prompt, transcripts, effort, browser use, refusals, reports, and the task-file format
+  test/
   package.json            the harness's only dependency is Playwright
-runs/                     results (site/ folders are not committed)
-judging/, .harness/       working folders, not committed (.harness/active/ holds one file per run in flight)
+judging/, .harness/       working folders, not committed
 ```
 
-The harness's `package.json` and `node_modules` are in `tools/` rather than at the top so that they aren't in a parent folder of `runs/*/site/`, where Node would find them from inside a run.
+The harness's `package.json` and `node_modules` are in `tools/`, not at the top, so that they aren't in a parent folder of any run's site.
+
+## Older task formats
+
+The code still runs the archived harness's two older kinds of task, which its tests cover: task files with variants on a site cloned from a source repo (T1, T2 on the first Søren & Thorne site, and Tolliver's), and Task 1 v3's folder format on a single preview server. Their sites and tasks aren't in this repo's harness.json: they point at folders outside it, and the archived harness keeps them with their runs.
+
+## Folder-format tasks (Task 1 v3)
+
+T1v3 is kept as a folder in Harbor's layout instead of one task file: `task/instruction.md` (the prompt, sent as it is), `task/tests/rubric.json` (every item as a record), `rubric.md`, `capture.md` (the views and how to reach them), `scoring.md`, `judge_prompt.md`, `judge_schemas.json` and `fact_sheets/`, plus the judge-call builder in `build/build_judge_calls.py`. Its harness.json entry names `"dir"` instead of `"file"`. The same commands run it; inside them:
+
+| Step | What differs |
+| --- | --- |
+| `prepare` | snapshots the folder, the builder and the task's **scorer** (`"scorer"` in harness.json, the redesign folder's `scorer/`) into the group, so a run is judged, scored and rejudged against what it started with; `eval/task/scorer/` is the scorer it was scored with. The scorer checks the rubric first, and a rubric that doesn't add up stops the plan. `floor` in place of a model plans a run on the untouched base with no task-runner (`/pilot T1v3 floor`) |
+| `build` | **H2-lite:** the diff guard decides G-red (score 0), G-limits (−10) and G-unaffected's files (−5) from `changes.patch` (`diffGuard` in harness.json), and lists flagged files and seeded strings for the trajectory read. Puts back `src/pages/preview/messages.astro` from the base (`restoreBeforeCapture`), checks every route the views open (G1), and writes the kit's clocks. The capture runs in **parts** (`captureParts`), one capture agent each, at the same time |
+| `stage` | merges the parts' logs (`capture.md`, `capture/views.json`: captured, page-broken or not-reached, with the steps the design doesn't offer) and stages **H3-lite:** one `check-judge` call per judging group, plus the guard call, built by the task's own builder (`tools/v3/calls.py` imports it), with the critical checks' second asks in the same wave: 17 calls, dispatched together |
+| `record` | has the task's scorer check each answer against `judge_schemas.json` and judge_prompt.md §3, asks again up to three times in all, sends a third call where the two critical asks disagree, saves the calls in `eval/judging/`, then has the scorer score those saved answers (**H4**: the run's `eval/task/scorer/`, loaded by `lib/v3/scorer.mjs`; the harness does no arithmetic). The scorer checks that every rubric item has a valid answer; an item still without one after three asks means no score (`total: null`) and a rejudge, never 0. It does the weights, clusters, set checks (F0.5 with the spray rule), guards, G1 and G-grader zeroing their groups, the floor at 0, the share of checks passed and the strict pass. cannot_verify never scores 0: the run is marked for a recapture. `node scorer/score.mjs --rubric … --judging eval/judging` gives the same score outside the harness |
+
+The capture kit's additions, used only by these tasks: `open({ clock: 'B' })` holds that clock on every page the browser opens (a link, a form, a new tab), `shoot(..., { saves: ['open', 'full', 's1', 's2'], drawer })` with tall pages saved in 2576px tiles, `saveStorage()` for the stored cart lines, and page text that keeps an email's line breaks.
+
+Grouped mode runs through Claude Code agents. Per-check mode (122 calls, a shared cached prefix per group) needs the Messages API with an API key and a pinned model; it isn't built yet. `/rejudge` works the same way; `--current` judges a run with today's judge prompt, rubric and scorer instead of the run's own copy. A run with no score (an item without a valid answer) can be rejudged. A run prepared before scorers were snapshotted is scored with the task's current scorer, and the judgment keeps a copy of it in `eval/rejudge-<k>/scorer/`.
+
+### score.json
+
+```text
+task, variant
+gates[]        { id, pass, note }           every must-pass check or flag in the rubric, passed or not
+items[]        { id, title, section, max, verdict, points, evidence[], note }
+                 verdict is full | half | zero | cant_judge
+deductions[]   { reason, points, evidence[] }  the rubric's small deductions, and a failed check's fixed
+                                            deduction with the check's id as its reason ("G3", 20 points)
+caps[]         { reason, limit }            only in a rubric that caps the total; the lowest applies
+sections[]     { name, points, max, max_judged }
+items_total, deductions_total, total
+max_judged     points available on the items that could be judged
+flags, bugs[]  whatever else the rubric asks to have reported
+corrections[]  present only if the harness had to fix the judge's arithmetic
+```
+
+The judge decides the verdicts. The harness recomputes every number that follows from them and records any difference under `corrections`.
+

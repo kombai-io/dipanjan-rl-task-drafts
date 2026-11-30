@@ -1,5 +1,5 @@
 // A folder-format task on a site that runs as a stack (Søren & Thorne at scale). The folder keeps
-// Harbor's layout, as Task 1 v3's does, but until the task is designed (step 11) only two files
+// Harbor's layout, as Task 1 v3's does, but until the task is designed only two files
 // are needed:
 //
 //   instruction.md              the prompt, sent as it is
@@ -15,7 +15,7 @@
 //                               builder and scorer named in harness.json ("judge", "scorer")
 //
 // A task whose harness.json entry has no "judge" is recorded with its evidence and no score: the
-// placeholder task step 10 tests the harness with is one.
+// placeholder task that tests the harness is one.
 import { readTaskDir, parseViews, viewPaths, pathsByView } from '../v3/task.mjs';
 
 export const STACK_REQUIRED = ['instruction.md', 'tests/capture.md'];
