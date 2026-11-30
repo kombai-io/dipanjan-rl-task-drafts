@@ -1,0 +1,9 @@
+node_modules/
+runs/*/site/
+# The live judge-call folders (pictures and all). A run's saved calls, eval/judging/ and
+# eval/rejudge-<k>/judging/, are committed with the run: they are what its score is worked out from.
+/judging/
+.harness/
+.DS_Store
+.claude/settings.local.json
+__pycache__/

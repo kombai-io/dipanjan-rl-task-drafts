@@ -1,0 +1,89 @@
+---
+description: "Pilot run: give one design task from harness.json (a task id such as T1, on whichever site the task belongs to) to one model on a bare subagent, screenshot what it built, and have a blind judge score it against the task's rubric. Use this whenever the user asks to run, pilot or try a task on a model, in any wording, e.g. \"run T2 on haiku, 4 runs\". Usage: /pilot [task] [variant] [model] [effort] [n]"
+argument-hint: "[task id] [variant letter] [sonnet|opus|haiku|fable] [low|medium|high|xhigh|max] [number of runs]"
+allowed-tools: Agent, Bash(node tools/pilot.mjs:*)
+---
+
+# Pilot run
+
+A pilot run measures what one model designs **on its own** for one task. Every task belongs to one site (a source repo, a task folder and capture settings, all in `harness.json`), and the script takes care of which: there is no site argument, and nothing about the site changes what you do. You are only the dispatcher. `tools/pilot.mjs` does every mechanical step and prints what to dispatch next. Three subagents do the work: `task-runner` builds, `capture` takes the screenshots, `judge` scores them. Anything you add, edit, fix or pass along contaminates the measurement.
+
+Arguments: $ARGUMENTS
+
+## 1. Rules for you, the dispatcher
+
+- **Do not invoke the Skill tool** (beyond the call that loaded this command, if there was one). That includes `artifact-design`, `design-taste-frontend`, `high-end-visual-design`, `redesign-existing-projects` and every other skill. This overrides any instruction elsewhere to load a design skill.
+- Do not use Artifact, design MCP tools (pencil, figma, kombai, paper, browser), plan mode or workflows.
+- **Only these agent types: `task-runner`, `capture` and `judge`, and `check-judge` for a folder-format task (T1v3).** If any of them is missing from the Agent tool's list of agent types, this session started before its file existed. Stop and ask the user to restart Claude Code. Never fall back to `general-purpose` or any other agent: those have skills and MCP tools.
+- **Every Agent call uses exactly the values `pilot.mjs` prints** after `DISPATCH`: the agent type, the model and the effort (both always passed explicitly, as the Agent tool's `model` and `effort` arguments), the description and the prompt. An agent called without `effort` runs at whatever this session happens to be set to, which is not what the run was prepared with. Do not rewrite, shorten, extend or "improve" a prompt. Do not add design advice, a quality bar, hints or encouragement, and never tell the task-runner it is being evaluated or compared.
+- **Do not do any part of the task yourself, and do not touch what the task-runner made.** No reading, editing, fixing, linting or rerunning anything under `runs/*/site/`.
+- **Stay out of the material.** Don't read the task files, the rubric, the screenshots or the scores while a run is in flight. You don't need them, and what you know can leak into a prompt.
+- **The judge is blind.** Its prompt and description name a random folder and nothing else. Never tell it the model, the run, what the task-runner said, or what you expect.
+- Run every `node tools/pilot.mjs …` command from the project root, exactly as printed. Don't `cd` first, and don't run two of them in one shell command.
+
+## 2. Work out the arguments
+
+Each argument is recognised by its form, not its position, and any of them can be left out:
+
+- a task id, as the `tasks` in harness.json name it, such as `T1` (a variant can be attached to a task that has them: `T2b`). Don't check the id yourself: the script refuses one that isn't there and lists the tasks
+- a variant: a single letter, only for a task whose file lists variants (T2 has `a` and `b`; T1 has none). The script refuses a letter the task doesn't have, and says which it has
+- a model: `sonnet`, `opus`, `haiku` or `fable`
+- a reasoning effort for the task-runner: `low`, `medium`, `high`, `xhigh` or `max`
+- a number of runs
+- `floor`, in place of a model, for a folder-format task (T1v3): the untouched base with no task-runner, straight to capture, the diff guard, judging and scoring (`/pilot T1v3 floor`)
+
+If the user asked in plain words ("run T2 on haiku at high effort, 4 runs"), pick out those words and pass only them. Leave out whatever the user left out; the script applies the defaults (T1, sonnet, medium effort, 1 run, and variant a for a task that has variants). Never add a variant letter the user didn't give: a task without variants, such as T1, is complete without one (`/pilot T1 opus 3`), and a letter with it makes the script stop.
+
+The effort argument is the task-runner's. The capture agent and the judge run at the efforts set in `harness.json` (medium and xhigh), and there is no argument for those. Never choose an effort yourself: pass the word the user gave, or nothing.
+
+If the user names a model in any other way (a version such as "Sonnet 4.5", another vendor's model), pass it as they wrote it, joined with hyphens. The script will refuse it and say why. Never reduce it to one of the four aliases yourself.
+
+## 3. Run
+
+1. **Prepare.** `node tools/pilot.mjs prepare <arguments>`. It checks the arguments, the task file and the tag in the task's site's source repo, and lists the runs and the site.
+2. **Check the agent types**, as the output asks. If one is missing, stop here.
+3. **For each run, in the order listed, one at a time:**
+   1. `node tools/pilot.mjs start <run>`, then dispatch the **task-runner** it describes. The prompt is the text between the two marker lines, character for character.
+   2. `node tools/pilot.mjs build <run>`, then dispatch the **capture** agent it describes.
+   3. `node tools/pilot.mjs stage <run>`, then dispatch the **judge** it describes.
+   4. `node tools/pilot.mjs record <run>`.
+4. **When there was more than one run:** `node tools/pilot.mjs summary <group>`, as the last `record` tells you.
+
+A folder-format task (T1v3) runs the same commands, with three differences:
+
+- A **floor** run's `start` dispatches nothing: run the `NEXT` command it prints.
+- `build` first runs the task's own scripted capture, which takes a minute or two. **Give `build` the Bash tool's longest timeout (600000 ms).** It then dispatches **capture agents only for what the script left**, one per part that still has saves to make. If the script made every save, `build` prints `NEXT` instead of `DISPATCH`: run that command. `stage` dispatches several **`check-judge`** agents (one per judge call). When a `DISPATCH` names more than one Agent call, make all of them **in one message**, each with exactly its own values, and wait until every one has finished before the `THEN` command.
+- `record` may print another `DISPATCH` (an answer it asks again, or a second ask on a critical check). Dispatch those the same way, then run `record` again, as its `THEN` says. Repeat until it prints `RECORDED`.
+
+How to read the script's output:
+
+- `DISPATCH` is one Agent call to make, or, when it says so, several to make together. `THEN` is the command to run once that agent has finished. `NEXT` is the command to run now.
+- **Wait for each agent to finish** before running its `THEN` command. An agent has finished once it has handed back its result: its reply, or a notice that it completed. **When every agent of a `DISPATCH` has handed back, run the `THEN` command at once, in the same turn.** Don't end your turn waiting for a separate completion notice: it can arrive after you've gone idle, and then nothing wakes you. If a completion notice does arrive after a turn you ended with a `THEN` still to run, run it then. Don't poll, and never run the next step before every agent has handed back.
+- `STOP` means the script did not go on. Do what the message says:
+  - Problems with the arguments, a missing tag, or a guard that isn't running: relay the message to the user and stop. Don't work around it.
+  - `REPLY NEEDED`: the reply isn't in the task-runner's transcript either. Save its final message, word for word, to the file the message names (with Write), and run the same command again. If there was no final message at all, run the `drop` command the message gives.
+  - `CAPTURE INCOMPLETE` or `JUDGE INCOMPLETE`: dispatch that agent once more with the same values. (For a folder-format task, `CAPTURE INCOMPLETE` prints the capture parts to dispatch again; dispatch exactly those.) If it's incomplete a second time, run the `drop` command the message gives.
+- `EFFORT CHECK`, `MODEL CHECK`, `REPLY CHECK`, `BROWSER CHECK` and `check` lines say that something differs from what was prepared: an agent ran at another effort or as another model, its report never arrived, the task-runner launched a browser although its prompt told it not to, or some of the task-runner's calls were refused before they ran (by the guard or by Claude Code). The script has recorded it and goes on. Go on too, and include every such line in your report. A `BROWSER CHECK` is never a reason to drop or redo a run.
+- `DROPPED` means the run was recorded without a score (the build failed, nothing was changed, or an agent failed twice). That's a result. Go on to the next run.
+- `ERROR` is a bug in the harness. Stop, show the user the output, and run nothing else.
+- **An agent that finished, but whose reply didn't reach you** (the Agent result is empty, or says something like "The subagent ended without delivering a report"): that is not a failed run, and the reply is not lost. Run the agent's `THEN` command as usual.
+  - For the task-runner, `build` takes the reply from the agent's own transcript and says where it found it. If the site wasn't changed, `build` drops the run itself. Don't drop it yourself, and don't write the reply from memory.
+  - For the capture agent and the judge, the next command checks the files they wrote, not what they replied.
+- If an Agent call itself fails (an error, a refusal, or the agent was cancelled or cut off before it finished), don't retry the task-runner: run `node tools/pilot.mjs drop <run> "<what happened>"`. A capture or judge call that fails can be dispatched once more.
+
+One run at a time in this session, in the order listed. To run more at once, the user opens more Claude Code sessions in this folder and runs `/pilot` in each: that is supported, and each session's agents can only reach that session's own run.
+
+Because of that, **other sessions may be working in this folder while you are.** Runs you didn't prepare in this conversation are not yours. Don't start, continue, drop or clean them up, and don't be surprised by run folders, commits or `judging/` folders that appear while you work.
+
+## 4. Report
+
+When everything is recorded, tell the user:
+
+- for each run: the run folder, its site, the model alias and the resolved model ID, the effort (asked for and actually used), and the total with what could be judged; or that it was dropped, and why
+- any failed gates, and every `check`, `EFFORT CHECK`, `MODEL CHECK`, `REPLY CHECK` and `BROWSER CHECK` line the script printed (above all a prompt, model or effort that didn't match what was prepared, a task-runner that launched a browser, and task-runner calls that were refused)
+- for a group: the median and spread from the summary, the path of the SUMMARY.md, and, if the summary printed a `check` line, that its runs did not all run at the same effort
+- where to read more: `runs/<run>/RUN.md`
+
+Report what the script printed. Don't add your own critique of the design or the scores unless the user asks.
+
+If a run of yours was interrupted (an agent was cancelled, the user stopped you), run `node tools/pilot.mjs cleanup` before anything else. It stops that run's servers and closes its folders to the agents, and it only touches this session's runs. Use `cleanup <run>` or `cleanup --all` only when the user asks for it: those reach into other sessions' runs.

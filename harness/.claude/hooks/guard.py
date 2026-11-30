@@ -1,0 +1,778 @@
+#!/usr/bin/env python3
+"""PreToolUse guard for the three subagents (registered in .claude/settings.json).
+
+It keeps each agent inside the files it is meant to see:
+
+  all three     no Claude Code config, skills or plugins (~/.claude, ~/.agents,
+                any .claude directory, SKILL.md files), and no starting `claude`.
+                Each may hand its final report back (SubagentHandback, below).
+  task-runner   only its run's site/. Read, Write and Edit paths must be inside
+                it, and every shell command must start there (`cd <site>`) and
+                mention nothing else under the home directory or this project.
+  capture       only its run's site/ (to read) and eval/ (to write), and the
+                capture kit. Same shell rule.
+  judge         only its own judging/<id>/ folder. Shell is limited to `ls` and
+                `find` there.
+  check-judge   the same as judge, for folder-format tasks, whose judging is
+                several calls at once: the run's "judging" is then a list of
+                folders, one per call.
+
+What no agent may name, whichever site its run is on, comes from harness.json:
+the task folder and the source repo of every site under "sites", the task files'
+names, and this project. An agent on one site is kept out of every other site's
+folders as well as its own site's.
+
+Which folders are "its own" comes from .harness/active/<run>.json, one file per
+run in flight, written by tools/pilot.mjs:
+
+  { "run": ..., "session_id": ..., "phase": "task" | "capture" | "judge",
+    "site": ..., "eval": ..., "judging": <folder> or [<folder>, ...] }
+
+An agent may only use the runs whose session_id equals the hook input's
+session_id and whose phase is its own. Several Claude Code sessions can
+therefore run in this folder at once without their agents reaching each other.
+With no matching file, or no session_id, the agent can do nothing: the guard
+fails closed.
+
+The one call that needs no run is the hand-back. Claude Code gives every
+background subagent a tool named SubagentHandback, input {"message": "<text>"},
+and that call is how the agent's final report reaches the session that started
+it. It touches no file, so it is allowed in any state, including for an agent
+that has been shut out of its run: blocked, the agent retries until Claude Code
+gives up and the dispatcher is told there was no report. Only that exact tool
+name with exactly that input passes; any other tool an agent wasn't given is
+still refused.
+
+It checks paths and command text. That stops a model wandering into those
+files, but it is not a sandbox against deliberate evasion.
+
+It runs on every tool call in this project but only enforces for those three
+agents (hook input `agent_type`). Exit 0 allows the call. Exit 2 blocks it, and
+stderr goes back to the model, so the messages give nothing away. Input that
+can't be parsed is blocked.
+
+Calls from the main session pass through. When one of them runs tools/pilot.mjs,
+the guard also leaves a heartbeat in .harness/heartbeat/ carrying the session
+id. That is how pilot.mjs knows the hook is live in this session, and which
+session a run belongs to, before it lets an agent be dispatched.
+
+Set GUARD_LOG=/path/to/file to append every hook input there for debugging.
+"""
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+
+HOME = os.path.expanduser("~")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+STATE = os.path.join(ROOT, ".harness")
+
+
+def find_repo(start):
+    """The repo the harness lives in: the nearest folder at or above it with a .git."""
+    here = start
+    while True:
+        if os.path.exists(os.path.join(here, ".git")):
+            return here
+        parent = os.path.dirname(here)
+        if parent == here:
+            return start
+        here = parent
+
+
+# Relative folders in harness.json are relative to it.
+REPO = find_repo(ROOT)
+GUARDED = ("task-runner", "capture", "judge", "check-judge")
+
+MESSAGE = "Not permitted in this environment."
+HINT = MESSAGE + " Shell commands have to run inside {where}: start the command with `cd {path}`."
+FILE_HINT = MESSAGE + " Files you read or write have to be inside the repo: {path}"
+
+# ---------------------------------------------------------------- all three
+
+_ROOTS = [
+    os.path.join(HOME, sub)
+    for sub in (".claude", ".agents", ".config/claude", "Library/Application Support/Claude")
+]
+BLOCKED_ROOTS = sorted(set(_ROOTS + [os.path.realpath(r) for r in _ROOTS]))
+
+# Text checks for shell commands and glob patterns.
+TEXT_PATTERNS = [
+    re.compile(r"\.claude\b"),
+    re.compile(r"\.agents\b"),
+    re.compile(r"skill\.md", re.IGNORECASE),
+    re.compile(r"Application Support/Claude"),
+]
+# A new Claude Code session would bring every skill and plugin back.
+CLAUDE_CLI = re.compile(
+    r"(?:^|[;&|(`\n]|\$\(|\b(?:exec|env|xargs|sudo|nohup|time|command)\s)\s*(?:\S*/)?claude(?:\s|$)"
+    r"|claude-code"
+)
+PATH_KEYS = ("file_path", "path", "notebook_path")
+
+
+def forms(value, cwd):
+    """The path as written and with symlinks resolved, both absolute."""
+    p = os.path.expanduser(value)
+    if not os.path.isabs(p):
+        p = os.path.join(cwd, p)
+    return {os.path.abspath(p), os.path.realpath(p)}
+
+
+def roots_of(paths):
+    out = set()
+    for p in paths:
+        out.add(os.path.abspath(p))
+        out.add(os.path.realpath(p))
+    return sorted(out)
+
+
+def inside(candidates, roots):
+    """True when every form of the path is one of the roots or lies under one."""
+    return bool(roots) and all(
+        any(c == r or c.startswith(r + os.sep) for r in roots) for c in candidates
+    )
+
+
+def config_blocked(tool_input, cwd):
+    """The checks every guarded agent gets: the same ones the raw guard makes."""
+    command = tool_input.get("command")
+    if isinstance(command, str) and (
+        any(p.search(command) for p in TEXT_PATTERNS) or CLAUDE_CLI.search(command)
+    ):
+        return True
+    for key in PATH_KEYS:
+        value = tool_input.get(key)
+        if not (isinstance(value, str) and value):
+            continue
+        for candidate in forms(value, cwd):
+            if any(candidate == r or candidate.startswith(r + os.sep) for r in BLOCKED_ROOTS):
+                return True
+            if ".claude" in candidate.split(os.sep):
+                return True
+            if os.path.basename(candidate).lower() == "skill.md":
+                return True
+    pattern = tool_input.get("pattern")
+    if isinstance(pattern, str) and any(p.search(pattern) for p in TEXT_PATTERNS):
+        return True
+    return False
+
+
+# ------------------------------------------------------- what must stay hidden
+
+def load_config():
+    try:
+        with open(os.path.join(ROOT, "harness.json"), encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def active_runs(session_id, phase):
+    """The runs in flight that belong to this session and are in this phase."""
+    if not isinstance(session_id, str) or not session_id:
+        return []
+    folder = os.path.join(STATE, "active")
+    try:
+        names = sorted(n for n in os.listdir(folder) if n.endswith(".json"))
+    except OSError:
+        return []
+    runs = []
+    for name in names:
+        try:
+            with open(os.path.join(folder, name), encoding="utf-8") as f:
+                entry = json.load(f)
+        except (OSError, ValueError):
+            continue  # being written, or damaged: not a run anyone may use
+        if isinstance(entry, dict) and entry.get("session_id") == session_id and entry.get("phase") == phase:
+            runs.append(entry)
+    return runs
+
+
+def paths_of(runs, *keys):
+    """The folders these keys name in the runs: a string, or a list of strings (a judging of several calls)."""
+    found = []
+    for run in runs:
+        for key in keys:
+            value = run.get(key)
+            if isinstance(value, str) and value:
+                found.append(value)
+            elif isinstance(value, list):
+                found += [v for v in value if isinstance(v, str) and v]
+    return roots_of(found)
+
+
+EVAL_PATTERNS = [
+    re.compile(r"(?:^|[\s\"'=(:/])eval/"),
+    re.compile(r"/eval(?=$|[\s\"';|&)])"),
+]
+
+
+def distinctive(name):
+    """A name that can only mean that one thing: it has a digit, a separator or a
+    capital inside it (T1-browse, 00-repo-setup, ReviewerOutputs).
+
+    A name that is one plain word (README, temp, notes) is in every repo, the
+    site included, so as a hidden word it refuses ordinary commands such as
+    `cat README.md` and `grid-template-columns` while hiding nothing: the task
+    folder's own path is protected (protected_roots) whatever the file is called.
+    """
+    return bool(re.search(r"[\d_.\-]|[a-z][A-Z]", name))
+
+
+def site_folders(config, key):
+    """That folder ("taskDir" or "sourceRepo") of every site in harness.json.
+
+    Each site under "sites" has its own. A harness.json from before sites had
+    one of each at the top level; those count too, so the guard protects them
+    whichever shape it reads.
+    """
+    entries = [config]
+    sites = config.get("sites")
+    if isinstance(sites, dict):
+        entries += [site for site in sites.values() if isinstance(site, dict)]
+    folders = []
+    for entry in entries:
+        value = entry.get(key)
+        if isinstance(value, str) and value.strip(os.sep):
+            folders.append(os.path.join(REPO, value))  # an absolute value stays as it is
+    return folders
+
+
+def hidden_patterns(config):
+    """Text that points at the task files, the rubric or the harness itself, on any site.
+
+    Only the task folders' names and the task files' names, never a site's own
+    name: that is in the site's code (`tollivers-basket`), and hiding it would
+    refuse ordinary work while protecting nothing the folder paths don't.
+    """
+    words = ["_ClaudeArtifacts"]
+    for task_dir in site_folders(config, "taskDir"):
+        words.append(os.path.basename(task_dir.rstrip(os.sep)))
+        try:
+            stems = [os.path.splitext(n)[0] for n in os.listdir(task_dir) if not n.startswith(".")]
+            words += [s for s in stems if distinctive(s)]
+        except OSError:
+            pass
+    tasks = config.get("tasks")
+    if isinstance(tasks, dict):
+        for task in tasks.values():
+            if isinstance(task, dict) and isinstance(task.get("file"), str):
+                words.append(os.path.splitext(task["file"])[0])
+    # As whole names, not inside longer words.
+    patterns = [
+        re.compile(r"(?<![A-Za-z0-9])" + re.escape(w) + r"(?![A-Za-z0-9])", re.IGNORECASE)
+        for w in sorted(set(words)) if len(w) > 3
+    ]
+    patterns += [
+        re.compile(r"judging", re.IGNORECASE),
+        re.compile(r"\.harness\b"),
+        re.compile(r"harness\.json", re.IGNORECASE),
+        re.compile(r"(?:^|[^\w.\-])runs/"),
+        # Claude Code names this project's folders after its path: the transcripts
+        # (~/.claude/projects/<slug>) and each session's scratchpad
+        # (/tmp/claude-<uid>/<slug>/<session>/scratchpad). Subagents are told the
+        # dispatcher's scratchpad, and what that session keeps there isn't theirs.
+        re.compile(re.escape(re.sub(r"[^A-Za-z0-9]", "-", ROOT))),
+    ]
+    return patterns
+
+
+def protected_roots(config):
+    """Folders no guarded agent's shell command may name, outside its own folder:
+    every site's task folder, source repo and the folder that holds the repo."""
+    paths = [HOME, ROOT] + site_folders(config, "taskDir")
+    for repo in site_folders(config, "sourceRepo"):
+        paths += [repo, os.path.dirname(repo.rstrip(os.sep))]
+    return [p for p in roots_of(paths) if p not in ("", os.sep)]
+
+
+# ------------------------------------------------------------ shell commands
+
+LEADING_CD = re.compile(
+    r"""\s*(?:cd|pushd)\s+(?:"([^"]*)"|'([^']*)'|((?:\\.|[^\s;&|<>()])+))\s*(?:&&|;|\n|$)"""
+)
+BARE_CD = re.compile(r"(?:^|[;&|(\n])\s*(?:cd|pushd)\s*(?:$|[;&|)\n])")
+HOME_REFS = re.compile(
+    r"(?:^|[\s\"'=:(,])~(?:/|$|[\s\"')])"
+    r"|\$\{?(?:HOME|OLDPWD|CLAUDE_[A-Z_]+)\b"
+)
+TOKENS = re.compile(r"""[^\s"'`;|&()<>=,]+""")
+CLIMBS = re.compile(r"(?:^|/)\.\.(?:/|$)")
+
+
+def cd_target(match):
+    if match.group(1) is not None:
+        return match.group(1)
+    if match.group(2) is not None:
+        return match.group(2)
+    return re.sub(r"\\(.)", r"\1", match.group(3))
+
+
+HEREDOC = re.compile(r"""(?<!<)<<(?!<)-?\s*(['"]?)([A-Za-z_]\w*)\1""")
+# A relative module path in code: `from '../data/site'`, `import('./x')`,
+# `require("../x")`, `@import '../a.css'`, `url(../fonts/b.woff2)`. It is
+# relative to the file that holds it, not to the shell.
+SPECIFIER = re.compile(
+    r"""(?:\b(?:from|import|require)\s*\(?\s*(["'`])(\.{1,2}/[^"'`\n]*)\1"""
+    r"""|(?:@import\s+|\burl\(\s*)(["']?)(\.{1,2}/[^"'`)\s]*)\3)"""
+)
+
+
+def heredoc_target(line, start, end):
+    """The file a heredoc is written to (`cat > f <<EOF`, `cat <<EOF >> f`, `tee f <<EOF`), or None."""
+    own = re.split(r"[;&|(]", line[:start])[-1] + " " + re.split(r"[;&|)]", line[end:])[0]
+    if re.match(r"\s*cat\b", own):
+        found = re.search(r""">{1,2}\s*(["']?)([^\s"'<>]+)\1""", own)
+    elif re.match(r"\s*tee\b", own):
+        found = re.match(r"""\s*tee\s+(?:-\S+\s+)*(["']?)([^\s"'<>]+)\1""", own)
+    else:
+        found = None
+    return found.group(2) if found else None
+
+
+def pieces(command):
+    """The command in order, as ("shell", text, None) and ("body", text, file) parts.
+
+    A heredoc's body is data: the content of the file it is written to (`file`
+    names it), or the input of the program it is fed to (`file` is None). The
+    line that opens it, and everything after its closing line, is shell. A body
+    with no closing line runs to the end, as it does in the shell.
+    """
+    lines = command.split("\n")
+    out = []
+    shell = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        shell.append(line)
+        opened = HEREDOC.search(line)
+        if not opened:
+            i += 1
+            continue
+        end = next((j for j in range(i + 1, len(lines)) if lines[j].strip() == opened.group(2)), len(lines))
+        out.append(("shell", "\n".join(shell), None))
+        shell = []
+        out.append(("body", "\n".join(lines[i + 1:end]), heredoc_target(line, opened.start(), opened.end())))
+        i = end + 1
+    if shell:
+        out.append(("shell", "\n".join(shell), None))
+    return out
+
+
+GREP_COMMANDS = {"grep", "egrep", "fgrep", "rg"}
+# Options that take a value, as the next word or attached (-A3, --include=x). -e and
+# --regexp give the pattern; -f and --file give a pattern file, which is a path.
+GREP_VALUE_SHORT = {"grep": set("ABCmefdD"), "egrep": set("ABCmefdD"), "fgrep": set("ABCmefdD"),
+                    "rg": set("ABCmefgtTjMEr")}
+GREP_VALUE_LONG = {"--regexp", "--file", "--include", "--exclude", "--exclude-dir", "--exclude-from",
+                   "--max-count", "--after-context", "--before-context", "--context", "--directories",
+                   "--devices", "--label", "--glob", "--iglob", "--type", "--type-not", "--max-depth",
+                   "--threads", "--max-columns", "--encoding", "--sort", "--sortr", "--replace"}
+
+
+def words_with_spans(text):
+    """Split shell text into simple commands, each a list of (start, end, word without quotes).
+    A command ends at an unquoted ; & | ( ) or newline."""
+    commands, words = [], []
+    i, n = 0, len(text)
+    start, word, quote, in_word = None, [], None, False
+    def end_word(at):
+        nonlocal start, word, in_word
+        if in_word:
+            words.append((start, at, "".join(word)))
+        start, word, in_word = None, [], False
+    while i < n:
+        c = text[i]
+        if quote:
+            if c == quote:
+                quote = None
+            elif c == "\\" and quote == '"' and i + 1 < n:
+                word.append(text[i + 1])
+                i += 1
+            else:
+                word.append(c)
+        elif c in "'\"":
+            if not in_word:
+                start, in_word = i, True
+            quote = c
+        elif c == "\\" and i + 1 < n:
+            if not in_word:
+                start, in_word = i, True
+            word.append(text[i + 1])
+            i += 1
+        elif c.isspace() and c != "\n":
+            end_word(i)
+        elif c in ";&|()\n":
+            end_word(i)
+            if words:
+                commands.append(words)
+            words = []
+        else:
+            if not in_word:
+                start, in_word = i, True
+            word.append(c)
+        i += 1
+    end_word(n)
+    if words:
+        commands.append(words)
+    return commands
+
+
+def grep_patterns_out(text):
+    """Shell text with the search patterns of grep, egrep, fgrep, rg and `git grep` blanked out.
+
+    A pattern is data the program matches, never a path it opens, so a `../x` inside one
+    (`grep -rn "from '../messages" src`) climbs nowhere. Paths and pattern files (-f) are
+    kept, and every name in the command was already checked against what's protected and
+    hidden before this.
+    """
+    spans = []
+    for words in words_with_spans(text):
+        names = [w for _, _, w in words]
+        k = 0
+        while k < len(names) and re.match(r"^[A-Za-z_]\w*=", names[k]):
+            k += 1  # FOO=bar grep ...
+        if k < len(names) and names[k] == "git" and k + 1 < len(names) and names[k + 1] == "grep":
+            program, k = "grep", k + 2
+        elif k < len(names) and os.path.basename(names[k]) in GREP_COMMANDS:
+            program, k = os.path.basename(names[k]), k + 1
+        else:
+            continue
+        value_short = GREP_VALUE_SHORT[program]
+        explicit = False  # a pattern given with -e or --regexp (or -f): then no positional pattern
+        positional = None
+        options_done = False
+        j = k
+        while j < len(words):
+            w = names[j]
+            if not options_done and w == "--":
+                options_done = True
+            elif not options_done and w.startswith("--"):
+                name, _, attached = w.partition("=")
+                if name == "--regexp":
+                    explicit = True
+                    if attached:
+                        spans.append(words[j][:2])
+                    elif j + 1 < len(words):
+                        spans.append(words[j + 1][:2])
+                        j += 1
+                elif name == "--file":
+                    explicit = True
+                    if not attached:
+                        j += 1
+                elif name in GREP_VALUE_LONG and not attached:
+                    j += 1
+            elif not options_done and w.startswith("-") and len(w) > 1:
+                for pos, letter in enumerate(w[1:], start=1):
+                    if letter in value_short:
+                        rest = w[pos + 1:]
+                        if letter == "e":
+                            explicit = True
+                            if rest:
+                                spans.append(words[j][:2])
+                            elif j + 1 < len(words):
+                                spans.append(words[j + 1][:2])
+                                j += 1
+                        elif letter == "f":
+                            explicit = True
+                            if not rest:
+                                j += 1
+                        elif not rest:
+                            j += 1
+                        break
+            elif positional is None:
+                positional = j
+            j += 1
+        if not explicit and positional is not None:
+            spans.append(words[positional][:2])
+    for start, end in sorted(spans, reverse=True):
+        text = text[:start] + " " + text[end:]
+    return text
+
+
+def walk(text, here, zones):
+    """Follow each `cd` in the text and resolve anything with `..` in it, from `here`.
+
+    Returns (where it ends up, why it is refused or None).
+    """
+    tokens = TOKENS.findall(text)
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+        if token in ("cd", "pushd"):
+            target = tokens[i + 1] if i + 1 < len(tokens) else ""
+            if not target or "$" in target or target.startswith(("~", "-")):
+                return here, MESSAGE
+            if not inside(forms(target, here), zones):
+                return here, MESSAGE
+            here = os.path.realpath(os.path.join(here, target))
+            i += 1  # the target has been dealt with
+        elif CLIMBS.search(token):
+            if "$" in token or not inside(forms(token, here), zones):
+                return here, MESSAGE
+        i += 1
+    return here, None
+
+
+def shell_blocked(command, cwd, zones, allowed_files, hidden, protected, hint):
+    """Why this command is refused, or None.
+
+    The command has to start inside one of the zones, and may not name anything
+    else that is protected or hidden, or climb out with `..`.
+    """
+    if not isinstance(command, str) or not command.strip():
+        return MESSAGE
+
+    # 1. Where it runs. Subagent shells start in the project root, where a bare
+    #    `ls` or `cat README.md` would show the harness, so the command must put
+    #    itself inside a zone first.
+    here = os.path.realpath(cwd) if inside(forms(cwd, cwd), zones) else None
+    leading = LEADING_CD.match(command)
+    if leading:
+        target = cd_target(leading)
+        if "$" in target or "`" in target or target.startswith(("~", "-")):
+            return hint
+        if not inside(forms(target, here or cwd), zones):
+            return hint
+    elif here is None:
+        return hint
+    if BARE_CD.search(command):
+        return MESSAGE
+
+    # 2. What it names. Take the allowed folders out of the text, then nothing
+    #    protected or hidden may be left.
+    rest = command
+    for allowed in sorted(set(zones) | set(allowed_files), key=len, reverse=True):
+        for form in {allowed, allowed.replace(" ", "\\ ")}:
+            rest = re.sub(re.escape(form) + r"(?![\w.\-])", " ", rest)
+    lowered = rest.lower()
+    if any(p.lower() in lowered for p in protected):
+        return MESSAGE
+    if HOME_REFS.search(rest):
+        return MESSAGE
+    if any(p.search(rest) for p in hidden):
+        return MESSAGE
+
+    # 3. Where it goes. Follow each `cd`, and resolve anything with `..` in it,
+    #    from where it applies. Shell text and a body fed to a program (`python3 -
+    #    <<EOF`) run in the shell's folder. A body written to a file is that
+    #    file's content, so its `..` is relative to the file's folder. In either
+    #    kind of body, a relative module path (`from '../data/site'`) is relative
+    #    to the file it ends up in, which can't be known here, so it is left out.
+    #    In shell text, a grep or rg search pattern is data too (grep_patterns_out), and
+    #    so is a quoted module path, as in a body.
+    here = here or cwd
+    for kind, text, target in pieces(command):
+        if kind == "shell":
+            # A module path quoted in shell text (`printf '... from "../x";'`, `echo "import '../y'"`)
+            # is data being written somewhere, not a path the shell opens: dropped as in bodies.
+            here, reason = walk(SPECIFIER.sub(" ", grep_patterns_out(text)), here, zones)
+        else:
+            text = SPECIFIER.sub(" ", text)
+            base = here
+            if target and "$" not in target and not target.startswith("~"):
+                base = os.path.dirname(os.path.normpath(os.path.join(here, target)))
+            _, reason = walk(text, base, zones)
+        if reason:
+            return reason
+    return None
+
+
+# ------------------------------------------------------------------ per agent
+
+def file_path_of(tool_input):
+    value = tool_input.get("file_path")
+    return value if isinstance(value, str) and value else None
+
+
+def check_task_runner(tool, tool_input, cwd, config, session_id):
+    sites = paths_of(active_runs(session_id, "task"), "site")
+    if not sites:
+        return MESSAGE
+    path = sites[0] if len(set(os.path.realpath(s) for s in sites)) == 1 else "<the repo's path>"
+    if tool == "Bash":
+        hint = HINT.format(where="the repo", path=path)
+        return shell_blocked(
+            tool_input.get("command"), cwd, sites, [],
+            hidden_patterns(config) + EVAL_PATTERNS, protected_roots(config), hint,
+        )
+    if tool in ("Read", "Write", "Edit"):
+        value = file_path_of(tool_input)
+        if value and inside(forms(value, cwd), sites):
+            return None
+        # Claude Code tells every agent about a scratchpad folder outside the repo. Say where files go instead.
+        return FILE_HINT.format(path=path)
+    return MESSAGE
+
+
+def check_capture(tool, tool_input, cwd, config, session_id):
+    runs = active_runs(session_id, "capture")
+    readable = paths_of(runs, "site", "eval")
+    writable = paths_of(runs, "eval")
+    if not readable or not writable:
+        return MESSAGE
+    kit = roots_of([os.path.join(ROOT, "tools", "capture-kit.mjs")])
+    if tool == "Bash":
+        hint = HINT.format(where="your eval folder", path="<the eval folder from your brief>")
+        # Its own eval/ is where it works, so EVAL_PATTERNS don't apply here.
+        hidden = hidden_patterns(config)
+        hidden += [re.compile(r"score\.(?:json|md)", re.IGNORECASE), re.compile(r"\bRUN\.md\b")]
+        return shell_blocked(
+            tool_input.get("command"), cwd, readable, kit, hidden, protected_roots(config), hint
+        )
+    value = file_path_of(tool_input)
+    if not value:
+        return MESSAGE
+    candidates = forms(value, cwd)
+    if tool == "Read" and (inside(candidates, readable) or inside(candidates, kit)):
+        return None
+    if tool in ("Write", "Edit") and inside(candidates, writable):
+        return None
+    return MESSAGE
+
+
+JUDGE_LISTING = re.compile(
+    r"""\s*(?:cd\s+(?:"([^"]*)"|'([^']*)'|(\S+))\s*&&\s*)?(ls|find)((?:\s[^;&|`$<>\n]*)?)\s*"""
+)
+FIND_ACTIONS = re.compile(r"-(?:exec|execdir|ok|okdir|delete|fprint\w*|fls)\b")
+
+
+def check_judge(tool, tool_input, cwd, config, session_id):
+    zone = paths_of(active_runs(session_id, "judge"), "judging")
+    if not zone:
+        return MESSAGE
+    if tool in ("Read", "Write"):
+        value = file_path_of(tool_input)
+        if value and inside(forms(value, cwd), zone):
+            return None
+        return MESSAGE
+    if tool != "Bash":
+        return MESSAGE
+    command = tool_input.get("command")
+    match = JUDGE_LISTING.fullmatch(command) if isinstance(command, str) else None
+    if not match:
+        return MESSAGE
+    cd_to = next((g for g in match.group(1, 2, 3) if g is not None), None)
+    args = match.group(5) or ""
+    if FIND_ACTIONS.search(args) or "~" in args or CLIMBS.search(cd_to or ""):
+        return MESSAGE
+    here = cwd
+    if cd_to is not None:
+        if not os.path.isabs(cd_to) or not inside(forms(cd_to, cwd), zone):
+            return MESSAGE
+        here = cd_to
+    named = [t for t in TOKENS.findall(args) if not t.startswith("-")]
+    if any(CLIMBS.search(t) for t in named):
+        return MESSAGE
+    absolute = [t for t in named if os.path.isabs(t)]
+    if any(not inside(forms(t, here), zone) for t in absolute):
+        return MESSAGE
+    if cd_to is None and not absolute:
+        return MESSAGE  # a bare `ls` would list the project root
+    if cd_to is None and any("/" in t and not os.path.isabs(t) for t in named):
+        return MESSAGE
+    return None
+
+
+CHECKS = {"task-runner": check_task_runner, "capture": check_capture, "judge": check_judge, "check-judge": check_judge}
+
+HANDBACK = "SubagentHandback"
+
+
+def is_handback(tool, tool_input):
+    """The agent returning its final report: that tool, and a text message and nothing else."""
+    return (
+        tool == HANDBACK
+        and isinstance(tool_input, dict)
+        and set(tool_input) == {"message"}
+        and isinstance(tool_input["message"], str)
+    )
+
+
+def check(agent, data):
+    tool = data.get("tool_name")
+    tool_input = data.get("tool_input")
+    if not isinstance(tool_input, dict):
+        return MESSAGE
+    if is_handback(tool, tool_input):
+        return None  # needs no run: see the note on the hand-back at the top
+    cwd = data.get("cwd") or os.getcwd()
+    if config_blocked(tool_input, cwd):
+        return MESSAGE
+    return CHECKS[agent](tool, tool_input, cwd, load_config(), data.get("session_id"))
+
+
+SHELL_OPERATORS = ("&&", "||", ";", "|", "&")
+
+
+def heartbeat(data):
+    """Tell tools/pilot.mjs that this hook ran for the call that started it, and in which session.
+
+    The file is named after the command (its subcommand and first argument,
+    which pilot.mjs can work out from its own arguments) and the session, so
+    sessions running at the same time don't overwrite each other's.
+    """
+    try:
+        command = (data.get("tool_input") or {}).get("command")
+        if data.get("tool_name") != "Bash" or not isinstance(command, str) or "tools/pilot.mjs" not in command:
+            return
+        words = []
+        for word in command.split("tools/pilot.mjs", 1)[1].split():
+            if word in SHELL_OPERATORS or re.match(r"\d*[<>|;&]", word):
+                break  # a separator or a redirection such as 2>&1: the arguments end here
+            words.append(word.strip("\"'"))
+        key = hashlib.sha1(" ".join(words[:2]).encode("utf-8")).hexdigest()[:16]
+        session_id = data.get("session_id")
+        session_id = session_id if isinstance(session_id, str) else ""
+        folder = os.path.join(STATE, "heartbeat")
+        os.makedirs(folder, exist_ok=True)
+        now = time.time()
+        name = "%s.%s.json" % (key, re.sub(r"[^A-Za-z0-9_-]", "_", session_id) or "none")
+        temp = os.path.join(folder, "%s.%d.tmp" % (name, os.getpid()))
+        with open(temp, "w", encoding="utf-8") as f:
+            json.dump({"session_id": session_id, "time": now}, f)
+        os.replace(temp, os.path.join(folder, name))
+        for other in os.listdir(folder):  # sweep old ones
+            path = os.path.join(folder, other)
+            if now - os.path.getmtime(path) > 900:
+                os.remove(path)
+    except Exception:
+        pass
+
+
+def main():
+    raw = sys.stdin.read()
+    log = os.environ.get("GUARD_LOG")
+    if log:
+        try:
+            with open(log, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"argv": sys.argv[1:], "input": raw}) + "\n")
+        except OSError:
+            pass
+    try:
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            raise ValueError("not an object")
+    except ValueError:
+        print(MESSAGE, file=sys.stderr)
+        return 2
+    agent = data.get("agent_type")
+    if agent not in GUARDED:
+        heartbeat(data)
+        return 0
+    try:
+        reason = check(agent, data)
+    except Exception:
+        reason = MESSAGE  # fail closed
+    if reason:
+        print(reason, file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

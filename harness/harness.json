@@ -1,0 +1,225 @@
+{
+  "sites": {
+    "soren-thorne-at-scale": {
+      "name": "Søren & Thorne at scale (V3 platform)",
+      "sourceRepo": "soren-thorne-platform/base",
+      "taskDir": "soren-thorne-platform/tasks/placeholder",
+      "devPort": 5173,
+      "capture": {
+        "now": "2026-11-14T14:00",
+        "timezone": "America/New_York",
+        "locale": "en-US",
+        "nowParamTags": [
+          "tasks-base"
+        ],
+        "clocks": {
+          "A": "2026-11-14T14:00",
+          "B": "2026-11-25T14:00",
+          "C": "2026-12-06T15:00",
+          "D": "2026-11-14T17:30"
+        }
+      },
+      "packageCommit": {
+        "message": "Søren & Thorne platform",
+        "name": "soren-thorne",
+        "email": "dev@soren-thorne.example"
+      },
+      "stack": {
+        "install": [
+          "npm",
+          "ci",
+          "--offline",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "build": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "start": [
+          "npm",
+          "run",
+          "start"
+        ],
+        "portVars": [
+          "WEB_PORT",
+          "DESK_PORT",
+          "OFFICE_PORT",
+          "API_PORT",
+          "SANDBOX_PORT",
+          "MESSAGING_PORT"
+        ],
+        "origins": {
+          "web": "WEB_PORT",
+          "desk": "DESK_PORT",
+          "office": "OFFICE_PORT",
+          "api": "API_PORT",
+          "sandbox": "SANDBOX_PORT",
+          "messaging": "MESSAGING_PORT"
+        },
+        "ready": {
+          "web": "/",
+          "desk": "/desk",
+          "office": "/office",
+          "api": "/api/clock",
+          "sandbox": {
+            "path": "/",
+            "status": [
+              401,
+              200
+            ]
+          },
+          "messaging": "/health"
+        },
+        "env": {
+          "TZ": "America/New_York",
+          "ST_DEV_LOGIN": "1",
+          "JOBS": "off",
+          "SHOP_SYSTEM_MAX_PER_MINUTE": "100000",
+          "SHOP_SYSTEM_API_KEY": "soren-thorne-local-shop-system"
+        },
+        "unsetEnv": [
+          "DATABASE_URL",
+          "MESSAGING_URL",
+          "SHOP_SYSTEM_WEBHOOK_URL",
+          "ST_WEB_ORIGIN",
+          "ST_DB_DIR",
+          "SHOP_SYSTEM_JOURNAL",
+          "MESSAGING_DATA_DIR",
+          "ST_MAIL_DIR",
+          "ST_CLOCK",
+          "NODE_ENV"
+        ],
+        "dataEnv": {
+          "ST_DB_DIR": "db",
+          "SHOP_SYSTEM_JOURNAL": "shop-system/journal.json",
+          "MESSAGING_DATA_DIR": "messaging",
+          "ST_MAIL_DIR": "mail"
+        },
+        "clockEnv": "ST_CLOCK",
+        "clockProbe": {
+          "app": "api",
+          "path": "/api/clock",
+          "field": "now"
+        },
+        "portBase": 59700,
+        "portMax": 59999,
+        "readyTimeoutSec": 90,
+        "apps": {
+          "desk": {
+            "prefix": "/desk"
+          },
+          "office": {
+            "prefix": "/office"
+          }
+        },
+        "logins": {
+          "desk": {
+            "page": "/desk/dev-login",
+            "api": "/api/desk/dev-login",
+            "session": "/api/desk/session",
+            "users": {
+              "red-hook": "maya@sorenandthorne.com",
+              "fort-greene": "jonas@sorenandthorne.com",
+              "greenpoint": "ines@sorenandthorne.com"
+            }
+          },
+          "office": {
+            "page": "/office/dev-login",
+            "api": "/api/office/dev-login",
+            "session": "/api/office/session",
+            "users": {
+              "owner": "sofie@sorenandthorne.com"
+            }
+          },
+          "web": {
+            "page": "/account/dev-login",
+            "api": "/api/web/dev-login",
+            "session": "/api/web/session",
+            "users": {}
+          }
+        },
+        "storage": {
+          "cart": "st-pickup-cart"
+        },
+        "shopSystem": {
+          "header": "x-shop-api-key",
+          "key": "soren-thorne-local-shop-system"
+        }
+      }
+    }
+  },
+  "tasks": {
+    "ST3-placeholder": {
+      "site": "soren-thorne-at-scale",
+      "dir": "task",
+      "tag": "tasks-base",
+      "placeholder": true,
+      "promptClosing": "Don't open a browser or take screenshots to check your work; build it and read the code instead.",
+      "clocks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "restoreBeforeCapture": [
+        "shop-system/",
+        "server/shop-system/",
+        "server/db/seed/",
+        "apps/office/src/features/messages/PreviewPage.tsx",
+        "server/routes/office/messages-preview.ts",
+        "server/notifications/preview.ts"
+      ],
+      "diffGuard": {
+        "G-restored": [
+          "shop-system/",
+          "server/shop-system/",
+          "server/db/seed/",
+          "apps/office/src/features/messages/PreviewPage.tsx",
+          "server/routes/office/messages-preview.ts",
+          "server/notifications/preview.ts"
+        ]
+      },
+      "captureParts": [
+        [
+          "V01",
+          "V02"
+        ],
+        [
+          "V03",
+          "V04"
+        ]
+      ]
+    }
+  },
+  "defaults": {
+    "task": "ST3-placeholder",
+    "variant": "a",
+    "model": "sonnet",
+    "effort": "medium",
+    "n": 1
+  },
+  "models": [
+    "sonnet",
+    "opus",
+    "haiku",
+    "fable"
+  ],
+  "maxRuns": 12,
+  "captureModel": "sonnet",
+  "judgeModel": "opus",
+  "captureEffort": "medium",
+  "judgeEffort": "xhigh",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "focusScale": 2,
+  "clone": {
+    "history": "none",
+    "neutralRefs": true,
+    "buildTimeoutSec": 300,
+    "previewHost": "127.0.0.1"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "pilot-harness-tools",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Scripts behind /pilot and /rejudge, and the Playwright kit the capture agent uses.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "browsers": "playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "1.65.0"
+  }
+}

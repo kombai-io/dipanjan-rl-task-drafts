@@ -1,0 +1,186 @@
+// Paths, config and small helpers shared by the pilot scripts.
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+// The repo the harness lives in: its parent repo when the harness is a folder in one (the repo root
+// holds the apps, their bases and tasks), or the harness's own folder when it is a repo of its own.
+// Relative paths in harness.json are relative to it.
+export const REPO = (() => {
+  const top = spawnSync('git', ['rev-parse', '--show-toplevel'], { cwd: ROOT, encoding: 'utf8' });
+  return top.status === 0 && top.stdout.trim() ? fs.realpathSync(top.stdout.trim()) : ROOT;
+})();
+/** A path from harness.json: absolute as it is, or relative to the repo. */
+export const repoPath = (value) => (typeof value === 'string' ? path.resolve(REPO, value) : value);
+export const RUNS = path.join(ROOT, 'runs');
+export const JUDGING = path.join(ROOT, 'judging');
+export const STATE = path.join(ROOT, '.harness');
+export const ACTIVE = path.join(STATE, 'active');
+export const HEARTBEATS = path.join(STATE, 'heartbeat');
+export const KIT = path.join(ROOT, 'tools', 'capture-kit.mjs');
+
+/** Something to tell the user, as opposed to a bug. The CLI prints it and exits 1. */
+export class Stop extends Error {}
+
+export function loadConfig() {
+  const file = path.join(ROOT, 'harness.json');
+  let config;
+  try {
+    config = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    throw new Stop(`Can't read harness.json: ${error.message}`);
+  }
+  // Each site and task is checked when it is used (lib/sites.mjs), so a half-written
+  // entry for one site doesn't stop runs on another.
+  for (const key of ['sites', 'tasks', 'defaults', 'models', 'viewport']) {
+    if (config[key] === undefined) throw new Stop(`harness.json has no "${key}".`);
+  }
+  return config;
+}
+
+export function readJson(file, fallback) {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    if (fallback !== undefined) return fallback;
+    throw error;
+  }
+}
+
+export function writeJson(file, value) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(value, null, 2) + '\n');
+}
+
+export function writeText(file, text) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text);
+}
+
+/** Run a command and return { ok, code, out }. Never throws on a non-zero exit. */
+export function sh(command, args, { cwd, timeoutSec = 120, env } = {}) {
+  const result = spawnSync(command, args, {
+    cwd,
+    encoding: 'utf8',
+    timeout: timeoutSec * 1000,
+    maxBuffer: 64 * 1024 * 1024,
+    env: env ? { ...process.env, ...env } : process.env,
+  });
+  const out = `${result.stdout ?? ''}${result.stderr ?? ''}`;
+  const timedOut = result.error?.code === 'ETIMEDOUT';
+  return {
+    ok: result.status === 0,
+    code: result.status,
+    out: timedOut ? `${out}\n(timed out after ${timeoutSec}s)` : result.error && !out ? String(result.error) : out,
+    stdout: result.stdout ?? '',
+    timedOut,
+  };
+}
+
+export function git(cwd, ...args) {
+  return sh('git', args, { cwd });
+}
+
+/** Like git(), but a failure is a bug worth stopping for. */
+export function mustGit(cwd, ...args) {
+  const result = git(cwd, ...args);
+  if (!result.ok) throw new Error(`git ${args.join(' ')} failed in ${cwd}:\n${result.out.trim()}`);
+  return result.stdout.trim();
+}
+
+const pad = (n) => String(n).padStart(2, '0');
+
+/** 20261109-101500, local time. */
+export function stamp(date = new Date()) {
+  return (
+    `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}` +
+    `-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`
+  );
+}
+
+/** 2026-11-09T10:15:00-0800, local time with its offset. */
+export function localIso(date = new Date()) {
+  const offset = -date.getTimezoneOffset();
+  const sign = offset >= 0 ? '+' : '-';
+  const abs = Math.abs(offset);
+  return (
+    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
+    `T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}` +
+    `${sign}${pad(Math.floor(abs / 60))}${pad(abs % 60)}`
+  );
+}
+
+export function tail(text, lines = 30) {
+  const all = text.trimEnd().split('\n');
+  return all.slice(-lines).join('\n');
+}
+
+// ---- runs in flight -------------------------------------------------------
+// One file per run, .harness/active/<run>.json, says which session the run
+// belongs to and which of its folders an agent may use right now. The guard
+// reads these. A run only ever writes and removes its own file, so sessions
+// working here at the same time don't touch each other's.
+
+const activeFile = (run) => path.join(ACTIVE, `${run}.json`);
+
+/**
+ * Write a run's active file. `exclusive` fails (returns false) if the run
+ * already has one, which is how a second session is kept off the same run.
+ * Otherwise the file is replaced in one step, so the guard never reads half of it.
+ */
+export function setActive(entry, { exclusive = false } = {}) {
+  fs.mkdirSync(ACTIVE, { recursive: true });
+  const text = JSON.stringify(entry, null, 2) + '\n';
+  if (exclusive) {
+    try {
+      fs.writeFileSync(activeFile(entry.run), text, { flag: 'wx' });
+      return true;
+    } catch (error) {
+      if (error.code === 'EEXIST') return false;
+      throw error;
+    }
+  }
+  const temp = `${activeFile(entry.run)}.${process.pid}.tmp`;
+  fs.writeFileSync(temp, text);
+  fs.renameSync(temp, activeFile(entry.run));
+  return true;
+}
+
+export function getActive(run) {
+  return readJson(activeFile(run), null);
+}
+
+export function clearActive(run) {
+  fs.rmSync(activeFile(run), { force: true });
+}
+
+export function listActive() {
+  let names;
+  try {
+    names = fs.readdirSync(ACTIVE).filter((name) => name.endsWith('.json'));
+  } catch {
+    return [];
+  }
+  return names.sort().map((name) => readJson(path.join(ACTIVE, name), null)).filter(Boolean);
+}
+
+/** Every file under dir, as paths relative to it, sorted. */
+export function listFiles(dir, base = dir) {
+  let out = [];
+  let entries;
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return out;
+  }
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out = out.concat(listFiles(full, base));
+    else out.push(path.relative(base, full));
+  }
+  return out.sort();
+}
+
+export const num = (n) => (Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100));
