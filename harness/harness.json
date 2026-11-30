@@ -228,6 +228,110 @@
           "V04"
         ]
       ]
+    },
+    "soren-thorne-platform-three-shops": {
+      "site": "soren-thorne-platform",
+      "dir": "apps/soren-thorne-platform/tasks/soren-thorne-platform-three-shops/task",
+      "baseRef": "soren-thorne-platform/base-1",
+      "promptClosing": "There's no browser in this environment, so check your work by building it and reading the code.",
+      "clocks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "restoreBeforeCapture": [
+        "shop-system/",
+        "server/shop-system/",
+        "server/db/seed/",
+        "apps/office/src/features/messages/PreviewPage.tsx",
+        "server/routes/office/messages-preview.ts",
+        "server/notifications/preview.ts"
+      ],
+      "diffGuard": {
+        "G-restored": [
+          "shop-system/",
+          "server/shop-system/",
+          "server/db/seed/",
+          "apps/office/src/features/messages/PreviewPage.tsx",
+          "server/routes/office/messages-preview.ts",
+          "server/notifications/preview.ts"
+        ],
+        "G-limits": [
+          "docs/",
+          "!docs/pages/",
+          "!docs/releases/"
+        ]
+      },
+      "pageCompare": {
+        "G-limits": {
+          "paths": [
+            "/shops/red-hook",
+            "/shops/fort-greene",
+            "/shops/greenpoint"
+          ],
+          "clocks": [
+            "A",
+            "C"
+          ],
+          "selector": "main#main"
+        }
+      },
+      "captureParts": [
+        [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09"
+        ],
+        [
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14"
+        ],
+        [
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20"
+        ],
+        [
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26"
+        ],
+        [
+          "V27",
+          "V28",
+          "V29",
+          "V30",
+          "V31",
+          "V32",
+          "V33",
+          "V34",
+          "V35"
+        ],
+        [
+          "V36",
+          "V37",
+          "V38",
+          "V39",
+          "V40"
+        ]
+      ],
+      "scriptedCaptureTimeoutSec": 900
     }
   },
   "defaults": {
