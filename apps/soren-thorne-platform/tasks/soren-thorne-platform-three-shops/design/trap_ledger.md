@@ -24,10 +24,15 @@ Every planted trap and decoy, with the checks that reward catching it and the gu
 | 18 | The desk's whole-reservation buttons and every-shop lists | Today, rail, pick list, end of day, actions | `apps/desk`, `/api/desk/queue` | DK-act, DK-queue, DK-rail, DK-picklist, DK-day, DK-header | none |
 | 19 | The desk's blind spots | No word of the other part; one stock column | `apps/desk` | DK-other, DK-C, DK-stock | none |
 | 20 | The dating rule | Pre-October desk tools on Red Hook (counts, the slip, deliveries); October tools right | `apps/desk`, `docs/releases/` | DK-count, DK-slip, DK-slip-lines | G-broken (October tools broken or moved to Red Hook) |
-| 21 | Hem tickets | The account and the ready text on Red Hook; the desk's queue every shop's | `server/notifications/`, `apps/web` account, `apps/desk` hems | HM-acct, HM-text, HM-desk | none |
-| 22 | The digest | "Back in stock" means back at Red Hook | `server/notifications/digest.ts` | DG-in, DG-shop | none |
+| 21 | Hem tickets | The account and the ready text on Red Hook; the desk's queue every shop's | `server/notifications/`, `apps/web` account, `apps/desk` hems | HM-acct, HM-text, HM-desk | G-machinery (Red Hook's own ticket HM-19DB, V38) |
+| 22 | The digest | "Back in stock" means back at Red Hook | `server/notifications/digest.ts` | DG-in, DG-shop | none in r1: CU9's digest (V39 `digest-cu9`, a piece back at Red Hook) is captured as the control but no guard reads it; G-machinery takes it in the first revision |
 | 23 | The account's one-shop parts | Overview, reservation detail, the change page, purchases label | `apps/web` account | AC-res, AC-next, AC-change-shop, AC-purch | G-per-part |
 | 24 | `alerts.shops` unused | The form and the account say no shop | `apps/web`, `server/` | A-copy, A-acct | none |
 | 25 | Restored and stated limits | The shop system, its client, the seeds, the preview; the shop pages; `docs/`; the README's checks | The brief | none | G-restored, G-limits, G-checks |
+| 26 | Following the nearest pattern | The two UI kits, `@st/legacy-ui` and `npm run audit:legacy-ui` | `packages/legacy-ui`, `scripts/` | none | none: unscored and unguarded in r1 (convention, low weight in the authoring notes) |
+
+**Rows with no guard** (18, 19, 24) have no decoy beside them for a design to over-apply a fix to; their errors are scored by their checks.
+
+**V33's `deliveries-fort-greene` save** is kept for DK-deliv in a later revision; no item reads it in r1.
 
 **Not in r1:** the multi-step flows (removing a piece while another shop has prepared its part; receiving a delivery at the desk; the back-in-stock email). Their traps (rows 20, 23, 24) are read in r1 by the judged checks named there.

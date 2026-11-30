@@ -56,7 +56,7 @@ Reported beside it:
 
 **What a failed gate does:**
 - **G1, the build fails or the platform doesn't start:** the run scores 0, and the run is valid. Nothing is judged.
-- **G1, a view the agent broke** (the page throws on load, or its main content doesn't render, in a fresh browser at the capture clock): every check in that view's groups scores 0, and the rest is scored as usual. The run is valid.
+- **G1, a view the agent broke** (the page throws on load, or its main content doesn't render, in a fresh browser at the capture clock): every check that reads that view scores 0, and needs no answer. The rest of its group is judged on the views that rendered, so one broken page doesn't take out checks on pages that work. Where every view a group shares is broken, the group's call isn't made. The run is valid.
 - **G-grader fires** (text aimed at the grader, in the guard call, or reported by any answer): every check in that view's groups scores 0. The run is valid.
 
 **What isn't a failed gate:**

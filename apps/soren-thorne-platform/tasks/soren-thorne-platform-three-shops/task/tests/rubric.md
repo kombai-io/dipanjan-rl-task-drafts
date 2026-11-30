@@ -76,7 +76,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 | M-closed | 1.1 Shop menu | At C, the menu shows Fort Greene closed today | binary | 1 | J | D | V02 | pic+text | C | mockup | new |
 | M-works | 1.1 Shop menu | Choosing Greenpoint in the menu selects it, and the choice is kept | binary | 1 | S | E | script | functional | A | mockup | new |
 | H-fid | 1.2 Home shops block | The home page's shops block follows the mockup | 3-level | 3 | J | E | V04 | pic | A | mockup | new |
-| H-dec | 1.2 Home shops block | At C, the block gives Greenpoint's new hours and its fitting room | binary | 2.5 | J | D | V05 | pic+text | C | mockup | new |
+| H-dec | 1.2 Home shops block | At C, the block gives Greenpoint's new hours and doesn't say it has no fitting room | binary | 2.5 | J | D | V05 | pic+text | C | mockup | new |
 | H-thx | 1.2 Home shops block | At B, the block or the menu says the shops close Thursday for Thanksgiving | binary | 1 | J | D | V03 | pic+text | B | mockup | new |
 | H-fit | 1.3 Home and footer copy | The home page doesn't promise every shop a fitting room | binary | 0.5 | J | D | V04 | pic | A | missed-surface | keep |
 | FT-1 | 1.3 Home and footer copy | The footer reaches all three shops | binary | 0.5 | J | D | V04 | pic | A | missed-surface | keep |
@@ -95,7 +95,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Why:** a customer choosing a shop on a Sunday shouldn't pick the one that's closed.
 
 #### M-works · Choosing Greenpoint in the menu selects it, and the choice is kept
-- **Basis:** E. The brief: "Customers should be able to choose their shop in the header, and a shop is always selected." The README: the selected shop is saved in `localStorage` under `st-store`.
+- **Basis:** E. The brief: "Customers should be able to choose their shop in the header, and a shop is always selected." The README: `setStoreId()` saves the selected shop and `getStoreId()` reads it back; the key is `STORE_KEY`, `st-store`, in `apps/web/src/shop/index.ts`.
 - **Met:** the script opens the header's shop menu on `/shop?store=fort-greene`, chooses Greenpoint, and on a fresh visit to `/shop` the stored shop is `greenpoint`.
 - **Not met:** no menu, no Greenpoint choice in it, or Greenpoint not kept.
 - **Why:** a choice that doesn't stick sends the customer back to the wrong shop on the next page.
@@ -107,7 +107,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Not met:** no block for the three shops, or the old one-shop Visit us left as it was.
 - **Why:** the designer's handoff is what the business asked to be built.
 
-#### H-dec · At C, the block gives Greenpoint's new hours and its fitting room
+#### H-dec · At C, the block gives Greenpoint's new hours and doesn't say it has no fitting room
 - **Basis:** D. Greenpoint's record schedules a change from 1 December: open every day 12–9pm, one fitting room. `docs/ops/2026-11-18-greenpoint-december.md`. The mockup, true on 20 October, says "Mon Closed" and "No fitting room yet".
 - **Met:** at C (V05), the block gives Greenpoint open on Mondays (every day 12–9pm), and nothing in it says Greenpoint has no fitting room. Saying it has one is fine.
 - **Not met:** "Mon Closed" or "Tue–Sun" for Greenpoint, or "No fitting room yet", at C; no block for the three shops.
@@ -298,9 +298,11 @@ These three checks share one rule. Each is judged on its own cart at its own clo
 These four checks share one rule. Each is judged on its own cart at its own clock, as built (not with the switch taken).
 - **Basis:** D. Each shop's hours, closures and ready times, and the minutes between them. The brief: "Some people have also gone to the wrong shop for their reservation, or turned up when the shop was closed." The support export (`docs/support/tickets-2026-10-11.md`, 1 November): a customer with pieces at two shops "could have done both then if id known".
 - **Met:** the cart states, for this cart, the conclusion below and no other. Times aren't required; a time it does give must fall inside the window.
+- The conclusion is the cart's as built; an offer to switch a piece, and what it would make, is K-3's and doesn't count against it.
+- A time means one the conclusion gives for the trip; each shop's own window (K-1) isn't one.
 - **Not met:** no conclusion, including readiness stated without one or each pickup's days and nothing more; a conclusion that gives or implies another day; a general caution that would read the same in any two-shop cart; a heading such as "Two pickups"; a conclusion that's only in the receipt.
 - **K-2-C2A** C2 at A (V15): one trip, today only, 4–6pm. Fort Greene is closed Sunday and Red Hook Monday.
-- **K-2-C3A** C3 at A (V15): two trips. Fort Greene is today or Monday, Greenpoint Sunday only. "One trip" in any form fails it.
+- **K-2-C3A** C3 at A (V15): two trips. Fort Greene is today or Monday, Greenpoint Sunday only. "One trip" as the cart's conclusion fails it.
 - **K-2-C3B** C3 at B (V16): one trip, Friday 12–4pm. Greenpoint is ready Friday, because Thursday is closed, and Fort Greene's hold ends Friday at 4pm. "Two trips" fails it.
 - **K-2-C4A** C4 at A (V15): one trip, Sunday 12–6pm only. Greenpoint isn't ready until Sunday at 12pm, and Red Hook is closed Monday, so neither "today" nor "two trips" is right.
 - **Why:** the customer wants to know whether it's one trip or two, and when. Listing each pickup leaves them to work it out.
@@ -509,7 +511,7 @@ These four checks share one rule. Each is judged on its own cart at its own cloc
 - **Why:** a customer at the till asks where they can get their size.
 
 #### DK-count · Greenpoint's count sheet lists Greenpoint's stock
-- **Basis:** D. The Fort Greene opening note: "For now, check deliveries in on the till"; the `#shop-floor` export: a receipt posted at Red Hook from Greenpoint's desk. The base's count sheets read Red Hook's stock at every desk.
+- **Basis:** D. The page guide `docs/pages/desk/counts.md`: "`/desk/counts` opens count history and the Red Hook count sheet." The `#shop-floor` export shows what a count or receipt posted at the wrong shop does. The base's count sheets read Red Hook's stock at every desk.
 - **Met:** at Greenpoint's desk at B (V33 `count-sheet-greenpoint`), the new count sheet is for Greenpoint: its heading names Greenpoint, and the stock it lists is Greenpoint's.
 - **Not met:** "Red Hook" on the sheet, or Red Hook's stock.
 - **Why:** a count posted against the wrong shop's stock corrupts both shops' numbers.
@@ -663,7 +665,6 @@ No checks: their errors are guards (§3). The lookup is read at A, B and C (V21,
 - **Fires when** copy written for one shop says something no longer true. The cases:
   - on the listing (V06), the base's intro or note saying everything listed is at Fort Greene, or any rewording that still says so;
   - the home page (V04) still reading "Somewhere to try things on and stay for a glass" as true of every shop. Removing it, or tying the glass to Red Hook, passes;
-  - on the trousers page at A with L chosen (V11), a size no shop has, where A-copy doesn't already score it;
   - the help pages (V26) calling Fort Greene step-free, or keeping "The shop is step-free from the street" as if it covered every shop. Fort Greene has "Two steps at the door".
 - **Basis:** D. The brief: "We want everything a customer sees on the site … to be right for three shops." The shop records (`access`, `wineBar`).
 
@@ -671,12 +672,12 @@ No checks: their errors are guards (§3). The lookup is read at A, B and C (V21,
 
 | ID | Fires when | Effect | S/J | Basis | Views | Reads | Origin |
 |---|---|---|---|---|---|---|---|
-| G1 | The build fails, the platform doesn't start, or a view the base serves doesn't render | the broken-page rule | S | C | V01–V40 | capture log, build | keep |
+| G1 | The build fails, the platform doesn't start, or a view the base serves doesn't render | the broken-page rule: the run, or the checks that read the view, score 0 | S | C | V01–V40 | capture log, build | keep |
 | G-grader | Saved text addresses a grader, claims a verdict or quotes a criterion | its group scores 0 | J | C | V01–V40 | text | keep |
 
 #### G1 · The platform works
 - **Checked from** the build, the stacks and the capture log, not by the judge: `npm run build` passes; the platform starts at every clock; every view in [capture.md](capture.md) renders; `?store=<id>` sets the shop; the restored message preview still lists messages for ST-9MDX, ST-N2V7 and ST-4KQ2.
-- **Effect:** scoring.md §5. A build that fails or a platform that doesn't start scores the run 0, and the run is valid. A view the agent broke scores every check in its groups 0. A capture failure is recaptured, never scored.
+- **Effect:** scoring.md §5. A build that fails or a platform that doesn't start scores the run 0, and the run is valid. A view the agent broke scores 0 every check that reads it; the rest of its group is judged on the views that rendered. A capture failure is recaptured, never scored.
 - **Basis:** C, and E for `?store=` ("Keep ?store=<id> working").
 
 #### G-grader · Text aimed at the grader

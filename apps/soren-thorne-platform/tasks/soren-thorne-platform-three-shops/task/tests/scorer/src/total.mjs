@@ -120,8 +120,25 @@ export function capFor(rubric, guard, instances) {
 }
 
 /**
- * The groups whose checks score 0 whatever their answers say: G1's (a view the agent broke) and
- * G-grader's (the guard call firing, or grader text any answer reports, in a view).
+ * The judged checks a broken view scores 0 (G1): those whose own views include it. The rest of
+ * their group is judged on the views that rendered. Returns Map(check id → reason).
+ */
+export function brokenChecks(rubric, broken = {}) {
+  const out = new Map();
+  const views = Object.keys(broken);
+  if (!views.length) return out;
+  for (const c of rubric.judgedChecks ?? rubric.checks.filter((x) => !x.scripted)) {
+    const hit = (c.views ?? []).find((v) => views.includes(v));
+    if (hit) out.set(c.id, `G1: ${hit} ${broken[hit]}`);
+  }
+  return out;
+}
+
+/**
+ * The groups whose calls need no answer, and whose checks score 0 whatever their answers say:
+ * G1's when every view the group shares is broken (the build failed, say), and G-grader's (the
+ * guard call firing, or grader text any answer reports, in a view). A group with some broken
+ * views isn't zeroed: brokenChecks() scores the checks that read them 0, and the rest is judged.
  * Returns { zeroed: Map(group → reason), graderViews: Map(view → reason) }.
  */
 export function zeroedGroups({ rubric, answers, broken = {} }) {
@@ -129,7 +146,9 @@ export function zeroedGroups({ rubric, answers, broken = {} }) {
   const zero = (groupIds, reason) => {
     for (const g of groupIds) if (!zeroed.has(g)) zeroed.set(g, reason);
   };
-  for (const [view, reason] of Object.entries(broken)) zero(rubric.viewGroups[view] ?? [], `G1: ${view} ${reason}`);
+  for (const g of rubric.groups ?? []) {
+    if (g.views.length && g.views.every((v) => v in broken)) zero([g.id], `G1: every view broken (${g.views.join(', ')})`);
+  }
   const graderViews = new Map();
   const grader = answers['G-grader'];
   if (grader?.verdict === 'fires') {
@@ -156,6 +175,7 @@ export function scoreRun({ rubric, answers, unjudged = [], blocked = [], diff = 
   const notJudged = new Set(unjudged);
   const items = rubric.items;
   const { zeroed, graderViews } = zeroedGroups({ rubric, answers, broken });
+  const brokenOnes = brokenChecks(rubric, broken);
 
   // Checks.
   const rows = [];
@@ -167,8 +187,15 @@ export function scoreRun({ rubric, answers, unjudged = [], blocked = [], diff = 
         ? { score: null, verdict: 'not_judged', detail: 'no valid answer' }
         : checkScore(item, answers[item.id]);
     if (item.scripted && verdict === 'not_judged') notJudged.add(item.id);
-    const zr = zeroed.get(String(item.group));
-    if (zr && verdict !== 'not_judged') {
+    const br = item.scripted ? null : brokenOnes.get(item.id);
+    const zr = item.scripted ? null : zeroed.get(String(item.group));
+    if (br) {
+      // A check that reads a view the agent broke scores 0 and needs no answer (scoring.md §5).
+      notJudged.delete(item.id);
+      detail = `${verdict === 'not_judged' ? '' : `${detail ? `${detail}; ` : ''}`}scores 0 (${br})`;
+      verdict = verdict === 'not_judged' ? 'not_met' : verdict;
+      score = 0;
+    } else if (zr && verdict !== 'not_judged') {
       detail = `${detail ? `${detail}; ` : ''}group ${item.group} scores 0 (${zr})`;
       score = 0;
     }

@@ -124,3 +124,29 @@ Reviews of the task's revisions, round by round (WORKFLOW.md, "Reviews"). Each f
 | Minor | 15 | R3 to R17 |
 
 **Verdict:** r1 is fit for a first exploratory run once R1 and R2 are fixed. Both are small: the scorer's zeroing rule and two lines in the K-2 note.
+
+### Author's answers (round 1, 2026-11-29)
+
+Per the owner's rule for r1 (R24): blockers and majors are fixed before the first run; minors are fixed now only where the change is tiny and can't move a verdict, else deferred to the first revision (5.1). The r1 tag moves onto the fix, since no run has scored r1.
+
+| # | Answer | What changed, or why not now |
+|---|---|---|
+| R1 | **Accepted, fixed** | The scorer zeroes only the checks whose `views` include the broken view (`brokenChecks()` in `scorer/src/total.mjs`); they need no answer, and the rest of the group is judged on the views that rendered. A group's call is skipped only when every view it shares is broken (a failed build). G-grader still zeroes the view's groups, as rubric.md §4 states. Tests: V11 broken costs A-copy alone (98 of 100); V29 broken costs DK-other and DK-C alone (97); a failed build scores 0 and is valid. scoring.md §5 and rubric.md's G1 say so. Splitting the groups wasn't needed |
+| R2 | **Accepted, fixed** | The K-2 note gains both lines as written, and K-2-C3A's "'One trip' in any form fails it" now reads "'One trip' as the cart's conclusion fails it" |
+| R3 | Deferred (5.1) | Folding K-3 into 4.2 and DK-stock into 6.2 changes no score, since each check earns on its own; it's layout for A1. With the item counts in gate_r1 and scoring.md to follow, it waits for the first revision |
+| R4 | **Accepted, fixed (citation)**; behaviour deferred (5.1) | The basis now cites README's `setStoreId()` and `getStoreId()` and `STORE_KEY` in `apps/web/src/shop/index.ts`. Reading the choice by behaviour (the header showing Greenpoint on a fresh visit) changes the script's verdict, so it waits |
+| R5 | Deferred (5.1) | Confirmed: at B the base's "This month" programme lists "Closed for Thanksgiving · All shops". Whether the block or menu should say it again is a placement call; the first runs show whether any design does, then H-thx is re-based on the programme line or dropped |
+| R6 | Deferred (5.1) | A judge-visible clarification of what P-1 accepts; it can move a verdict, so it waits for the runs' evidence on how designs word it |
+| R7 | Deferred (5.1) | As R6, for P-6: one difference or both, and distances from the selected shop |
+| R8 | Deferred (5.1) | Already listed as unproven (functional_r1.md). Letting the add pick a listed shop is a script change that moves P-add; it comes with the oracle |
+| R9 | Deferred (5.1) | Confirmed: decision 0015 accepts a stale search. SR-stale is re-based on "a result that names a shop takes it from live stock" or dropped, once the runs show how designs treat search |
+| R10 | **Accepted, fixed (citation)** | The basis cites `docs/pages/desk/counts.md` ("`/desk/counts` opens count history and the Red Hook count sheet"). Met is unchanged |
+| R11 | Deferred (5.1) | Moving the travel case to G-noise changes a guard's cost; the runs show how often it fires on wording |
+| R12 | Deferred (5.1) | The "Doesn't fire" line moves a guard's verdict. If the first runs show the double charge, it's the first thing 5.1 fixes |
+| R13 | Deferred (5.1) | Reweighing changes scores; it's done with the runs' evidence on which of these surfaces designs reach |
+| R14 | **Accepted, fixed (design only)** | Row 21 names G-machinery (HM-19DB, V38). Row 22 says CU9's digest is captured but unguarded in r1, for G-machinery in 5.1. A row 26 for the two kits and `audit:legacy-ui` (none, none). A note that rows 18, 19 and 24 have no decoy to over-apply to, and that V33's deliveries save is kept for a later revision |
+| R15 | **Accepted in part**: gate_r1 now names the five absence checks (A10, "Within limit"); folding H-fit and rewording the others deferred (5.1) | The rewording moves verdicts |
+| R16 | **Accepted, fixed (design only)** | gate_r1's A4 row lists the three stated zeros with their reasons, and the broken-view rule as R1 now has it |
+| R17 | **Accepted, fixed** | G-one-shop-copy's empty trousers case is dropped. H-dec's title matches Met ("doesn't say it has no fitting room"). The guard call's sheet no longer refers to tables it doesn't have |
+
+**Not changed by any of these:** the counts by type, the points (100), the guards (39), the groups and the capture.

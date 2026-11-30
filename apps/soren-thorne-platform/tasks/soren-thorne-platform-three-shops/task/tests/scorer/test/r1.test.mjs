@@ -96,3 +96,25 @@ test('r1: the scripted checks are never asked of a judge', { skip }, () => {
   assert.ok(!R.groups.some((g) => g.id === 'S'));
   assert.equal(groupCall(1), 'group-01');
 });
+
+test('r1 (R1): a broken view scores 0 only the checks that read it; the rest of its group is judged', { skip }, () => {
+  // V11 (the trousers, midi dress, Breton and bag) breaks; V10's checks in group 4 keep their answers.
+  const calls = makeCalls(R).map((c) => (c.items.includes('A-copy') ? withAnswer(c, (a) => (a.id === 'A-copy' ? { ...a, verdict: 'maybe' } : null)) : c));
+  const r = grade({ rubric: R, schemas: S, calls, functional: functional(true), broken: { V11: 'the page throws' } }).score;
+  const row = (id) => r.items.find((i) => i.id === id);
+  assert.equal(row('P-1').score, 1);
+  assert.equal(row('P-2').score, 1);
+  assert.equal(row('A-copy').score, 0); // no valid answer needed: it reads V11
+  assert.equal(r.total, 98);
+  assert.deepEqual(r.groups_zeroed, []);
+  // V29 sits in groups 12 and 13: only the two checks that read it score 0.
+  const v29 = grade({ rubric: R, schemas: S, calls: makeCalls(R), functional: functional(true), broken: { V29: 'the page throws' } }).score;
+  const zeroed = v29.items.filter((i) => i.score === 0).map((i) => i.id).sort();
+  assert.deepEqual(zeroed, ['DK-C', 'DK-other']);
+  assert.equal(v29.total, 97);
+  // A build that fails breaks every view: every group is zeroed, nothing needs judging, and the run scores 0.
+  const all = Object.fromEntries(R.views.map((v) => [v, 'the build failed']));
+  const failed = grade({ rubric: R, schemas: S, calls: [], functional: null, broken: all }).score;
+  assert.equal(failed.total, 0);
+  assert.equal(failed.valid, true);
+});

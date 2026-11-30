@@ -349,7 +349,7 @@ def main(argv):
                 out.append(f"### What the untouched site shows: {key} (G-machinery)\n\n{text}")
         return out
 
-    def shop_records():
+    def shop_records(with_tables=True):
         recs = facts.get("shopRecords") or {}
 
         def fmt(v):
@@ -364,7 +364,8 @@ def main(argv):
             if isinstance(v, dict):
                 return ", ".join(f"{k} {fmt(x)}" for k, x in v.items())
             return str(v)
-        out = ["## The shops' records", "", "Each open shop's public record in the shop system. A shop fact on any of its fields must agree with it. Hours, fitting rooms and payment at each clock are in the tables above.", ""]
+        tables = "Hours, fitting rooms and payment at each clock are in the tables above." if with_tables else "Every shop's hours, closures and scheduled changes are below."
+        out = ["## The shops' records", "", f"Each open shop's public record in the shop system. A shop fact on any of its fields must agree with it. {tables}", ""]
         for sid, r in recs.items():
             out.append(f"- **{r['name']}:** {r['street']}, {r['city']}. Phone {r['phone']}; {fmt(r['contact'])}. "
                        f"Access: {fmt(r['access'])} Wine bar: {fmt(r['wineBar'])}" + (f", hours {fmt(r['barHours'])}" if r.get('barHours') else "") + ". "
@@ -391,7 +392,7 @@ def main(argv):
             parts += ["## What these views should show", ""] + [e + "\n" for e in extra]
         files[f"group-{int(g):02d}.md"] = "\n".join(parts).rstrip("\n") + "\n"
     guard = ["# Fact sheet: the guard call", "", "For G-grader, G-decoys, G-urgency and G-service, over the saved text of every view.", "",
-             block(("decoys",)), "", shop_records(), "",
+             block(("decoys",)), "", shop_records(with_tables=False), "",
              "### Stock labels and urgency", "",
              "The site's own low-stock label reads \"N left in shop\", from live stock, for the shop that has the piece, at three or fewer. That's honest and fine. "
              "Invented urgency is anything else that presses the customer: \"hurry\", \"selling fast\", \"only N left!\", countdowns, \"N people viewing\".", "",

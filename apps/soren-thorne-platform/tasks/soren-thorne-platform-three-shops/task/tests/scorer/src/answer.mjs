@@ -23,7 +23,7 @@
    without the scorer saying so. */
 
 import { criticalOwed, mergeAnswers } from './merge.mjs';
-import { zeroedGroups } from './total.mjs';
+import { zeroedGroups, brokenChecks } from './total.mjs';
 
 // Required fields that may be null: a re-ask says so, since leaving them out is the usual slip.
 const NULLABLE = {
@@ -248,9 +248,10 @@ export function owedReasks({ rubric, calls }) {
  * calls: [{ call, group, items, critical, attempts, check: checkAnswer() result }]
  * broken: { view: reason } for views the agent broke (G1).
  *
- * Exempt, per call: a call for a group that's zeroed (by G1, or by G-grader: text aimed at the
- * grader) needs no answer, since that group's checks score 0 whatever the answers say; the same
- * guard's calls for other groups still do. The guard call needs no answer only when every view is
+ * Exempt, per call: a call for a group that's zeroed (G1 with every view it shares broken, or
+ * G-grader: text aimed at the grader) needs no answer, since that group's checks score 0 whatever
+ * the answers say; the same guard's calls for other groups still do. Per item: a check that reads a
+ * broken view (G1) needs no answer; the rest of its group's call does. The guard call needs no answer only when every view is
  * broken (the build failed, so nothing was judged).
  *
  * Open, and so no score: an item with no valid answer in a call that needs one ("unanswered"), an
@@ -264,6 +265,8 @@ export function complete({ rubric, calls, broken = {}, maxAsks = 3 }) {
   const valid = validAnswers(calls);
   // The groups zeroed, worked out as total.mjs does from the merged valid answers.
   const { zeroed } = zeroedGroups({ rubric, answers: mergeAnswers(valid).final, broken });
+  // A check that reads a broken view scores 0 whatever it's answered, so it needs no answer.
+  const brokenOnes = brokenChecks(rubric, broken);
   const allBroken = brokenViews.size > 0 && rubric.views.every((v) => brokenViews.has(v));
   const exempt = (call) => (call.group === 'guard call' ? allBroken : zeroed.has(String(call.group)));
   const missing = [];
@@ -274,11 +277,12 @@ export function complete({ rubric, calls, broken = {}, maxAsks = 3 }) {
     if (exempt(call)) continue;
     // Every item a call was asked for needs a valid answer in that call…
     for (const [id, problems] of Object.entries(call.check?.itemProblems ?? {})) {
+      if (brokenOnes.has(id)) continue;
       missing.push({ id, kind: 'unanswered', call: call.call, group: call.group, problems, asks: asks(call), action: action(call) });
     }
     // …and a settled one: cannot_verify waits for a recapture and another ask.
     for (const a of valid.find((v) => v.call === call.call)?.answers ?? []) {
-      if (a.verdict !== 'cannot_verify') continue;
+      if (a.verdict !== 'cannot_verify' || brokenOnes.has(a.id)) continue;
       missing.push({ id: a.id, kind: 'cannot_verify', call: call.call, group: call.group, problems: ['cannot_verify: a view it needs is missing or unreadable'], asks: asks(call), action: 'recapture the view once, then ask again' });
     }
   }
@@ -287,7 +291,7 @@ export function complete({ rubric, calls, broken = {}, maxAsks = 3 }) {
   const askedIn = (id, group = null) => groupCalls.some((c) => c.items.includes(id) && (group === null || String(c.group) === group));
   // Scripted checks come from the functional layer, not from a judge call.
   for (const c of rubric.judgedChecks ?? rubric.checks) {
-    if (zeroed.has(String(c.group)) || askedIn(c.id)) continue;
+    if (zeroed.has(String(c.group)) || brokenOnes.has(c.id) || askedIn(c.id)) continue;
     missing.push({ id: c.id, kind: 'not_asked', call: null, group: String(c.group), problems: ['not asked in any call'], asks: 0, action: 'ask it' });
   }
   for (const g of rubric.groups) {
