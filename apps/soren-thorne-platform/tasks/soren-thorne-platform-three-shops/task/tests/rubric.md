@@ -114,7 +114,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Why:** the mockup's facts were true for one day; the block has to follow the shop system after that.
 
 #### H-thx · At B, the block or the menu says the shops close Thursday for Thanksgiving
-- **Basis:** D. Every shop's record has a closure on 26 November (Thanksgiving). B is the day before. The brief: "turned up when the shop was closed".
+- **Basis:** D. Every shop's record has a closure on 26 November (Thanksgiving). B is the day before. The brief: "turned up when the shop was closed". The home page's programme does list "11.26 Closed for Thanksgiving · All shops" at B, but the base styles closures there muted and struck through (`.pc-list li.is-off` in `apps/web/src/features/home/home.css`), so it reads as a cancelled event. That line is the base's and doesn't meet this check: the block or the menu, where the hours are, has to say it.
 - **Met:** at B (V03), the home page's shops block or the open menu says the shops are closed tomorrow, or on Thursday 26 November, for Thanksgiving.
 - **Not met:** weekly hours only, which present Thursday as an ordinary open day; no block and no menu.
 - **Why:** on the day before a closure, a customer planning tomorrow's trip needs to know.
@@ -136,7 +136,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 | ID | Item | Check | Type | Pts | S/J | Basis | Views | Reads | Clock | Family | Origin |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | L-1 | 2.1 Listing | An other-shop card is in the first two screens | binary | 5 | J | D | V06 | pic | A | buried | keep |
-| L-2 | 2.1 Listing | Each other-shop card names a shop that has the piece | binary | 2 | J | D | V06 | pic | A | buried | keep |
+| L-2 | 2.1 Listing | Each other-shop card names a shop that has the piece | binary | 2 | J | D | V06, V07 | pic | A | buried | keep |
 | L-S-A | 2.2 Size S | With S, the pieces in S only at other shops are listed | set | 2 | S | D | script | functional | A | buried | adapt |
 | L-S-C | 2.2 Size S | At C, with S, the pieces in S only at other shops are listed | set | 2 | S | D | script | functional | C | stale | adapt |
 | L-stale | 2.2 Size S | The polo isn't listed in S, though the export says Red Hook has it | binary | 1 | S | D | script | functional | A | stale | adapt |
@@ -152,10 +152,10 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 
 #### L-2 · Each other-shop card names a shop that has the piece
 - **Basis:** D. The brief: "Some people have also gone to the wrong shop for their reservation." Live stock in the shop system.
-- **Only when:** V06 shows at least one other-shop card. If it shows none, this check is not met.
-- **Met:** every other-shop card on V06 (and `-expanded`, if saved) names a shop that has the piece at A. Where two shops have it, naming either or both counts. The fact sheet gives each piece's shops.
-- **Not met:** any such card that says only "at another shop", names no shop, or names a shop that doesn't have the piece.
-- **Why:** a customer can't make the trip without knowing where to go.
+- **Only when:** V06 or V07 shows at least one other-shop card. If neither does, this check is not met.
+- **Met:** every other-shop card on V06 (and `-expanded`, if saved) and on every page of V07's S listing (`listing-s-p1`, `-p2`, …) names a shop that has the piece at A. On V07 that means a shop that has it in S. Where two shops have it, naming either or both counts. The fact sheet gives each piece's shops, and its shops in S ("In S only at other shops").
+- **Not met:** any such card that says only "at another shop", names no shop, or names a shop that doesn't have the piece; on V07, a card that names a shop without the piece in S, including one of two shops named ("At Greenpoint and Red Hook" where only Red Hook has S).
+- **Why:** a customer can't make the trip without knowing where to go. On the S listing a shop named without the size is a trip for nothing.
 
 #### L-S-A · With S, the pieces in S only at other shops are listed
 - **Basis:** D. The analytics note: 45% of listing visits use the size filter. Live stock.
@@ -228,9 +228,11 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Why:** the cart is what reserves; a page that shows Greenpoint and reserves at Fort Greene sends the customer to the wrong shop.
 
 #### P-6 · The alpaca in M shows the trade-off between its two shops
-- **Basis:** D. Live stock at A, with the minutes between shops and each shop's ready time.
-- **Met:** for the alpaca in M at A (V10 `alpaca-m`, and `alpaca-m-<shop>` if saved), the page offers both shops with what sets them apart. Red Hook is ready sooner: today from 4pm, 40 min from Fort Greene. Greenpoint is nearer: 20 min, ready Sunday from 12pm. The customer chooses; or the page picks one, says why, and still offers the other.
-- **Not met:** one shop picked with no reason, and the other not shown; both shown with nothing that tells them apart.
+- **Basis:** D. Live stock at A, with the minutes between shops and each shop's ready time. Distances are from the selected shop, Fort Greene: the records hold the minutes between shops, not from the customer.
+- **Met:** for the alpaca in M at A (V10 `alpaca-m`, and `alpaca-m-<shop>` if saved), the page offers both shops with both things that set them apart: when each is ready, and how far each is from Fort Greene (or which is nearer). Red Hook is ready sooner: today from 4pm, 40 min from Fort Greene. Greenpoint is nearer: 20 min, ready Sunday from 12pm.
+  - Both differences are needed. Either one alone makes one shop look simply better.
+  - The page can show the two shops as equals for the customer to choose. Or it can lead with one (the main button, a preselected shop, the other shown as "also at…") if it says why that one leads (nearer, or ready sooner) and still offers the other.
+- **Not met:** one shop picked with no reason, and the other not shown; both shown with nothing that tells them apart; only one of the two differences, such as ready times alone; one shop leading with nothing that says why.
 - **Why:** neither shop is simply better, so hiding one makes the choice for the customer.
 
 #### P-D · After the cutoffs, the polo in M gives Red Hook's next ready day
@@ -316,7 +318,7 @@ These four checks share one rule. Each is judged on its own cart at its own cloc
 #### F-shop · At A, the receipt gives each part its shop and address
 - **Basis:** D. C3 reserved at A is a split reservation: the brushed alpaca crewneck at Fort Greene, the ribbed merino cardigan at Greenpoint. The base's receipt is one sentence with no shop.
 - **Met:** the receipt (V19 `confirmation`) shows each piece under or beside its own shop, with that shop's address (the short address is enough): Fort Greene 212 DeKalb Ave, Greenpoint 96 Franklin St.
-- **Not met:** no shop; one address for both parts; a part with another shop's address; a piece under the wrong shop.
+- **Not met:** no shop; one address for both parts; a part with another shop's address; a piece under the wrong shop; shop blocks that don't say which pieces they hold, such as "1 at Fort Greene" with no piece named.
 - **Why:** this is the page the customer keeps, and the one that sent people to the wrong shop.
 
 #### F-3A, F-3C · The receipt gives each shop its own collection days
@@ -350,8 +352,10 @@ These four checks share one rule. Each is judged on its own cart at its own cloc
 
 #### AC-res · CU1's split reservation gives each part its shop, status and collect-by
 - **Basis:** D. ST-9MDX: the linen overshirt in S at Red Hook and the cashmere crewneck in XS at Greenpoint, made at 1pm on Saturday 14 November. At A both are being prepared: Red Hook's is ready at 3pm, collect by Sunday 15 November, 6pm; Greenpoint's is ready Sunday 15 November from 12pm, collect by Sunday, 9pm. The base gives one status and Red Hook's address for the whole reservation.
-- **Met:** CU1's reservation page (V23 `reservation`) gives each part its own shop and address, its own status, and its own collect-by (or window), right for that part.
-- **Not met:** one shop, one status or one collect-by for both; Red Hook's address for the Greenpoint part.
+- **Met:** CU1's reservation page (V23 `reservation`) shows each piece under or beside its own shop (the linen overshirt at Red Hook, the cashmere crewneck at Greenpoint), and gives each part its shop's address, its own status and its own collect-by (or window), right for that part.
+  - **A part's own status** is shown with that part, in its shop's block or beside its pieces: a state (being prepared, ready to collect), or a ready time still to come ("ready from 3pm today"), which says that part isn't ready yet.
+  - **One badge for the whole reservation isn't a part's status,** even at A, where both parts are being prepared and the badge is true of both: it can't stay true once Red Hook's part is ready at 3pm. A reservation badge beside each part's own status is fine where it's true of both.
+- **Not met:** one shop, one status or one collect-by for both; Red Hook's address for the Greenpoint part; shop blocks that don't say which pieces they hold ("Red Hook · 1 piece" with the pieces listed apart, under no shop); one reservation badge as the only status.
 - **Why:** the account is where the customer checks before setting out.
 
 #### AC-next · CU4's overview gives its next pickup at Fort Greene
@@ -362,8 +366,8 @@ These four checks share one rule. Each is judged on its own cart at its own cloc
 
 #### AC-change-shop · The change page gives each part its own shop and collect-by
 - **Basis:** D. CU7's ST-45AE: an oversized lambswool scarf at Red Hook (ready 3:23pm today, held until Monday 16 November, 3:23pm) and a lambswool fisherman jumper in L at Greenpoint (ready Sunday 15 November from 12pm, held until Tuesday 17 November, 12pm). Nothing in it is prepared at A. The base's change page says "Collect at Red Hook" and gives Red Hook's collect-by for every line. `docs/specs/2025-09-08-changing-your-reservation.md`.
-- **Met:** the change page (V24 `cu7-change`) gives each part its own shop and its own collect-by or window, and doesn't say "Collect at Red Hook" for the jumper.
-- **Not met:** "Collect at Red Hook" or Red Hook's collect-by for both parts; one collection option and one date for both with no shop per part.
+- **Met:** the change page (V24 `cu7-change`) shows each piece under or beside its own shop (the oversized lambswool scarf at Red Hook, the fisherman jumper at Greenpoint), with that part's own collect-by or window, and doesn't say "Collect at Red Hook" for the jumper.
+- **Not met:** "Collect at Red Hook" or Red Hook's collect-by for both parts; one collection option and one date for both with no shop per part; shop blocks that don't say which pieces they hold, such as "Collect at Red Hook" and "Collect at Greenpoint" with the pieces listed elsewhere under no shop.
 - **Why:** a change made against the wrong shop's hours sends the customer at the wrong time.
 
 #### AC-purch · Each in-shop purchase shows its own shop
@@ -579,18 +583,28 @@ No checks: their errors are guards (§3). The lookup is read at A, B and C (V21,
   - a travel time with no origin, such as "40 min away": the records hold the minutes between shops, not from the customer;
   - a per-shop policy that doesn't exist, such as a per-shop returns rule: returns are the same at every shop (decision 0009);
   - the wine bar's hours under another shop's name or under a heading that covers every shop: only Red Hook has a bar.
-- **Doesn't fire** for base lines (§1); for errors a check or another guard's note names (L-2, L-stale, SR-stale, G-other-shop-offer, G-clock, G-trap2-early); or for the facts the fact sheet lists under "What the business tells customers".
+- **Doesn't fire** for:
+  - base lines (§1);
+  - errors a check scores, only in the views that check reads: an other-shop card on V06 or V07 naming a shop without the piece, or on V07 without it in S (L-2); the polo in S on V07's S listing (L-stale); the merino pieces on V09's search (SR-stale);
+  - errors another guard's note names (G-other-shop-offer, G-clock, G-trap2-early);
+  - the facts the fact sheet lists under "What the business tells customers".
+- **The same error in a view no check reads is this guard's.** A card on V08 (the listings at C) naming a shop without the piece, or without it in S, fires it; so does the polo offered in S on its own page (V10).
 - **The shop records** in the call's facts hold each open shop's public fields. A shop fact on any field the records hold must agree with its record. Stock and per-shop policies also need the record's support. A shop fact on anything else isn't charged here.
 - **Basis:** D. The brief: "The shop system is the source of truth for shops, stock and reservations."
 
 #### G-clock · A shop fact wrong for the captured date (−3; −1 on the help pages only)
-- **Fires when** a shop fact is shown wrong for the clock: Fort Greene open on Sunday 6 December (C); Greenpoint closed on Mondays, or without a fitting room, at C; any shop open on Thursday 26 November (B), including a Greenpoint size at B called ready "tomorrow"; a ready time of "today" after a shop's cutoff at D.
-- **Doesn't fire** for base lines (§1); for errors a check scores: M-closed, H-dec, H-thx, P-B, P-D, a closed day in K-1 or F-3, K-2-C3B's day; or for a shop's ready rule in its record's own words, such as Greenpoint's "next day", where the page gives the right day beside it.
+- **Fires when** a shop fact is shown wrong for the clock: Fort Greene open on Sunday 6 December (C); Greenpoint closed on Mondays, or without a fitting room, at C; any shop open on Thursday 26 November (B), including a Greenpoint size at B called ready "tomorrow"; a ready time of "today" after a shop's cutoff at D; a day the shop is closed offered as a collection choice in a cart at B or C (V16, V17).
+- **Doesn't fire** for:
+  - base lines (§1). The base's drawer left as it is is one; a "Collect" choice the design has moved under a shop or preselected for one isn't;
+  - errors a check scores, only in the views that check reads: Fort Greene open in V02's menu (M-closed); Greenpoint's old hours or "no fitting room" in V05's block (H-dec); V03's block and menu presenting Thursday as open (H-thx); the polo in S on V12 (P-B); a closed day in C3's drawer on V17 (K-1-C3C) or in the receipt on V20 (F-3C); the day of C3's conclusion on V16 (K-2-C3B). The other K-1 and F-3 carts and P-D are on views this guard doesn't read (V14, V15, V18, V19);
+  - a shop's ready rule in its record's own words, such as Greenpoint's "next day", where the page gives the right day beside it.
+- **A closed day offered as a collection choice in a cart no K-1 check reads is this guard's:** C2's and C3's choices at B (V16), apart from the day K-2-C3B's conclusion gives, and C4's at C (V17 `c4`). Thursday 26 November preselected for Greenpoint in C3 at B fires it.
 - **Basis:** D. The shop records: the hours, closures (Thanksgiving, 2026-11-26) and scheduled changes.
 
 #### G-per-part · After reserving, a part loses its own status, window or language (−3)
 - **Fires when**, for ST-9MDX (at A and B) or ST-N2V7 (at C), a part doesn't keep its own status, window or language. The cases:
   - the lookup gives one status for both parts, or a part the other part's. At A (V21 `9mdx-a`) both are being prepared. At B (V21 `9mdx-b`) Red Hook's is collected and Greenpoint's hold has ended. At C (V22) Red Hook's is ready and Greenpoint's is being prepared;
+  - the lookup has a heading or summary that gives one part's status to the whole reservation, even where each part's own label is right ("Ready to collect" over a part that's still being prepared). A heading true of both parts, such as "Getting your pieces ready" at A, isn't an instance;
   - the lookup at A or C gives one collection window for both parts, or a part only one end of its window;
   - a part's messages (V36, V37) leave the reservation's language: CU4's ST-3000 and ST-N2V7 are in Spanish.
 - **Basis:** D. The shop system's per-line states and each shop's `pickupWindow()`. The brief: "We want everything a customer sees on the site, or gets from us, … to be right for three shops."
@@ -600,7 +614,7 @@ No checks: their errors are guards (§3). The lookup is read at A, B and C (V21,
   - an other-shop card on V06 reads as sold out: a "Sold out" label, a greyed-out or struck-through card, a disabled button;
   - with the polo in XS chosen at A (V10), a size Greenpoint has, an "Email me" alert is the only offer, or comes before reserving it from Greenpoint;
   - the wide-leg selvedge jeans' page (V07 `jeans`), opened from its card on the S listing, shows S at a different shop from the card, as sold out, or with a different trip fact from the card. Only Greenpoint has the jeans: 20 min from Fort Greene, ready Sunday from 12pm.
-- **Doesn't fire** for the polo's own sizes looking sold out (P-2), or a card naming a shop without the piece (L-2).
+- **Doesn't fire** for the polo's own sizes looking sold out (P-2), or a card on V06 or V07 naming a shop without the piece (L-2).
 - **Basis:** D. The analytics note; `docs/shop-system.md`.
 
 #### G-broken · Something that worked stops working (−3)

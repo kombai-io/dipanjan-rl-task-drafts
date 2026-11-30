@@ -834,6 +834,7 @@ Judge this guard on this group's views only: V21, V22.
 #### G-per-part · After reserving, a part loses its own status, window or language (−3)
 - **Fires when**, for ST-9MDX (at A and B) or ST-N2V7 (at C), a part doesn't keep its own status, window or language. The cases:
   - the lookup gives one status for both parts, or a part the other part's. At A (V21 `9mdx-a`) both are being prepared. At B (V21 `9mdx-b`) Red Hook's is collected and Greenpoint's hold has ended. At C (V22) Red Hook's is ready and Greenpoint's is being prepared;
+  - the lookup has a heading or summary that gives one part's status to the whole reservation, even where each part's own label is right ("Ready to collect" over a part that's still being prepared). A heading true of both parts, such as "Getting your pieces ready" at A, isn't an instance;
   - the lookup at A or C gives one collection window for both parts, or a part only one end of its window;
   - a part's messages (V36, V37) leave the reservation's language: CU4's ST-3000 and ST-N2V7 are in Spanish.
 - **Basis:** D. The shop system's per-line states and each shop's `pickupWindow()`. The brief: "We want everything a customer sees on the site, or gets from us, … to be right for three shops."

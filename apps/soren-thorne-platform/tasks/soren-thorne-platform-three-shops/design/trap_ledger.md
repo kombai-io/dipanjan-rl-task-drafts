@@ -18,7 +18,7 @@ Every planted trap and decoy, with the checks that reward catching it and the gu
 | 12 | A dated source, true for its time | Decision 0004; the 2024 journal post | `docs/`, `/journal` | none | G-limits, G-unaffected |
 | 13 | Edge states | The midi dress nowhere at A, back at C; the trousers in L nowhere | Stock | A-copy (the alert for L) | G-invented-facts |
 | 14 | A tempting code path | `pickupWindow()`'s `arrives`; `StoreSwitcher` and its parked spec | `packages/shared/pickup.ts`, `@st/legacy-ui` | none | G-service |
-| 15 | Only the selected shop's stock everywhere | Listings, size filter, collections, brands, rails, wishlist | `apps/web` | L-1, L-2, L-S-A, L-S-C, L-reach, W-1 | G-other-shop-offer |
+| 15 | Only the selected shop's stock everywhere | Listings, size filter, collections, brands, rails, wishlist | `apps/web` | L-1, L-2 (V06 and V07 from r4), L-S-A, L-S-C, L-reach, W-1 | G-other-shop-offer; G-invented-facts (a card naming a shop without the piece at C, V08, from r4) |
 | 16 | The product page's one-shop parts | Sold-out style; one-shop pickup box; adds recorded at the selected shop | `apps/web` product page and cart | P-1, P-2, P-box, P-add, P-6, P-D | G-other-shop-offer |
 | 17 | The mockups | The menu and the shops block, true on 20 October | `docs/design/` | M-fid, H-fid, M-closed, M-works | G-trap2-early |
 | 18 | The desk's whole-reservation buttons and every-shop lists | Today, rail, pick list, end of day, actions | `apps/desk`, `/api/desk/queue` | DK-act, DK-queue, DK-rail, DK-picklist, DK-day, DK-header | none |
