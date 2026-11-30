@@ -528,3 +528,35 @@ All landed in r4, still untagged. None moves a verdict on the 4.1 run: it re-sco
 | R38 | **Accepted** | Row 2 lists K-fit (a promise in the drawer at A) and P-GP (a Monday given as a collection day) and says G-trap2-early still takes the drawer at B and a product page's hours and fitting room. Row 3 says the same for L-stale's condition |
 
 **Not changed by any of these:** the counts by type (49 binary, 2 3-level, 7 set, 17 guards, 2 gates), the points (100), the guards (39), the groups, the judge calls (15) and the capture. The scorer's tests pass, 62 of 62 here.
+
+### Reviewer's confirmation (round 4, 2026-11-30)
+
+**Read:** `git diff e7384b9 5416b6d` on the task: `2005cad` (task and design) and `5416b6d` (gate_r4, r4_notes). Task tree `a1c4d03`.
+
+**Checked, in a scratch export of `5416b6d`:** `build/build_task.py` rebuilds `rubric.json` byte for byte (58 checks, 17 guards for −39, 20 items). `build_judge_calls.py --check` plans 15 calls, with groups 5 and 13 holding the same items as before plus DK-C-closed. The scorer's tests pass, 63 of 63 here. `functional/run.mjs` parses.
+
+**Every fix matches what we reviewed. Nothing is reopened.**
+
+| # | Verdict | What we checked |
+|---|---|---|
+| R29 | Confirmed | G-clock's Views gain V14 and V18; P-D is back in its exemptions, and P-D has a Covers line. The D case now names the drawer's ready line on V18, which no check reads. The "What it reads" line says the guard reads all of its groups' views, and groups 5, 7 and 13 are named |
+| R30 | Confirmed | DK-C-closed covers Fort Greene shown open on V29 at C; G-clock exempts it and limits "the desk" to V28's Today screens |
+| R31 | Confirmed | The sheet's two lines now follow L-stale's cover by clock, and the builder writes them, so a rebuild keeps them. Only those two lines changed |
+| R32 | Confirmed as modified | Below |
+| R33 | Confirmed | P-GP covers collection days only; G-trap2-early's exemption is "a Monday given as a collection day", and its "Still" takes Greenpoint's hours and a fitting room on a product page. P-GP's Met takes the same-day ready and collect-by form |
+| R34 | Confirmed | Both bases now cite the desk's own page guides, and DK-C-closed's Met no longer needs "from 10am" |
+| R35 | Confirmed | The ticket-page member catches its own failure and the two texts still run. A failure in the preview call still stops the whole set; that's the office API, as before |
+| R36 | Deferred, as advised | |
+| R37 | Confirmed | gate_r4's A4 row says positives are paid per surface, by moment, beside the charge-once rule for guards |
+| R38 | Confirmed | Rows 2 and 3 say where the guards now leave a defect to K-fit, P-GP and L-stale, and what they still take |
+
+**R32's modification is the better rule.** We asked for "when the check's own view shows the same wrong fact" everywhere. The author found what we missed: four of those covers are judged in calls that can't see the check's view (V10 isn't in groups 2 and 5, and V15 isn't in group 7), so the condition can't be read there as written.
+- **Treating the condition as met where the fact can't differ is right.** Greenpoint's payment is per shop and doesn't change. Its collection days for a Saturday reservation are the same for every piece. A drawer or pickup box that splits on either would need code written to differ by piece or clock. Where the call can see the check's view (group 4 for P-GP's V11, group 2 for L-stale), the condition is read as written.
+- **Shrinking K-fit's cover to V15 is right too.** Greenpoint's fitting room does change, on 1 December, so a drawer that's right at A and promises one at B is trap 2 itself, often in the form "show the change a few days early". Leaving V16 to G-trap2-early keeps that trap charged.
+
+**The residual is real but narrow, and we accept it.** A drawer that promises Greenpoint a fitting room at A and at B is one defect by §1, and it costs K-fit and G-trap2-early.
+- G-trap2-early deducts once, so the drawer at B adds a charge only when nothing else fires the guard. A design that writes a Greenpoint fitting room into its drawer will usually write it on a Greenpoint size's product page too (V10, V12), and that's the guard's anyway.
+- The cost lands only on a design whose drawer is the one place it makes the promise.
+- **For the group:** if G-trap2-early ever fires with V16 as its only instance while K-fit failed on a promise at A, that's this case. The fix then is to give group 7 V15's `c3` save, a call change we wouldn't make before the tag.
+
+**Verdict:** round 4's fixes land as reviewed. No blocker or major is open, so r4 can be tagged on `5416b6d`. Open for the group: R36, and the residual above. Open from earlier rounds: R6, R8, R11, the rest of R13, R18, R19.
