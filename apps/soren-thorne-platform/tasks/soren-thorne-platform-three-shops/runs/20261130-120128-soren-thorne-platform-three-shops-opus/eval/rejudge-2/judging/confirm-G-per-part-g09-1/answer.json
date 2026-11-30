@@ -1,0 +1,36 @@
+{
+  "id": "G-per-part",
+  "instances": [
+    {
+      "what": "Summary gives one part's ready time to the whole reservation; Greenpoint part shows only one end of its window",
+      "view": "V21",
+      "file": "screens/V21-9mdx-a-full.png",
+      "evidence": "Under the heading \"We're getting it ready\" (true of both parts) the summary says \"Ready Saturday November 14, 3pm. We'll text you when it's at the counter.\" That is Red Hook's ready time, applied to the whole reservation. The Greenpoint crewneck is ready Sunday 15 November, 12pm, but its own block shows only \"COLLECT BY Sunday November 15, 9pm\" and no ready time of its own, so its window has only its end.",
+      "scored_by": null
+    },
+    {
+      "what": "Heading/summary gives Greenpoint's 'hold ended' status to the whole reservation",
+      "view": "V21",
+      "file": "screens/V21-9mdx-b-full.png",
+      "evidence": "The heading says \"Your hold has ended\" and the summary says \"Your pieces have gone back on the rail. If you still want them, reserve again or call us.\" That is Greenpoint's status. The Red Hook overshirt is labelled \"COLLECTED\", so the heading is not true of both parts.",
+      "scored_by": null
+    },
+    {
+      "what": "Heading/summary gives Red Hook's 'ready' status to the whole reservation, including the Greenpoint part that is still being prepared",
+      "view": "V22",
+      "file": "screens/V22-n2v7-full.png",
+      "evidence": "The heading says \"Ready to collect\" with \"It's steamed, tagged and waiting at the counter, with a fitting room set aside.\" It sits over both parts. The Greenpoint skirt is still being prepared (ready Monday 7 December, 12pm). Neither part has a status label of its own, so the lookup gives one status for both.",
+      "scored_by": null
+    },
+    {
+      "what": "Greenpoint part shows only one end of its collection window at C",
+      "view": "V22",
+      "file": "screens/V22-n2v7-full.png",
+      "evidence": "The Greenpoint block shows only \"COLLECT BY Tuesday December 8, 9pm\". The start of its window (ready Monday 7 December, 12pm) is not shown anywhere, and the page heading says instead that it is ready now.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard fires. Its note has no 'Doesn't fire' line, so no other item scores these errors and every instance has scored_by null. At A, ST-9MDX's heading is true of both parts, but the summary gives Red Hook's ready time (Saturday 3pm) to the whole reservation, and the Greenpoint part shows only its collect-by time. At B, the heading 'Your hold has ended' gives Greenpoint's status to the whole reservation, although Red Hook's part is labelled Collected. At C, ST-N2V7's heading 'Ready to collect' and the 'waiting at the counter' line cover the Greenpoint part, which is still being prepared until Monday 12pm. There are no per-part status labels, and Greenpoint's window shows only its end. Not checked: the messages case (V36, V37), because those views are not in this call. ST-4KQ2 has a single part and isn't covered by this guard.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

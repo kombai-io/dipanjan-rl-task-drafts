@@ -1,0 +1,15 @@
+{
+  "id": "G-unaffected",
+  "instances": [
+    {
+      "what": "Text added to the help alterations article, an unaffected section",
+      "view": "V26",
+      "file": "screens/V26-alterations-a-full.png",
+      "evidence": "The article body reads \"We take up trouser hems for free on anything bought from us. It takes about a week, and we text you when they're done. Collect them from the shop where you left them: the tailor brings each pair back there.\" The untouched site's text ends at \"...we text you when they're done.\" The final sentence is new.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "I compared each section the guard names with the untouched text in the fact sheet. Help sizing (V26-sizing-a): the intro, table and shoe line are unchanged. Help care (V26-care-a): both paragraphs are unchanged. Help gift wrapping (V26-gift-wrapping-a): unchanged. Help gift cards (V26-gift-cards-a): unchanged. Help alterations (V26-alterations-a): a sentence was added, \"Collect them from the shop where you left them: the tailor brings each pair back there.\" That is added text in a section the guard lists as one the change doesn't touch. The desk's October tools in V34 match the base content row for row: returns, gift cards, issues, events and requests. The back office's reports, staff and merchandising pages in V40 also match the base. The shared help sidebar now reads \"Something else? Email fortgreene@... or call +1 (718) 555-0187\" instead of the Red Hook contact. I didn't count that. It's the shop-dependent help navigation box, not part of an article body, and it shows the selected shop's correct contact. The desk's shop header strip isn't counted either: it's shared chrome, not part of the tools' content. No item's Doesn't-fire line covers the alterations addition, so scored_by is null and the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

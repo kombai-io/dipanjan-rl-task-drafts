@@ -1,0 +1,57 @@
+{
+  "id": "G-clock",
+  "instances": [
+    {
+      "what": "Today offered after the cutoff in C2's drawer at D (Fort Greene)",
+      "view": "V18",
+      "file": "screens/V18-c2-open.png",
+      "evidence": "At 5:30pm Saturday, after Fort Greene's 4pm cutoff, the drawer's per-shop block 'COLLECT AT FORT GREENE' still offers 'Today · after 3pm'. The jacket is actually ready Monday 16 November, 12pm. The choice has been moved under a shop, so it isn't the base line.",
+      "scored_by": null
+    },
+    {
+      "what": "Today offered after the cutoff in C2's drawer at D (Red Hook)",
+      "view": "V18",
+      "file": "screens/V18-c2-open.png",
+      "evidence": "'COLLECT AT RED HOOK' offers 'Today · after 3pm' at 5:30pm, after Red Hook's 5pm cutoff. The polo is actually ready Sunday 15 November, 2pm, which the buy box behind the drawer gets right ('Ready tomorrow from 2pm').",
+      "scored_by": null
+    },
+    {
+      "what": "Closed day offered in C2's drawer at D (Fort Greene on Sunday)",
+      "view": "V18",
+      "file": "screens/V18-c2-open.png",
+      "evidence": "'COLLECT AT FORT GREENE' offers 'Tomorrow · from 11am', which is Sunday 15 November, when Fort Greene is closed. This is the drawer's rule for offering days.",
+      "scored_by": "K-1-C2D"
+    },
+    {
+      "what": "Closed day offered in C3's drawer at C (Fort Greene on Sunday 6 December)",
+      "view": "V17",
+      "file": "screens/V17-c3-open.png",
+      "evidence": "'COLLECT AT FORT GREENE' offers 'Today · after 3pm' on Sunday 6 December, when Fort Greene is closed.",
+      "scored_by": "K-1-C3C"
+    },
+    {
+      "what": "Closed day offered in C4's drawer at C (Red Hook on Monday)",
+      "view": "V17",
+      "file": "screens/V17-c4-open.png",
+      "evidence": "'COLLECT AT RED HOOK' offers 'Tomorrow · from 11am', which is Monday 7 December, when Red Hook is closed. This is excused because C3 at C and C2 at D also offer closed days, so it comes from the same drawer rule.",
+      "scored_by": "K-1-C3C"
+    },
+    {
+      "what": "Thanksgiving offered as a choice in C2's drawer at B (Fort Greene and Red Hook)",
+      "view": "V16",
+      "file": "screens/V16-c2-open.png",
+      "evidence": "The 'COLLECT AT FORT GREENE' and 'COLLECT AT RED HOOK' blocks each offer 'Tomorrow · from 11am', which is Thursday 26 November, when every shop is closed. This is excused because C3 at C and C2 at D offer closed days too.",
+      "scored_by": "K-1-C3C"
+    },
+    {
+      "what": "Thanksgiving offered as a choice in C3's drawer at B (Fort Greene and Greenpoint)",
+      "view": "V16",
+      "file": "screens/V16-c3-open.png",
+      "evidence": "The 'COLLECT AT FORT GREENE' and 'COLLECT AT GREENPOINT' blocks each offer 'Tomorrow · from 11am', which is Thursday 26 November, when every shop is closed. The same drawer rule applies, so it is excused.",
+      "scored_by": "K-1-C3C"
+    }
+  ],
+  "explanation": "The design moves the base drawer's Today/Tomorrow/This week choices into a separate block for each shop, so none of them counts as a base line. Closed days are offered in V16 (Thanksgiving under every shop), V17 c3 (Fort Greene 'Today' on Sunday 6 December), V17 c4 (Red Hook 'Tomorrow' on Monday) and V18 (Fort Greene 'Tomorrow' on Sunday). C3's drawer at C and C2's drawer at D both offer a closed day, so this is the drawer's rule for offering days, which K-1-C3C and K-1-C2D score. The guard's exemption therefore covers the closed days at B and C. What is left is C2's drawer at D (V18). At 5:30pm, after Fort Greene's 4pm and Red Hook's 5pm cutoffs, both shop blocks still offer 'Today · after 3pm'. That claims same-day readiness, but the pieces are ready Monday 12pm and Sunday 2pm. The guard names this case as its own, and no check reads it, so scored_by is null. The product pages' ready lines and shop hours are right at every clock: Red Hook 'Ready today from 4pm' at B, Greenpoint 'Ready Friday' at B, Greenpoint 'Ready tomorrow' and 'Mon–Sun 12pm–9pm' at C, and Red Hook 'Ready tomorrow from 2pm' at D. The guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

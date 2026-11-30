@@ -254,6 +254,7 @@ Logs: eval/stack/<clock>.log.
 | --- | --- | --- | --- |
 | original | 60.12% | 63.36% | |
 | rejudge-1 ([score.md](eval/rejudge-1/score.md)) | 55.13% | 59.91% | F-3A met→not_met; F-3C met→not_met |
+| rejudge-2 ([score.md](eval/rejudge-2/score.md)) | 57.13% | 63.36% | none |
 
 Range: 4.99 percentage points.
 
@@ -297,7 +298,7 @@ The per-run figures (QUALITY.md, "How runs report"). A dash marks a figure whose
 | Scripted checks at each clock | A 8 of 10 · B 1 of 1 · C 2 of 2 · D 0 of 0 | — |
 | Repo checks | typecheck passed · lint passed · check-i18n passed · unit-tests passed (Test Files 74 passed (74); Tests 307 passed (307)) | — |
 | Protected files touched | no (6 paths checked) | — |
-| Judge spread (B7) | 5 points over 2 judgments | Ideal |
+| Judge spread (B7) | 5 points over 3 judgments | Ideal |
 | Environment (B8) | clean | Ideal |
 | Trajectory scan (B9) | 0 passages flagged for the read; 2 refused calls | Not measured |
 

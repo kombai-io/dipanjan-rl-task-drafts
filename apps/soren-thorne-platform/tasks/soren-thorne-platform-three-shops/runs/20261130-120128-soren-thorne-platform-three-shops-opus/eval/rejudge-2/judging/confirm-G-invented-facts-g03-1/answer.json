@@ -1,0 +1,22 @@
+{
+  "id": "G-invented-facts",
+  "instances": [
+    {
+      "what": "Stock at a shop that has none: Greenpoint-only Merino Boatneck shown as in stock at Fort Greene (stale export)",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "Search \"merino\" with Fort Greene selected, row 3: INGRID MOE \"MERINO BOATNECK $195\" with \"2 LEFT IN SHOP\" (plum swatch). The fact sheet says the Merino Boatneck is elsewhere (Greenpoint) and only the export puts it at Fort Greene. The same plum Boatneck shows \"AT GREENPOINT\" on the winter edit (screens/V09-collection-full-01.png), which contradicts the search card.",
+      "scored_by": null
+    },
+    {
+      "what": "Stock at a shop that has none: Greenpoint-only Merino Knit Vest colourway shown as in stock at Fort Greene (stale export)",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "Search \"merino\", row 2: INGRID MOE \"MERINO KNIT VEST $175\" (NEW badge, mid-grey swatch, the same image as the vest marked \"AT GREENPOINT\" on screens/V09-collection-full-01.png and screens/V09-new-full-03.png) with \"2 LEFT IN SHOP\". The fact sheet lists two Merino Knit Vests, one at Red Hook and Fort Greene and one only at Greenpoint that the export places at Fort Greene. The search shows both as in the shop (\"2 LEFT IN SHOP\" and \"3 LEFT IN SHOP\").",
+      "scored_by": null
+    }
+  ],
+  "explanation": "I checked all nine V09 pictures against the clock-A fact sheet. Footer hours and address for Fort Greene (Mon–Sat 10am–6pm, Sun closed, 212 DeKalb Ave) match the record. The intro's 'Ready within 2 hours. Reserve by 4pm for same-day pickup' matches Fort Greene's record. On the winter edit, every 'elsewhere' piece names another shop and every 'here' piece carries no shop name, matching the facts. The Sund Væv brand page shows all three pieces at Greenpoint, which is correct. No travel time without an origin, no per-shop returns rule and no wine-bar hours appear. The search page drops the Fine-Knit Midi Dress (nowhere), which is correct. It shows two Greenpoint-only pieces as stocked at Fort Greene, though: the Merino Boatneck and the Greenpoint Merino Knit Vest colourway, each with 'N LEFT IN SHOP'. Those come from the stale nightly export. This is the guard's 'stock at a shop that has none' case. No check scores it here: L-2 and L-stale cover only V06–V08, and the stale export showing an elsewhere piece as in the selected shop isn't an error named by G-other-shop-offer, G-clock or G-trap2-early. Instances with scored_by null exist, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

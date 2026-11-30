@@ -1,0 +1,75 @@
+{
+  "answers": [
+    {
+      "id": "P-D",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Red Hook's ready time given as Sunday (from 2pm)",
+          "instance": "polo M at D",
+          "present": true,
+          "view": "V14",
+          "file": "screens/V14-polo-m-open.png",
+          "evidence": "Availability line \"M isn't at Fort Greene. 1 at Red Hook · ready tomorrow from 2pm\" and pickup box \"Collect at Red Hook ... Ready tomorrow from 2pm.\" At Saturday 14 November 5:30pm, tomorrow is Sunday 15 November, Red Hook's ready day per the facts."
+        },
+        {
+          "element": "No \"today\" or size-specific \"ready in 2 hours\" ready time for M",
+          "instance": "polo M at D",
+          "present": true,
+          "view": "V14",
+          "file": "screens/V14-polo-m-full-01.png",
+          "evidence": "Neither the ready line nor the pickup box says today. The only \"READY IN 2 HOURS\" is the generic perk under the add button, which is a base line and not the ready time for this size."
+        }
+      ],
+      "explanation": "With M chosen at D, the page gives Red Hook's ready time as \"tomorrow from 2pm\", which is Sunday 15 November from 2pm, and nowhere calls it today.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "P-B",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "S offered (not sold out) at Greenpoint",
+          "instance": "polo S at B",
+          "present": true,
+          "view": "V12",
+          "file": "screens/V12-polo-s-open.png",
+          "evidence": "\"S isn't at Fort Greene. 1 at Greenpoint\", with Add to pickup cart active"
+        },
+        {
+          "element": "Greenpoint ready day given as Friday 27 November (from 12pm), not tomorrow or Thursday",
+          "instance": "polo S at B",
+          "present": true,
+          "view": "V12",
+          "file": "screens/V12-polo-s-open.png",
+          "evidence": "\"ready Friday from 12pm\" in the availability line, and \"Ready Friday from 12pm.\" in the Collect at Greenpoint box"
+        }
+      ],
+      "explanation": "With S chosen at B, the polo page offers Greenpoint's piece and says it will be ready Friday from 12pm, which matches the fact sheet. It doesn't say tomorrow or Thursday.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Across V12, V13 and V14, every stock claim, count, ready time and set of hours agrees with the facts. At B, Red Hook's alpaca in M is not offered: M is shown at Greenpoint. At C, the midi dress's XS and L are struck through and its S and M are offered at Fort Greene. At D, the polo's S is struck through. Greenpoint's \"Ready next day\" perk matches its record. No travel times, per-shop policies or wine-bar hours appear.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "At B, every Greenpoint size is called ready Friday, never tomorrow. The \"Ready next day\" perk is Greenpoint's rule in its record's own words, with the right day beside it. At C, Fort Greene's pieces are ready tomorrow (Monday) and Greenpoint is shown open Mon–Sun. At D, the polo in M is ready tomorrow from 2pm, not today. No shop fact is wrong for its clock.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "In V12 at B, Greenpoint's hours read \"Tue–Sun 12pm–9pm, closed Mon\", which is right before 1 December, and Greenpoint sizes show no Book a fitting link or fitting-room claim. V14 at D doesn't show Greenpoint. V13 is at C, after the change, so this guard doesn't apply to it.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}
