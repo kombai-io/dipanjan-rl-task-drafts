@@ -120,6 +120,11 @@ test("check types come from score.json, else the rubric, else binary; names are 
   assert.deepEqual(['binary', 'three-level', '3_level', 'Set', 'non-binary', 'guard', 'odd'].map(normalType), ['binary', '3-level', '3-level', 'set', 'set', 'guard', null]);
   const rubric = { sections: [{ items: [{ id: '1.1', checks: [{ id: 'M-fid', type: '3-level' }, { id: 'M-closed', type: 'binary' }] }] }], sets: { 'L-S-A': { kind: 'set' } }, guards: [{ id: 'G-limits', points: -2 }] };
   assert.deepEqual(typesFromRubric(rubric), { 'M-fid': '3-level', 'M-closed': 'binary', 'L-S-A': 'set', 'G-limits': 'guard' });
+  // A gate (G1, G-grader) is no check: typed as a gate, never counted as a guard, though its id starts with G-.
+  const gated = { items: [{ id: 'G-grader', kind: 'gate', type: 'gate', points: 0 }, { id: 'G1', kind: 'gate', type: 'gate' }, { id: 'G-noise', kind: 'guard', type: 'guard', points: -1 }] };
+  assert.deepEqual(typesFromRubric(gated), { 'G-grader': 'gate', G1: 'gate', 'G-noise': 'guard' });
+  const md = runGateSection({ run: 'r', status: 'scored', v3: {} }, { format: 'v3', total: 0, share_passed: 0, checks: 0, checks_met: 0, items: [{ id: 'G-grader', type: 'gate', points: 0, max: 0 }], guards_fired: [], gates: [] }, { types: typesFromRubric(gated) }).join('\n');
+  assert.match(md, /\| Each check's verdict \| 0 positive checks \(0 binary, 0 3-level, 0 set\) and 1 guards \(0 fired: none\)/);
 });
 
 test("a placeholder group: B1–B4 and B7 not measured, B8 measured", () => {

@@ -25,6 +25,7 @@ export function normalType(value) {
   if (/^(3-?level|three-?level|tri(nary)?|ternary|graded|half)$/.test(v)) return '3-level';
   if (/^(set|non-?binary|f-?score|fraction|share)$/.test(v)) return 'set';
   if (/^(guard|deduction|penalty)$/.test(v)) return 'guard';
+  if (/^gate$/.test(v)) return 'gate'; // a gate (G1, G-grader) isn't a check: it's in no count
   if (/^(binary|bullet|check|pass-?fail)$/.test(v)) return 'binary';
   return null;
 }
@@ -36,9 +37,11 @@ export function typesFromRubric(rubric) {
     if (Array.isArray(value)) return value.forEach((v) => walk(v));
     if (!value || typeof value !== 'object') return;
     const id = typeof value.id === 'string' ? value.id : key;
-    const type = normalType(value.type ?? value.kind ?? value.check_type ?? value.checkType);
+    const named = value.type ?? value.kind ?? value.check_type ?? value.checkType;
+    const type = normalType(named);
     if (id && type) out[id] = type;
-    else if (id && /^G-/.test(id) && (value.points !== undefined || value.fires !== undefined || value.when !== undefined)) out[id] = 'guard';
+    // A record that names no type, but reads as a guard (G-…, with points or a firing rule).
+    else if (id && named === undefined && /^G-/.test(id) && (value.points !== undefined || value.fires !== undefined || value.when !== undefined)) out[id] = 'guard';
     for (const [k, v] of Object.entries(value)) if (v && typeof v === 'object') walk(v, Array.isArray(value) ? null : k);
   };
   walk(rubric);
@@ -75,11 +78,11 @@ function scored(score, types = {}) {
     return [...new Set([...named, ...listed, ...fired])].map((id) => ({ id, fired: fired.has(id) }));
   };
   if (score.format === 'v3') {
-    const items = (score.items ?? []).map(item).filter((i) => i.type !== 'guard');
+    const items = (score.items ?? []).map(item).filter((i) => i.type !== 'guard' && i.type !== 'gate');
     return { total: score.total, share: typeof score.share_passed === 'number' ? score.share_passed : null, items, guards: guardsOf() };
   }
   const max = score.max_judged || 100;
-  const items = (score.items ?? []).filter((i) => i.verdict !== 'cant_judge').map(item);
+  const items = (score.items ?? []).filter((i) => i.verdict !== 'cant_judge').map(item).filter((i) => i.type !== 'gate');
   const passed = items.filter((i) => i.max && i.points >= i.max).length;
   return { total: (score.total / max) * 100, share: items.length ? passed / items.length : null, items, guards: guardsOf() };
 }

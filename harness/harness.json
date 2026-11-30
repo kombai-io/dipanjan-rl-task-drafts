@@ -331,7 +331,14 @@
           "V40"
         ]
       ],
-      "scriptedCaptureTimeoutSec": 900
+      "scriptedCaptureTimeoutSec": 900,
+      "judge": {
+        "builder": "task/tests/build/build_judge_calls.py",
+        "helpers": [
+          "task/tests/build/build_task.py"
+        ]
+      },
+      "scorer": "task/tests/scorer"
     }
   },
   "defaults": {
