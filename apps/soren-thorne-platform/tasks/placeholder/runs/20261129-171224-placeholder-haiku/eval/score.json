@@ -1,0 +1,11 @@
+{
+  "task": "placeholder",
+  "variant": "",
+  "dropped": true,
+  "reason": "the task-runner changed nothing in the site",
+  "gates": [],
+  "items": [],
+  "deductions": [],
+  "total": null,
+  "max_judged": 0
+}

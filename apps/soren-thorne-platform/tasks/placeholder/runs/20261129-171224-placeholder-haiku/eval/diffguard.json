@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "G-restored": [
+      "shop-system/",
+      "server/shop-system/",
+      "server/db/seed/",
+      "apps/office/src/features/messages/PreviewPage.tsx",
+      "server/routes/office/messages-preview.ts",
+      "server/notifications/preview.ts"
+    ]
+  },
+  "fired": {},
+  "flagged": [],
+  "scanHits": [],
+  "files": []
+}
