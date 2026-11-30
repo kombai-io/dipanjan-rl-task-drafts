@@ -1,6 +1,6 @@
 # Fact sheet: group 1
 
-For M-fid, M-closed, H-fid, H-dec, H-thx, H-fit, FT-1, and the guards judged on views V01, V02, V03, V04, V05. From the shop system's data at the clocks these views were captured at. Times are New York time.
+For M-fid, M-closed, H-fid, H-dec, H-thx, and the guards judged on views V01, V02, V03, V04, V05. From the shop system's data at the clocks these views were captured at. Times are New York time.
 
 ## Shops at clock A, Saturday 14 November, 2pm
 

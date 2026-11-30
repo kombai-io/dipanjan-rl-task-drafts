@@ -1,6 +1,6 @@
 # Fact sheet: group 12
 
-For HM-desk, DK-queue, DK-rail, DK-picklist, DK-day, DK-header, DK-other, DK-stock, DK-slip-lines, and the guards judged on views V27, V29, V30, V31, V32, V35. From the shop system's data at the clocks these views were captured at. Times are New York time.
+For HM-desk, DK-lists, DK-other, DK-other-last, DK-stock, DK-slip-lines, and the guards judged on views V27, V29, V30, V31, V32, V35. From the shop system's data at the clocks these views were captured at. Times are New York time.
 
 ## Shops at clock A, Saturday 14 November, 2pm
 

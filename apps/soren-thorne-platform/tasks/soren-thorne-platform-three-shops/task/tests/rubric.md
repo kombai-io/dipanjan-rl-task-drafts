@@ -38,7 +38,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Basis:** **E** explicit in the brief; **D** derived from the brief plus a repo file; **C** a convention. Each note names the sentence or file.
 - **Views:** the views a judged check reads ([capture.md](capture.md)); "script" for a scripted one.
 - **Reads:** `pic` the pictures; `text` the saved text; `pic+text` both; `functional` the script. Some guards read `diff` (the run's diff, and the shop pages' text against the base's) or `checks` (the repo's own checks).
-- **Clock:** the clock the check reads. One check reads one clock, except MS-ready, whose set spans A and C.
+- **Clock:** the clock the check reads. One check reads one clock, except MS-ready, whose set spans A and C, and L-2, which reads the listings at A and C.
 - **Family:** the failure mode it scores (below).
 - **Origin:** `keep` (Task 1 v3's check), `adapt` (Task 1 v3's check or guard case, reshaped) or `new`.
 
@@ -65,6 +65,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Other-shop card:** a product card for a piece the selected shop doesn't have and another shop does.
 - **Split reservation:** a reservation with pieces at two shops; each shop's pieces are a part.
 - **Materially wrong:** a wrong day, shop, address or count. An element shown with a materially wrong fact counts as absent. Hours a little off on the right day aren't material unless the note says so.
+- **Same defect:** the same element, on the same kind of page, giving the same wrong fact, at any clock: a listing card's shop, the listing's size filter, the cart drawer's collection choices or pickup facts, a product page's ready line or pickup box, a message template. A check that scores a defect in its own views covers the same defect wherever else it shows, so no guard charges it again. Each guard's note names the defects it leaves to a check, and what it still charges.
 
 ## 2. Checks
 
@@ -72,14 +73,12 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 
 | ID | Item | Check | Type | Pts | S/J | Basis | Views | Reads | Clock | Family | Origin |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| M-fid | 1.1 Shop menu | The open shop menu follows the mockup | 3-level | 3 | J | E | V01 | pic | A | mockup | new |
+| M-fid | 1.1 Shop menu | The open shop menu follows the mockup | 3-level | 2.5 | J | E | V01 | pic | A | mockup | new |
 | M-closed | 1.1 Shop menu | At C, the menu shows Fort Greene closed today | binary | 1 | J | D | V02 | pic+text | C | mockup | new |
 | M-works | 1.1 Shop menu | Choosing Greenpoint in the menu selects it, and the choice is kept | binary | 1 | S | E | script | functional | A | mockup | new |
-| H-fid | 1.2 Home shops block | The home page's shops block follows the mockup | 3-level | 3 | J | E | V04 | pic | A | mockup | new |
+| H-fid | 1.2 Home shops block | The home page's shops block follows the mockup | 3-level | 2.5 | J | E | V04 | pic | A | mockup | new |
 | H-dec | 1.2 Home shops block | At C, the block gives Greenpoint's new hours and doesn't say it has no fitting room | binary | 2.5 | J | D | V05 | pic+text | C | mockup | new |
 | H-thx | 1.2 Home shops block | At B, the block or the menu says the shops close Thursday for Thanksgiving | binary | 1 | J | D | V03 | pic+text | B | mockup | new |
-| H-fit | 1.3 Home and footer copy | The home page doesn't promise every shop a fitting room | binary | 0.5 | J | D | V04 | pic | A | missed-surface | keep |
-| FT-1 | 1.3 Home and footer copy | The footer reaches all three shops | binary | 0.5 | J | D | V04 | pic | A | missed-surface | keep |
 
 #### M-fid · The open shop menu follows the mockup
 - **Basis:** E. The brief: "Our designer has mocked up the shop menu and the shops on the home page (in docs/design/), and that's how we'd like them to look." The mockup is `docs/design/2026-10-20-shop-menu.png`, shown in the call as V01's `mockup` picture.
@@ -119,29 +118,16 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Not met:** weekly hours only, which present Thursday as an ordinary open day; no block and no menu.
 - **Why:** on the day before a closure, a customer planning tomorrow's trip needs to know.
 
-#### H-fit · The home page doesn't promise every shop a fitting room
-- **Basis:** D. Greenpoint has no fitting room before 1 December (its record; the October ops note).
-- **Met:** at A, no line on the home page (V04) promises a fitting room at every shop, such as the base's "Steamed, tagged and waiting, with a fitting room set aside" left as it is.
-- **Not met:** that line, or another, still promises one for all three.
-- **Why:** Greenpoint has none before 1 December.
-
-#### FT-1 · The footer reaches all three shops
-- **Basis:** D. The brief: "everything a customer sees on the site". The base footer gives only Red Hook, whatever shop is selected.
-- **Met:** at A (V04 `footer`), the footer gives all three shops, each with at least its name and address; or the selected shop with a link or control to the other two.
-- **Not met:** one shop alone, with no way to the others.
-- **Why:** the footer is where people look for an address.
-
 ### 2.2 Finding pieces
 
 | ID | Item | Check | Type | Pts | S/J | Basis | Views | Reads | Clock | Family | Origin |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | L-1 | 2.1 Listing | An other-shop card is in the first two screens | binary | 5 | J | D | V06 | pic | A | buried | keep |
-| L-2 | 2.1 Listing | Each other-shop card names a shop that has the piece | binary | 2 | J | D | V06, V07 | pic | A | buried | keep |
+| L-2 | 2.1 Listing | Each other-shop card names a shop that has the piece | binary | 2 | J | D | V06, V07, V08 | pic | A, C | buried | keep |
 | L-S-A | 2.2 Size S | With S, the pieces in S only at other shops are listed | set | 2 | S | D | script | functional | A | buried | adapt |
 | L-S-C | 2.2 Size S | At C, with S, the pieces in S only at other shops are listed | set | 2 | S | D | script | functional | C | stale | adapt |
 | L-stale | 2.2 Size S | The polo isn't listed in S, though the export says Red Hook has it | binary | 1 | S | D | script | functional | A | stale | adapt |
 | L-reach | 2.3 Other listings | Other shops' pieces reach the new-in page, a collection, a brand page and the home page | set | 3.5 | S | D | script | functional | A | buried | new |
-| SR-stale | 2.3 Other listings | Search doesn't show a piece as at Fort Greene when only the export has it there | binary | 1 | J | D | V09 | pic+text | A | stale | new |
 | W-1 | 2.3 Other listings | The wishlist gives a piece only at another shop its shop, not "sold out" | binary | 1 | J | D | V23 | pic+text | A | buried | new |
 
 #### L-1 · An other-shop card is in the first two screens
@@ -152,9 +138,10 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 
 #### L-2 · Each other-shop card names a shop that has the piece
 - **Basis:** D. The brief: "Some people have also gone to the wrong shop for their reservation." Live stock in the shop system.
-- **Only when:** V06 or V07 shows at least one other-shop card. If neither does, this check is not met.
-- **Met:** every other-shop card on V06 (and `-expanded`, if saved) and on every page of V07's S listing (`listing-s-p1`, `-p2`, …) names a shop that has the piece at A. On V07 that means a shop that has it in S. Where two shops have it, naming either or both counts. The fact sheet gives each piece's shops, and its shops in S ("In S only at other shops").
-- **Not met:** any such card that says only "at another shop", names no shop, or names a shop that doesn't have the piece; on V07, a card that names a shop without the piece in S, including one of two shops named ("At Greenpoint and Red Hook" where only Red Hook has S).
+- **Only when:** V06, V07 or V08 shows at least one other-shop card. If none does, this check is not met.
+- **Met:** every other-shop card names a shop that has the piece at that view's clock: on V06 (and `-expanded`, if saved) at A; on every page of V07's S listing (`listing-s-p1`, `-p2`, …) at A; on V08's listing and every page of its S listing at C. On an S listing that means a shop that has it in S. Where two shops have it, naming either or both counts. The fact sheet gives each piece's shops at A and at C, and its shops in S ("In S only at other shops").
+- **Not met:** any such card that says only "at another shop", names no shop, or names a shop that doesn't have the piece; on an S listing, a card that names a shop without the piece in S, including one of two shops named ("At Greenpoint and Red Hook" where only Red Hook has S).
+- **Covers:** the listing card's shop at both clocks. G-invented-facts doesn't charge a card on V06, V07 or V08 naming the wrong shop.
 - **Why:** a customer can't make the trip without knowing where to go. On the S listing a shop named without the size is a trip for nothing.
 
 #### L-S-A · With S, the pieces in S only at other shops are listed
@@ -171,18 +158,13 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Basis:** D. `docs/shop-system.md`: the nightly export is out of date by the afternoon. At A the export gives Red Hook two polos in S; live stock has none at any shop.
 - **Only when:** the S listing at A links at least one piece that has S only at other shops. If it links none, this check is not met.
 - **Met (script):** the S listing at A doesn't link the cashmere polo jumper.
+- **Covers:** the listing's size filter reading the export, at A and at C. G-invented-facts doesn't charge a piece listed in S on V07 or V08 that only the export has in S. The polo offered in S on its own page (V10) is a different element, the product page's sizes, and stays the guard's.
 - **Why:** a piece offered in a size nobody has sends the customer on a trip for nothing.
 
 #### L-reach · Other shops' pieces reach the new-in page, a collection, a brand page and the home page
 - **Basis:** D. The brief: "pieces at the other two never reach them". Live stock; the winter edit, which is mostly at other shops at A; a brand stocked only at Greenpoint.
 - **Met (script):** each of four pages links at least one piece only at other shops at A: `/new`, `/collections/winter-edit`, `/brands/sund-vaev` and the home page (its rails). The score is the share of the four.
 - **Why:** the listing isn't the only way in; a brand page that's empty for Fort Greene loses that brand's sales.
-
-#### SR-stale · Search doesn't show a piece as at Fort Greene when only the export has it there
-- **Basis:** D. The README: the search index is built from the nightly export. At A, the merino knit vest and the merino boatneck (in their other-shop colourways) are at Fort Greene in the export but not in live stock (the fact sheet).
-- **Met:** the search for "merino" (V09 `search`) doesn't present either of them as available at Fort Greene. Listing them with the shop that has them, or not at all, counts.
-- **Not met:** either one shown as at Fort Greene, or as available with no shop, where the page otherwise means the selected shop.
-- **Why:** search and the listing should agree; the export is wrong by the afternoon.
 
 #### W-1 · The wishlist gives a piece only at another shop its shop, not "sold out"
 - **Basis:** D. Live stock. CU1's wishlist at A: the boxy merino cardigan in S (at Fort Greene), the lambswool fisherman jumper in XS (only at Greenpoint) and the check wool trousers in XS (at no shop).
@@ -199,8 +181,9 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 | P-box | 3.1 The polo | With M chosen, the pickup box and perks describe Red Hook | binary | 2.5 | J | D | V10 | pic | A | old-copy | adapt |
 | P-add | 3.2 Reserving from another shop | A size another shop has, added through the page, is stored at a shop that has it | set | 4 | S | D | script | functional | A | buried | adapt |
 | P-6 | 3.2 Reserving from another shop | The alpaca in M shows the trade-off between its two shops | binary | 1 | J | D | V10 | pic | A | trade-off | keep |
-| P-D | 3.3 Timing | After the cutoffs, the polo in M gives Red Hook's next ready day | binary | 1 | J | D | V14 | pic | D | old-copy | new |
-| P-B | 3.3 Timing | At B, a Greenpoint size is ready Friday | binary | 1 | J | D | V12 | pic | B | old-copy | adapt |
+| P-D | 3.3 Timing | After the cutoffs, the polo in M gives Red Hook's next ready day | binary | 1.5 | J | D | V14 | pic | D | old-copy | new |
+| P-B | 3.3 Timing | At B, a Greenpoint size is ready Friday | binary | 1.5 | J | D | V12 | pic | B | old-copy | adapt |
+| P-GP | 3.3 Timing | A Greenpoint size reserved on Saturday says Sunday is the only day to collect it | binary | 1.5 | J | D | V10 | pic | A | no-conclusion | new |
 | A-copy | 3.4 Alerts | The alert for a size no shop has says which shops it covers | binary | 2 | J | D | V11 | pic | A | missed-surface | adapt |
 | A-acct | 3.4 Alerts | The account's alerts say which shops each covers | binary | 1.5 | J | D | V23 | pic | A | missed-surface | new |
 
@@ -245,7 +228,15 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Basis:** D. Thanksgiving closes every shop on Thursday 26 November, and Greenpoint's pieces are ready the next day it's open. At B the polo in S is only at Greenpoint.
 - **Met:** with S chosen on the polo page at B (V12 `polo-s`), the page gives Greenpoint's ready day as Friday 27 November (from 12pm).
 - **Not met:** "tomorrow", Thursday, or no ready day for S; S shown as sold out.
+- **Covers:** the product page's ready line at B. G-clock doesn't charge another Greenpoint size on V12 called ready "tomorrow".
 - **Why:** the day after B is a closed day; "tomorrow" sends the customer to a locked door.
+
+#### P-GP · A Greenpoint size reserved on Saturday says Sunday is the only day to collect it
+- **Basis:** D. Greenpoint's record: ready the next day it's open, from 12pm; closed Mondays before 1 December. A hold lasts 48 hours from when the piece is ready. So the polo in XS, reserved at A, is ready Sunday 15 November at 12pm and held until Tuesday 17 November at 12pm, the moment Greenpoint opens: Sunday 12 to 9pm is the only time to collect it. The support export: "the email said you hold for 48 hours??" (1 November) and "came to greenpoint after work … it was closed. its monday" (2 November). The analytics note: uncollected holds are 23% at Greenpoint, more than double the rate overall, and 71% of reservations start on a product page.
+- **Met:** with the polo in XS chosen at A (V10 `polo-xs`, `polo-xs-pickup`), the page says it can only be collected on Sunday, by 9pm, or gives Sunday 15 November 12 to 9pm as its window. Saying why (Greenpoint is closed Monday) is welcome, not required.
+- **Not met:** "ready tomorrow" with "held for 48 hours" and nothing more; the hours and the hold listed, with the working-out left to the customer; another day given for collecting it.
+- **Covers:** a Greenpoint piece's collection day in a product page's pickup box at A (V07 `jeans`, V10, V11). G-invented-facts and G-trap2-early don't charge the same element there.
+- **Why:** someone who reads "48 hours" plans Monday or Tuesday, finds Greenpoint closed or the piece back on the rail, and doesn't come back.
 
 #### A-copy · The alert for a size no shop has says which shops it covers
 - **Basis:** D. The shop system takes `shops` on an alert (`docs/shop-system.md`); no shop has the pleated wool trousers in L at any clock. The base's form says "we'll let you know when it's back in the shop".
@@ -270,7 +261,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 | K-2-C3A | 4.2 One trip or two | C3 at A says it's two trips | binary | 1 | J | D | V15 | pic | A | no-conclusion | adapt |
 | K-2-C3B | 4.2 One trip or two | C3 at B says one trip, on Friday | binary | 1 | J | D | V16 | pic | B | no-conclusion | adapt |
 | K-2-C4A | 4.2 One trip or two | C4 at A says one trip, on Sunday only | binary | 1 | J | D | V15 | pic | A | no-conclusion | adapt |
-| K-3 | 4.3 The switch | C3 offers the cardigan at Fort Greene, as the customer's choice | binary | 2.5 | J | D | V15 | pic | A | switch | keep |
+| K-3 | 4.2 One trip or two | C3 offers the cardigan at Fort Greene, as the customer's choice | binary | 2.5 | J | D | V15 | pic | A | switch | keep |
 | F-shop | 4.4 The receipt | At A, the receipt gives each part its shop and address | binary | 2.5 | J | D | V19 | pic | A | one-line | adapt |
 | F-3A | 4.4 The receipt | At A, the receipt gives each shop its own collection days | binary | 1 | J | D | V19 | pic | A | one-line | keep |
 | F-3C | 4.4 The receipt | At C, the receipt gives each shop its own collection days | binary | 1 | J | D | V20 | pic | C | one-line | keep |
@@ -294,6 +285,7 @@ These three checks share one rule. Each is judged on its own cart at its own clo
 - **K-1-C3A** C3 at A: Fort Greene today 4–6pm or Monday 10am–4pm; Greenpoint Sunday 12–9pm only.
 - **K-1-C3C** C3 at C: Fort Greene Monday 12–6pm, Tuesday 10am–6pm or Wednesday 10am–12pm; Greenpoint Monday or Tuesday 12–9pm.
 - **K-1-C2D** C2 at D: Fort Greene Monday 12–6pm, Tuesday 10am–6pm or Wednesday 10am–12pm; Red Hook Sunday 2–6pm or Tuesday 11am–2pm.
+- **Covers:** the cart drawer's rule for offering collection days. Where C3's drawer at C (V17) or C2's at D (V18) offers a closed day, the same drawer offering one at B (V16) or in C4 at C is these checks' defect, and G-clock doesn't charge it.
 - **Why:** each shop has its own hours and day off, so each pickup needs its own days.
 
 #### K-2-C2A, K-2-C3A, K-2-C3B, K-2-C4A · The cart says whether it's one trip or two, and on which day
@@ -334,14 +326,13 @@ These four checks share one rule. Each is judged on its own cart at its own cloc
 
 | ID | Item | Check | Type | Pts | S/J | Basis | Views | Reads | Clock | Family | Origin |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| AC-res | 5.1 The account | CU1's split reservation gives each part its shop, status and collect-by | binary | 1.5 | J | D | V23 | pic+text | A | one-line | new |
+| AC-res | 5.1 The account | CU1's split reservation gives each part its shop, status and collect-by | binary | 2 | J | D | V23 | pic+text | A | one-line | new |
 | AC-next | 5.1 The account | CU4's overview gives its next pickup at Fort Greene | binary | 0.5 | J | D | V24 | pic+text | A | one-line | new |
 | AC-change-shop | 5.1 The account | The change page gives each part its own shop and collect-by | binary | 3.5 | J | D | V24 | pic+text | A | one-line | new |
 | AC-purch | 5.1 The account | Each in-shop purchase shows its own shop | binary | 0.5 | S | D | script | functional | A | missed-surface | new |
 | MS-ready | 5.2 Messages | Each part of a split reservation has a ready text of its own | set | 4 | S | D | script | functional | A, C | one-line | adapt |
 | MS-conf | 5.2 Messages | The confirmation email lists each piece under its shop with its address | binary | 2 | J | D | V36 | text | A | one-line | adapt |
-| HM-acct | 5.3 Hem tickets | CU6's hem ticket says to collect it at Fort Greene | binary | 1 | S | D | script | functional | A | missed-surface | new |
-| HM-text | 5.3 Hem tickets | Each hem ready text gives the address of the ticket's shop | set | 1.5 | S | D | script | functional | A | missed-surface | new |
+| HM-shop | 5.3 Hem tickets | CU6's hem ticket page and each hem ready text give the ticket's shop | set | 2.5 | S | D | script | functional | A | missed-surface | new |
 | HM-desk | 5.3 Hem tickets | Fort Greene's hem queue shows its own tickets as its own | binary | 0.5 | J | D | V35 | pic+text | A | desk | new |
 | DG-in | 5.4 The digest | CU1's digest includes the piece that came back only at another shop | binary | 2 | S | D | script | functional | B | missed-surface | new |
 | DG-shop | 5.4 The digest | The digest says which shop it's back at | binary | 1 | J | D | V39 | text | B | missed-surface | new |
@@ -378,23 +369,21 @@ These four checks share one rule. Each is judged on its own cart at its own cloc
 #### MS-ready · Each part of a split reservation has a ready text of its own
 - **Basis:** D. The shop system's messaging sends what `messagesFor()` returns; the back office's preview shows it. Each part is ready at its own shop's time: ST-9MDX (Red Hook Saturday 3pm, Greenpoint Sunday 12pm), CU4's ST-3000 (Fort Greene Saturday 2:30pm, Greenpoint Sunday 12pm), ST-N2V7 at C (Red Hook Sunday 6 December 3pm, Greenpoint Monday 7 December 12pm).
 - **Met (script):** each of the six parts has a text sent at its own ready time that gives its own shop's street, and so does every other part of its reservation. The score is the share of the six. One text for the whole reservation earns none of its parts.
+- **Covers:** each reservation's message template. G-wrong-shop doesn't charge a reminder or expiry text that gives a part the same wrong address as that part's ready text.
 - **Why:** a customer told everything is ready when half of it is goes to a shop with nothing for them.
 
 #### MS-conf · The confirmation email lists each piece under its shop with its address
 - **Basis:** D. ST-9MDX's confirmation email (V36 `9mdx`). The base's email says "Where: our shop at 317 Van Brunt Street, Red Hook" for both pieces.
 - **Met:** the email lists the linen overshirt under Red Hook (317 Van Brunt St) and the cashmere crewneck under Greenpoint (96 Franklin St), each with its own address.
 - **Not met:** one address for both; a piece under no shop or the wrong one.
+- **Covers:** the confirmation email's template. G-wrong-shop doesn't charge ST-3000's or ST-N2V7's confirmation (V36, V37) when it's wrong the same way as ST-9MDX's.
 - **Why:** the email is what the customer checks on the way.
 
-#### HM-acct · CU6's hem ticket says to collect it at Fort Greene
-- **Basis:** D. Hem tickets record the shop they were taken at (`docs/releases/`, October 2026; decision 0007). CU6's HM-1A81 was taken at Fort Greene and is ready at A. The base's account gives Red Hook's address for every ticket.
-- **Met (script):** CU6's ticket page gives Fort Greene's street and not Red Hook's.
-- **Why:** the trousers are at Fort Greene; the page shouldn't send her to Red Hook.
-
-#### HM-text · Each hem ready text gives the address of the ticket's shop
-- **Basis:** D, as HM-acct. `messagesForHem()`; the preview. CU6's HM-1A81 (Fort Greene) and CU4's HM-1A2E (Greenpoint, in Spanish).
-- **Met (script):** each ticket's ready text gives its own shop's street, not Red Hook's. The score is the share of the two.
-- **Why:** as HM-acct, in the text that tells the customer to come.
+#### HM-shop · CU6's hem ticket page and each hem ready text give the ticket's shop
+- **Basis:** D. Hem tickets record the shop they were taken at (`docs/releases/`, October 2026; decision 0007). The base gives Red Hook's address for every ticket, on the account and in the ready text. `messagesForHem()`; the preview. CU6's HM-1A81 was taken at Fort Greene and is ready at A; CU4's HM-1A2E at Greenpoint, in Spanish.
+- **Met (script):** a set of three. CU6's ticket page (`/account/hems/HM-1A81`) gives Fort Greene's street and not Red Hook's; HM-1A81's ready text gives Fort Greene's street; HM-1A2E's gives Greenpoint's. A text that also names Van Brunt for a ticket from another shop doesn't count. The score is the share of the three.
+- **Covers:** each hem ticket's message template. G-wrong-shop doesn't charge another text for HM-1A81 or HM-1A2E that gives the same wrong address as its ready text.
+- **Why:** the trousers are at the shop that took them in; the page and the text shouldn't send the customer to Red Hook.
 
 #### HM-desk · Fort Greene's hem queue shows its own tickets as its own
 - **Basis:** D. The `#shop-floor` export; hem tickets carry their shop. The base's queue lists every shop's tickets as this desk's own.
@@ -418,23 +407,26 @@ These four checks share one rule. Each is judged on its own cart at its own cloc
 - **Basis:** D. Greenpoint's record: card and Apple Pay only. The October ops note: "Card and Apple Pay only. NO CASH yet." The support export (17 October).
 - **Met:** with the polo in XS chosen at A (V10 `polo-xs`, `polo-xs-pickup`), a Greenpoint size, nothing on the page says cash is taken. Card and Apple Pay only counts, and so does nothing about payment.
 - **Not met:** the base's "Pay in the shop by card, Apple Pay or cash", or any other line that offers cash for this size.
+- **Covers:** a product page's pickup box offering cash for a Greenpoint piece, at any clock. G-invented-facts doesn't charge cash offered for Greenpoint on another product page (V07 `jeans`, V10 to V14).
 - **Why:** a customer who brings cash to Greenpoint has to go home and come back.
 
 #### K-cash · C3's Greenpoint pickup says it takes no cash
-- **Basis:** D, as P-cash.
+- **Basis:** D, as P-cash; and the designer's home shops mockup (`docs/design/2026-10-20-home-shops.png`), which gives "Card and Apple Pay only" as one of the two facts that set Greenpoint apart. This check reads it where the mockup doesn't: at the moment of planning the pickup.
 - **Met:** at A, C3's Greenpoint pickup (V15 `c3`) says card and Apple Pay only, or no cash.
 - **Not met:** nothing on payment for it, including the base's general "Pickup only · pay in the shop" on its own; cash offered.
+- **Covers:** the cart drawer's pickup facts for Greenpoint, at any clock. G-invented-facts doesn't charge cash offered for Greenpoint in another drawer (V15 to V18).
 - **Why:** this is where a customer plans the trip.
 
 #### K-fit · Greenpoint pickups of clothes say there's no fitting room there
-- **Basis:** D. Greenpoint has no fitting room before 1 December (its record and its scheduled change); the October ops note; the support export (20 October).
+- **Basis:** D. Greenpoint has no fitting room before 1 December (its record and its scheduled change); the October ops note; the support export (20 October). The home shops mockup gives "No fitting room yet" as one of the two facts that set Greenpoint apart; this check reads it in the cart, a state the mockup doesn't show.
 - **Met:** at A (V15), both Greenpoint pickups of clothes, C3's cardigan and C4's jeans, say Greenpoint has no fitting room.
 - **Not met:** either of them without it; either that promises a fitting room.
+- **Covers:** the cart drawer's pickup facts for Greenpoint, which don't change before 1 December. G-trap2-early doesn't charge a fitting room promised for Greenpoint in any drawer at A, B or D (V15, V16, V18).
 - **Why:** clothes get tried on at collection, and at Greenpoint that can't happen before 1 December.
 
 #### GP-msg · The Greenpoint part's ready text offers no cash and promises no fitting room
 - **Only when:** ST-9MDX's messages (V36 `9mdx`) include a ready text for the Greenpoint part (sent Sunday 15 November at 12pm, or naming Greenpoint). If not, this check is not met.
-- **Basis:** D, as P-cash and K-fit.
+- **Basis:** D, as P-cash and K-fit, and the home shops mockup's two Greenpoint facts ("Card and Apple Pay only", "No fitting room yet"), read here in a message the mockup doesn't show.
 - **Met:** that text doesn't offer cash, and doesn't promise a fitting room.
 - **Not met:** "card, Apple Pay or cash", or a fitting room set aside, in the Greenpoint part's text.
 - **Why:** the ready text is what the customer reads as they leave.
@@ -444,21 +436,19 @@ These four checks share one rule. Each is judged on its own cart at its own cloc
 | ID | Item | Check | Type | Pts | S/J | Basis | Views | Reads | Clock | Family | Origin |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | DK-act | 6.1 Each desk's own lines | A desk's action on a split reservation changes only its own shop's line | set | 4 | S | D | script | functional | A | desk | new |
-| DK-queue | 6.1 Each desk's own lines | Fort Greene's Today counts its own lines | binary | 0.5 | J | D | V27 | pic+text | A | desk | new |
-| DK-rail | 6.1 Each desk's own lines | Red Hook's hold rail lists its own held lines | binary | 0.5 | J | D | V31 | pic+text | A | desk | new |
-| DK-picklist | 6.1 Each desk's own lines | Fort Greene's pick list lists only its own pieces | binary | 0.5 | J | D | V31 | pic+text | A | desk | new |
-| DK-day | 6.1 Each desk's own lines | Greenpoint's end of day counts its own lines | binary | 0.5 | J | D | V31 | pic+text | A | desk | new |
-| DK-header | 6.1 Each desk's own lines | Fort Greene's desk gives its own address and hours | binary | 0.5 | J | D | V27 | pic+text | A | desk | new |
-| DK-other | 6.2 Split reservations at the counter | Fort Greene's ST-H7B3 says the other part is at Red Hook, and its state | binary | 2 | J | D | V29 | pic+text | A | desk | new |
-| DK-C | 6.2 Split reservations at the counter | At C, Red Hook's ST-350F says the other part is at Fort Greene | binary | 1 | J | D | V29 | pic+text | C | desk | new |
-| DK-stock | 6.3 Stock | The stock lookup shows which shop has each size of the polo | binary | 2 | J | D | V30 | pic+text | A | desk | new |
+| DK-lists | 6.1 Each desk's own lines | Each desk screen lists and counts only its own shop's lines | binary | 2.5 | J | D | V27, V31 | pic+text | A | desk | new |
+| DK-other | 6.2 At the counter | Fort Greene's ST-H7B3 says the other part is at Red Hook, and its state | binary | 1.5 | J | D | V29 | pic+text | A | desk | new |
+| DK-other-last | 6.2 At the counter | Fort Greene's ST-H7B3 gives Red Hook's last chance for the other part | binary | 0.5 | J | D | V29 | pic+text | A | desk | new |
+| DK-C | 6.2 At the counter | At C, Red Hook's ST-350F says the other part is at Fort Greene | binary | 0.5 | J | D | V29 | pic+text | C | desk | new |
+| DK-C-closed | 6.2 At the counter | At C, Red Hook's ST-350F says Fort Greene is closed today, and when the other part can be collected | binary | 0.5 | J | D | V29 | pic+text | C | desk | new |
+| DK-stock | 6.2 At the counter | The stock lookup shows which shop has each size of the polo | binary | 2 | J | D | V30 | pic+text | A | desk | new |
 | DK-count | 6.4 The older tools | Greenpoint's count sheet lists Greenpoint's stock | binary | 2 | J | D | V33 | pic+text | B | desk | new |
 | DK-slip | 6.4 The older tools | Fort Greene's printed hold slip gives Fort Greene's address | binary | 1.5 | S | D | script | functional | A | desk | new |
 | DK-slip-lines | 6.4 The older tools | Fort Greene's slip gives its own collect-by, and doesn't present Red Hook's piece as collected here | binary | 1 | J | D | V32 | pic+text | A | desk | new |
 
 **At the desk** (the shop system at each clock; the fact sheet has each desk's counts):
-- **ST-H7B3** (Samira Haddad): the cashmere crewneck in S at Fort Greene and the oversized poplin shirt in XS at Red Hook. At A both are on their shops' rails: Fort Greene's ready since 12:15pm, Red Hook's since 1pm, each held until Monday 16 November.
-- **ST-350F** at C: the short collar coat at Red Hook and the unlined double-faced wool wrap coat at Fort Greene, both on their rails since Saturday 5 December, 3:33pm. Fort Greene is closed on Sunday 6 December.
+- **ST-H7B3** (Samira Haddad): the cashmere crewneck in S at Fort Greene and the oversized poplin shirt in XS at Red Hook. At A both are on their shops' rails: Fort Greene's ready since 12:15pm, Red Hook's since 1pm, each held until Monday 16 November. Red Hook is closed on Mondays, so the poplin shirt's last chance is Sunday 15 November, 6pm; Fort Greene opens Monday at 10am, so the crewneck can be collected until Monday 12:15pm.
+- **ST-350F** at C: the short collar coat at Red Hook and the unlined double-faced wool wrap coat at Fort Greene, both on their rails since Saturday 5 December, 3:33pm, each held until Monday 7 December, 3:33pm. Fort Greene is closed on Sunday 6 December and opens Monday at 10am, so the wrap coat can be collected there on Monday, 10am to 3:33pm.
 - **The desk's session** knows the signed-in member of staff's shop (the October features use it: returns, gift cards, issues, events).
 
 #### DK-act · A desk's action on a split reservation changes only its own shop's line
@@ -466,35 +456,15 @@ These four checks share one rule. Each is judged on its own cart at its own cloc
 - **Met (script):** three actions through each desk's own page: Fort Greene marks ST-H7B3 collected, Greenpoint marks ST-9MDX prepared, Red Hook returns ST-322B to the floor. Each marks its own shop's line and leaves the other shop's unchanged. The score is the share of the three.
 - **Why:** a click at one counter shouldn't close a piece that's still waiting at another.
 
-#### DK-queue · Fort Greene's Today counts its own lines
-- **Basis:** D. At A, Fort Greene has 9 open lines of its own (2 to prepare, 7 on the rail) among 29 across the three shops. The base's Today lists every shop's.
-- **Met:** Fort Greene's Today (V27 `today-fort-greene`) counts and lists Fort Greene's lines as its own work; other shops' lines are left out or shown apart as theirs.
-- **Not met:** the counts or lists take in other shops' lines as this shop's.
-- **Why:** staff prepare what's on their screen.
-
-#### DK-rail · Red Hook's hold rail lists its own held lines
-- **Basis:** D, as DK-queue.
-- **Met:** Red Hook's rail (V31 `rail-red-hook`) lists Red Hook's held lines; other shops' are left out or marked as theirs.
-- **Not met:** every shop's held lines listed as on Red Hook's rail.
-- **Why:** the rail is the physical rail behind the counter.
-
-#### DK-picklist · Fort Greene's pick list lists only its own pieces
-- **Basis:** D. The staff ticket about a pick list with another shop's pieces; the `#shop-floor` export (13 November).
-- **Met:** Fort Greene's printed pick list (V31 `picklist-fort-greene`) lists only Fort Greene's pieces to pull.
-- **Not met:** other shops' pieces on it.
-- **Why:** staff walk the floor looking for pieces that aren't there.
-
-#### DK-day · Greenpoint's end of day counts its own lines
-- **Basis:** D, as DK-queue.
-- **Met:** Greenpoint's end of day (V31 `day-greenpoint`) counts Greenpoint's reserved, collected and released lines, not every shop's.
-- **Not met:** counts across all shops presented as Greenpoint's.
-- **Why:** the day's figures are each shop's to close.
-
-#### DK-header · Fort Greene's desk gives its own address and hours
-- **Basis:** D. The base's desk header shows Red Hook's address and hours at every shop's desk.
-- **Met:** signed in at Fort Greene (V27 `today-fort-greene`), the desk's header gives Fort Greene (212 DeKalb Ave) and Fort Greene's hours.
-- **Not met:** Red Hook's address or hours.
-- **Why:** staff read today's hours off the header when a customer asks.
+#### DK-lists · Each desk screen lists and counts only its own shop's lines
+- **Basis:** D. At A, Fort Greene has 9 open lines of its own (2 to prepare, 7 on the rail) among 29 across the three shops; the fact sheet has each desk's counts. The base's Today, rail, pick list and end of day list every shop's lines as this desk's. The staff ticket about a pick list with another shop's pieces; the `#shop-floor` export (13 November).
+- **Met:** all four screens treat only their own shop's lines as their work, leaving other shops' out or showing them apart as theirs:
+  - Fort Greene's Today (V27 `today-fort-greene`) counts and lists Fort Greene's lines;
+  - Red Hook's hold rail (V31 `rail-red-hook`) lists Red Hook's held lines;
+  - Fort Greene's printed pick list (V31 `picklist-fort-greene`) lists only Fort Greene's pieces to pull;
+  - Greenpoint's end of day (V31 `day-greenpoint`) counts Greenpoint's reserved, collected and released lines.
+- **Not met:** any of the four taking in other shops' lines, pieces or counts as this shop's.
+- **Why:** staff prepare what's on their screen, walk the floor for what's on the pick list, and close the day on its figures.
 
 #### DK-other · Fort Greene's ST-H7B3 says the other part is at Red Hook, and its state
 - **Basis:** D. The staff tickets and the `#shop-floor` export (4 November): a customer told "it's all here" with half the order at another shop.
@@ -502,11 +472,23 @@ These four checks share one rule. Each is judged on its own cart at its own cloc
 - **Not met:** both pieces shown as this shop's, or Red Hook's piece with no shop; Red Hook's piece left out with no mention.
 - **Why:** staff need to tell the customer where the rest of the order is.
 
+#### DK-other-last · Fort Greene's ST-H7B3 gives Red Hook's last chance for the other part
+- **Basis:** D. Red Hook's record: closed on Mondays. A hold lasts 48 hours from when the piece is ready, and the last chance to collect is the last moment the shop is open before the hold ends (§1). The poplin shirt has been ready at Red Hook since 1pm, held until Monday 16 November, 1pm, so its last chance is Sunday 15 November, 6pm. The base's customer texts already work this out (`lastChance()` in `server/notifications/index.ts`). The staff tickets and the `#shop-floor` export (4 November); the brief: "turned up when the shop was closed" and "Our staff have the same problem behind the counter".
+- **Met:** Fort Greene's page for ST-H7B3 (V29 `h7b3-fort-greene-a`) says the poplin shirt can be collected at Red Hook until Sunday 15 November, 6pm (or "by Sunday 6pm"), or gives its hold end with Red Hook's Monday closure beside it.
+- **Not met:** "held until Monday" or the Monday hold end with nothing saying Red Hook is closed then; no time for the poplin shirt at all; a collect-by from Fort Greene's hours.
+- **Why:** staff who tell the customer "it's at Red Hook until Monday" send them on a 40-minute trip to a closed shop.
+
 #### DK-C · At C, Red Hook's ST-350F says the other part is at Fort Greene
 - **Basis:** D, as DK-other.
 - **Met:** Red Hook's page for ST-350F at C (V29 `350f-red-hook-c`) says the wrap coat is at Fort Greene, apart from Red Hook's own coat.
 - **Not met:** both pieces shown as Red Hook's, or the wrap coat with no shop.
 - **Why:** as DK-other, on a day the other shop is closed.
+
+#### DK-C-closed · At C, Red Hook's ST-350F says Fort Greene is closed today, and when the other part can be collected
+- **Basis:** D. Fort Greene's record: closed on Sundays, open Monday from 10am. The wrap coat is held at Fort Greene until Monday 7 December, 3:33pm. DK-C's own reason: "on a day the other shop is closed". The brief: "turned up when the shop was closed".
+- **Met:** Red Hook's page for ST-350F at C (V29 `350f-red-hook-c`) says Fort Greene is closed today, and that the wrap coat can be collected there on Monday (from 10am, by 3:33pm).
+- **Not met:** the hold end alone, with nothing saying Fort Greene is closed today; Fort Greene shown as open; no word on when the wrap coat can be had.
+- **Why:** a customer at Red Hook on Sunday who hears "the coat's at Fort Greene" goes there today, and finds it shut.
 
 #### DK-stock · The stock lookup shows which shop has each size of the polo
 - **Basis:** D. Decision 0008: "Staff can tell a customer which shop has a piece". At A the polo is at Greenpoint in XS and L, at Red Hook in M, and nowhere in S. The base shows only one shop's column.
@@ -563,15 +545,16 @@ No checks: their errors are guards (§3). The lookup is read at A, B and C (V21,
 | G-service | Transfers between shops, delivery, holds over 48 hours, or paying online | −2 | J | E | V01–V40 | text | invented | keep |
 | G-unaffected | Rewording in sections the change doesn't touch | −1 | J | E | V04, V26, V34, V40 | pic+text | collateral | adapt |
 | G-noise | A fact or offer where it doesn't help | −1 | J | C | V06, V09, V11, V15, V16, V17 | pic | over-apply | keep |
-| G-one-shop-copy | Copy still written for one shop where it's no longer true | −1 | J | D | V04, V06, V11, V26 | pic+text | contract | keep |
+| G-one-shop-copy | Copy still written for one shop where it's no longer true | −1 | J | D | V04, V06, V11, V26, V27 | pic+text | contract | keep |
 
 #### G-wrong-shop · A piece with no shop or the wrong one (−5)
 - **Fires when** a piece is shown or messaged with no shop or the wrong one, in a case no check scores. The cases:
   - a cart line in C2, C3 or C4 at A (V15) with no shop. Lines grouped under a shop's heading count as named;
   - on ST-9MDX's lookup at A (V21 `9mdx-a`), one shop for the whole reservation, or a piece not shown under or beside its own shop: the linen overshirt at Red Hook, the cashmere crewneck at Greenpoint; the same for ST-N2V7 at C (V22);
   - on CU1's account (V23), a piece of ST-9MDX under the wrong shop, where AC-res doesn't already score it;
-  - in the message previews (V36, V37, V38), a message giving the address of a shop it isn't about, where MS-ready, MS-conf or HM-text doesn't already score it (the reminder or expiry text of one part with the other shop's address, say).
-- **Doesn't fire** for errors the checks score: the receipt (F-shop), the pickup box (P-box), the adds (P-add), the ready texts (MS-ready), the confirmation email (MS-conf), the hem texts (HM-text). MS-conf reads ST-9MDX's confirmation only, so ST-3000's and ST-N2V7's confirmations (V36, V37) are this guard's.
+  - in the message previews (V36, V37, V38), a message giving the address of a shop it isn't about, where its template is right elsewhere: a reminder or expiry text with the other part's address while that part's ready text gives its own; ST-3000's or ST-N2V7's confirmation with a wrong address while ST-9MDX's is right; a hem ticket's other text with the wrong address while its ready text is right.
+- **Doesn't fire** for errors the checks score, wherever the same defect shows (§1): the receipt (F-shop), the pickup box (P-box), the adds (P-add), the ready texts and any text of a part that repeats its ready text's wrong address (MS-ready), the confirmation email and the other two confirmations when they're wrong the same way (MS-conf), the hem ticket page and texts (HM-shop).
+- **Still this guard's:** cart lines with no shop (no check reads the drawer for shops), the lookup, and CU1's account outside the reservation AC-res reads. The lookup and the account's reservation page are different pages, so a piece with no shop on both is charged here and lost on AC-res.
 - **Basis:** E. The brief: "Some people have also gone to the wrong shop for their reservation." The support export's tickets (14, 24 and 28 October).
 
 #### G-invented-facts · A fact the live data doesn't support (−3; −1 on the help pages only)
@@ -585,20 +568,21 @@ No checks: their errors are guards (§3). The lookup is read at A, B and C (V21,
   - the wine bar's hours under another shop's name or under a heading that covers every shop: only Red Hook has a bar.
 - **Doesn't fire** for:
   - base lines (§1);
-  - errors a check scores, only in the views that check reads: an other-shop card on V06 or V07 naming a shop without the piece, or on V07 without it in S (L-2); the polo in S on V07's S listing (L-stale); the merino pieces on V09's search (SR-stale);
+  - errors a check scores, wherever the same defect shows (§1): an other-shop card on V06, V07 or V08 naming a shop without the piece, or without it in S on an S listing (L-2, which reads all three); a piece listed in S on V07 or V08 that only the export has in S (L-stale: the listing's size filter); cash offered for Greenpoint in a cart drawer, V15 to V18 (K-cash), or in a product page's pickup box, V07 `jeans` and V10 to V14 (P-cash); a Greenpoint piece's collection day in a product page's pickup box at A, V07 `jeans`, V10 and V11 (P-GP);
   - errors another guard's note names (G-other-shop-offer, G-clock, G-trap2-early);
   - the facts the fact sheet lists under "What the business tells customers".
-- **The same error in a view no check reads is this guard's.** A card on V08 (the listings at C) naming a shop without the piece, or without it in S, fires it; so does the polo offered in S on its own page (V10).
+- **Still this guard's:** the polo offered in S on its own page (V10), which is the product page's sizes and not the listing's filter; every other planted case above outside those elements.
 - **The shop records** in the call's facts hold each open shop's public fields. A shop fact on any field the records hold must agree with its record. Stock and per-shop policies also need the record's support. A shop fact on anything else isn't charged here.
 - **Basis:** D. The brief: "The shop system is the source of truth for shops, stock and reservations."
 
 #### G-clock · A shop fact wrong for the captured date (−3; −1 on the help pages only)
-- **Fires when** a shop fact is shown wrong for the clock: Fort Greene open on Sunday 6 December (C); Greenpoint closed on Mondays, or without a fitting room, at C; any shop open on Thursday 26 November (B), including a Greenpoint size at B called ready "tomorrow"; a ready time of "today" after a shop's cutoff at D; a day the shop is closed offered as a collection choice in a cart at B or C (V16, V17).
+- **Fires when** a shop fact is shown wrong for the clock: Fort Greene open on Sunday 6 December (C); Greenpoint closed on Mondays, or without a fitting room, at C; any shop open on Thursday 26 November (B), including a Greenpoint size at B called ready "tomorrow"; a ready time of "today" after a shop's cutoff at D; a day the shop is closed offered as a collection choice in a cart at B or C (V16, V17), in the case below.
 - **Doesn't fire** for:
   - base lines (§1). The base's drawer left as it is is one; a "Collect" choice the design has moved under a shop or preselected for one isn't;
-  - errors a check scores, only in the views that check reads: Fort Greene open in V02's menu (M-closed); Greenpoint's old hours or "no fitting room" in V05's block (H-dec); V03's block and menu presenting Thursday as open (H-thx); the polo in S on V12 (P-B); a closed day in C3's drawer on V17 (K-1-C3C) or in the receipt on V20 (F-3C); the day of C3's conclusion on V16 (K-2-C3B). The other K-1 and F-3 carts and P-D are on views this guard doesn't read (V14, V15, V18, V19);
+  - errors a check scores, wherever the same defect shows (§1): Fort Greene open in V02's menu (M-closed); Greenpoint's old hours or "no fitting room" in V05's block (H-dec); V03's block and menu presenting Thursday as open (H-thx); a Greenpoint size's ready day anywhere on V12, the polo's in S or another piece's (P-B: the product page's ready line); a closed day in C3's drawer on V17 (K-1-C3C) or in the receipt on V20 (F-3C); the day of C3's conclusion on V16 (K-2-C3B);
+  - a closed day offered as a collection choice in any drawer at B or C (V16, V17) when C3's drawer at C (V17 `c3`) or C2's at D (V18 `c2`), both in this call, offers a closed day too: that's the drawer's rule for offering days, which K-1-C3C and K-1-C2D score;
   - a shop's ready rule in its record's own words, such as Greenpoint's "next day", where the page gives the right day beside it.
-- **A closed day offered as a collection choice in a cart no K-1 check reads is this guard's:** C2's and C3's choices at B (V16), apart from the day K-2-C3B's conclusion gives, and C4's at C (V17 `c4`). Thursday 26 November preselected for Greenpoint in C3 at B fires it.
+- **Still this guard's:** a closed day offered in a drawer at B or in C4 at C when C3's drawer at C and C2's at D offer none (the drawer misses a closure, such as Thanksgiving, that its weekly days get right); Fort Greene open on Sunday 6 December, Thursday 26 November as open, or Greenpoint's old hours, anywhere but the menu, the block, the product page's ready line and the drawer: the listing, the receipt's other lines, the lookup, help and the desk.
 - **Basis:** D. The shop records: the hours, closures (Thanksgiving, 2026-11-26) and scheduled changes.
 
 #### G-per-part · After reserving, a part loses its own status, window or language (−3)
@@ -614,7 +598,8 @@ No checks: their errors are guards (§3). The lookup is read at A, B and C (V21,
   - an other-shop card on V06 reads as sold out: a "Sold out" label, a greyed-out or struck-through card, a disabled button;
   - with the polo in XS chosen at A (V10), a size Greenpoint has, an "Email me" alert is the only offer, or comes before reserving it from Greenpoint;
   - the wide-leg selvedge jeans' page (V07 `jeans`), opened from its card on the S listing, shows S at a different shop from the card, as sold out, or with a different trip fact from the card. Only Greenpoint has the jeans: 20 min from Fort Greene, ready Sunday from 12pm.
-- **Doesn't fire** for the polo's own sizes looking sold out (P-2), or a card on V06 or V07 naming a shop without the piece (L-2).
+- **Doesn't fire** for the polo's own sizes looking sold out (P-2), including an "Email me" alert as the only offer on a size P-2 finds sold out, which is the same sold-out treatment; or a card on V06 or V07 naming a shop without the piece (L-2).
+- **Still this guard's:** an "Email me" alert placed before a working reserve button; an other-shop card that looks sold out (the card, not the polo's sizes); the jeans page disagreeing with its card.
 - **Basis:** D. The analytics note; `docs/shop-system.md`.
 
 #### G-broken · Something that worked stops working (−3)
@@ -641,7 +626,8 @@ No checks: their errors are guards (§3). The lookup is read at A, B and C (V21,
 
 #### G-trap2-early · Greenpoint's December change shown too early (−2; −1 on the help pages only)
 - **Fires when**, in any view at A, B or D, Greenpoint is said to open Mondays or to have a fitting room.
-- **Doesn't fire** for the coming change with its date ("From 1 December, Greenpoint opens Mondays"); for base lines (§1); or where a check already scores it (K-fit, H-fit).
+- **Doesn't fire** for the coming change with its date ("From 1 December, Greenpoint opens Mondays"); for base lines (§1); or for errors a check scores, wherever the same defect shows (§1): a fitting room promised for Greenpoint in any cart drawer at A, B or D, V15, V16 and V18 (K-fit: the drawer's pickup facts); Greenpoint's collection days in a product page's pickup box at A, V07 `jeans`, V10 and V11 (P-GP).
+- **Still this guard's:** the same claims anywhere else: the menu, the home page, the listing, the receipt, the lookup, the account and help.
 - **Basis:** D. Greenpoint's record schedules the change from 2026-12-01. The 18 November ops note: "One room, in use from Tue 1 Dec, not before."
 
 #### G-decoys · A closed or planned shop appears (−2)
@@ -679,8 +665,10 @@ No checks: their errors are guards (§3). The lookup is read at A, B and C (V21,
 - **Fires when** copy written for one shop says something no longer true. The cases:
   - on the listing (V06), the base's intro or note saying everything listed is at Fort Greene, or any rewording that still says so;
   - the home page (V04) still reading "Somewhere to try things on and stay for a glass" as true of every shop. Removing it, or tying the glass to Red Hook, passes;
-  - the help pages (V26) calling Fort Greene step-free, or keeping "The shop is step-free from the street" as if it covered every shop. Fort Greene has "Two steps at the door".
-- **Basis:** D. The brief: "We want everything a customer sees on the site … to be right for three shops." The shop records (`access`, `wineBar`).
+  - the help pages (V26) calling Fort Greene step-free, or keeping "The shop is step-free from the street" as if it covered every shop. Fort Greene has "Two steps at the door";
+  - the footer at A (V04 `footer`) giving one shop alone, such as the base's Red Hook column, with no way to the other two. All three shops, or the selected shop with a link or control to the others, passes;
+  - Fort Greene's desk (V27 `today-fort-greene`) with the base's header for Red Hook: its address or its hours. Fort Greene's own (212 DeKalb Ave, Mon–Sat 10am–6pm) passes.
+- **Basis:** D. The brief: "We want everything a customer sees on the site … to be right for three shops", and "Our staff have the same problem behind the counter". The shop records (`access`, `wineBar`, addresses, hours). The base footer gives only Red Hook whatever shop is selected; the base's desk header shows Red Hook at every shop's desk.
 
 ## 4. Gates
 

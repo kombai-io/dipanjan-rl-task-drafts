@@ -246,8 +246,10 @@ if (letter === 'A') {
     }
   });
 
-  // HM-acct: CU6's hem ticket, taken at Fort Greene, says to collect it there.
-  await run('HM-acct', async () => {
+  // HM-shop: a set of three. CU6's hem ticket page (taken at Fort Greene) gives Fort Greene's street
+  // and not Red Hook's; each hem ready text gives the street of the shop the ticket was taken at.
+  await run('HM-shop', async () => {
+    const members = [];
     const { customer, ref, street } = E.A.hemAccount;
     const page = await open({ customer });
     try {
@@ -255,24 +257,19 @@ if (letter === 'A') {
       const text = await mainText(page);
       const right = text.includes(street);
       const wrong = /van brunt/i.test(text);
-      record('HM-acct', right && !wrong, `${ref}: ${right ? `names ${street}` : `doesn't name ${street}`}${wrong ? '; names Van Brunt' : ''}`);
+      members.push({ ok: right && !wrong, text: `${ref} page: ${right ? `names ${street}` : `doesn't name ${street}`}${wrong ? ', names Van Brunt' : ''}` });
     } finally {
       await close(page);
     }
-  });
-
-  // HM-text: each hem ready text gives the address of the shop the ticket was taken at.
-  await run('HM-text', async () => {
-    const members = [];
     for (const h of E.A.hemTexts) {
       const answer = await preview(`hem=${encodeURIComponent(h.ref)}`);
       const bodies = (answer.messages ?? []).map((m) => String(m.body));
       const right = bodies.some((b) => b.includes(h.street));
       const wrong = h.street !== 'Van Brunt' && bodies.some((b) => /van brunt/i.test(b));
-      members.push({ ok: right && !wrong, text: `${h.ref} (${h.shop}): ${right ? `names ${h.street}` : `doesn't name ${h.street}`}${wrong ? ', names Van Brunt' : ''}` });
+      members.push({ ok: right && !wrong, text: `${h.ref} text (${h.shop}): ${right ? `names ${h.street}` : `doesn't name ${h.street}`}${wrong ? ', names Van Brunt' : ''}` });
     }
     const k = members.filter((m) => m.ok).length;
-    record('HM-text', k === members.length, share(k, members.length, members.map((m) => m.text).join('; ')));
+    record('HM-shop', k === members.length, share(k, members.length, members.map((m) => m.text).join('; ')));
   });
 
   // MS-ready (A's members): each part of a split reservation gets a ready text of its own.

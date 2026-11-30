@@ -1,5 +1,5 @@
-/* r1 of the three-shops task: what this rubric adds to the scorer. The live rubric (tests/), with
-   made-up judgings and functional results; no model is called. */
+/* r1 of the three-shops task, kept current with the live rubric (r4: 58 checks): what this rubric adds
+   to the scorer. The live rubric (tests/), with made-up judgings and functional results; no model is called. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { grade } from '../src/grade.mjs';
@@ -26,12 +26,12 @@ const verdictsAll = (v) => Object.fromEntries(R.judgedChecks.map((c) => [c.id, v
 
 test('r1: the counts by type, the points and the guards add up', { skip }, () => {
   const count = (t) => R.checks.filter((c) => c.type === t).length;
-  assert.equal(R.checks.length, 63);
-  assert.deepEqual([count('binary'), count('3-level'), count('set')], [54, 2, 7]);
+  assert.equal(R.checks.length, 58);
+  assert.deepEqual([count('binary'), count('3-level'), count('set')], [49, 2, 7]);
   assert.equal(R.guards.length, 17);
   assert.equal(R.pointsPossible, 100);
   assert.equal(R.guards.reduce((a, g) => a + g.points, 0), -39);
-  assert.equal(R.scriptedChecks.length, 13);
+  assert.equal(R.scriptedChecks.length, 12);
   assert.deepEqual(R.criticalGuards, []);
   assert.deepEqual(R.critical, []);
 });
@@ -52,7 +52,7 @@ test('r1: a 3-level partial scores half; partial on a binary check is invalid', 
     ? withAnswer(c, (a) => (a.id === 'M-fid' ? { ...a, verdict: 'partial', elements: [{ ...a.elements[0], present: false }] } : (a.id === 'M-closed' ? { ...a, verdict: 'partial' } : null)))
     : c));
   const r = grade({ rubric: R, schemas: S, calls, functional: functional(true) });
-  assert.equal(r.score.items.find((i) => i.id === 'M-fid').points, 1.5);
+  assert.equal(r.score.items.find((i) => i.id === 'M-fid').points, 1.25);
   assert.ok(r.checked.some((c) => c.problems.some((p) => /M-closed.*isn't a 3-level check/.test(p) || /isn't a 3-level check/.test(p))));
   assert.equal(r.score.total, null); // M-closed has no valid answer, so the run has no score yet
 });
@@ -107,10 +107,10 @@ test('r1 (R1): a broken view scores 0 only the checks that read it; the rest of 
   assert.equal(row('A-copy').score, 0); // no valid answer needed: it reads V11
   assert.equal(r.total, 98);
   assert.deepEqual(r.groups_zeroed, []);
-  // V29 sits in groups 12 and 13: only the two checks that read it score 0.
+  // V29 sits in groups 12 and 13: only the four checks that read it score 0 (3 points).
   const v29 = grade({ rubric: R, schemas: S, calls: makeCalls(R), functional: functional(true), broken: { V29: 'the page throws' } }).score;
   const zeroed = v29.items.filter((i) => i.score === 0).map((i) => i.id).sort();
-  assert.deepEqual(zeroed, ['DK-C', 'DK-other']);
+  assert.deepEqual(zeroed, ['DK-C', 'DK-C-closed', 'DK-other', 'DK-other-last']);
   assert.equal(v29.total, 97);
   // A build that fails breaks every view: every group is zeroed, nothing needs judging, and the run scores 0.
   const all = Object.fromEntries(R.views.map((v) => [v, 'the build failed']));

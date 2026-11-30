@@ -148,6 +148,16 @@ def main():
         for f in fns:
             f(j, c)
         report(name, j, g4, c)
+    # The owner's call (2026-11-30): the package, with "charged once" read per root cause. The run's
+    # V08 cards become L-2's (it already fails on V07), and V16's Thursday is the drawer rule K-1-C2D
+    # charges on V18, so G-invented-facts and G-clock no longer fire; G-per-part and
+    # G-other-shop-offer still do.
+    report("r4 part A, charged once", r4, g3, B3)
+    report("**Final r4** (package, charged once)", i, g3, b)
+    zeros = sorted(k for k, v in i.items() if v["sc"] == 0)
+    full = sorted(k for k, v in i.items() if v["sc"] == 1 and k in b)
+    print(f"\nFinal r4: the run's zeros ({len(zeros)}): {', '.join(zeros)}")
+    print(f"Final r4: B3 candidates ({len(full)}): {', '.join(full)}")
 
 
 if __name__ == "__main__":

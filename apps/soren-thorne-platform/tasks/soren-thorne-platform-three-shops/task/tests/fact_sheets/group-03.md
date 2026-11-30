@@ -1,6 +1,6 @@
 # Fact sheet: group 3
 
-For SR-stale, and the guards judged on views V09. From the shop system's data at the clocks these views were captured at. Times are New York time.
+For the guards judged on views V09. From the shop system's data at the clocks these views were captured at. Times are New York time.
 
 ## Shops at clock A, Saturday 14 November, 2pm
 

@@ -1,6 +1,6 @@
 # Fact sheet: group 13
 
-For DK-C, DK-count, and the guards judged on views V28, V29, V33. From the shop system's data at the clocks these views were captured at. Times are New York time.
+For DK-C, DK-C-closed, DK-count, and the guards judged on views V28, V29, V33. From the shop system's data at the clocks these views were captured at. Times are New York time.
 
 ## Shops at clock A, Saturday 14 November, 2pm
 

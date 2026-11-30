@@ -1,6 +1,6 @@
 # Fact sheet: group 4
 
-For P-1, P-2, P-box, P-6, A-copy, P-cash, and the guards judged on views V10, V11. From the shop system's data at the clocks these views were captured at. Times are New York time.
+For P-1, P-2, P-box, P-6, P-GP, A-copy, P-cash, and the guards judged on views V10, V11. From the shop system's data at the clocks these views were captured at. Times are New York time.
 
 ## Shops at clock A, Saturday 14 November, 2pm
 
