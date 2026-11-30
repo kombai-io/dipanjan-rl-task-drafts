@@ -1,0 +1,110 @@
+{
+  "ran": true,
+  "clocks": {
+    "A": {
+      "ok": true,
+      "seconds": 61.2,
+      "why": null,
+      "checks": [
+        {
+          "id": "M-works",
+          "pass": false,
+          "detail": "no control in the header named for a shop opened a menu of the three shops"
+        },
+        {
+          "id": "L-S-A",
+          "pass": false,
+          "detail": "0/23: 1 page(s) read; not listed: ribbed-merino-rollneck, double-faced-wool-coat, wide-leg-selvedge-jeans, oversized-poplin-shirt, bias-cut-silk-skirt, check-wool-wrap-skirt, cashmere-crewneck, lambswool-fisherman-jumper, …"
+        },
+        {
+          "id": "L-stale",
+          "pass": false,
+          "detail": "the S listing shows no piece that's only at another shop"
+        },
+        {
+          "id": "L-reach",
+          "pass": false,
+          "detail": "0/4: new links none; collection links none; brand links none; home links none"
+        },
+        {
+          "id": "P-add",
+          "pass": false,
+          "detail": "0/4: polo-xs: the add button (\"Add to pickup cart\") on /product/cashmere-polo-jumper?store=fort-greene couldn't be clicked after choosing XS; the design may offer another way to add it; jeans-s: the add button (\"Add to pickup cart\") on /product/wide-leg-selvedge-jeans?store=fort-greene couldn't be clicked after choosing S; the design may offer another way to add it; bag: the script found no add button on /product/suede-shoulder-bag?store=red-hook; alpaca-m: the add button (\"Add to pickup cart\") on /product/brushed-alpaca-crewneck?store=fort-greene couldn't be clicked after choosing M; the desi"
+        },
+        {
+          "id": "AC-purch",
+          "pass": false,
+          "detail": "the purchases list doesn't name Greenpoint, where one of them was bought"
+        },
+        {
+          "id": "HM-acct",
+          "pass": false,
+          "detail": "HM-1A81: doesn't name DeKalb; names Van Brunt"
+        },
+        {
+          "id": "HM-text",
+          "pass": false,
+          "detail": "0/2: HM-1A2E (greenpoint): doesn't name Franklin, names Van Brunt; HM-1A81 (fort-greene): doesn't name DeKalb, names Van Brunt"
+        },
+        {
+          "id": "MS-ready",
+          "pass": false,
+          "detail": "0/4: ST-9MDX red-hook (Linen Overshirt): a text at 2026-11-14T20:00:00.000Z naming Van Brunt, but another part has none of its own; ST-9MDX greenpoint (Cashmere Crewneck): no text at its ready time 2026-11-15T17:00:00.000Z naming Franklin; ST-3000 fort-greene (Leather Loafers): no text at its ready time 2026-11-14T19:30:00.000Z naming DeKalb; ST-3000 greenpoint (Ribbed Cashmere Mitts): no text at its ready time 2026-11-15T17:00:00.000Z naming Franklin"
+        },
+        {
+          "id": "DK-slip",
+          "pass": false,
+          "detail": "printed slip for ST-H7B3: doesn't name DeKalb; names Van Brunt"
+        },
+        {
+          "id": "DK-act",
+          "pass": false,
+          "detail": "0/3: fort-greene collected on ST-H7B3 via the page's \"Collected\" button, confirmed: its Cashmere Crewneck marked; the other shop's Oversized Poplin Shirt changed too; greenpoint prepared on ST-9MDX via the page's \"Prepared\" button, confirmed: its Cashmere Crewneck marked; the other shop's Linen Overshirt changed too; red-hook released on ST-322B via the page's \"Back to the floor\" button, confirmed: its Merino Column Dress marked; the other shop's Pleat Back Shirt changed too"
+        }
+      ],
+      "problems": [],
+      "logTail": null
+    },
+    "B": {
+      "ok": true,
+      "seconds": 0.6,
+      "why": null,
+      "checks": [
+        {
+          "id": "DG-in",
+          "pass": false,
+          "detail": "CU1's digest is empty and leaves out the Boxy Merino Cardigan, back at fort-greene that week"
+        }
+      ],
+      "problems": [],
+      "logTail": null
+    },
+    "C": {
+      "ok": true,
+      "seconds": 3,
+      "why": null,
+      "checks": [
+        {
+          "id": "L-S-C",
+          "pass": false,
+          "detail": "0/21: 1 page(s) read; not listed: cashmere-polo-jumper, double-faced-wool-coat, wide-leg-selvedge-jeans, oversized-poplin-shirt, bias-cut-silk-skirt, check-wool-wrap-skirt, cashmere-crewneck, lambswool-fisherman-jumper, …"
+        },
+        {
+          "id": "MS-ready",
+          "pass": false,
+          "detail": "0/2: ST-N2V7 greenpoint (Pleated Lambswool Skirt): no text at its ready time 2026-12-07T17:00:00.000Z naming Franklin; ST-N2V7 red-hook (Flannel Straight Trousers): a text at 2026-12-06T20:00:00.000Z naming Van Brunt, but another part has none of its own"
+        }
+      ],
+      "problems": [],
+      "logTail": null
+    },
+    "D": {
+      "ok": true,
+      "seconds": 0.5,
+      "why": null,
+      "checks": [],
+      "problems": [],
+      "logTail": null
+    }
+  }
+}

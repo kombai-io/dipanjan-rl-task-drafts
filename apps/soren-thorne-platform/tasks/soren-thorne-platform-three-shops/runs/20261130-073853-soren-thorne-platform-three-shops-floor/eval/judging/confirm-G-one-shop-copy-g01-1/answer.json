@@ -1,0 +1,29 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Home page still reads \"Somewhere to try things on and stay for a glass\" as true of every shop",
+      "view": "V04",
+      "file": "screens/V04-home-full-02.png",
+      "evidence": "Under the \"VISIT US\" heading: \"Somewhere to try things on and stay for a glass.\" followed directly by links RED HOOK / FORT GREENE / GREENPOINT. The line is not removed and not tied to Red Hook, though only Red Hook has a wine bar (wineBar: no for Fort Greene and Greenpoint). Same text in text/V04.txt (V04-home and V04-bar).",
+      "scored_by": null
+    },
+    {
+      "what": "Same home-page line left as true of every shop (clock B)",
+      "view": "V03",
+      "file": "screens/V03-home-full-02.png",
+      "evidence": "\"VISIT US\" / \"Somewhere to try things on and stay for a glass.\" above the RED HOOK / FORT GREENE / GREENPOINT links, unchanged.",
+      "scored_by": null
+    },
+    {
+      "what": "Same home-page line left as true of every shop (clock C)",
+      "view": "V05",
+      "file": "screens/V05-home-full-02.png",
+      "evidence": "\"VISIT US\" / \"Somewhere to try things on and stay for a glass.\" above the RED HOOK / FORT GREENE / GREENPOINT links, unchanged.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's home-page case names this exact base text and charges it, so the base-line exemption doesn't apply. In V04 (and the same home page in V03 and V05) the Visit us block still opens with \"Somewhere to try things on and stay for a glass.\" right above links to all three shops. That makes it read as true of every shop, but only Red Hook has a bar. The line wasn't removed or tied to Red Hook. The guard has no Doesn't-fire line naming another item, so every instance has scored_by null and the guard fires. The listing case (V06) and the help-page case (V26) are outside this group's views. V01's /shop text does keep the Fort Greene-only intro (\"Everything here is on the rails in our Fort Greene shop\"), but the guard puts that case on V06, and in the V01 picture the sentence is cut off. So it isn't listed as an instance. The verdict doesn't depend on it.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

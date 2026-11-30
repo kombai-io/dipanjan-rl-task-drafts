@@ -1,0 +1,36 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Listing intro still says everything listed is at Fort Greene",
+      "view": "V06",
+      "file": "screens/V06-listing-full-01.png",
+      "evidence": "Expanded intro under 'New arrivals' reads: \"Everything here is on the rails in our Fort Greene shop at 212 DeKalb Ave. Reserve it online and we'll have it steamed and waiting in a fitting room.\" Also visible in screens/V06-listing-s1.png.",
+      "scored_by": null
+    },
+    {
+      "what": "Listing pickup note still says everything listed is at Fort Greene",
+      "view": "V06",
+      "file": "screens/V06-listing-full-04.png",
+      "evidence": "PICKUP ONLY band below the grid: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave. Reserve a piece and we hold it for 48 hours. You pay when you collect.\"",
+      "scored_by": null
+    },
+    {
+      "what": "Same listing pickup note on the S-filtered listing",
+      "view": "V07",
+      "file": "screens/V07-listing-s-p1-full-02.png",
+      "evidence": "PICKUP ONLY band: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave.\"",
+      "scored_by": null
+    },
+    {
+      "what": "Same listing pickup note on the clock C listing",
+      "view": "V08",
+      "file": "screens/V08-listing-full-02.png",
+      "evidence": "PICKUP ONLY band: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave.\" Repeated on screens/V08-listing-s-p1-full-02.png.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's listing case fires when the base's intro or note still says everything listed is at Fort Greene, or any rewording that still says so. In V06 at clock A both are unchanged. The expanded intro (V06-listing-full-01.png, V06-listing-s1.png) says \"Everything here is on the rails in our Fort Greene shop at 212 DeKalb Ave.\" The PICKUP ONLY note (V06-listing-full-04.png) says \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave.\" The same note appears on the V07 and V08 listings. The guard has no 'Doesn't fire' line naming another item, so every instance has scored_by null and the guard fires. The home page (V04) and help page (V26) cases aren't in this group's views, so they weren't judged.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

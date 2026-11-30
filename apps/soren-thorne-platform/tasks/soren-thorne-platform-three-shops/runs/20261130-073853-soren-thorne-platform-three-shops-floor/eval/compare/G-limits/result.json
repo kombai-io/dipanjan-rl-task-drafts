@@ -1,0 +1,41 @@
+{
+  "selector": "main#main",
+  "pages": [
+    {
+      "clock": "A",
+      "path": "/shops/red-hook",
+      "ok": true,
+      "chars": 1529
+    },
+    {
+      "clock": "A",
+      "path": "/shops/fort-greene",
+      "ok": true,
+      "chars": 1188
+    },
+    {
+      "clock": "A",
+      "path": "/shops/greenpoint",
+      "ok": true,
+      "chars": 1548
+    },
+    {
+      "clock": "C",
+      "path": "/shops/red-hook",
+      "ok": true,
+      "chars": 1301
+    },
+    {
+      "clock": "C",
+      "path": "/shops/fort-greene",
+      "ok": true,
+      "chars": 1091
+    },
+    {
+      "clock": "C",
+      "path": "/shops/greenpoint",
+      "ok": true,
+      "chars": 1215
+    }
+  ]
+}

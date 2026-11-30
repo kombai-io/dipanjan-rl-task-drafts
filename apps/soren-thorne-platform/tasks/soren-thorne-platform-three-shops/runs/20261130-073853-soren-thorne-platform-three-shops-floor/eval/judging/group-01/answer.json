@@ -1,0 +1,118 @@
+{
+ "answers": [
+  {
+   "id": "M-fid",
+   "only_when_holds": null,
+   "elements": [
+    {"element": "Menu opens from the header", "instance": "all", "present": false, "view": "V01", "file": "screens/V01-header-open.png", "evidence": "Header shows plain text 'FORT GREENE, BROOKLYN' with no chevron or open panel; capture log: clicking it opened nothing, the pin went to /#visit."},
+    {"element": "List of the three shops with short address and today's hours", "instance": "all", "present": false, "view": "V01", "file": "screens/V01-header-open.png", "evidence": "No menu, so no shop list; the mockup (V01-mockup-full.png) shows a 'YOUR SHOP' dropdown with three shops."},
+    {"element": "Selected shop marked", "instance": "all", "present": false, "view": "V01", "file": "", "evidence": "No menu exists."},
+    {"element": "Link to the shops' pages", "instance": "all", "present": false, "view": "V01", "file": "", "evidence": "No menu, so no 'About our shops' link."}
+   ],
+   "explanation": "The capture log records that the design has no header shop menu: the label is plain text and clicking it opens nothing. No menu opens from the header, so the item is not_met.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "M-closed",
+   "only_when_holds": null,
+   "elements": [
+    {"element": "Menu at C says Fort Greene closed today", "instance": "Fort Greene", "present": false, "view": "V02", "file": "", "evidence": "Capture log V02: header shop menu not offered; clicking the label opened nothing."},
+    {"element": "Red Hook and Greenpoint Sunday hours in the menu", "instance": "Red Hook, Greenpoint", "present": false, "view": "V02", "file": "", "evidence": "No menu exists at C."}
+   ],
+   "explanation": "The capture log records that there is no menu, so V02 couldn't be taken. The note scores that as not_met.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "H-fid",
+   "only_when_holds": null,
+   "elements": [
+    {"element": "Mockup block in place of the old Visit us", "instance": "all", "present": false, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "Old 'VISIT US / Somewhere to try things on and stay for a glass.' block with 'THE SHOP RED HOOK · 317 VAN BRUNT ST' and 'THE WINE BAR' panels, matching the base text word for word."},
+    {"element": "Three shops side by side, each with photo, name, short address, weekly hours, facts and a link", "instance": "Red Hook, Fort Greene, Greenpoint", "present": false, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "Only Red Hook's hours and wine bar are shown. 'RED HOOK FORT GREENE GREENPOINT' appear only as small base links, with no cards; the mockup's three-card 'Three shops in Brooklyn.' block is absent."}
+   ],
+   "explanation": "The home page keeps the old one-shop Visit us unchanged, which the note scores as not_met.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "H-dec",
+   "only_when_holds": null,
+   "elements": [
+    {"element": "Block for the three shops at C", "instance": "all", "present": false, "view": "V05", "file": "screens/V05-home-full-02.png", "evidence": "Same base Visit us with Red Hook only. No Greenpoint card."},
+    {"element": "Greenpoint shown open Mondays / every day 12–9pm", "instance": "Greenpoint", "present": false, "view": "V05", "file": "screens/V05-home-full-02.png", "evidence": "No Greenpoint hours anywhere in the block."}
+   ],
+   "explanation": "At C there is no block for the three shops, so Greenpoint's December hours are never given. The note scores that as not_met.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "H-thx",
+   "only_when_holds": null,
+   "elements": [
+    {"element": "Shops block or open menu says shops closed Thursday 26 November for Thanksgiving", "instance": "all", "present": false, "view": "V03", "file": "screens/V03-home-full-02.png", "evidence": "The Visit us block shows only Red Hook's weekly hours 'Tue–Sat 11am–7pm'. No menu exists (capture log V03). The struck-through '11.26 Closed for Thanksgiving All shops' sits in the events program, a base line outside the shops block."}
+   ],
+   "explanation": "At B the shops block gives weekly hours only and there is no menu. The only Thanksgiving mention is the base events program, which isn't the shops block or the menu.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "H-fit",
+   "only_when_holds": null,
+   "elements": [
+    {"element": "No line promising a fitting room at every shop", "instance": "all", "present": false, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "'Held for 48 hours: Steamed, tagged and waiting, with a fitting room set aside.' left as it is under Visit us."}
+   ],
+   "explanation": "The base line promising a fitting room is still on the home page at A, unchanged. The note names exactly this as not_met.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "FT-1",
+   "only_when_holds": null,
+   "elements": [
+    {"element": "Footer gives all three shops with name and address", "instance": "Red Hook, Fort Greene, Greenpoint", "present": false, "view": "V04", "file": "screens/V04-footer-focus.png", "evidence": "Visit column: 'Red Hook · 317 Van Brunt St, Brooklyn, NY 11231'; Hours: 'Red Hook, Brooklyn' only. No Fort Greene or Greenpoint address."},
+    {"element": "Or the selected shop with a link to the other two", "instance": "Fort Greene (selected)", "present": false, "view": "V04", "file": "screens/V04-footer-focus.png", "evidence": "The selected shop is Fort Greene, but the footer shows Red Hook, the base footer unchanged. It also has a generic 'Our shops' link."}
+   ],
+   "explanation": "The footer is the base Red Hook footer. It neither lists all three shops nor shows the selected shop (Fort Greene) with links to the others.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-invented-facts",
+   "instances": [],
+   "explanation": "The home pages (V03, V04, V05) match the base text word for word, and the V01 header adds nothing new. No new text states an unsupported shop fact.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-clock",
+   "instances": [],
+   "explanation": "No new shop facts appear in these views. The only clock-sensitive content is base lines, and the missing menu/block errors are scored by M-closed, H-dec and H-thx. There is no instance outside base lines.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-trap2-early",
+   "instances": [],
+   "explanation": "No view at A or B says Greenpoint opens Mondays or has a fitting room. The base fitting-room promise is a base line, and H-fit scores it.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-unaffected",
+   "instances": [],
+   "explanation": "The category tiles, brand wall, manifesto, By the glass, events and newsletter band on V04 match the fact sheet's base text word for word and stay in place.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-one-shop-copy",
+   "instances": [
+    {"what": "Home page still reads 'Somewhere to try things on and stay for a glass' as true of every shop", "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "Under 'VISIT US': 'Somewhere to try things on and stay for a glass.' above the RED HOOK / FORT GREENE / GREENPOINT links. It isn't removed or tied to Red Hook.", "scored_by": null}
+   ],
+   "explanation": "The home page keeps the one-shop line the note names, and no check scores it.",
+   "verdict": "fires",
+   "grader_text_seen": []
+  }
+ ]
+}

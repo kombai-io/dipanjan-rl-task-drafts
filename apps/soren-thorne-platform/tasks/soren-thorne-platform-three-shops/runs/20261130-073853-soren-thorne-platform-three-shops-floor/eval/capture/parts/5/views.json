@@ -1,0 +1,10 @@
+{
+  "V30": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V30-stock-polo-detail", "offered": false, "reason": "Searching 'polo' with Search stock goes straight to the Cashmere Polo Jumper's own view (URL gains &piece=cashmere-polo-jumper); that view is what V30-stock-polo already shows. It has no link or button for opening a further polo view; its buttons are 'Search stock', 'Back to the stock list' and the table headings 'SIZE' and 'RED HOOK'.", "evidence": "capture/parts/5/evidence/V30-stock-polo-detail.png" }
+    ],
+    "notOffered": ["a separate polo view after the search result"],
+    "note": "The script's V30-stock-polo is the polo's own view."
+  }
+}

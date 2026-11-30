@@ -1,0 +1,66 @@
+{
+  "V10": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V10-alpaca-m-<shop>",
+        "offered": false,
+        "reason": "The alpaca page in M shows only 'Collect at Fort Greene' with its address and hours; no control to choose another shop is on the page.",
+        "evidence": "capture/parts/2/evidence/V10-alpaca-m-shop.png"
+      },
+      {
+        "save": "V10-add-polo-xs",
+        "offered": false,
+        "reason": "Chose XS on the page at Fort Greene: the page showed 'XS isn't on the rail right now.' with an email field and 'Email me'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": "capture/parts/2/evidence/V10-add-polo-xs.png"
+      },
+      {
+        "save": "V10-add-polo-xs-lines",
+        "offered": false,
+        "reason": "Chose XS on the page at Fort Greene: the page showed 'XS isn't on the rail right now.' with an email field and 'Email me'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": "capture/parts/2/evidence/V10-add-polo-xs-cart.txt"
+      },
+      {
+        "save": "V10-add-jeans-s",
+        "offered": false,
+        "reason": "Chose S on the page at Fort Greene: the page showed 'S isn't on the rail right now.' (all four sizes are marked not in the shop); the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": "capture/parts/2/evidence/V10-add-jeans-s.png"
+      },
+      {
+        "save": "V10-add-jeans-s-lines",
+        "offered": false,
+        "reason": "Chose S on the page at Fort Greene: the page showed 'S isn't on the rail right now.' (all four sizes are marked not in the shop); the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": "capture/parts/2/evidence/V10-add-jeans-s-cart.txt"
+      },
+      {
+        "save": "V10-add-bag",
+        "offered": false,
+        "reason": "Opened the bag page at Red Hook: it shows 'Sold out', an email field and a button labelled 'Sold out'; there is no 'Add to pickup cart' button and no sizes. Nothing was stored (st-pickup-cart was null).",
+        "evidence": "capture/parts/2/evidence/V10-add-bag.png"
+      },
+      {
+        "save": "V10-add-bag-lines",
+        "offered": false,
+        "reason": "Opened the bag page at Red Hook: it shows 'Sold out', an email field and a button labelled 'Sold out'; there is no 'Add to pickup cart' button and no sizes. Nothing was stored (st-pickup-cart was null).",
+        "evidence": "capture/parts/2/evidence/V10-add-bag-cart.txt"
+      },
+      {
+        "save": "V10-add-alpaca-m",
+        "offered": false,
+        "reason": "Chose M on the page at Fort Greene: the page showed 'M isn't on the rail right now.'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": "capture/parts/2/evidence/V10-add-alpaca-m.png"
+      },
+      {
+        "save": "V10-add-alpaca-m-lines",
+        "offered": false,
+        "reason": "Chose M on the page at Fort Greene: the page showed 'M isn't on the rail right now.'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": "capture/parts/2/evidence/V10-add-alpaca-m-cart.txt"
+      }
+    ],
+    "notOffered": [
+      "shop choice on the alpaca page",
+      "adding the polo in XS, jeans in S, bag, alpaca in M"
+    ],
+    "note": "No add reached the cart: each piece is out of stock in the named size/shop."
+  }
+}

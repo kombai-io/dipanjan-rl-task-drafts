@@ -1,0 +1,23 @@
+{
+ "call": "confirm-G-one-shop-copy-g02-1",
+ "group": "2",
+ "items": [
+  "G-one-shop-copy"
+ ],
+ "mode": "per-check",
+ "format": "guard_answer",
+ "views": [
+  "V06",
+  "V07",
+  "V08"
+ ],
+ "pictures": 16,
+ "texts": 3,
+ "hashes": {
+  "rubric.json": "dc0889c1966ac7801b7dcae2dd0b9886be1d3e70151222a95de092bb2e0767ec",
+  "judge_prompt.md": "747bfbe509b3498d7a7edb187670ae4f4b8af2dd3d699d75fa6de4d877db29ac",
+  "judge_schemas.json": "020f995170d556b9ebe7b2d56db60292be0bdc357da884f225990bbf329e4341",
+  "fact_sheet": "fa1ba1212c12623a932498b0f357f15abdb190b1bb431dee3deafa0066cc1f74",
+  "build_judge_calls.py": "7854332afe17d18895355387bbeeffcb8d08135226680746b1d459c119e39b0a"
+ }
+}

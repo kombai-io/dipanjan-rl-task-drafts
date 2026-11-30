@@ -1,0 +1,9 @@
+{
+  "checks": [
+    {
+      "id": "DG-in",
+      "pass": false,
+      "detail": "CU1's digest is empty and leaves out the Boxy Merino Cardigan, back at fort-greene that week"
+    }
+  ]
+}

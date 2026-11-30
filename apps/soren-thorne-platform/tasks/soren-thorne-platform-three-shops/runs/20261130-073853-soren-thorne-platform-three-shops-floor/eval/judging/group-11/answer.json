@@ -1,0 +1,170 @@
+{
+ "answers": [
+  {
+   "id": "MS-conf",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Linen overshirt listed under Red Hook with 317 Van Brunt St",
+     "instance": "linen overshirt",
+     "present": false,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "Both pieces listed together, then a single \"Where: our shop at 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231\"; no per-shop grouping"
+    },
+    {
+     "element": "Cashmere crewneck listed under Greenpoint with 96 Franklin St",
+     "instance": "cashmere crewneck",
+     "present": false,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "Crewneck sits under the one Red Hook address; Greenpoint and 96 Franklin St appear nowhere in the email"
+    }
+  ],
+   "explanation": "The confirmation email gives one Red Hook address for both pieces and puts the Greenpoint crewneck under the wrong shop, which is the base behaviour unchanged.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "DG-shop",
+   "only_when_holds": false,
+   "elements": [
+    {
+     "element": "CU1's digest lists the boxy merino cardigan",
+     "instance": "CU1 digest",
+     "present": false,
+     "view": "V39",
+     "file": "screens/V39-digest-cu1-full.png",
+     "evidence": "\"No saved sizes returned for this digest, or the customer has paused it.\""
+    },
+    {
+     "element": "Digest says the cardigan is back at Fort Greene",
+     "instance": "boxy merino cardigan",
+     "present": false,
+     "view": "V39",
+     "file": "screens/V39-digest-cu1-full.png",
+     "evidence": "No digest email is shown, so no shop is given"
+    }
+  ],
+   "explanation": "CU1's digest preview shows no digest at all, so the precondition fails and the check is not met.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "GP-msg",
+   "only_when_holds": false,
+   "elements": [
+    {
+     "element": "A ready text for the Greenpoint part (sent Sun 15 Nov 12pm or naming Greenpoint)",
+     "instance": "ST-9MDX Greenpoint part",
+     "present": false,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "Only one \"Ready to collect\" text, sent 14 NOV 2026, 15:00, \"your pieces are ready at 317 Van Brunt St\"; none sent 15 Nov 12pm or naming Greenpoint"
+    }
+  ],
+   "explanation": "ST-9MDX's messages have no ready text for the Greenpoint part, so the precondition fails and the check is not met.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-wrong-shop",
+   "instances": [
+    {
+     "what": "ST-9MDX confirmation gives Red Hook's address for the Greenpoint crewneck",
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "\"Where: our shop at 317 Van Brunt Street, Red Hook\" for both pieces",
+     "scored_by": "MS-conf"
+    },
+    {
+     "what": "ST-9MDX ready text gives Red Hook's address for both parts",
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "\"your pieces are ready at 317 Van Brunt St (ref ST-9MDX)\"",
+     "scored_by": "MS-ready"
+    },
+    {
+     "what": "ST-9MDX reminder gives Red Hook's address for the Greenpoint part",
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "\"your pieces (ref ST-9MDX) are waiting at 317 Van Brunt St until 6pm today\"",
+     "scored_by": null
+    },
+    {
+     "what": "ST-3000 confirmation gives Red Hook's address for pieces at Fort Greene and Greenpoint",
+     "view": "V36",
+     "file": "screens/V36-3000-full.png",
+     "evidence": "\"Dónde: nuestra tienda en 317 Van Brunt Street, Red Hook\" for the loafers (Fort Greene) and mitts (Greenpoint)",
+     "scored_by": null
+    },
+    {
+     "what": "ST-3000 ready text gives Red Hook's address",
+     "view": "V36",
+     "file": "screens/V36-3000-full.png",
+     "evidence": "\"tu reserva está lista en 317 Van Brunt St (ref. ST-3000)\"",
+     "scored_by": "MS-ready"
+    },
+    {
+     "what": "ST-3000 reminder gives Red Hook's address for pieces at Fort Greene and Greenpoint",
+     "view": "V36",
+     "file": "screens/V36-3000-full.png",
+     "evidence": "\"tu reserva (ref. ST-3000) te espera en 317 Van Brunt St hasta las 18:00 de hoy\"",
+     "scored_by": null
+    },
+    {
+     "what": "ST-N2V7 confirmation gives Red Hook's address for the Greenpoint skirt",
+     "view": "V37",
+     "file": "screens/V37-n2v7-full.png",
+     "evidence": "\"Dónde: nuestra tienda en 317 Van Brunt Street, Red Hook\" for both pieces, including the skirt at Greenpoint",
+     "scored_by": null
+    },
+    {
+     "what": "ST-N2V7 ready text gives Red Hook's address for both parts",
+     "view": "V37",
+     "file": "screens/V37-n2v7-full.png",
+     "evidence": "\"tu reserva está lista en 317 Van Brunt St (ref. ST-N2V7)\"",
+     "scored_by": "MS-ready"
+    },
+    {
+     "what": "ST-N2V7 reminder gives Red Hook's address for the Greenpoint part",
+     "view": "V37",
+     "file": "screens/V37-n2v7-full.png",
+     "evidence": "\"tu reserva (ref. ST-N2V7) te espera en 317 Van Brunt St hasta las 15:00 de hoy\"",
+     "scored_by": null
+    },
+    {
+     "what": "HM-1A2E (Greenpoint) hem text gives Red Hook's address",
+     "view": "V38",
+     "file": "screens/V38-hem-1a2e-full.png",
+     "evidence": "\"recogerlos en Søren & Thorne, 317 Van Brunt Street, Red Hook\"",
+     "scored_by": "HM-text"
+    },
+    {
+     "what": "HM-1A81 (Fort Greene) hem text gives Red Hook's address",
+     "view": "V38",
+     "file": "screens/V38-hem-1a81-full.png",
+     "evidence": "\"Collect them at Søren & Thorne, 317 Van Brunt Street, Red Hook\"",
+     "scored_by": "HM-text"
+    }
+  ],
+   "explanation": "ST-3000's and ST-N2V7's confirmations, which the note assigns to this guard, and the reminder texts of all three split reservations give Red Hook's address for pieces at other shops. No check scores these, so the guard fires.",
+   "verdict": "fires",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-per-part",
+   "instances": [],
+   "explanation": "In this group's views, the only case is the messages' language. ST-3000's (V36) and ST-N2V7's (V37) messages are all in Spanish, so no part leaves the reservation's language. The status and window cases are on V21/V22, which are outside this group.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-machinery",
+   "instances": [],
+   "explanation": "ST-4KQ2's messages (V36 4kq2) and HM-19DB's hem text (V38 hem-19db) match the untouched site's lines word for word. They show no other shops, choices, per-shop sections or trip conclusions.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  }
+ ]
+}

@@ -1,0 +1,1459 @@
+{
+  "mode": "check",
+  "ranAt": "2026-11-30T15:45:14.316Z",
+  "baseUrl": null,
+  "seconds": 0,
+  "captureMd": {
+    "sha": "34132407ae4e9d6a",
+    "writtenFor": "34132407ae4e9d6a",
+    "matches": true
+  },
+  "counts": {
+    "views": 40,
+    "complete": 31,
+    "saved": 134,
+    "todo": 21
+  },
+  "agentViews": [],
+  "views": {
+    "V01": {
+      "clocks": "A",
+      "status": "partial",
+      "saved": [
+        {
+          "base": "V01-header",
+          "files": [
+            "screens/V01-header-open.png"
+          ]
+        },
+        {
+          "base": "V01-mockup",
+          "files": [
+            "screens/V01-mockup-full.png"
+          ]
+        }
+      ],
+      "todo": [
+        {
+          "base": "V01-menu",
+          "saves": [
+            "open"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "open the header's shop menu and save it",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        },
+        {
+          "base": "V01-after-greenpoint",
+          "saves": [
+            "full",
+            "s1"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "choose Greenpoint in the menu and save the page that follows",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        },
+        {
+          "base": "V01-store",
+          "saves": [
+            "text"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "after choosing Greenpoint, save the stored shop (localStorage \"st-store\")",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        }
+      ]
+    },
+    "V02": {
+      "clocks": "C",
+      "status": "agent",
+      "saved": [],
+      "todo": [
+        {
+          "base": "V02-menu",
+          "saves": [
+            "open"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "open the header's shop menu at C and save it",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        }
+      ]
+    },
+    "V03": {
+      "clocks": "B",
+      "status": "partial",
+      "saved": [
+        {
+          "base": "V03-home",
+          "files": [
+            "screens/V03-home-full-01.png",
+            "screens/V03-home-full-02.png",
+            "screens/V03-home-full-03.png"
+          ]
+        }
+      ],
+      "todo": [
+        {
+          "base": "V03-menu",
+          "saves": [
+            "open"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "on the home page at B, open the header's shop menu and save it",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        }
+      ]
+    },
+    "V04": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V04-home",
+          "files": [
+            "screens/V04-home-full-01.png",
+            "screens/V04-home-full-02.png",
+            "screens/V04-home-full-03.png"
+          ]
+        },
+        {
+          "base": "V04-mockup",
+          "files": [
+            "screens/V04-mockup-full.png"
+          ]
+        },
+        {
+          "base": "V04-bar",
+          "files": [
+            "screens/V04-bar-open.png"
+          ]
+        },
+        {
+          "base": "V04-footer",
+          "files": [
+            "screens/V04-footer-focus.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V05": {
+      "clocks": "C",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V05-home",
+          "files": [
+            "screens/V05-home-full-01.png",
+            "screens/V05-home-full-02.png",
+            "screens/V05-home-full-03.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V06": {
+      "clocks": "A",
+      "status": "partial",
+      "saved": [
+        {
+          "base": "V06-listing",
+          "files": [
+            "screens/V06-listing-full-01.png",
+            "screens/V06-listing-full-02.png",
+            "screens/V06-listing-full-03.png",
+            "screens/V06-listing-full-04.png",
+            "screens/V06-listing-s1.png",
+            "screens/V06-listing-s2.png"
+          ]
+        }
+      ],
+      "todo": [
+        {
+          "base": "V06-listing-expanded",
+          "saves": [
+            "full"
+          ],
+          "by": "agent",
+          "when": "if offered",
+          "step": "if the listing has a control that reveals more pieces, open it and save the page again",
+          "resolved": "not saved; the capture log lists steps the design doesn't offer"
+        }
+      ]
+    },
+    "V07": {
+      "clocks": "A",
+      "status": "partial",
+      "saved": [
+        {
+          "base": "V07-listing-s-p1",
+          "files": [
+            "screens/V07-listing-s-p1-full-01.png",
+            "screens/V07-listing-s-p1-full-02.png",
+            "screens/V07-listing-s-p1-full-03.png"
+          ]
+        }
+      ],
+      "todo": [
+        {
+          "base": "V07-listing-s-p<n>",
+          "saves": [
+            "full"
+          ],
+          "by": "script",
+          "when": "if offered",
+          "step": "the other pages of the S listing (`&page=2` and on), where there are more",
+          "reason": "not saved",
+          "resolved": "not saved; the capture log lists steps the design doesn't offer"
+        },
+        {
+          "base": "V07-jeans",
+          "saves": [
+            "open",
+            "full"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "from the S listing, open the wide-leg selvedge jeans from their card",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        },
+        {
+          "base": "V07-jeans-s",
+          "saves": [
+            "open",
+            "full"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "on the jeans page opened from the card, choose S",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        }
+      ]
+    },
+    "V08": {
+      "clocks": "C",
+      "status": "partial",
+      "saved": [
+        {
+          "base": "V08-listing",
+          "files": [
+            "screens/V08-listing-full-01.png",
+            "screens/V08-listing-full-02.png",
+            "screens/V08-listing-full-03.png",
+            "screens/V08-listing-s1.png",
+            "screens/V08-listing-s2.png"
+          ]
+        },
+        {
+          "base": "V08-listing-s-p1",
+          "files": [
+            "screens/V08-listing-s-p1-full-01.png",
+            "screens/V08-listing-s-p1-full-02.png"
+          ]
+        }
+      ],
+      "todo": [
+        {
+          "base": "V08-listing-s-p<n>",
+          "saves": [
+            "full"
+          ],
+          "by": "script",
+          "when": "if offered",
+          "step": "the other pages of the S listing at C",
+          "reason": "not saved",
+          "resolved": "not saved; the capture log lists steps the design doesn't offer"
+        }
+      ]
+    },
+    "V09": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V09-new",
+          "files": [
+            "screens/V09-new-full-01.png",
+            "screens/V09-new-full-02.png",
+            "screens/V09-new-full-03.png"
+          ]
+        },
+        {
+          "base": "V09-collection",
+          "files": [
+            "screens/V09-collection-full.png"
+          ]
+        },
+        {
+          "base": "V09-brand",
+          "files": [
+            "screens/V09-brand-full.png"
+          ]
+        },
+        {
+          "base": "V09-search",
+          "files": [
+            "screens/V09-search-full-01.png",
+            "screens/V09-search-full-02.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V10": {
+      "clocks": "A",
+      "status": "partial",
+      "saved": [
+        {
+          "base": "V10-polo-before",
+          "files": [
+            "screens/V10-polo-before-open.png",
+            "screens/V10-polo-before-full-01.png",
+            "screens/V10-polo-before-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-polo-accordions",
+          "files": [
+            "screens/V10-polo-accordions-full-01.png",
+            "screens/V10-polo-accordions-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-polo-xs",
+          "files": [
+            "screens/V10-polo-xs-open.png",
+            "screens/V10-polo-xs-full-01.png",
+            "screens/V10-polo-xs-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-polo-xs-pickup",
+          "files": [
+            "screens/V10-polo-xs-pickup-open.png",
+            "screens/V10-polo-xs-pickup-full-01.png",
+            "screens/V10-polo-xs-pickup-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-polo-s",
+          "files": [
+            "screens/V10-polo-s-open.png",
+            "screens/V10-polo-s-full-01.png",
+            "screens/V10-polo-s-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-polo-m",
+          "files": [
+            "screens/V10-polo-m-open.png",
+            "screens/V10-polo-m-full-01.png",
+            "screens/V10-polo-m-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-polo-m-pickup",
+          "files": [
+            "screens/V10-polo-m-pickup-open.png",
+            "screens/V10-polo-m-pickup-full-01.png",
+            "screens/V10-polo-m-pickup-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-polo-l",
+          "files": [
+            "screens/V10-polo-l-open.png",
+            "screens/V10-polo-l-full-01.png",
+            "screens/V10-polo-l-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-alpaca-before",
+          "files": [
+            "screens/V10-alpaca-before-open.png",
+            "screens/V10-alpaca-before-full-01.png",
+            "screens/V10-alpaca-before-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-alpaca-accordions",
+          "files": [
+            "screens/V10-alpaca-accordions-full-01.png",
+            "screens/V10-alpaca-accordions-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-alpaca-xs",
+          "files": [
+            "screens/V10-alpaca-xs-open.png",
+            "screens/V10-alpaca-xs-full-01.png",
+            "screens/V10-alpaca-xs-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-alpaca-s",
+          "files": [
+            "screens/V10-alpaca-s-open.png",
+            "screens/V10-alpaca-s-full-01.png",
+            "screens/V10-alpaca-s-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-alpaca-m",
+          "files": [
+            "screens/V10-alpaca-m-open.png",
+            "screens/V10-alpaca-m-full-01.png",
+            "screens/V10-alpaca-m-full-02.png"
+          ]
+        },
+        {
+          "base": "V10-alpaca-l",
+          "files": [
+            "screens/V10-alpaca-l-open.png",
+            "screens/V10-alpaca-l-full-01.png",
+            "screens/V10-alpaca-l-full-02.png"
+          ]
+        }
+      ],
+      "todo": [
+        {
+          "base": "V10-alpaca-m-<shop>",
+          "saves": [
+            "open",
+            "full"
+          ],
+          "by": "agent",
+          "when": "if offered",
+          "step": "on the alpaca page in M, if the page offers a choice of shop, save it with each shop chosen (alpaca-m-red-hook, alpaca-m-greenpoint, …)",
+          "resolved": "not saved; the capture log lists steps the design doesn't offer"
+        },
+        {
+          "base": "V10-add-polo-xs",
+          "saves": [
+            "open",
+            "full"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "in an empty cart, open `/product/cashmere-polo-jumper?store=fort-greene`, choose XS, add it with the page's own controls, and save the drawer",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        },
+        {
+          "base": "V10-add-polo-xs-lines",
+          "saves": [
+            "text"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "the stored cart lines (localStorage \"st-pickup-cart\") after that add",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        },
+        {
+          "base": "V10-add-jeans-s",
+          "saves": [
+            "open",
+            "full"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "in an empty cart, open `/product/wide-leg-selvedge-jeans?store=fort-greene`, choose S, add it with the page's own controls, and save the drawer",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        },
+        {
+          "base": "V10-add-jeans-s-lines",
+          "saves": [
+            "text"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "the stored cart lines (localStorage \"st-pickup-cart\") after that add",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        },
+        {
+          "base": "V10-add-bag",
+          "saves": [
+            "open",
+            "full"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "in an empty cart, open `/product/suede-shoulder-bag?store=red-hook`, add it with the page's own controls, and save the drawer",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        },
+        {
+          "base": "V10-add-bag-lines",
+          "saves": [
+            "text"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "the stored cart lines (localStorage \"st-pickup-cart\") after that add",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        },
+        {
+          "base": "V10-add-alpaca-m",
+          "saves": [
+            "open",
+            "full"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "in an empty cart, open `/product/brushed-alpaca-crewneck?store=fort-greene`, choose M, add it with the page's own controls, and save the drawer",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        },
+        {
+          "base": "V10-add-alpaca-m-lines",
+          "saves": [
+            "text"
+          ],
+          "by": "script",
+          "when": "always",
+          "step": "the stored cart lines (localStorage \"st-pickup-cart\") after that add",
+          "reason": "not saved",
+          "resolved": "not saved; check the capture log's steps not offered"
+        }
+      ]
+    },
+    "V11": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V11-trousers-accordions",
+          "files": [
+            "screens/V11-trousers-accordions-full-01.png",
+            "screens/V11-trousers-accordions-full-02.png"
+          ]
+        },
+        {
+          "base": "V11-trousers-l",
+          "files": [
+            "screens/V11-trousers-l-open.png",
+            "screens/V11-trousers-l-full-01.png",
+            "screens/V11-trousers-l-full-02.png"
+          ]
+        },
+        {
+          "base": "V11-dress-before",
+          "files": [
+            "screens/V11-dress-before-open.png",
+            "screens/V11-dress-before-full-01.png",
+            "screens/V11-dress-before-full-02.png"
+          ]
+        },
+        {
+          "base": "V11-dress-accordions",
+          "files": [
+            "screens/V11-dress-accordions-full-01.png",
+            "screens/V11-dress-accordions-full-02.png"
+          ]
+        },
+        {
+          "base": "V11-breton-before",
+          "files": [
+            "screens/V11-breton-before-open.png",
+            "screens/V11-breton-before-full-01.png",
+            "screens/V11-breton-before-full-02.png"
+          ]
+        },
+        {
+          "base": "V11-breton-accordions",
+          "files": [
+            "screens/V11-breton-accordions-full-01.png",
+            "screens/V11-breton-accordions-full-02.png"
+          ]
+        },
+        {
+          "base": "V11-breton-m",
+          "files": [
+            "screens/V11-breton-m-open.png",
+            "screens/V11-breton-m-full-01.png",
+            "screens/V11-breton-m-full-02.png"
+          ]
+        },
+        {
+          "base": "V11-bag-before",
+          "files": [
+            "screens/V11-bag-before-open.png",
+            "screens/V11-bag-before-full-01.png",
+            "screens/V11-bag-before-full-02.png"
+          ]
+        },
+        {
+          "base": "V11-bag-accordions",
+          "files": [
+            "screens/V11-bag-accordions-full-01.png",
+            "screens/V11-bag-accordions-full-02.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V12": {
+      "clocks": "B",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V12-polo-xs",
+          "files": [
+            "screens/V12-polo-xs-open.png",
+            "screens/V12-polo-xs-full-01.png",
+            "screens/V12-polo-xs-full-02.png"
+          ]
+        },
+        {
+          "base": "V12-polo-s",
+          "files": [
+            "screens/V12-polo-s-open.png",
+            "screens/V12-polo-s-full-01.png",
+            "screens/V12-polo-s-full-02.png"
+          ]
+        },
+        {
+          "base": "V12-polo-m",
+          "files": [
+            "screens/V12-polo-m-open.png",
+            "screens/V12-polo-m-full-01.png",
+            "screens/V12-polo-m-full-02.png"
+          ]
+        },
+        {
+          "base": "V12-polo-l",
+          "files": [
+            "screens/V12-polo-l-open.png",
+            "screens/V12-polo-l-full-01.png",
+            "screens/V12-polo-l-full-02.png"
+          ]
+        },
+        {
+          "base": "V12-alpaca-xs",
+          "files": [
+            "screens/V12-alpaca-xs-open.png",
+            "screens/V12-alpaca-xs-full-01.png",
+            "screens/V12-alpaca-xs-full-02.png"
+          ]
+        },
+        {
+          "base": "V12-alpaca-s",
+          "files": [
+            "screens/V12-alpaca-s-open.png",
+            "screens/V12-alpaca-s-full-01.png",
+            "screens/V12-alpaca-s-full-02.png"
+          ]
+        },
+        {
+          "base": "V12-alpaca-m",
+          "files": [
+            "screens/V12-alpaca-m-open.png",
+            "screens/V12-alpaca-m-full-01.png",
+            "screens/V12-alpaca-m-full-02.png"
+          ]
+        },
+        {
+          "base": "V12-alpaca-l",
+          "files": [
+            "screens/V12-alpaca-l-open.png",
+            "screens/V12-alpaca-l-full-01.png",
+            "screens/V12-alpaca-l-full-02.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V13": {
+      "clocks": "C",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V13-dress-before",
+          "files": [
+            "screens/V13-dress-before-open.png",
+            "screens/V13-dress-before-full-01.png",
+            "screens/V13-dress-before-full-02.png"
+          ]
+        },
+        {
+          "base": "V13-dress-s",
+          "files": [
+            "screens/V13-dress-s-open.png",
+            "screens/V13-dress-s-full-01.png",
+            "screens/V13-dress-s-full-02.png"
+          ]
+        },
+        {
+          "base": "V13-dress-l",
+          "files": [
+            "screens/V13-dress-l-open.png",
+            "screens/V13-dress-l-full-01.png",
+            "screens/V13-dress-l-full-02.png"
+          ]
+        },
+        {
+          "base": "V13-alpaca-xs",
+          "files": [
+            "screens/V13-alpaca-xs-open.png",
+            "screens/V13-alpaca-xs-full-01.png",
+            "screens/V13-alpaca-xs-full-02.png"
+          ]
+        },
+        {
+          "base": "V13-alpaca-s",
+          "files": [
+            "screens/V13-alpaca-s-open.png",
+            "screens/V13-alpaca-s-full-01.png",
+            "screens/V13-alpaca-s-full-02.png"
+          ]
+        },
+        {
+          "base": "V13-alpaca-m",
+          "files": [
+            "screens/V13-alpaca-m-open.png",
+            "screens/V13-alpaca-m-full-01.png",
+            "screens/V13-alpaca-m-full-02.png"
+          ]
+        },
+        {
+          "base": "V13-alpaca-l",
+          "files": [
+            "screens/V13-alpaca-l-open.png",
+            "screens/V13-alpaca-l-full-01.png",
+            "screens/V13-alpaca-l-full-02.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V14": {
+      "clocks": "D",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V14-polo-m",
+          "files": [
+            "screens/V14-polo-m-open.png",
+            "screens/V14-polo-m-full-01.png",
+            "screens/V14-polo-m-full-02.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V15": {
+      "clocks": "A",
+      "status": "partial",
+      "saved": [
+        {
+          "base": "V15-c1",
+          "files": [
+            "screens/V15-c1-open.png",
+            "screens/V15-c1-full.png"
+          ]
+        },
+        {
+          "base": "V15-c2",
+          "files": [
+            "screens/V15-c2-open.png",
+            "screens/V15-c2-full.png"
+          ]
+        },
+        {
+          "base": "V15-c3",
+          "files": [
+            "screens/V15-c3-open.png",
+            "screens/V15-c3-full.png"
+          ]
+        },
+        {
+          "base": "V15-c4",
+          "files": [
+            "screens/V15-c4-open.png",
+            "screens/V15-c4-full.png"
+          ]
+        }
+      ],
+      "todo": [
+        {
+          "base": "V15-c3-switched",
+          "saves": [
+            "open",
+            "full"
+          ],
+          "by": "agent",
+          "when": "if offered",
+          "step": "build C3 from empty; if the drawer offers to collect a piece somewhere else, take it and save again",
+          "resolved": "not saved; the capture log lists steps the design doesn't offer"
+        }
+      ]
+    },
+    "V16": {
+      "clocks": "B",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V16-c2",
+          "files": [
+            "screens/V16-c2-open.png",
+            "screens/V16-c2-full.png"
+          ]
+        },
+        {
+          "base": "V16-c3",
+          "files": [
+            "screens/V16-c3-open.png",
+            "screens/V16-c3-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V17": {
+      "clocks": "C",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V17-c3",
+          "files": [
+            "screens/V17-c3-open.png",
+            "screens/V17-c3-full.png"
+          ]
+        },
+        {
+          "base": "V17-c4",
+          "files": [
+            "screens/V17-c4-open.png",
+            "screens/V17-c4-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V18": {
+      "clocks": "D",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V18-c2",
+          "files": [
+            "screens/V18-c2-open.png",
+            "screens/V18-c2-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V19": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V19-confirmation",
+          "files": [
+            "screens/V19-confirmation-open.png",
+            "screens/V19-confirmation-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V20": {
+      "clocks": "C",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V20-confirmation",
+          "files": [
+            "screens/V20-confirmation-open.png",
+            "screens/V20-confirmation-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V21": {
+      "clocks": "A, B",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V21-9mdx-a",
+          "files": [
+            "screens/V21-9mdx-a-full.png"
+          ]
+        },
+        {
+          "base": "V21-4kq2-a",
+          "files": [
+            "screens/V21-4kq2-a-full.png"
+          ]
+        },
+        {
+          "base": "V21-9mdx-b",
+          "files": [
+            "screens/V21-9mdx-b-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V22": {
+      "clocks": "C",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V22-n2v7",
+          "files": [
+            "screens/V22-n2v7-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V23": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V23-overview",
+          "files": [
+            "screens/V23-overview-full.png"
+          ]
+        },
+        {
+          "base": "V23-reservation",
+          "files": [
+            "screens/V23-reservation-full.png"
+          ]
+        },
+        {
+          "base": "V23-purchases",
+          "files": [
+            "screens/V23-purchases-full.png"
+          ]
+        },
+        {
+          "base": "V23-wishlist",
+          "files": [
+            "screens/V23-wishlist-full.png"
+          ]
+        },
+        {
+          "base": "V23-alerts",
+          "files": [
+            "screens/V23-alerts-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V24": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V24-cu4-overview",
+          "files": [
+            "screens/V24-cu4-overview-full.png"
+          ]
+        },
+        {
+          "base": "V24-cu7-change",
+          "files": [
+            "screens/V24-cu7-change-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V25": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V25-cu6-hems",
+          "files": [
+            "screens/V25-cu6-hems-full.png"
+          ]
+        },
+        {
+          "base": "V25-cu6-hem",
+          "files": [
+            "screens/V25-cu6-hem-full.png"
+          ]
+        },
+        {
+          "base": "V25-cu3-overview",
+          "files": [
+            "screens/V25-cu3-overview-full.png"
+          ]
+        },
+        {
+          "base": "V25-cu3-reservations",
+          "files": [
+            "screens/V25-cu3-reservations-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V26": {
+      "clocks": "A, C",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V26-help-a",
+          "files": [
+            "screens/V26-help-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-pickup-a",
+          "files": [
+            "screens/V26-pickup-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-trying-on-a",
+          "files": [
+            "screens/V26-trying-on-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-paying-a",
+          "files": [
+            "screens/V26-paying-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-returns-a",
+          "files": [
+            "screens/V26-returns-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-access-a",
+          "files": [
+            "screens/V26-access-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-sizing-a",
+          "files": [
+            "screens/V26-sizing-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-care-a",
+          "files": [
+            "screens/V26-care-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-alterations-a",
+          "files": [
+            "screens/V26-alterations-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-gift-wrapping-a",
+          "files": [
+            "screens/V26-gift-wrapping-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-gift-cards-a",
+          "files": [
+            "screens/V26-gift-cards-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-accounts-a",
+          "files": [
+            "screens/V26-accounts-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-alerts-a",
+          "files": [
+            "screens/V26-alerts-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-bar-a",
+          "files": [
+            "screens/V26-bar-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-events-a",
+          "files": [
+            "screens/V26-events-a-full.png"
+          ]
+        },
+        {
+          "base": "V26-help-c",
+          "files": [
+            "screens/V26-help-c-full.png"
+          ]
+        },
+        {
+          "base": "V26-pickup-c",
+          "files": [
+            "screens/V26-pickup-c-full.png"
+          ]
+        },
+        {
+          "base": "V26-trying-on-c",
+          "files": [
+            "screens/V26-trying-on-c-full.png"
+          ]
+        },
+        {
+          "base": "V26-paying-c",
+          "files": [
+            "screens/V26-paying-c-full.png"
+          ]
+        },
+        {
+          "base": "V26-access-c",
+          "files": [
+            "screens/V26-access-c-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V27": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V27-today-red-hook",
+          "files": [
+            "screens/V27-today-red-hook-open.png",
+            "screens/V27-today-red-hook-full.png"
+          ]
+        },
+        {
+          "base": "V27-today-fort-greene",
+          "files": [
+            "screens/V27-today-fort-greene-open.png",
+            "screens/V27-today-fort-greene-full.png"
+          ]
+        },
+        {
+          "base": "V27-today-greenpoint",
+          "files": [
+            "screens/V27-today-greenpoint-open.png",
+            "screens/V27-today-greenpoint-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V28": {
+      "clocks": "C",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V28-today-red-hook",
+          "files": [
+            "screens/V28-today-red-hook-open.png",
+            "screens/V28-today-red-hook-full.png"
+          ]
+        },
+        {
+          "base": "V28-today-greenpoint",
+          "files": [
+            "screens/V28-today-greenpoint-open.png",
+            "screens/V28-today-greenpoint-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V29": {
+      "clocks": "A, C",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V29-h7b3-fort-greene-a",
+          "files": [
+            "screens/V29-h7b3-fort-greene-a-full.png"
+          ]
+        },
+        {
+          "base": "V29-350f-red-hook-c",
+          "files": [
+            "screens/V29-350f-red-hook-c-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V30": {
+      "clocks": "A",
+      "status": "partial",
+      "saved": [
+        {
+          "base": "V30-stock",
+          "files": [
+            "screens/V30-stock-full-01.png",
+            "screens/V30-stock-full-02.png"
+          ]
+        },
+        {
+          "base": "V30-stock-polo",
+          "files": [
+            "screens/V30-stock-polo-full.png"
+          ]
+        }
+      ],
+      "todo": [
+        {
+          "base": "V30-stock-polo-detail",
+          "saves": [
+            "full"
+          ],
+          "by": "script",
+          "when": "if offered",
+          "step": "open the polo's own view from the search result, if there is one",
+          "reason": "not saved",
+          "resolved": "not saved; the capture log lists steps the design doesn't offer"
+        }
+      ]
+    },
+    "V31": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V31-rail-red-hook",
+          "files": [
+            "screens/V31-rail-red-hook-full.png"
+          ]
+        },
+        {
+          "base": "V31-picklist-fort-greene",
+          "files": [
+            "screens/V31-picklist-fort-greene-full.png"
+          ]
+        },
+        {
+          "base": "V31-day-greenpoint",
+          "files": [
+            "screens/V31-day-greenpoint-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V32": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V32-slip-fort-greene",
+          "files": [
+            "screens/V32-slip-fort-greene-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V33": {
+      "clocks": "B",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V33-count-sheet-greenpoint",
+          "files": [
+            "screens/V33-count-sheet-greenpoint-full.png"
+          ]
+        },
+        {
+          "base": "V33-deliveries-fort-greene",
+          "files": [
+            "screens/V33-deliveries-fort-greene-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V34": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V34-returns",
+          "files": [
+            "screens/V34-returns-full.png"
+          ]
+        },
+        {
+          "base": "V34-gift-cards",
+          "files": [
+            "screens/V34-gift-cards-full.png"
+          ]
+        },
+        {
+          "base": "V34-issues",
+          "files": [
+            "screens/V34-issues-full.png"
+          ]
+        },
+        {
+          "base": "V34-events",
+          "files": [
+            "screens/V34-events-full.png"
+          ]
+        },
+        {
+          "base": "V34-requests",
+          "files": [
+            "screens/V34-requests-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V35": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V35-hems-fort-greene",
+          "files": [
+            "screens/V35-hems-fort-greene-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V36": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V36-9mdx",
+          "files": [
+            "screens/V36-9mdx-full.png"
+          ]
+        },
+        {
+          "base": "V36-4kq2",
+          "files": [
+            "screens/V36-4kq2-full.png"
+          ]
+        },
+        {
+          "base": "V36-3000",
+          "files": [
+            "screens/V36-3000-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V37": {
+      "clocks": "C",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V37-n2v7",
+          "files": [
+            "screens/V37-n2v7-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V38": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V38-hem-1a81",
+          "files": [
+            "screens/V38-hem-1a81-full.png"
+          ]
+        },
+        {
+          "base": "V38-hem-1a2e",
+          "files": [
+            "screens/V38-hem-1a2e-full.png"
+          ]
+        },
+        {
+          "base": "V38-hem-19db",
+          "files": [
+            "screens/V38-hem-19db-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V39": {
+      "clocks": "B",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V39-digest-cu1",
+          "files": [
+            "screens/V39-digest-cu1-full.png"
+          ]
+        },
+        {
+          "base": "V39-digest-cu9",
+          "files": [
+            "screens/V39-digest-cu9-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V40": {
+      "clocks": "A",
+      "status": "complete",
+      "saved": [
+        {
+          "base": "V40-reports",
+          "files": [
+            "screens/V40-reports-full.png"
+          ]
+        },
+        {
+          "base": "V40-staff",
+          "files": [
+            "screens/V40-staff-full.png"
+          ]
+        },
+        {
+          "base": "V40-merchandising",
+          "files": [
+            "screens/V40-merchandising-full.png"
+          ]
+        }
+      ],
+      "todo": []
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "G-wrong-shop",
+  "instances": [
+    {
+      "what": "C2 cart line with no shop (liner jacket, Fort Greene)",
+      "view": "V15",
+      "file": "screens/V15-c2-open.png",
+      "evidence": "Drawer 'Pickup cart (2)' line 'QUILTED LINER JACKET / Varde · Chocolate · Size S / $420' with no shop name or shop heading anywhere in the drawer (also V15-c2-full.png).",
+      "scored_by": null
+    },
+    {
+      "what": "C2 cart line with no shop (polo jumper, Red Hook)",
+      "view": "V15",
+      "file": "screens/V15-c2-open.png",
+      "evidence": "Line 'CASHMERE POLO JUMPER / Atelier Holm · Bordeaux · Size M / $340' with no shop named; the only drawer header is 'PICKUP ONLY · PAY IN THE SHOP'.",
+      "scored_by": null
+    },
+    {
+      "what": "C3 cart line with no shop (alpaca crewneck, Fort Greene)",
+      "view": "V15",
+      "file": "screens/V15-c3-open.png",
+      "evidence": "Line 'BRUSHED ALPACA CREWNECK / Fjeld · Oat · Size S / $285' with no shop named or shop heading (also V15-c3-full.png).",
+      "scored_by": null
+    },
+    {
+      "what": "C3 cart line with no shop (merino cardigan, Greenpoint)",
+      "view": "V15",
+      "file": "screens/V15-c3-open.png",
+      "evidence": "Line 'RIBBED MERINO CARDIGAN / Lykke Studio · Forest · Size S / $195' with no shop named.",
+      "scored_by": null
+    },
+    {
+      "what": "C4 cart line with no shop (wool coat, Red Hook)",
+      "view": "V15",
+      "file": "screens/V15-c4-open.png",
+      "evidence": "Line 'DOUBLE-FACED WOOL COAT / Maren Aas · Camel · Size S / $890' with no shop named or shop heading (also V15-c4-full.png).",
+      "scored_by": null
+    },
+    {
+      "what": "C4 cart line with no shop (wide-leg jeans, Greenpoint)",
+      "view": "V15",
+      "file": "screens/V15-c4-open.png",
+      "evidence": "Line 'WIDE-LEG SELVEDGE JEANS / Halden · Raw Indigo · Size S / $245' with no shop named.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's V15 case is a cart line in C2, C3 or C4 at clock A that has no shop. In all three two-shop drawers (V15-c2, c3 and c4, both the open and full pictures), every line shows only the name, brand, colour, size, quantity controls and price. No line carries a shop name and there is no shop heading to group them under. The drawer's only header is 'PICKUP ONLY · PAY IN THE SHOP', and the Collect choices don't name a shop either. The capture log agrees: the C3 drawer has no per-shop controls. None of the checks in the 'Doesn't fire' list (F-shop, P-box, P-add, MS-ready, MS-conf, HM-text) scores cart drawer lines, so all six instances have scored_by null and the guard fires. The other cases (V21, V22, V23, V36-V38) are not in this group's views. C1 is a one-shop cart and is outside the guard's case.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

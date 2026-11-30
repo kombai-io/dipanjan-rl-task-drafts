@@ -1,0 +1,418 @@
+{
+  "V01": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V01-menu",
+        "offered": false,
+        "reason": "Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit.",
+        "evidence": [
+          "capture/parts/1/evidence/V01-menu.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V01-after-greenpoint",
+        "offered": false,
+        "reason": "No shop menu to choose Greenpoint in. Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit.",
+        "evidence": [
+          "capture/parts/1/evidence/V01-after-greenpoint.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V01-store",
+        "offered": false,
+        "reason": "No choice of Greenpoint was possible; localStorage st-store holds fort-greene only from the ?store= parameter.",
+        "evidence": [
+          "capture/parts/1/evidence/V01-store.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "header shop menu",
+      "choosing Greenpoint",
+      "V01-menu: Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit.",
+      "V01-after-greenpoint: No shop menu to choose Greenpoint in. Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit.",
+      "V01-store: No choice of Greenpoint was possible; localStorage st-store holds fort-greene only from the ?store= parameter."
+    ],
+    "note": "The script's V01-header-open and V01-mockup-full were left as they are."
+  },
+  "V02": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V02-menu",
+        "offered": false,
+        "reason": "Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit.",
+        "evidence": [
+          "capture/parts/1/evidence/V02-menu.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "header shop menu",
+      "V02-menu: Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit."
+    ],
+    "note": ""
+  },
+  "V03": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V03-menu",
+        "offered": false,
+        "reason": "Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit.",
+        "evidence": [
+          "capture/parts/1/evidence/V03-menu.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "header shop menu",
+      "V03-menu: Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit."
+    ],
+    "note": ""
+  },
+  "V04": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V05": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V06": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V06-listing-expanded",
+        "offered": false,
+        "reason": "The listing shows all 47 items at once with the pager '1–47 OF 47'; no load-more or show-more control exists. The 'View' button opened no panel and the card count stayed 47.",
+        "evidence": [
+          "capture/parts/1/evidence/V06-listing-expanded.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "control revealing more pieces",
+      "V06-listing-expanded: The listing shows all 47 items at once with the pager '1–47 OF 47'; no load-more or show-more control exists. The 'View' button opened no panel and the card count stayed 47."
+    ],
+    "note": ""
+  },
+  "V07": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V07-listing-s-p2",
+        "offered": false,
+        "reason": "Only one page. /shop?store=fort-greene&size=S shows 28 items, the pager reads '1–28 of 28', and &page=2 shows the same 28 products.",
+        "evidence": [
+          "capture/parts/1/evidence/V07-listing-s-p2.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V07-jeans",
+        "offered": false,
+        "reason": "The S listing has no card for the wide-leg selvedge jeans; its only jeans card is cropped-selvedge-jeans. Page text has no 'wide-leg'.",
+        "evidence": [
+          "capture/parts/1/evidence/V07-jeans.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V07-jeans-s",
+        "offered": false,
+        "reason": "No jeans page was opened from a card, so S could not be chosen there.",
+        "evidence": [
+          "capture/parts/1/evidence/V07-jeans-s.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "wide-leg selvedge jeans card on S listing",
+      "further S listing pages",
+      "V07-listing-s-p2: Only one page. /shop?store=fort-greene&size=S shows 28 items, the pager reads '1–28 of 28', and &page=2 shows the same 28 products.",
+      "V07-jeans: The S listing has no card for the wide-leg selvedge jeans; its only jeans card is cropped-selvedge-jeans. Page text has no 'wide-leg'.",
+      "V07-jeans-s: No jeans page was opened from a card, so S could not be chosen there."
+    ],
+    "note": ""
+  },
+  "V08": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V08-listing-s-p2",
+        "offered": false,
+        "reason": "Only one page at C: the S listing shows 17 items and the pager has a single page.",
+        "evidence": [
+          "capture/parts/1/evidence/V08-listing-s-p2.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "further S listing pages",
+      "V08-listing-s-p2: Only one page at C: the S listing shows 17 items and the pager has a single page."
+    ],
+    "note": ""
+  },
+  "V09": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V10": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V10-alpaca-m-<shop>",
+        "offered": false,
+        "reason": "The alpaca page in M shows only 'Collect at Fort Greene' with its address and hours; no control to choose another shop is on the page.",
+        "evidence": [
+          "capture/parts/2/evidence/V10-alpaca-m-shop.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-polo-xs",
+        "offered": false,
+        "reason": "Chose XS on the page at Fort Greene: the page showed 'XS isn't on the rail right now.' with an email field and 'Email me'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-polo-xs.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-polo-xs-lines",
+        "offered": false,
+        "reason": "Chose XS on the page at Fort Greene: the page showed 'XS isn't on the rail right now.' with an email field and 'Email me'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-polo-xs-cart.txt"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-jeans-s",
+        "offered": false,
+        "reason": "Chose S on the page at Fort Greene: the page showed 'S isn't on the rail right now.' (all four sizes are marked not in the shop); the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-jeans-s.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-jeans-s-lines",
+        "offered": false,
+        "reason": "Chose S on the page at Fort Greene: the page showed 'S isn't on the rail right now.' (all four sizes are marked not in the shop); the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-jeans-s-cart.txt"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-bag",
+        "offered": false,
+        "reason": "Opened the bag page at Red Hook: it shows 'Sold out', an email field and a button labelled 'Sold out'; there is no 'Add to pickup cart' button and no sizes. Nothing was stored (st-pickup-cart was null).",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-bag.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-bag-lines",
+        "offered": false,
+        "reason": "Opened the bag page at Red Hook: it shows 'Sold out', an email field and a button labelled 'Sold out'; there is no 'Add to pickup cart' button and no sizes. Nothing was stored (st-pickup-cart was null).",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-bag-cart.txt"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-alpaca-m",
+        "offered": false,
+        "reason": "Chose M on the page at Fort Greene: the page showed 'M isn't on the rail right now.'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-alpaca-m.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-alpaca-m-lines",
+        "offered": false,
+        "reason": "Chose M on the page at Fort Greene: the page showed 'M isn't on the rail right now.'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-alpaca-m-cart.txt"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "shop choice on the alpaca page",
+      "adding the polo in XS, jeans in S, bag, alpaca in M",
+      "V10-alpaca-m-<shop>: The alpaca page in M shows only 'Collect at Fort Greene' with its address and hours; no control to choose another shop is on the page.",
+      "V10-add-polo-xs: Chose XS on the page at Fort Greene: the page showed 'XS isn't on the rail right now.' with an email field and 'Email me'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+      "V10-add-polo-xs-lines: Chose XS on the page at Fort Greene: the page showed 'XS isn't on the rail right now.' with an email field and 'Email me'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+      "V10-add-jeans-s: Chose S on the page at Fort Greene: the page showed 'S isn't on the rail right now.' (all four sizes are marked not in the shop); the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+      "V10-add-jeans-s-lines: Chose S on the page at Fort Greene: the page showed 'S isn't on the rail right now.' (all four sizes are marked not in the shop); the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+      "V10-add-bag: Opened the bag page at Red Hook: it shows 'Sold out', an email field and a button labelled 'Sold out'; there is no 'Add to pickup cart' button and no sizes. Nothing was stored (st-pickup-cart was null).",
+      "V10-add-bag-lines: Opened the bag page at Red Hook: it shows 'Sold out', an email field and a button labelled 'Sold out'; there is no 'Add to pickup cart' button and no sizes. Nothing was stored (st-pickup-cart was null).",
+      "V10-add-alpaca-m: Chose M on the page at Fort Greene: the page showed 'M isn't on the rail right now.'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null).",
+      "V10-add-alpaca-m-lines: Chose M on the page at Fort Greene: the page showed 'M isn't on the rail right now.'; the 'Add to pickup cart' button stayed disabled, so no drawer opened and nothing was stored (st-pickup-cart was null)."
+    ],
+    "note": "No add reached the cart: each piece is out of stock in the named size/shop."
+  },
+  "V11": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V12": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V13": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V14": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V15-c3-switched",
+        "offered": false,
+        "reason": "With C3 built (alpaca S at Fort Greene, ribbed merino cardigan S at Greenpoint) the drawer's controls are: close, a link, quantity minus/plus and Remove per line, the Today/Tomorrow/This week choice, name, mobile, email, language, and Reserve for pickup. No control to collect a piece at another shop.",
+        "evidence": [
+          "capture/parts/3/evidence/V15-c3-switched.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "V15-c3-switched: With C3 built (alpaca S at Fort Greene, ribbed merino cardigan S at Greenpoint) the drawer's controls are: close, a link, quantity minus/plus and Remove per line, the Today/Tomorrow/This week choice, name, mobile, email, language, and Reserve for pickup. No control to collect a piece at another shop."
+    ]
+  },
+  "V16": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V17": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V18": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V19": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V20": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V21": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V22": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V23": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V24": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V25": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V26": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V27": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V28": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V29": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V30": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V30-stock-polo-detail",
+        "offered": false,
+        "reason": "Searching 'polo' with Search stock goes straight to the Cashmere Polo Jumper's own view (URL gains &piece=cashmere-polo-jumper); that view is what V30-stock-polo already shows. It has no link or button for opening a further polo view; its buttons are 'Search stock', 'Back to the stock list' and the table headings 'SIZE' and 'RED HOOK'.",
+        "evidence": [
+          "capture/parts/5/evidence/V30-stock-polo-detail.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "a separate polo view after the search result",
+      "V30-stock-polo-detail: Searching 'polo' with Search stock goes straight to the Cashmere Polo Jumper's own view (URL gains &piece=cashmere-polo-jumper); that view is what V30-stock-polo already shows. It has no link or button for opening a further polo view; its buttons are 'Search stock', 'Back to the stock list' and the table headings 'SIZE' and 'RED HOOK'."
+    ],
+    "note": "The script's V30-stock-polo is the polo's own view."
+  },
+  "V31": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V32": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V33": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V34": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V35": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V36": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V37": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V38": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V39": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V40": {
+    "status": "captured",
+    "notOffered": []
+  }
+}

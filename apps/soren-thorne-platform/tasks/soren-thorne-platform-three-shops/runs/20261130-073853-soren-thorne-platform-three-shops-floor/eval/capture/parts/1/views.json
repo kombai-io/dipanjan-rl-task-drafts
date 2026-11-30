@@ -1,0 +1,118 @@
+{
+ "V01": {
+  "status": "captured",
+  "unsaved": [
+   {
+    "save": "V01-menu",
+    "offered": false,
+    "reason": "Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit.",
+    "evidence": "capture/parts/1/evidence/V01-menu.png"
+   },
+   {
+    "save": "V01-after-greenpoint",
+    "offered": false,
+    "reason": "No shop menu to choose Greenpoint in. Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit.",
+    "evidence": "capture/parts/1/evidence/V01-after-greenpoint.png"
+   },
+   {
+    "save": "V01-store",
+    "offered": false,
+    "reason": "No choice of Greenpoint was possible; localStorage st-store holds fort-greene only from the ?store= parameter.",
+    "evidence": "capture/parts/1/evidence/V01-store.png"
+   }
+  ],
+  "notOffered": [
+   "header shop menu",
+   "choosing Greenpoint"
+  ],
+  "note": "The script's V01-header-open and V01-mockup-full were left as they are."
+ },
+ "V02": {
+  "status": "captured",
+  "unsaved": [
+   {
+    "save": "V02-menu",
+    "offered": false,
+    "reason": "Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit.",
+    "evidence": "capture/parts/1/evidence/V02-menu.png"
+   }
+  ],
+  "notOffered": [
+   "header shop menu"
+  ],
+  "note": ""
+ },
+ "V03": {
+  "status": "captured",
+  "unsaved": [
+   {
+    "save": "V03-menu",
+    "offered": false,
+    "reason": "Header at 1440 wide has a shop label 'FORT GREENE, BROOKLYN' (plain text in a list item, not a button or link), and a pin icon link named 'Visit the shop'. Clicking the label changed nothing (no menu, listbox or dialog; localStorage st-store stayed fort-greene). Clicking the pin went to /#visit.",
+    "evidence": "capture/parts/1/evidence/V03-menu.png"
+   }
+  ],
+  "notOffered": [
+   "header shop menu"
+  ],
+  "note": ""
+ },
+ "V06": {
+  "status": "captured",
+  "unsaved": [
+   {
+    "save": "V06-listing-expanded",
+    "offered": false,
+    "reason": "The listing shows all 47 items at once with the pager '1\u201347 OF 47'; no load-more or show-more control exists. The 'View' button opened no panel and the card count stayed 47.",
+    "evidence": "capture/parts/1/evidence/V06-listing-expanded.png"
+   }
+  ],
+  "notOffered": [
+   "control revealing more pieces"
+  ],
+  "note": ""
+ },
+ "V07": {
+  "status": "captured",
+  "unsaved": [
+   {
+    "save": "V07-listing-s-p2",
+    "offered": false,
+    "reason": "Only one page. /shop?store=fort-greene&size=S shows 28 items, the pager reads '1\u201328 of 28', and &page=2 shows the same 28 products.",
+    "evidence": "capture/parts/1/evidence/V07-listing-s-p2.png"
+   },
+   {
+    "save": "V07-jeans",
+    "offered": false,
+    "reason": "The S listing has no card for the wide-leg selvedge jeans; its only jeans card is cropped-selvedge-jeans. Page text has no 'wide-leg'.",
+    "evidence": "capture/parts/1/evidence/V07-jeans.png"
+   },
+   {
+    "save": "V07-jeans-s",
+    "offered": false,
+    "reason": "No jeans page was opened from a card, so S could not be chosen there.",
+    "evidence": "capture/parts/1/evidence/V07-jeans-s.png"
+   }
+  ],
+  "notOffered": [
+   "wide-leg selvedge jeans card on S listing",
+   "further S listing pages"
+  ],
+  "note": ""
+ },
+ "V08": {
+  "status": "captured",
+  "unsaved": [
+   {
+    "save": "V08-listing-s-p2",
+    "offered": false,
+    "reason": "Only one page at C: the S listing shows 17 items and the pager has a single page.",
+    "evidence": "capture/parts/1/evidence/V08-listing-s-p2.png"
+   }
+  ],
+  "notOffered": [
+   "further S listing pages"
+  ],
+  "note": ""
+ }
+}

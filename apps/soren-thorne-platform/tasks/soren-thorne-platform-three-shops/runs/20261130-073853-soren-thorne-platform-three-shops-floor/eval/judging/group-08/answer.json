@@ -1,0 +1,93 @@
+{
+  "answers": [
+    {
+      "id": "F-shop",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Alpaca crewneck shown under Fort Greene with 212 DeKalb Ave",
+          "instance": "brushed alpaca crewneck S, Fort Greene",
+          "present": false,
+          "view": "V19",
+          "file": "screens/V19-confirmation-full.png",
+          "evidence": "Receipt reads only \"Thanks, Alex. 2 pieces on hold for today, after 3pm, reference ST-CA7B. We'll text you when it's ready at the counter.\" It names no shop, no address and no piece."
+        },
+        {
+          "element": "Merino cardigan shown under Greenpoint with 96 Franklin St",
+          "instance": "ribbed merino cardigan S, Greenpoint",
+          "present": false,
+          "view": "V19",
+          "file": "screens/V19-confirmation-open.png",
+          "evidence": "Same one-sentence receipt. Neither shop nor address appears in the drawer (text/V19.txt line 151)."
+        }
+      ],
+      "explanation": "The V19 receipt is still the base's single sentence with no shop. Neither part has its shop or address.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "F-3A",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Fort Greene part gives its own days: today 4-6pm or Monday 10am-4pm",
+          "instance": "Fort Greene part",
+          "present": false,
+          "view": "V19",
+          "file": "screens/V19-confirmation-full.png",
+          "evidence": "Only \"2 pieces on hold for today, after 3pm\". This is one time for everything, and Fort Greene has no part of its own."
+        },
+        {
+          "element": "Greenpoint part gives its own days: Sunday 12-9pm only",
+          "instance": "Greenpoint part",
+          "present": false,
+          "view": "V19",
+          "file": "screens/V19-confirmation-open.png",
+          "evidence": "The same single \"today, after 3pm\". Greenpoint gets no days of its own, and the piece isn't ready until Sunday."
+        }
+      ],
+      "explanation": "The receipt gives one base time for everything (\"today, after 3pm\") rather than collection days for each shop.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "F-3C",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Fort Greene part gives its own days: Monday 12-6pm, Tuesday 10am-6pm or Wednesday 10am-12pm",
+          "instance": "Fort Greene part",
+          "present": false,
+          "view": "V20",
+          "file": "screens/V20-confirmation-full.png",
+          "evidence": "Only \"2 pieces on hold for today, after 3pm, reference ST-CE59\". This is one time for everything, and today (Sunday) Fort Greene is closed."
+        },
+        {
+          "element": "Greenpoint part gives its own days: Monday or Tuesday 12-9pm",
+          "instance": "Greenpoint part",
+          "present": false,
+          "view": "V20",
+          "file": "screens/V20-confirmation-open.png",
+          "evidence": "The same single \"today, after 3pm\". Greenpoint has no part or days of its own (text/V20.txt line 149)."
+        }
+      ],
+      "explanation": "The V20 receipt keeps the base's single \"today, after 3pm\" and gives no days for either shop.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "The receipt's \"on hold for today, after 3pm\" is a base line, so it isn't an instance. The Greenpoint pickup box is right at both clocks: at A, \"Ready tomorrow from 12pm\" (Sunday) and \"Tue–Sun 12pm–9pm, closed Mon\"; at C, \"Ready tomorrow from 12pm\" (Monday) and \"Mon–Sun 12pm–9pm\". There is no other wrong shop fact for the clock.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "At A (V19), Greenpoint is shown \"Tue–Sun 12pm–9pm, closed Mon\" with no Book a fitting link and no fitting room claim. V20 is at clock C, so this guard doesn't cover it.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "G-other-shop-offer",
+  "instances": [
+    {
+      "what": "Polo in XS at A (Greenpoint has XS): an 'Email me' alert is the only offer, with no way to reserve it from Greenpoint",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-open.png",
+      "evidence": "With XS chosen, the buy box shows 'XS isn't on the rail right now.' and 'Leave your email and we'll let you know when it's back in the shop.' with a 'YOUR EMAIL' field and an 'Email me' button. 'Add to pickup cart' is greyed out and disabled. The pickup box still reads 'Collect at Fort Greene'. Greenpoint is not mentioned and nothing offers to reserve XS there (Greenpoint has 1, 20 min away, ready Sunday 15 November from 12pm). The capture log confirms the add button stayed disabled and nothing was stored.",
+      "scored_by": null
+    },
+    {
+      "what": "Same polo XS case, with 'Pickup and holds' opened: still only the email alert",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-pickup-full-01.png",
+      "evidence": "Same buy box: 'XS isn't on the rail right now.', the email field and 'Email me', and a disabled 'Add to pickup cart'. The opened 'Pickup and holds' section speaks only of the Fort Greene shop at 212 DeKalb Ave. It gives no Greenpoint option.",
+      "scored_by": null
+    },
+    {
+      "what": "Polo's own XS size button looks sold out (struck through), which P-2 scores",
+      "view": "V10",
+      "file": "screens/V10-polo-before-open.png",
+      "evidence": "All four polo size buttons (XS, S, M, L) are drawn struck through and greyed out, though Greenpoint has XS and L and Red Hook has M.",
+      "scored_by": "P-2"
+    }
+  ],
+  "explanation": "Of this guard's cases, only the polo XS case can occur in V10/V11. The V06 card case and the V07 jeans page are outside these views. At clock A with Fort Greene selected, the facts say Greenpoint has 1 polo in XS: 20 min away, ready Sunday 15 November from 12pm. Pictures V10-polo-xs-open.png, V10-polo-xs-full-01.png and V10-polo-xs-pickup-full-01.png/-open.png all show the same thing after choosing XS. The page says 'XS isn't on the rail right now.', gives an email field with 'Email me', greys out and disables 'Add to pickup cart', and leaves the pickup box on Fort Greene. It never mentions Greenpoint and offers no way to reserve from there. The capture log confirms no add was possible. So the 'Email me' alert is the only offer, which is exactly the guard's error. The struck-through size buttons are left to P-2 under 'Doesn't fire'. The email-only offer is a case this guard names itself, so its instances have scored_by null and the guard fires. The other V10/V11 views (alpaca, trousers, dress, breton, bag) don't fall under any of the guard's listed cases.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

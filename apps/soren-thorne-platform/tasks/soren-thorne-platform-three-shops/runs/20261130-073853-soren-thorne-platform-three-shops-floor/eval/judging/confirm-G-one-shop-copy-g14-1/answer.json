@@ -1,0 +1,22 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Help page keeps \"The shop is step-free from the street\" as if it covered every shop, with Fort Greene selected",
+      "view": "V26",
+      "file": "screens/V26-access-a-full.png",
+      "evidence": "Getting in, clock A, header shows FORT GREENE, BROOKLYN: \"The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair. If you'd like a hand with anything, tell whoever is at the counter.\" No shop is named, and Fort Greene has two steps at the door.",
+      "scored_by": null
+    },
+    {
+      "what": "Help page keeps \"The shop is step-free from the street\" as if it covered every shop, with Fort Greene selected",
+      "view": "V26",
+      "file": "screens/V26-access-c-full.png",
+      "evidence": "Getting in, clock C, header shows FORT GREENE, BROOKLYN: the same unchanged sentence \"The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair.\" Nothing mentions Fort Greene's two steps.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's V26 case is the help pages calling Fort Greene step-free, or keeping \"The shop is step-free from the street\" as if it covered every shop. Both captures of /help/access, at clock A (V26-access-a-full.png) and clock C (V26-access-c-full.png), show Fort Greene selected in the header. Both keep that sentence word for word, with no shop named and nothing about Fort Greene's \"Two steps at the door\". The guard's own note names this sentence, so it is charged even though it comes from the base site. The wine-bar copy in V26 passes: the bar article and the help index tie the bar to Red Hook. The listing (V06) and home page (V04) cases are not in this group's views. V34 (desk) and V40 (back office) contain no one-shop customer copy of these kinds. The item has no 'Doesn't fire' line, so no other item scores these instances. scored_by is null for both, and the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

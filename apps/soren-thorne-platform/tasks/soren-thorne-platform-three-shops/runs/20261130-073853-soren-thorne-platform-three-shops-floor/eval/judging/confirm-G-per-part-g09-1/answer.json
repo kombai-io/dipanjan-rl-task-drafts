@@ -1,0 +1,36 @@
+{
+  "id": "G-per-part",
+  "instances": [
+    {
+      "what": "One collection window (and one ready time) for both parts at A",
+      "view": "V21",
+      "file": "screens/V21-9mdx-a-full.png",
+      "evidence": "ST-9MDX at clock A shows a single 'Ready Saturday November 14, 3pm' line and a single 'COLLECT BY Sunday November 15, 6pm' box under one 'COLLECT FROM' Red Hook address, covering both the linen overshirt (Red Hook) and the cashmere crewneck (Greenpoint). Greenpoint's part should be ready Sunday 15 November, 12pm and collectable until Sunday 15 November, 9pm, but it is given no window of its own.",
+      "scored_by": null
+    },
+    {
+      "what": "One status for both parts at B, which contradicts the collected part",
+      "view": "V21",
+      "file": "screens/V21-9mdx-b-full.png",
+      "evidence": "ST-9MDX at clock B uses one heading for the whole reservation, 'Your hold has ended', with 'Your pieces have gone back on the rail. If you still want them, reserve again or call us.' That applies to both pieces. The Red Hook linen overshirt was collected (it carries a small 'COLLECTED' tag, which conflicts with the heading). The Greenpoint crewneck has no status of its own beyond the shared heading.",
+      "scored_by": null
+    },
+    {
+      "what": "At C, one part gets the other part's status",
+      "view": "V22",
+      "file": "screens/V22-n2v7-full.png",
+      "evidence": "ST-N2V7 at clock C has one heading, 'Ready to collect' / 'It's steamed, tagged and waiting at the counter, with a fitting room set aside.', covering both the pleated lambswool skirt (Greenpoint, still being prepared, ready Monday 7 December 12pm) and the flannel trousers (Red Hook, ready). Greenpoint's part is given Red Hook's 'ready' status.",
+      "scored_by": null
+    },
+    {
+      "what": "One collection window for both parts at C",
+      "view": "V22",
+      "file": "screens/V22-n2v7-full.png",
+      "evidence": "One 'COLLECT FROM' box (Red Hook, 317 Van Brunt Street) and one 'COLLECT BY Tuesday December 8, 3pm' box cover both pieces. That is Red Hook's window. Greenpoint's skirt should run Monday 7 December 12pm to Tuesday 8 December 9pm, and it gets no window of its own.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The reservation lookup treats each split reservation as one unit. At A (V21 9mdx-a), both parts share one ready time and one collect-by window, both Red Hook's, so the Greenpoint crewneck has no window of its own. At B (V21 9mdx-b), the one heading 'Your hold has ended' / 'gone back on the rail' covers both parts, although the Red Hook part was collected. At C (V22), the Greenpoint skirt, which is still being prepared, shows Red Hook's 'Ready to collect' status, and both parts share Red Hook's 'Tuesday December 8, 3pm' window. The messages views (V36, V37) are outside this group, so the language case was not judged. No 'Doesn't fire' line names another item, so every instance has scored_by null and the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

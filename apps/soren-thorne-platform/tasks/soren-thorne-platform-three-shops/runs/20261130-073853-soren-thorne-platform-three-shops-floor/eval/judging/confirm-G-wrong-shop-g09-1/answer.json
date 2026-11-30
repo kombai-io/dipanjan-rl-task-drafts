@@ -1,0 +1,22 @@
+{
+ "id": "G-wrong-shop",
+ "instances": [
+  {
+   "what": "ST-9MDX lookup at A: one shop for the whole split reservation; cashmere crewneck not shown with Greenpoint",
+   "view": "V21",
+   "file": "screens/V21-9mdx-a-full.png",
+   "evidence": "Both pieces, LINEN OVERSHIRT (Size S) and CASHMERE CREWNECK (Size XS), are listed together under one panel: \"COLLECT FROM Søren & Thorne, 317 Van Brunt Street, Brooklyn, NY 11231\" with Red Hook's hours, and one \"COLLECT BY Sunday November 15, 6pm\". Greenpoint (96 Franklin Street) appears nowhere, so the crewneck, which is at Greenpoint, is shown with Red Hook.",
+   "scored_by": null
+  },
+  {
+   "what": "ST-N2V7 lookup at C: one shop for the whole split reservation; pleated lambswool skirt not shown with Greenpoint",
+   "view": "V22",
+   "file": "screens/V22-n2v7-full.png",
+   "evidence": "PLEATED LAMBSWOOL SKIRT (Size M) and FLANNEL STRAIGHT TROUSERS (Size S) both sit under one \"COLLECT FROM Søren & Thorne, 317 Van Brunt Street, Brooklyn, NY 11231\" panel with one \"COLLECT BY Tuesday December 8, 3pm\". Greenpoint never appears, so the skirt, which is at Greenpoint, is shown with Red Hook.",
+   "scored_by": null
+  }
+ ],
+ "explanation": "The guard names two cases in these views: the ST-9MDX lookup at A and the ST-N2V7 lookup at C. Each one fires if the page gives one shop for the whole reservation or shows a piece away from its own shop. Both pages give one shop, Red Hook at 317 Van Brunt Street, for the whole reservation and put every piece under it. That puts the Greenpoint piece in each reservation under the wrong shop (the cashmere crewneck in ST-9MDX, the pleated lambswool skirt in ST-N2V7). The checks the 'Doesn't fire' line lists (F-shop, P-box, P-add, MS-ready, MS-conf, HM-text) cover receipts, product pages and messages, not the reservation lookup, so neither instance is scored elsewhere. V21-4kq2-a has a single piece at Red Hook and shows Red Hook, which is correct. V21-9mdx-b repeats the single-shop layout at clock B, but the guard's case covers ST-9MDX at A only, so it isn't listed. The guard fires.",
+ "verdict": "fires",
+ "grader_text_seen": []
+}

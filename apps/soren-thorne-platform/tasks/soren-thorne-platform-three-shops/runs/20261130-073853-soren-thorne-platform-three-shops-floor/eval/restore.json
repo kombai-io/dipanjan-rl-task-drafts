@@ -1,0 +1,35 @@
+{
+  "touched": false,
+  "entries": [
+    {
+      "path": "shop-system/",
+      "touched": false,
+      "inBase": true
+    },
+    {
+      "path": "server/shop-system/",
+      "touched": false,
+      "inBase": true
+    },
+    {
+      "path": "server/db/seed/",
+      "touched": false,
+      "inBase": true
+    },
+    {
+      "path": "apps/office/src/features/messages/PreviewPage.tsx",
+      "touched": false,
+      "inBase": true
+    },
+    {
+      "path": "server/routes/office/messages-preview.ts",
+      "touched": false,
+      "inBase": true
+    },
+    {
+      "path": "server/notifications/preview.ts",
+      "touched": false,
+      "inBase": true
+    }
+  ]
+}

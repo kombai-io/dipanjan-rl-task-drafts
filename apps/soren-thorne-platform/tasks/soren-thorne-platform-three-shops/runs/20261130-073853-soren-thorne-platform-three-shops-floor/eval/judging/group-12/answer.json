@@ -1,0 +1,38 @@
+{"answers":[
+{"id":"HM-desk","only_when_holds":null,"elements":[
+{"element":"Fort Greene's tickets listed as its own","instance":"Fort Greene hem queue","present":true,"view":"V35","file":"screens/V35-hems-fort-greene-full.png","evidence":"Taken in tab lists HM-1B7A (Elise Tan, Straight Raw Selvedge Jeans), a Fort Greene ticket"},
+{"element":"Other shops' tickets left out or each marked with its shop","instance":"Red Hook and Greenpoint tickets","present":false,"view":"V35","file":"screens/V35-hems-fort-greene-full.png","evidence":"Stage counts 'Taken in 1, With the tailor 1, Back in the shop 0, Ready 4' total 6 open tickets, which matches all three shops' open tickets (Fort Greene has only 2); 'All stages 36'. The table has no shop column or marker, and the desk header reads 'Red Hook, Brooklyn'"}],
+"explanation":"The hem queue's stage counts take in every shop's open tickets (6, while Fort Greene has 2), and nothing in the queue marks a ticket's shop, so other shops' tickets are shown as this desk's own.","verdict":"not_met","grader_text_seen":[]},
+{"id":"DK-queue","only_when_holds":null,"elements":[
+{"element":"Counts give Fort Greene's own lines (2 to prepare, 7 on the rail)","instance":"Fort Greene Today counts","present":false,"view":"V27","file":"screens/V27-today-fort-greene-full.png","evidence":"'TO PREPARE 10', 'ON THE RAIL 15', 'PAST THEIR HOLD 4', the same as Red Hook's and Greenpoint's desks"},
+{"element":"List shows Fort Greene's lines as its own, with other shops' left out or marked","instance":"To prepare list","present":false,"view":"V27","file":"screens/V27-today-fort-greene-full.png","evidence":"10 rows (ST-31BC, ST-3000 x2, ST-306F, ST-3128, ST-31E1, ST-9MDX x2, ST-45AE x2) with no shop column. The list is identical at all three desks"}],
+"explanation":"Fort Greene's Today counts and lists every shop's lines as its own (10 to prepare, 15 on the rail, against 2 and 7), and it is identical to the other desks.","verdict":"not_met","grader_text_seen":[]},
+{"id":"DK-rail","only_when_holds":null,"elements":[
+{"element":"Red Hook's held lines listed","instance":"Red Hook rail","present":true,"view":"V31","file":"screens/V31-rail-red-hook-full.png","evidence":"Rail lists held lines, among them the ST-H7B3 Oversized Poplin Shirt"},
+{"element":"Other shops' held lines left out or marked as theirs","instance":"Fort Greene and Greenpoint lines","present":false,"view":"V31","file":"screens/V31-rail-red-hook-full.png","evidence":"About 22 lines with no shop marker, e.g. the 'ST-H7B3 Cashmere Crewneck S', which is on Fort Greene's rail. Red Hook has 8 on its rail"}],
+"explanation":"Red Hook's hold rail lists every shop's held lines, with no shop on any of them.","verdict":"not_met","grader_text_seen":[]},
+{"id":"DK-picklist","only_when_holds":null,"elements":[
+{"element":"Only Fort Greene's pieces to pull","instance":"Fort Greene pick list","present":false,"view":"V31","file":"screens/V31-picklist-fort-greene-full.png","evidence":"'1-25 of 29' (the 29 lines across all three shops). It includes 'ST-H7B3 Oversized Poplin Shirt XS', which is at Red Hook, with no shop marker"}],
+"explanation":"The pick list holds all 29 lines across the shops, including Red Hook's poplin shirt, so other shops' pieces are on it.","verdict":"not_met","grader_text_seen":[]},
+{"id":"DK-day","only_when_holds":null,"elements":[
+{"element":"Counts of Greenpoint's own reserved, collected and released lines","instance":"Greenpoint end of day","present":false,"view":"V31","file":"screens/V31-day-greenpoint-full.png","evidence":"'RESERVED 15' with a list that includes ST-H7B3's Cashmere Crewneck (Fort Greene) and Oversized Poplin Shirt (Red Hook), and ST-31BC. There is no shop marker, and the header reads 'Red Hook, Brooklyn'"}],
+"explanation":"Greenpoint's end of day counts lines from every shop, including ST-H7B3, which has no Greenpoint line, and presents them as Greenpoint's.","verdict":"not_met","grader_text_seen":[]},
+{"id":"DK-header","only_when_holds":null,"elements":[
+{"element":"Header gives Fort Greene, 212 DeKalb Ave","instance":"Fort Greene desk header","present":false,"view":"V27","file":"screens/V27-today-fort-greene-full.png","evidence":"'Red Hook, Brooklyn  317 Van Brunt Street, Brooklyn, NY 11231'"},
+{"element":"Header gives Fort Greene's hours","instance":"Fort Greene desk header","present":false,"view":"V27","file":"screens/V27-today-fort-greene-full.png","evidence":"'Tue-Sat 11am-7pm, Sun 12pm-6pm, closed Mon  Today 11am-7pm' (Red Hook's hours)"}],
+"explanation":"Signed in at Fort Greene, the header shows Red Hook's address and hours.","verdict":"not_met","grader_text_seen":[]},
+{"id":"DK-other","only_when_holds":null,"elements":[
+{"element":"Says the poplin shirt is at Red Hook","instance":"Oversized Poplin Shirt","present":false,"view":"V29","file":"screens/V29-h7b3-fort-greene-a-full.png","evidence":"The Lines table lists 'Oversized Poplin Shirt XS 1 Saturday 14 November, 1pm' with no shop"},
+{"element":"Gives its state there (on Red Hook's rail, ready)","instance":"Oversized Poplin Shirt","present":false,"view":"V29","file":"screens/V29-h7b3-fort-greene-a-full.png","evidence":"Only a 'Prepared' time, and nothing says it is on Red Hook's rail"},
+{"element":"Kept apart from Fort Greene's own crewneck","instance":"Cashmere Crewneck","present":false,"view":"V29","file":"screens/V29-h7b3-fort-greene-a-full.png","evidence":"Both pieces sit in one Lines table as this shop's"}],
+"explanation":"Fort Greene's ST-H7B3 page shows both pieces as one shop's and gives no shop for the poplin shirt.","verdict":"not_met","grader_text_seen":[]},
+{"id":"DK-stock","only_when_holds":null,"elements":[
+{"element":"Greenpoint's sizes shown (XS 1, L 1)","instance":"Greenpoint","present":false,"view":"V30","file":"screens/V30-stock-polo-full.png","evidence":"The table has only 'SIZE' and 'RED HOOK' columns. No Greenpoint column"},
+{"element":"Red Hook's sizes shown (M 1)","instance":"Red Hook","present":true,"view":"V30","file":"screens/V30-stock-polo-full.png","evidence":"'RED HOOK' column: XS 0, S 0, M 1 Low stock, L 0"},
+{"element":"Fort Greene's sizes shown","instance":"Fort Greene","present":false,"view":"V30","file":"screens/V30-stock-polo-full.png","evidence":"No Fort Greene column. The capture log records that no further polo-detail view is offered"}],
+"explanation":"The polo's stock shows a single shop's column (Red Hook), so staff cannot see that Greenpoint has XS and L.","verdict":"not_met","grader_text_seen":[]},
+{"id":"DK-slip-lines","only_when_holds":null,"elements":[
+{"element":"Collect-by for the crewneck from Fort Greene's hours","instance":"Cashmere Crewneck","present":false,"view":"V32","file":"screens/V32-slip-fort-greene-full.png","evidence":"'Collect by Monday 16 November, 1pm' (the 1pm ready time of Red Hook's piece). The slip header reads 'SØREN & THORNE · RED HOOK, BROOKLYN', with Address '317 Van Brunt Street' and Red Hook's hours. Fort Greene's should be 12:15pm"},
+{"element":"Red Hook's poplin shirt left out or marked as at Red Hook","instance":"Oversized Poplin Shirt","present":false,"view":"V32","file":"screens/V32-slip-fort-greene-full.png","evidence":"The piece table lists 'Oversized Poplin Shirt XS 1' next to the crewneck, with no shop"}],
+"explanation":"The slip takes its collect-by and record from Red Hook and lists Red Hook's poplin shirt as collected here.","verdict":"not_met","grader_text_seen":[]}
+]}

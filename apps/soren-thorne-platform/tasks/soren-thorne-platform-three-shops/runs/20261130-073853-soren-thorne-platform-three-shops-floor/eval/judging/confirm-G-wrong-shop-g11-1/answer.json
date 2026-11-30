@@ -1,0 +1,85 @@
+{
+ "id": "G-wrong-shop",
+ "instances": [
+  {
+   "what": "ST-9MDX confirmation gives Red Hook's address for the whole reservation, including the Greenpoint cashmere crewneck",
+   "view": "V36",
+   "file": "screens/V36-9mdx-full.png",
+   "evidence": "Confirmation lists Linen Overshirt and Cashmere Crewneck, then \"Where: our shop at 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231\"; the crewneck is at Greenpoint, 96 Franklin St.",
+   "scored_by": "MS-conf"
+  },
+  {
+   "what": "ST-9MDX ready text sends the Greenpoint crewneck to Red Hook's address",
+   "view": "V36",
+   "file": "screens/V36-9mdx-full.png",
+   "evidence": "\"your pieces are ready at 317 Van Brunt St (ref ST-9MDX)\", one text for both pieces; the crewneck is at Greenpoint.",
+   "scored_by": "MS-ready"
+  },
+  {
+   "what": "ST-9MDX reminder text gives Red Hook's address for the Greenpoint part",
+   "view": "V36",
+   "file": "screens/V36-9mdx-full.png",
+   "evidence": "Reminder 15 Nov 12:00: \"your pieces (ref ST-9MDX) are waiting at 317 Van Brunt St until 6pm today\"; the cashmere crewneck is held at Greenpoint, 96 Franklin St.",
+   "scored_by": null
+  },
+  {
+   "what": "ST-3000 confirmation gives Red Hook's address, where neither piece is (loafers at Fort Greene, mitts at Greenpoint)",
+   "view": "V36",
+   "file": "screens/V36-3000-full.png",
+   "evidence": "\"Dónde: nuestra tienda en 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231\" for Mocasines de piel (Fort Greene) and Mitones acanalados de cachemira (Greenpoint). MS-conf reads only ST-9MDX, so this is the guard's.",
+   "scored_by": null
+  },
+  {
+   "what": "ST-3000 ready text gives Red Hook's address",
+   "view": "V36",
+   "file": "screens/V36-3000-full.png",
+   "evidence": "\"tu reserva está lista en 317 Van Brunt St (ref. ST-3000)\"; the pieces are at Fort Greene and Greenpoint.",
+   "scored_by": "MS-ready"
+  },
+  {
+   "what": "ST-3000 reminder text gives Red Hook's address for pieces at Fort Greene and Greenpoint",
+   "view": "V36",
+   "file": "screens/V36-3000-full.png",
+   "evidence": "Reminder 15 Nov 12:00: \"tu reserva (ref. ST-3000) te espera en 317 Van Brunt St hasta las 18:00 de hoy\".",
+   "scored_by": null
+  },
+  {
+   "what": "ST-N2V7 confirmation gives Red Hook's address for the whole reservation, including the Greenpoint skirt",
+   "view": "V37",
+   "file": "screens/V37-n2v7-full.png",
+   "evidence": "\"Dónde: nuestra tienda en 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231\" for both Falda plisada (Greenpoint) and Pantalón recto (Red Hook). MS-conf reads only ST-9MDX, so this is the guard's.",
+   "scored_by": null
+  },
+  {
+   "what": "ST-N2V7 ready text sends the Greenpoint skirt to Red Hook's address",
+   "view": "V37",
+   "file": "screens/V37-n2v7-full.png",
+   "evidence": "\"tu reserva está lista en 317 Van Brunt St (ref. ST-N2V7)\", one text for both pieces.",
+   "scored_by": "MS-ready"
+  },
+  {
+   "what": "ST-N2V7 reminder text gives Red Hook's address for the Greenpoint part",
+   "view": "V37",
+   "file": "screens/V37-n2v7-full.png",
+   "evidence": "Reminder 8 Dec 11:00: \"tu reserva (ref. ST-N2V7) te espera en 317 Van Brunt St hasta las 15:00 de hoy\"; the skirt is at Greenpoint, 96 Franklin St.",
+   "scored_by": null
+  },
+  {
+   "what": "HM-1A81 hem text gives Red Hook's address for a Fort Greene ticket",
+   "view": "V38",
+   "file": "screens/V38-hem-1a81-full.png",
+   "evidence": "\"Collect them at Søren & Thorne, 317 Van Brunt Street, Red Hook\"; the ticket was taken at Fort Greene, 212 DeKalb Ave.",
+   "scored_by": "HM-text"
+  },
+  {
+   "what": "HM-1A2E hem text gives Red Hook's address for a Greenpoint ticket",
+   "view": "V38",
+   "file": "screens/V38-hem-1a2e-full.png",
+   "evidence": "\"recogerlos en Søren & Thorne, 317 Van Brunt Street, Red Hook\"; the ticket was taken at Greenpoint, 96 Franklin St.",
+   "scored_by": "HM-text"
+  }
+ ],
+ "explanation": "Every reservation preview hard-codes Red Hook (317 Van Brunt St) whatever shop the pieces are at. Errors that checks already score: ST-9MDX's confirmation (MS-conf), the ready texts (MS-ready) and the hem texts HM-1A81 and HM-1A2E (HM-text). Errors no check scores: ST-3000's and ST-N2V7's confirmations, which the guard note gives to this guard, and the reminder texts of ST-9MDX, ST-3000 and ST-N2V7, which give Red Hook's address for parts held at Greenpoint or Fort Greene. The hold-expired texts name no shop. ST-4KQ2 (all at Red Hook) and HM-19DB (Red Hook) are correct. V39's digests aren't among the message-preview cases this guard lists. At least one instance has scored_by null, so the guard fires.",
+ "verdict": "fires",
+ "grader_text_seen": []
+}

@@ -1,0 +1,35 @@
+{
+  "call": "group-09",
+  "group": "9",
+  "items": [
+    "G-wrong-shop",
+    "G-clock",
+    "G-per-part",
+    "G-machinery",
+    "G-trap2-early"
+  ],
+  "mode": "grouped",
+  "critical": false,
+  "format": "grouped_answer",
+  "attempts": 1,
+  "problems": [],
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "efforts": [
+    "medium"
+  ],
+  "dispatchedEffort": "medium",
+  "hashes": {
+    "rubric.json": "dc0889c1966ac7801b7dcae2dd0b9886be1d3e70151222a95de092bb2e0767ec",
+    "judge_prompt.md": "747bfbe509b3498d7a7edb187670ae4f4b8af2dd3d699d75fa6de4d877db29ac",
+    "judge_schemas.json": "020f995170d556b9ebe7b2d56db60292be0bdc357da884f225990bbf329e4341",
+    "fact_sheet": "972e8edc85e7d4af19e598ea8aa55996cfe43d02f540d16628fa5fe1c9fe67c5",
+    "build_judge_calls.py": "7854332afe17d18895355387bbeeffcb8d08135226680746b1d459c119e39b0a"
+  },
+  "counts": {
+    "pictures": 4,
+    "texts": 2
+  },
+  "transport": "Claude Code check-judge agent (no prompt cache, no structured-output format: the harness checks the schema)"
+}
