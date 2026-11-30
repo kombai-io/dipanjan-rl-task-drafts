@@ -7,6 +7,9 @@ _runs/
 # The private name list for tools/check-public (listing the names here would publish them)
 .denylist.local
 
+# tools/count-lines: the local copy of cloc and any Prettier install
+tools/count-lines/.cache/
+
 # Dependencies, builds and local data
 node_modules/
 dist/

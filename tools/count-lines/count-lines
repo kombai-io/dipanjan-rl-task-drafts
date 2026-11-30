@@ -14,9 +14,9 @@ tree's own Prettier config otherwise. The base is cloc's code lines. A change is
 added plus removed (git's numstat, renames counted as a removal and an addition), reported
 as is and ignoring whitespace (-w).
 
-Nothing is written inside the repo: the exports and Prettier's output go to a temporary
-folder, and the cache (cloc, and Prettier if it has to be installed) to $COUNT_LINES_CACHE,
-or ~/.cache/count-lines. README.md beside this script says how to supply cloc.
+The exports and Prettier's output go to a temporary folder outside the repo. The counter
+never downloads anything: cloc and Prettier come from the places README.md lists, such as
+tools/count-lines/.cache/, which git ignores.
 """
 
 import argparse
@@ -43,8 +43,17 @@ GENERATED_MARKS = (".generated.", ".gen.", ".min.")
 TEST_MARKS = (".test.", ".spec.")
 TEST_PREFIXES = ("playwright.config.", "vitest.config.")
 
-CACHE = Path(os.environ.get("COUNT_LINES_CACHE")
-             or Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "count-lines")
+CACHE = Path(__file__).resolve().parent / ".cache"
+INSTALL_CLOC = f"""Supply cloc {CLOC_VERSION} in one of these ways:
+  - set CLOC to the path of cloc's release script, cloc-{CLOC_VERSION}.pl;
+  - copy that script to {CACHE}/cloc-{CLOC_VERSION}.pl;
+  - put cloc {CLOC_VERSION} on PATH as `cloc`.
+The script must match the sha256 pinned in this counter."""
+INSTALL_PRETTIER = f"""Supply Prettier 3 and prettier-plugin-sql in one of these ways:
+  - set COUNT_LINES_NODE_MODULES to a node_modules folder that has both, such as an installed
+    export of the base (npm ci);
+  - install the base's pinned versions into {CACHE}:
+      npm install --prefix {CACHE} prettier@{PRETTIER} prettier-plugin-sql@{PRETTIER_SQL}"""
 REPO = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True,
                            text=True, cwd=Path(__file__).resolve().parent).stdout.strip())
 
@@ -77,33 +86,37 @@ def counted(path):
 # ---------- Tools ----------
 
 def cloc():
-    path = Path(os.environ.get("CLOC") or CACHE / f"cloc-{CLOC_VERSION}.pl")
-    if not path.is_file():
-        fail(f"cloc {CLOC_VERSION} isn't at {path}. Set CLOC, or put it there "
-             "(see tools/count-lines/README.md).")
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    if digest != CLOC_SHA256:
-        fail(f"{path} isn't the pinned cloc {CLOC_VERSION} (sha256 {digest}).")
-    return path
+    """The command that runs cloc 2.06: $CLOC, then the cache, then `cloc` on PATH."""
+    given = os.environ.get("CLOC")
+    path = Path(given) if given else CACHE / f"cloc-{CLOC_VERSION}.pl"
+    if path.is_file():
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != CLOC_SHA256:
+            fail(f"{path} isn't the pinned cloc {CLOC_VERSION} (sha256 {digest}).\n"
+                 + INSTALL_CLOC)
+        return ["perl", str(path)]
+    if given:
+        fail(f"CLOC is set, but there's no file at {path}.\n" + INSTALL_CLOC)
+    if shutil.which("cloc"):
+        version = subprocess.run(["cloc", "--version"], capture_output=True, text=True)
+        if version.stdout.strip() == CLOC_VERSION:
+            return ["cloc"]
+        fail(f"cloc on PATH is {version.stdout.strip() or 'unknown'}, not {CLOC_VERSION}.\n"
+             + INSTALL_CLOC)
+    fail(f"cloc {CLOC_VERSION} wasn't found.\n" + INSTALL_CLOC)
 
 
 def prettier_home():
     """A node_modules folder holding Prettier 3 and prettier-plugin-sql."""
     given = os.environ.get("COUNT_LINES_NODE_MODULES")
-    home = Path(given) if given else CACHE / "node" / "node_modules"
+    home = Path(given) if given else CACHE / "node_modules"
     if not (home / "prettier" / "package.json").is_file():
-        if given:
-            fail(f"no Prettier in {home}")
-        print(f"Installing Prettier {PRETTIER} and prettier-plugin-sql {PRETTIER_SQL} "
-              f"into {home.parent}", file=sys.stderr)
-        home.parent.mkdir(parents=True, exist_ok=True)
-        run(["npm", "install", "--silent", "--no-audit", "--no-fund", "--prefix", str(home.parent),
-             f"prettier@{PRETTIER}", f"prettier-plugin-sql@{PRETTIER_SQL}"])
+        fail(f"no Prettier in {home}.\n" + INSTALL_PRETTIER)
     version = json.loads((home / "prettier" / "package.json").read_text())["version"]
     if not version.startswith("3."):
         fail(f"Prettier in {home} is {version}, not 3.x")
     if not (home / "prettier-plugin-sql" / "package.json").is_file():
-        fail(f"no prettier-plugin-sql in {home}")
+        fail(f"no prettier-plugin-sql in {home}.\n" + INSTALL_PRETTIER)
     return home, version
 
 
@@ -205,7 +218,7 @@ def count_base(args, scratch):
     listing = scratch / "sources"
     listing.write_text("\n".join(files) + "\n")
     output = subprocess.check_output(
-        ["perl", str(cloc()), "--json", "--quiet", "--timeout=120", "--skip-uniqueness",
+        [*cloc(), "--json", "--quiet", "--timeout=120", "--skip-uniqueness",
          "--by-file", "--list-file=" + str(listing)],
         cwd=root, env={**os.environ, "TMPDIR": str(scratch)})
     report = json.loads(output)

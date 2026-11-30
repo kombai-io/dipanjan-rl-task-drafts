@@ -22,17 +22,22 @@ tools/count-lines/count-lines change soren-thorne-platform/base-1 path/to/soluti
 
 ## cloc
 
-cloc isn't in the repo: its credits carry real people's addresses, which `tools/check-public` keeps out. Use cloc 2.06's release script, `cloc-2.06.pl`, and either:
-- put it at `~/.cache/count-lines/cloc-2.06.pl` (`$COUNT_LINES_CACHE` or `$XDG_CACHE_HOME` move that folder); or
-- set `CLOC` to its path.
+cloc isn't in the repo: its credits carry real people's addresses, which `tools/check-public` keeps out. The counter never downloads it. It looks for cloc 2.06 in this order:
+1. `$CLOC`, the path to cloc's release script, `cloc-2.06.pl`;
+2. `tools/count-lines/.cache/cloc-2.06.pl`, which git ignores;
+3. `cloc` on PATH, if `cloc --version` says 2.06.
 
-The script checks the file against the SHA-256 it pins and stops if it doesn't match. Only `base` needs cloc.
+A script from 1 or 2 must match the SHA-256 pinned in the counter, so counts stay comparable with base-1's 58,595. Otherwise the counter stops and prints these steps. Only `base` needs cloc.
 
 ## Prettier
 
-The counter needs Prettier 3 and `prettier-plugin-sql`. Either:
-- set `COUNT_LINES_NODE_MODULES` to a `node_modules` folder that has both, such as an installed scratch export of the base; or
-- let it install the base's pinned versions (Prettier 3.10.1, `prettier-plugin-sql` 0.20.0) into the cache folder on first use. That needs npm and the network once.
+The counter needs Prettier 3 and `prettier-plugin-sql`, and never installs them itself. It looks for them in:
+1. `$COUNT_LINES_NODE_MODULES`, a `node_modules` folder that has both, such as an installed export of the base (`npm ci`);
+2. `tools/count-lines/.cache/node_modules`. To fill it with the base's pinned versions:
+
+   ```bash
+   npm install --prefix tools/count-lines/.cache prettier@3.10.1 prettier-plugin-sql@0.20.0
+   ```
 
 ## Checks
 

@@ -1,3 +1,43 @@
+diff --git a/apps/desk/src/DeskOperationsPages.test.tsx b/apps/desk/src/DeskOperationsPages.test.tsx
+index 7de83e3..faeacad 100644
+--- a/apps/desk/src/DeskOperationsPages.test.tsx
++++ b/apps/desk/src/DeskOperationsPages.test.tsx
+@@ -86,6 +86,7 @@ const slip = {
+   customer: 'Nora Sato',
+   shop: counter,
+   collectBy: at,
++  elsewhere: [],
+   items: [{ id: 'line-1', slug: 'shirt', size: 'M', storeId: 'red-hook', qty: 2 }],
+ };
+ 
+diff --git a/apps/desk/src/DeskPages.test.tsx b/apps/desk/src/DeskPages.test.tsx
+index 0a32919..5335414 100644
+--- a/apps/desk/src/DeskPages.test.tsx
++++ b/apps/desk/src/DeskPages.test.tsx
+@@ -121,7 +121,13 @@ const states = [
+     '/api/desk/reservations/ST-TEST',
+     'Loading reservation…',
+     'Could not load this reservation.',
+-    { reservation: { ...reservation, items: [] }, notes: [], ready: asOf, holdEnds: asOf },
++    {
++      reservation: { ...reservation, items: [] },
++      notes: [],
++      ready: asOf,
++      holdEnds: asOf,
++      elsewhere: [],
++    },
+     'There are no lines on this reservation.',
+   ],
+   [
+@@ -219,7 +225,7 @@ it('rolls back a note the server rejects', async () => {
+   const fetch = setup('/desk/reservations/ST-TEST', (url, options) => {
+     if (url.pathname.endsWith('/notes') && options?.method === 'POST') return failed.promise;
+     if (url.pathname.endsWith('/ST-TEST'))
+-      return Response.json({ reservation, notes: [], ready: asOf, holdEnds: asOf });
++      return Response.json({ reservation, notes: [], ready: asOf, holdEnds: asOf, elsewhere: [] });
+   });
+   const add = (await screen.findByRole('textbox', { name: 'Add a note' })) as HTMLTextAreaElement;
+   fireEvent.blur(add);
 diff --git a/apps/desk/src/DeskParts.tsx b/apps/desk/src/DeskParts.tsx
 index ab18e7f..cdfa44b 100644
 --- a/apps/desk/src/DeskParts.tsx
@@ -1823,6 +1863,23 @@ index a1a7cd0..0eea947 100644
  }
  export type LocalProduct = ReturnType<typeof localProducts>[number];
  
+diff --git a/apps/web/src/features/catalog/storefront.test.tsx b/apps/web/src/features/catalog/storefront.test.tsx
+index a096c5b..08642bd 100644
+--- a/apps/web/src/features/catalog/storefront.test.tsx
++++ b/apps/web/src/features/catalog/storefront.test.tsx
+@@ -169,7 +169,11 @@ it('uses the selected shop to count cards and size facets', async () => {
+   expect(screen.queryByRole('heading', { name: other.name })).toBeNull();
+   expect(screen.getByText('1 item')).toBeTruthy();
+   expect(screen.getByText('1–1 of 1')).toBeTruthy();
+-  expect(screen.getByText(/Everything you see is in our Fort Greene shop/)).toBeTruthy();
++  expect(
++    screen.getByText(
++      /Everything you see is in one of our shops, our Fort Greene shop at 212 DeKalb Ave first/,
++    ),
++  ).toBeTruthy();
+   const shopper = userEvent.setup();
+   await shopper.click(screen.getByRole('button', { name: 'Filter' }));
+   const sizes = within(screen.getByRole('group', { name: 'Size in stock' }));
 diff --git a/apps/web/src/features/help/HelpContact.tsx b/apps/web/src/features/help/HelpContact.tsx
 index 4c5d418..310119c 100644
 --- a/apps/web/src/features/help/HelpContact.tsx
@@ -3607,6 +3664,88 @@ index 4966237..f7f3b70 100644
                <fieldset className="cart-fields" disabled={pending}>
                  {contactFields.map((field) => (
                    <Field key={field} label={t(field)} error={errors[field] && t(errors[field])}>
+diff --git a/apps/web/src/layout/SearchBox.test.tsx b/apps/web/src/layout/SearchBox.test.tsx
+index 93fd7b2..6aeb474 100644
+--- a/apps/web/src/layout/SearchBox.test.tsx
++++ b/apps/web/src/layout/SearchBox.test.tsx
+@@ -9,6 +9,14 @@ afterEach(() => {
+   vi.unstubAllGlobals();
+   void i18n.changeLanguage('en');
+ });
++/* The box also reads live stock, to name another shop's piece. These searches need none, so
++   stock requests are answered here and the queued responses go to the searches. */
++function searchOnly(search: (input: RequestInfo | URL) => Promise<Response>) {
++  return (input: RequestInfo | URL) =>
++    String(input).includes('/api/web/stock')
++      ? Promise.resolve(Response.json({ asOf: '2026-11-14T19:00:00.000Z', stock: {} }))
++      : search(input);
++}
+ it('recovers an editorial search without losing input and exposes the localized event group', async () => {
+   await i18n.changeLanguage('es');
+   let finish: (r: Response) => void = () => {};
+@@ -29,7 +37,7 @@ it('recovers an editorial search without losing input and exposes the localized
+         events: [{ slug: 'a-glass', title: 'Una copa' }],
+       }),
+     );
+-  vi.stubGlobal('fetch', fetch);
++  vi.stubGlobal('fetch', searchOnly(fetch));
+   renderWebPage(<SearchBox shop="red-hook" />);
+   const box = screen.getByRole('combobox');
+   fireEvent.change(box, { target: { value: 'copsa' } });
+@@ -63,15 +71,17 @@ it('keeps the last suggestions in place while the next query loads', async () =>
+   let finish: (r: Response) => void = () => {};
+   vi.stubGlobal(
+     'fetch',
+-    vi
+-      .fn()
+-      .mockResolvedValueOnce(groups('Fjeld'))
+-      .mockImplementationOnce(
+-        () =>
+-          new Promise((resolve) => {
+-            finish = resolve;
+-          }),
+-      ),
++    searchOnly(
++      vi
++        .fn()
++        .mockResolvedValueOnce(groups('Fjeld'))
++        .mockImplementationOnce(
++          () =>
++            new Promise((resolve) => {
++              finish = resolve;
++            }),
++        ),
++    ),
+   );
+   renderWebPage(<SearchBox shop="red-hook" />);
+   const box = screen.getByRole('combobox');
+@@ -89,15 +99,17 @@ it('shows the no-results line only for the query that has no results', async ()
+   let finish: (r: Response) => void = () => {};
+   vi.stubGlobal(
+     'fetch',
+-    vi
+-      .fn()
+-      .mockResolvedValueOnce(none)
+-      .mockImplementationOnce(
+-        () =>
+-          new Promise((resolve) => {
+-            finish = resolve;
+-          }),
+-      ),
++    searchOnly(
++      vi
++        .fn()
++        .mockResolvedValueOnce(none)
++        .mockImplementationOnce(
++          () =>
++            new Promise((resolve) => {
++              finish = resolve;
++            }),
++        ),
++    ),
+   );
+   renderWebPage(<SearchBox shop="red-hook" />);
+   const box = screen.getByRole('combobox');
 diff --git a/apps/web/src/layout/SearchBox.tsx b/apps/web/src/layout/SearchBox.tsx
 index 8163b10..df5c64d 100644
 --- a/apps/web/src/layout/SearchBox.tsx
@@ -4122,6 +4261,60 @@ index 0000000..803ecee
 +/* When a piece reserved at `at` would be ready at a shop: "tomorrow from 12pm" */
 +export const readyWhen = (storeId: string, at: Date, t: TFunction, es: boolean) =>
 +  dayAndTime(pickupWindow(storeId, at).ready, at, t, es);
+diff --git a/packages/shared/contracts/customer-reservation.test.ts b/packages/shared/contracts/customer-reservation.test.ts
+index 29f5dda..bb40040 100644
+--- a/packages/shared/contracts/customer-reservation.test.ts
++++ b/packages/shared/contracts/customer-reservation.test.ts
+@@ -53,33 +53,37 @@ describe('reservation changes', () => {
+     expect(holdCutoff(tomorrow).getTime()).toBeGreaterThan(holdCutoff(today).getTime());
+   });
+ 
+-  it('locks the reservation once a line is prepared', () => {
++  it('locks a part once one of its lines is prepared', () => {
+     const collectBy = new Date(2027, 2, 12, 16);
+-    expect(editEligibility(row, at, collectBy)).toBe('open');
++    expect(editEligibility(row.items, at, collectBy)).toBe('open');
+     expect(
+       editEligibility(
+-        {
+-          ...row,
+-          items: row.items.map((line) =>
+-            line.id === 'line-two' ? { ...line, preparedAt: at.toISOString() } : line,
+-          ),
+-        },
++        row.items.map((line) =>
++          line.id === 'line-two' ? { ...line, preparedAt: at.toISOString() } : line,
++        ),
+         at,
+         collectBy,
+       ),
+     ).toBe('prepared');
+-    expect(editEligibility(row, collectBy, collectBy)).toBe('closed');
++    expect(editEligibility(row.items, collectBy, collectBy)).toBe('closed');
+   });
+ 
+-  it('admits only the three collection options and no unknown fields', () => {
++  it('admits only the three collection options, for one shop, and no unknown fields', () => {
+     expect(
+-      changeReservation.safeParse({ action: 'when', when: 'Tomorrow, from 11am' }).success,
++      changeReservation.safeParse({ action: 'when', when: 'Tomorrow, from 11am', shop: 'red-hook' })
++        .success,
+     ).toBe(true);
+-    expect(changeReservation.safeParse({ action: 'when', when: 'Monday' }).success).toBe(false);
++    expect(
++      changeReservation.safeParse({ action: 'when', when: 'Tomorrow, from 11am' }).success,
++    ).toBe(false);
++    expect(
++      changeReservation.safeParse({ action: 'when', when: 'Monday', shop: 'red-hook' }).success,
++    ).toBe(false);
+     expect(
+       changeReservation.safeParse({
+         action: 'when',
+         when: 'Tomorrow, from 11am',
++        shop: 'red-hook',
+         note: 'Running late',
+       }).success,
+     ).toBe(false);
 diff --git a/packages/shared/contracts/customer-reservation.ts b/packages/shared/contracts/customer-reservation.ts
 index e0b84a4..597447c 100644
 --- a/packages/shared/contracts/customer-reservation.ts
@@ -4805,6 +4998,56 @@ index 75e2c2d..871db4b 100644
    });
    return { ...person, enabled: preferences.digest, pieces };
  }
+diff --git a/server/db/queries/office-operations.test.ts b/server/db/queries/office-operations.test.ts
+index 698a2e2..94c92f4 100644
+--- a/server/db/queries/office-operations.test.ts
++++ b/server/db/queries/office-operations.test.ts
+@@ -158,6 +158,7 @@ it('builds the weekly mail from live endpoints and matches the individual send l
+         (r) => Date.parse(r.at) <= +t && (!since || Date.parse(r.at) > Date.parse(since)),
+       ),
+     ),
++    shops: vi.fn(async () => seed.shops),
+   };
+   for (const id of ['CU10', 'CU9']) {
+     const customer = await digestCustomer(db, vendor, id, week, end);
+diff --git a/server/jobs/customer-messages.test.ts b/server/jobs/customer-messages.test.ts
+index 9fa93aa..7de8caa 100644
+--- a/server/jobs/customer-messages.test.ts
++++ b/server/jobs/customer-messages.test.ts
+@@ -2,10 +2,11 @@ import { testProvider } from '../tests/provider.ts';
+ import { afterAll, beforeAll, expect, it } from 'vitest';
+ import { openDatabase } from '../db/index.ts';
+ import { messageDeliveries } from '../db/schema.ts';
+-import type { Stock, Reservation } from '@st/shared/types';
++import type { Stock, Reservation, Store } from '@st/shared/types';
+ import type { AccountAlert } from '@st/shared/contracts/account';
+ import { backOnRail, sendDueMessages } from './customer-messages.ts';
+ import { messagesFor } from '../notifications/index.ts';
++import shopRecords from '../../shop-system/seed/shops.json';
+ 
+ const slug = 'cotton-drill-wide-trousers';
+ const made = '2027-06-08T15:21:00.000Z';
+@@ -77,6 +78,7 @@ it('delivers scheduled messages once across retries', async () => {
+     stock: async () => ({ asOf: at.toISOString(), stock }),
+     movements: async () => [movement],
+     stockExport: async () => snapshot,
++    shops: async () => shopRecords as unknown as Store[],
+   };
+   const provider = testProvider();
+   try {
+@@ -131,7 +133,9 @@ it('uses a real return to the rail after the subscription', () => {
+     shops: null,
+   };
+   const exported = new Date(snapshot.exportedAt);
+-  expect(backOnRail(alert, stock, [{ ...movement, qty: 1 }], exported)).toBeUndefined();
+-  expect(backOnRail({ ...alert, at: returned }, stock, [movement], exported)).toBeUndefined();
+-  expect(backOnRail(alert, stock, [movement], exported)).toEqual(new Date(returned));
++  const shop = 'red-hook';
++  expect(backOnRail(alert, stock, [{ ...movement, qty: 1 }], exported, shop)).toBeUndefined();
++  expect(backOnRail({ ...alert, at: returned }, stock, [movement], exported, shop)).toBeUndefined();
++  expect(backOnRail(alert, stock, [movement], exported, shop)).toEqual(new Date(returned));
++  expect(backOnRail(alert, stock, [movement], exported, 'greenpoint')).toBeUndefined();
+ });
 diff --git a/server/jobs/customer-messages.ts b/server/jobs/customer-messages.ts
 index 3584d64..d502b19 100644
 --- a/server/jobs/customer-messages.ts
@@ -4952,6 +5195,35 @@ index 0000000..8b0b47d
 +    : open.flatMap((part) => part.items.filter(isLive).map((item) => item.id));
 +  return vendor.cancelReservation(row.ref, at, lineIds);
 +}
+diff --git a/server/notifications/digest.test.ts b/server/notifications/digest.test.ts
+index 541ef99..d6c70b3 100644
+--- a/server/notifications/digest.test.ts
++++ b/server/notifications/digest.test.ts
+@@ -14,7 +14,7 @@ it('uses separate 9am clocks across daylight saving and traces only the chosen s
+     type: 'delivery',
+     at: new Date(+start + 60000).toISOString(),
+   };
+-  expect(returnedSizes('coat', ['S', 'M'], stock, stock, [m], start, end)).toEqual([]);
++  expect(returnedSizes('coat', ['S', 'M'], stock, stock, [m], start, end, 'red-hook')).toEqual([]);
+   expect(
+     returnedSizes(
+       'coat',
+@@ -27,6 +27,7 @@ it('uses separate 9am clocks across daylight saving and traces only the chosen s
+       ],
+       start,
+       end,
++      'red-hook',
+     ),
+   ).toEqual(['S']);
+   const customer = {
+@@ -42,6 +43,7 @@ it('uses separate 9am clocks across daylight saving and traces only the chosen s
+           details: [],
+         } as unknown as Product,
+         sizes: ['S'],
++        shopId: 'red-hook',
+       },
+     ],
+   };
 diff --git a/server/notifications/digest.ts b/server/notifications/digest.ts
 index 8c1d968..286ddd3 100644
 --- a/server/notifications/digest.ts
@@ -5222,6 +5494,28 @@ index 6653103..baa9ad5 100644
  };
  
  export const backInStockEmail = {
+diff --git a/server/notifications/index.test.ts b/server/notifications/index.test.ts
+index fa08935..eb53025 100644
+--- a/server/notifications/index.test.ts
++++ b/server/notifications/index.test.ts
+@@ -69,7 +69,7 @@ it('uses the scheduled shop messages', () => {
+     'we’ve recorded the cancellation for reservation ST-ABCD',
+   );
+   expect(byName.get('Hold expired')?.body).toContain('the hold for reservation ST-ABCD has ended');
+-  expect(backInStockFor(product, 'M', 'en', new Date(ready))).toMatchObject({
++  expect(backInStockFor(product, 'M', 'en', new Date(ready), 'red-hook')).toMatchObject({
+     kind: 'email',
+     name: 'Back in stock',
+     sendAt: new Date(ready),
+@@ -96,7 +96,7 @@ it('renders all six customer messages in Spanish without changing the schedule',
+   expect(byName.get('Reminder')?.body).toContain('te espera en 317 Van Brunt St');
+   expect(byName.get('Cancellation')?.body).toContain('registramos la cancelación de tu reserva');
+   expect(byName.get('Hold expired')?.body).toContain('terminó el plazo para recoger tu reserva');
+-  expect(backInStockFor(product, 'M', 'es', new Date(ready))).toMatchObject({
++  expect(backInStockFor(product, 'M', 'es', new Date(ready), 'red-hook')).toMatchObject({
+     kind: 'email',
+     name: 'Back in stock',
+     sendAt: new Date(ready),
 diff --git a/server/notifications/index.ts b/server/notifications/index.ts
 index 4da7361..aa77214 100644
 --- a/server/notifications/index.ts
@@ -6102,6 +6396,36 @@ index 0ee0a0d..42a7e98 100644
      await recordAudit(db, {
        actor: user.id,
        entity: 'reservation',
+diff --git a/server/routes/web/catalog.test.ts b/server/routes/web/catalog.test.ts
+index 31852f1..4f60452 100644
+--- a/server/routes/web/catalog.test.ts
++++ b/server/routes/web/catalog.test.ts
+@@ -71,12 +71,14 @@ afterAll(async () => {
+   await database?.close();
+ });
+ 
+-it('searches the selected shop’s indexed stock', async () => {
++it('searches every shop’s indexed stock and names the shops that have each piece', async () => {
+   const find = (shop: string) =>
+     api.inject('/api/web/search?' + new URLSearchParams({ q: 'Vær', shop, asOf: stamp }));
+   const lookup = '/api/web/catalog/' + sample.slug + '?asOf=' + stamp;
+   expect((await api.inject(lookup)).json()).toEqual(sample);
+-  expect((await find('red-hook')).json().products).toEqual([]);
++  const fromRedHook = (await find('red-hook')).json();
++  expect(fromRedHook.products).toEqual([sample]);
++  expect(Object.keys(fromRedHook.stock[sample.slug])).toEqual(['greenpoint']);
+   expect((await find('greenpoint')).json().products).toEqual([sample]);
+ 
+   const reserve = await api.inject({
+@@ -113,7 +115,7 @@ it('indexes Spanish catalogue terms', async () => {
+   expect(redHook.statusCode).toBe(200);
+   expect(redHook.json().products.map((product: Product) => product.slug)).toEqual([alpaca]);
+   expect(redHook.json().stock).toEqual({ [alpaca]: { 'red-hook': { S: 2 } } });
+-  expect((await find('greenpoint')).json()).toEqual({ products: [], stock: {} });
++  expect((await find('greenpoint')).json()).toEqual(redHook.json());
+ });
+ 
+ it('writes an alert at the request clock', async () => {
 diff --git a/server/routes/web/catalog.ts b/server/routes/web/catalog.ts
 index c436739..fabfa38 100644
 --- a/server/routes/web/catalog.ts
