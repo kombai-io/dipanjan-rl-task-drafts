@@ -103,7 +103,7 @@ A site is an app: an entry under `sites` in [harness.json](harness.json). A task
     "name": "Søren & Thorne platform",
     "base": "apps/soren-thorne-platform/base",
     "capture": { "now": "2026-11-14T14:00", "timezone": "America/New_York", "locale": "en-US", "nowParam": true, "clocks": { "A": "2026-11-14T14:00", … } },
-    "packageCommit": { "message": "Søren & Thorne platform", "name": "soren-thorne", "email": "dev@soren-thorne.example" },
+    "packageCommit": { "message": "Søren & Thorne platform", "name": "Søren & Thorne", "email": "dev@sorenandthorne.com" },
     "stack": { "install": […], "build": […], "start": […], "checks": [{ "id": "typecheck", "command": ["npm", "run", "typecheck"] }, …], … }
   }
 },

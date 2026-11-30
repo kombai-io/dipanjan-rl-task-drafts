@@ -13,7 +13,7 @@ import path from 'node:path';
 import { loadConfig, Stop, REPO } from '../lib/util.mjs';
 import { siteById, taskSite, captureSettings, taskRoot } from '../lib/sites.mjs';
 import {
-  hasStack, stackOf, runClocks, stackEnv, stackOrigins, claimPorts, releasePorts, restoreFromBase, packageCommit, instantOf,
+  hasStack, stackOf, runClocks, stackEnv, stackOrigins, claimPorts, releasePorts, restoreFromBase, packageCommit, exportBase, instantOf,
 } from '../lib/stack.mjs';
 import { readStackTaskDir, describeStackTask, appForPath } from '../lib/atscale/task.mjs';
 import { runFunctional, functionalProblems, functionalSummary, functionalLines } from '../lib/atscale/functional.mjs';
@@ -44,7 +44,8 @@ test("harness.json's V3 site: the base and the placeholder in this repo, the fou
   assert.deepEqual(site.capture.clocks, { A: '2026-11-14T14:00', B: '2026-11-25T14:00', C: '2026-12-06T15:00', D: '2026-11-14T17:30' });
   assert.equal(site.capture.timezone, 'America/New_York');
   assert.equal(captureSettings(site, 'soren-thorne-platform/base-1').nowParam, true);
-  assert.deepEqual(site.packageCommit, { message: 'Søren & Thorne platform', name: 'soren-thorne', email: 'dev@soren-thorne.example' });
+  // The one commit the agent's repo starts from reads as the shop's own: its name and its own domain, no test domain.
+  assert.deepEqual(site.packageCommit, { message: 'Søren & Thorne platform', name: 'Søren & Thorne', email: 'dev@sorenandthorne.com' });
   const stack = stackOf(site);
   assert.deepEqual(stack.install, ['npm', 'ci', '--offline', '--no-audit', '--no-fund']);
   assert.deepEqual(stack.build, ['npm', 'run', 'build']);
@@ -219,16 +220,34 @@ test('packaging: the clone keeps the tree as one commit with a neutral message a
   git(base, 'clone', '-q', '--no-local', '--depth', '1', '--branch', 'tasks-base', source, clone);
   git(clone, 'remote', 'remove', 'origin');
   const old = git(clone, 'rev-parse', 'HEAD');
-  const commit = packageCommit(clone, { message: 'Søren & Thorne platform', name: 'soren-thorne', email: 'dev@soren-thorne.example' });
+  const commit = packageCommit(clone, siteById(config, 'soren-thorne-platform', 'test').packageCommit);
   assert.notEqual(commit, old);
   assert.equal(git(clone, 'rev-parse', 'HEAD^{tree}'), tree, 'the same tree');
   assert.equal(git(clone, 'rev-list', '--all', '--count'), '1');
-  assert.equal(git(clone, 'log', '-1', '--format=%an <%ae> | %cn <%ce> | %s'), 'soren-thorne <dev@soren-thorne.example> | soren-thorne <dev@soren-thorne.example> | Søren & Thorne platform');
+  assert.equal(git(clone, 'log', '-1', '--format=%an <%ae> | %cn <%ce> | %s'), 'Søren & Thorne <dev@sorenandthorne.com> | Søren & Thorne <dev@sorenandthorne.com> | Søren & Thorne platform');
   assert.equal(git(clone, 'tag', '--list'), '');
   assert.equal(git(clone, 'branch', '--show-current'), 'main');
   assert.equal(git(clone, 'status', '--porcelain'), '');
   assert.ok(!fs.existsSync(path.join(clone, '.git', 'shallow')));
   assert.notEqual(spawnSync('git', ['cat-file', '-e', `${old}^{commit}`], { cwd: clone }).status, 0, 'the source commit is gone');
+});
+
+test("the base exported from the repo is one commit by the site's packageCommit: the shop's name and domain, its message, the pinned commit's date", () => {
+  const repo = path.join(base, 'export-repo');
+  write(path.join(repo, 'app', 'base', 'package.json'), '{"name":"shop"}\n');
+  write(path.join(repo, 'app', 'base', 'src', 'index.ts'), 'export {};\n');
+  write(path.join(repo, 'notes.md'), 'not shipped\n');
+  git(base, 'init', '-q', '-b', 'main', repo);
+  git(repo, 'add', '-A');
+  spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'base'], { cwd: repo, env: { ...process.env, GIT_AUTHOR_DATE: '2026-11-29T15:42:54-0800', GIT_COMMITTER_DATE: '2026-11-29T15:42:54-0800' } });
+  const commit = git(repo, 'rev-parse', 'HEAD');
+  const tree = git(repo, 'rev-parse', 'HEAD:app/base');
+  const site = path.join(base, 'export-site');
+  const made = exportBase({ commit, basePath: 'app/base', tree, site, packaging: siteById(config, 'soren-thorne-platform', 'test').packageCommit, repo });
+  assert.equal(made.tree, tree);
+  assert.equal(git(site, 'log', '--format=%an <%ae> | %cn <%ce> | %s | %aI'), 'Søren & Thorne <dev@sorenandthorne.com> | Søren & Thorne <dev@sorenandthorne.com> | Søren & Thorne platform | 2026-11-29T15:42:54-08:00');
+  assert.equal(git(site, 'rev-list', '--all', '--count'), '1', 'one commit, no parent');
+  assert.ok(!fs.existsSync(path.join(site, 'notes.md')), 'only the base');
 });
 
 test("the functional layer's hook: each clock's checks are kept; a script that fails or answers badly is a failed hook, not failed checks", async () => {
