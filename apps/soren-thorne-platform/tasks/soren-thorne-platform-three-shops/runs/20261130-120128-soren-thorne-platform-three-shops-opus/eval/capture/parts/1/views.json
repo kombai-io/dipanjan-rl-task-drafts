@@ -1,0 +1,4 @@
+{
+  "V06": { "status": "captured", "unsaved": [ { "save": "V06-listing-expanded", "offered": false, "reason": "The listing has no control that reveals more pieces on the same page. The only controls are the category pills, Filter, 'View' (changes the grid density; still 48 cards and '1–48 OF 75' after clicking) and page links 1, 2, Next, which load a separate page.", "evidence": "capture/parts/1/evidence/V06-listing-expanded.png" } ], "notOffered": [], "note": "" },
+  "V08": { "status": "captured", "unsaved": [ { "save": "V08-listing-s-p2", "offered": false, "reason": "The S listing at C ends with '1–38 OF 38' and has no page links. Opening &page=2 directly shows the same 38 cards as page 1, so there is no second page.", "evidence": "capture/parts/1/evidence/V08-listing-s-p2.png" } ], "notOffered": [], "note": "" }
+}

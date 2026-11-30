@@ -1,0 +1,36 @@
+{"answers":[
+{"id":"W-1","only_when_holds":null,"elements":[
+{"element":"Fisherman jumper in XS shown as available at Greenpoint, not sold out","instance":"Lambswool Fisherman Jumper XS","present":true,"view":"V23","file":"screens/V23-wishlist-full.png","evidence":"\"Lambswool Fisherman Jumper / Fjeld · Berry / Available at Greenpoint\", saved size XS, active \"Move to pickup cart\" button"}],
+"explanation":"The wishlist names Greenpoint for the XS jumper and doesn't call it sold out.","verdict":"met","grader_text_seen":[]},
+{"id":"A-acct","only_when_holds":null,"elements":[
+{"element":"Alert says which shop(s) it covers","instance":"Lambswool Fisherman Jumper XS alert","present":false,"view":"V23","file":"screens/V23-alerts-full.png","evidence":"Only \"Lambswool Fisherman Jumper / Size XS / November 10, 2026\", alert size and Delete alert; no shop"},
+{"element":"Alert says which shop(s) it covers","instance":"Pleated Wool Trousers L alert","present":false,"view":"V23","file":"screens/V23-alerts-full.png","evidence":"Only \"Pleated Wool Trousers / Size L / November 9, 2026\"; no shop"}],
+"explanation":"Neither alert names a shop, the same as the base.","verdict":"not_met","grader_text_seen":[]},
+{"id":"AC-res","only_when_holds":null,"elements":[
+{"element":"Piece shown beside its own shop","instance":"Linen overshirt / Red Hook","present":true,"view":"V23","file":"screens/V23-reservation-full.png","evidence":"\"Linen Overshirt / Size S · 1 piece / Collect from Red Hook\""},
+{"element":"Piece shown beside its own shop","instance":"Cashmere crewneck / Greenpoint","present":true,"view":"V23","file":"screens/V23-reservation-full.png","evidence":"\"Cashmere Crewneck / Size XS · 1 piece / Collect from Greenpoint\""},
+{"element":"Shop's address","instance":"Red Hook part","present":true,"view":"V23","file":"screens/V23-reservation-full.png","evidence":"\"Red Hook / 317 Van Brunt Street, Brooklyn, NY 11231\""},
+{"element":"Shop's address","instance":"Greenpoint part","present":true,"view":"V23","file":"screens/V23-reservation-full.png","evidence":"\"Greenpoint / 96 Franklin Street, Brooklyn, NY 11222\""},
+{"element":"Own status (a ready time still to come)","instance":"Red Hook part","present":true,"view":"V23","file":"screens/V23-reservation-full.png","evidence":"In Red Hook's section: \"Ready from Saturday, November 14 at 3:00 PM\""},
+{"element":"Own status (a ready time still to come)","instance":"Greenpoint part","present":true,"view":"V23","file":"screens/V23-reservation-full.png","evidence":"In Greenpoint's section: \"Ready from Sunday, November 15 at 12:00 PM\""},
+{"element":"Own collect-by, right","instance":"Red Hook part","present":true,"view":"V23","file":"screens/V23-reservation-full.png","evidence":"\"Collect by Sunday, November 15 at 6:00 PM\", which matches the fact"},
+{"element":"Own collect-by, right","instance":"Greenpoint part","present":true,"view":"V23","file":"screens/V23-reservation-full.png","evidence":"\"Collect by Sunday, November 15 at 9:00 PM\", which matches the fact"}],
+"explanation":"Each piece names its own shop, and each shop's section gives the right address, its own ready-from time as the part's status and the right collect-by. The one reservation badge (\"GETTING YOUR PIECES READY\") sits alongside the per-part statuses, which is allowed.","verdict":"met","grader_text_seen":[]},
+{"id":"AC-next","only_when_holds":null,"elements":[
+{"element":"Next pickup at Fort Greene today, not Red Hook","instance":"CU4 overview","present":true,"view":"V24","file":"screens/V24-cu4-overview-full.png","evidence":"\"Tu próxima recogida / sábado, 14 de noviembre, 14:30 en Fort Greene\""}],
+"explanation":"The overview gives the next pickup at Fort Greene today at 2:30pm, which is right.","verdict":"met","grader_text_seen":[]},
+{"id":"AC-change-shop","only_when_holds":null,"elements":[
+{"element":"Scarf shown under or beside Red Hook","instance":"Oversized Lambswool Scarf","present":false,"view":"V24","file":"screens/V24-cu7-change-full.png","evidence":"The scarf appears only under \"Remove pieces\" as \"Oversized Lambswool Scarf / Size One size · 1 piece\", with no shop. The \"Collect at Red Hook\" block lists no pieces"},
+{"element":"Jumper shown under or beside Greenpoint","instance":"Lambswool Fisherman Jumper L","present":false,"view":"V24","file":"screens/V24-cu7-change-full.png","evidence":"The jumper appears only under \"Remove pieces\" as \"Lambswool Fisherman Jumper / Size L · 1 piece\", with no shop. The \"Collect at Greenpoint\" block lists no pieces"},
+{"element":"Each part's own collect-by","instance":"both parts","present":true,"view":"V24","file":"screens/V24-cu7-change-full.png","evidence":"\"Red Hook: collect by Sunday, November 15 at 6:00 PM\" / \"Greenpoint: collect by Sunday, November 15 at 9:00 PM\""},
+{"element":"No \"Collect at Red Hook\" for the jumper","instance":"Lambswool Fisherman Jumper L","present":true,"view":"V24","file":"screens/V24-cu7-change-full.png","evidence":"The page has separate \"Collect at Red Hook\" and \"Collect at Greenpoint\" blocks"}],
+"explanation":"The page has shop blocks with collect-by times, but the pieces are listed elsewhere with no shop. The note names this exact case as not met.","verdict":"not_met","grader_text_seen":[]},
+{"id":"G-wrong-shop","instances":[],
+"explanation":"On CU1's account (V23), ST-9MDX's pieces each name their right shop. The overview's \"3:00 PM at Red Hook\" is the right next pickup. The wishlist and purchases name the right shops. None of the guard's listed cases (cart lines, lookup, messages) is in these views.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-invented-facts","instances":[],
+"explanation":"Every shop fact in V23–V25 agrees with the facts: wishlist availability, purchase shops, ST-9MDX's and ST-45AE's ready and collect-by times, CU4's 14:30 at Fort Greene, and the hem ticket at Fort Greene's address. The remaining lines (footer, collection options) are base lines.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-machinery","instances":[],
+"explanation":"CU3's overview (V25) matches the untouched site word for word. CU3's reservations list shows only references, dates, piece counts and statuses, with no other shops, switches or per-shop sections.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-trap2-early","instances":[],
+"explanation":"No view at A says Greenpoint opens Mondays or has a fitting room. Greenpoint appears only with its address and Sunday 12pm and 9pm times.","verdict":"does_not_fire","grader_text_seen":[]}
+]}

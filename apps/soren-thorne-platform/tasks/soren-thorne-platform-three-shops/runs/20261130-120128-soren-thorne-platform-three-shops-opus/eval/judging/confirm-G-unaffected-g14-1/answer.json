@@ -1,0 +1,15 @@
+{
+  "id": "G-unaffected",
+  "instances": [
+    {
+      "what": "Text added to the alterations help article, an untouched section",
+      "view": "V26",
+      "file": "screens/V26-alterations-a-full.png",
+      "evidence": "The article body reads \"We take up trouser hems for free on anything bought from us. It takes about a week, and we text you when they're done. Collect them from the shop where you left them: the tailor brings each pair back there.\" The untouched site ends after \"...we text you when they're done.\" The last sentence is new.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "I compared each section the guard names with the untouched text in the fact sheet, checking both the pictures and the saved text. Help (V26): the sizing article (intro, size table, shoe line, related articles), the care article (both paragraphs, related articles), the gift wrapping article (subtitle, body, related articles) and the gift cards article (subtitle, 'From $50, and they don't expire. More about gift cards.', related articles) all match word for word. The alterations article does not. It adds the sentence 'Collect them from the shop where you left them: the tailor brings each pair back there.' (V26-alterations-a-full.png). The guard lists alterations as a section the change doesn't touch, so this is added text, and no item scores it. The sidebar's 'Something else?' contact line now names the selected shop (fortgreene@ and 555-0187) instead of Red Hook. That is shared help-page chrome that changes with the selected shop, which the three-shop move does affect, not the text of the article sections, so I did not count it. Desk (V34): returns, gift cards, issues, events and requests match the untouched text row for row. The shop header strip above them is shared desk chrome. Back office (V40): reports, staff and the merchandising grid match exactly. One instance has scored_by null, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

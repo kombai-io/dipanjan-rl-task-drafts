@@ -1,0 +1,552 @@
+===== V30-stock · /desk/stock?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock (selected)
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Fort Greene, Brooklyn
+212 DeKalb Avenue, Brooklyn, NY 11205
+Mon–Sat 10am–6pm, closed Sun
+Today 10am–6pm
+Stock
+Piece name
+[field: ]
+Brand
+[All brands ▾]
+Category
+[All categories ▾]
+Search stock
+All pieces
+80 pieces
+PIECE
+COLOUR
+SIZE
+FORT GREENE
+GREENPOINT
+RED HOOK
+Brushed Alpaca Crewneck
+Fjeld
+Oat
+XS
+1 Low stock
+0
+0
+S
+1 Low stock
+0
+1 Low stock
+M
+0
+1 Low stock
+1 Low stock
+L
+0
+1 Low stock
+0
+Heavy Jersey T-Shirt
+Lykke Studio
+Chalk
+XS
+0
+0
+3
+S
+0
+0
+1 Low stock
+M
+0
+0
+3
+L
+0
+0
+0
+Pleat Back Shirt
+Elm & Iris
+Chalk
+XS
+0
+0
+0
+S
+0
+0
+0
+M
+0
+0
+0
+L
+0
+0
+0
+Straight Raw Selvedge Jeans
+Halden
+Pewter
+XS
+0
+1 Low stock
+0
+S
+0
+1 Low stock
+0
+M
+0
+3
+0
+L
+0
+0
+0
+Silk Camisole
+Sølvi
+Berry
+XS
+1 Low stock
+0
+0
+S
+1 Low stock
+0
+0
+M
+3
+0
+1 Low stock
+L
+0
+0
+3
+Cashmere Polo Jumper
+Atelier Holm
+Bordeaux
+XS
+0
+1 Low stock
+0
+S
+0
+0
+0
+M
+0
+0
+1 Low stock
+L
+0
+1 Low stock
+0
+Split Hem Merino Pullover
+Ingrid Moe
+Moss
+XS
+0
+0
+0
+S
+2 Low stock
+0
+0
+M
+1 Low stock
+0
+0
+L
+3
+0
+0
+Cord Collar Smock
+Varde
+Moss
+XS
+0
+0
+0
+S
+0
+0
+0
+M
+0
+0
+0
+L
+0
+0
+0
+Leather Tote
+Kaare
+Bark
+One size
+1 Low stock
+0
+0
+Ribbed Merino Rollneck
+Lykke Studio
+Ecru
+XS
+0
+1 Low stock
+0
+S
+0
+1 Low stock
+1 Low stock
+M
+1 Low stock
+0
+1 Low stock
+L
+0
+1 Low stock
+0
+Double-Faced Wool Coat
+Maren Aas
+Camel
+XS
+0
+0
+0
+S
+0
+0
+1 Low stock
+M
+0
+0
+1 Low stock
+L
+0
+1 Low stock
+0
+Quilted Liner Jacket
+Varde
+Chocolate
+XS
+0
+0
+1 Low stock
+S
+1 Low stock
+0
+0
+M
+1 Low stock
+0
+1 Low stock
+L
+1 Low stock
+0
+0
+Pleated Wool Trousers
+Nord & Vale
+Charcoal
+XS
+0
+0
+1 Low stock
+S
+1 Low stock
+0
+1 Low stock
+M
+0
+0
+1 Low stock
+L
+0
+0
+0
+Suede Card Holder
+Kaare
+Pewter
+One size
+3
+0
+1 Low stock
+Tapered Drill Trousers
+Nord & Vale
+Ochre
+XS
+2 Low stock
+0
+0
+S
+3
+0
+0
+M
+0
+0
+0
+L
+1 Low stock
+0
+0
+Merino Pointelle Shell
+Lykke Studio
+Chalk
+XS
+0
+0
+0
+S
+3
+0
+0
+M
+3
+0
+0
+L
+3
+0
+0
+Wide-Leg Selvedge Jeans
+Halden
+Raw Indigo
+XS
+0
+1 Low stock
+0
+S
+0
+1 Low stock
+0
+M
+0
+2 Low stock
+0
+L
+0
+1 Low stock
+0
+Merino Column Dress
+Tove Mira
+Ochre
+XS
+0
+0
+0
+S
+1 Low stock
+0
+0
+M
+2 Low stock
+0
+0
+L
+2 Low stock
+0
+0
+Brushed Shoulder Stole
+Sund Væv
+Berry
+One size
+0
+3
+0
+Striped Cotton Shirt
+Oda Linnea
+Ink
+XS
+0
+2 Low stock
+0
+S
+0
+1 Low stock
+0
+M
+0
+0
+0
+L
+0
+2 Low stock
+0
+Oversized Poplin Shirt
+Oda Linnea
+Blue Stripe
+XS
+1 Low stock
+0
+0
+S
+0
+1 Low stock
+1 Low stock
+M
+1 Low stock
+0
+0
+L
+0
+0
+0
+Bias-Cut Silk Skirt
+Sølvi
+Butter
+XS
+0
+0
+1 Low stock
+S
+0
+1 Low stock
+1 Low stock
+M
+0
+1 Low stock
+0
+L
+0
+0
+1 Low stock
+Fine-Knit Midi Dress
+Tove Mira
+Black
+XS
+0
+0
+0
+S
+0
+0
+0
+M
+0
+0
+0
+L
+0
+0
+0
+Rib Cuff Column Dress
+Tove Mira
+Slate
+XS
+0
+1 Low stock
+0
+S
+3
+0
+0
+M
+3
+3
+0
+L
+1 Low stock
+0
+0
+Leather Loafers
+Brumm
+Moss
+37
+0
+0
+0
+38
+0
+2 Low stock
+0
+39
+0
+2 Low stock
+0
+40
+0
+0
+0
+1–25 of 80
+Rows per page [25 ▾]
+Previous (disabled)
+Next
+
+===== V30-stock-polo · /desk/stock?now=2026-11-14T14%3A00&q=polo&piece=cashmere-polo-jumper =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock (selected)
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Fort Greene, Brooklyn
+212 DeKalb Avenue, Brooklyn, NY 11205
+Mon–Sat 10am–6pm, closed Sun
+Today 10am–6pm
+Stock
+Piece name
+[field: polo]
+Brand
+[All brands ▾]
+Category
+[All categories ▾]
+Search stock
+Cashmere Polo Jumper
+Back to the stock list
+BRAND
+Atelier Holm
+COLOUR
+Bordeaux
+CATEGORY
+Knitwear
+PRICE
+$340.00
+SIZE
+FORT GREENE
+GREENPOINT
+RED HOOK
+XS
+0
+1 Low stock
+0
+S
+0
+0
+0
+M
+0
+0
+1 Low stock
+L
+0
+1 Low stock
+0

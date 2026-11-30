@@ -1,0 +1,3 @@
+[
+  "G-invented-facts: schema: answers/0: is not valid under any of the given schemas; as a guard answer (G-invented-facts is a guard): instances/0, instances/1: 'scored_by' is a required property (use null when no other item scores this instance)"
+]

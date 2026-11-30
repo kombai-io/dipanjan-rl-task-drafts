@@ -1,0 +1,10 @@
+import { open, goto, done } from './harness/tools/capture-kit.mjs';
+const d = await open({ clock: 'A', desk: 'fort-greene' });
+await goto(d, '/desk/stock');
+await d.getByLabel(/piece name/i).fill('polo');
+await d.getByRole('button',{name:/search stock/i}).click();
+await d.waitForLoadState('networkidle');
+console.log(d.url());
+console.log(await d.locator('main a, main button, main summary, main [tabindex],main [role=button]').evaluateAll(e=>e.map(x=>x.tagName+'|'+(x.getAttribute('href')||'')+'|'+x.textContent.trim().slice(0,50))));
+console.log((await d.locator('main').innerText()).slice(0,900));
+await done();

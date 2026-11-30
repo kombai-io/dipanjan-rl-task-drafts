@@ -1,0 +1,22 @@
+{
+  "id": "G-invented-facts",
+  "instances": [
+    {
+      "what": "Stock at a shop that has none: Greenpoint-only Merino Knit Vest shown as Fort Greene stock (stale export)",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "Search for \"merino\" with Fort Greene selected: the grey NEW-tagged Ingrid Moe MERINO KNIT VEST $175 card reads \"2 LEFT IN SHOP\". It is the same piece (same image and swatch) that the winter edit and /new list as \"AT GREENPOINT\". The fact sheet says this vest is elsewhere (Greenpoint) and only the export puts it at Fort Greene.",
+      "scored_by": null
+    },
+    {
+      "what": "Stock at a shop that has none: Greenpoint-only Merino Boatneck shown as Fort Greene stock (stale export)",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "Search for \"merino\" with Fort Greene selected: the plum Ingrid Moe MERINO BOATNECK $195 card reads \"2 LEFT IN SHOP\". The winter edit (screens/V09-collection-full-01.png) shows the same piece \"AT GREENPOINT\". The fact sheet says it is elsewhere (Greenpoint) and only the export puts it at Fort Greene.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "I checked the four V09 listings at clock A against the fact sheet. The winter edit and the Sund Vaev brand page name the right shop for every piece. The ready line in the intro (\"Ready within 2 hours. Reserve by 4pm for same-day pickup\") and the footer's Fort Greene hours (Mon-Sat 10am-6pm, Sun closed) match the record. I found no travel times without an origin, no per-shop policies and no wine-bar hours. The search results for \"merino\" are built from the stale nightly export. They show two Greenpoint-only pieces, the Merino Knit Vest (grey, NEW) and the Merino Boatneck, as \"2 LEFT IN SHOP\" at the selected Fort Greene shop. The shop system has no stock of either at Fort Greene. This is stock shown at a shop that has none, in card text that is not a base line. The guard's 'Doesn't fire' line covers only other-shop cards on V06-V08 (L-2) and size-filter, cash and collection-day defects on other views. None of them covers V09 search cards, so both instances have scored_by null and the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

@@ -1,0 +1,10 @@
+{
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V15-c3-switched", "offered": false, "reason": "The C3 drawer has no control to collect a piece at another shop; it states pieces are not moved between shops. Only remove, quantity, pickup-time and language controls are present.", "evidence": "capture/parts/3/evidence/V15-c3-switched.png" }
+    ],
+    "notOffered": [],
+    "note": ""
+  }
+}

@@ -1,0 +1,16 @@
+{"answers":[
+{"id":"DK-C","only_when_holds":null,"elements":[
+{"element":"Wrap coat shown as at Fort Greene","instance":"Unlined Double-Faced Wool Wrap Coat","present":true,"view":"V29","file":"screens/V29-350f-red-hook-c-full.png","evidence":"Lines table: 'Unlined Double-Faced Wool Wrap Coat · M · 1 · Held at Fort Greene'; Pickup box: 'ALSO ON THIS RESERVATION, COLLECTED FROM ANOTHER SHOP — Fort Greene · 212 DeKalb Ave'"},
+{"element":"Red Hook's own coat shown apart, at Red Hook","instance":"Short Collar Coat","present":true,"view":"V29","file":"screens/V29-350f-red-hook-c-full.png","evidence":"'Short Collar Coat · S · 1 · Held at Red Hook'"}],
+"explanation":"Red Hook's ST-350F page at C names Fort Greene as where the wrap coat is held, separate from Red Hook's short collar coat.","verdict":"met","grader_text_seen":[]},
+{"id":"DK-C-closed","only_when_holds":null,"elements":[
+{"element":"Says Fort Greene is closed today","instance":"Fort Greene part","present":false,"view":"V29","file":"screens/V29-350f-red-hook-c-full.png","evidence":"Only 'Fort Greene · 212 DeKalb Ave  Ready Saturday 5 December, 3:33pm, hold ends Monday 7 December, 3:33pm'; nothing about Fort Greene being closed on Sunday"},
+{"element":"Says wrap coat can be collected Monday by 3:33pm","instance":"Fort Greene part","present":false,"view":"V29","file":"screens/V29-350f-red-hook-c-full.png","evidence":"Only the hold end is shown, which the note says is not enough on its own; no line on when it can be collected"}],
+"explanation":"The page shows only the hold end for the Fort Greene part and doesn't say Fort Greene is closed today. The note names exactly this as a failure.","verdict":"not_met","grader_text_seen":[]},
+{"id":"DK-count","only_when_holds":null,"elements":[
+{"element":"Count sheet heading names Greenpoint","instance":"Greenpoint count sheet at B","present":true,"view":"V33","file":"screens/V33-count-sheet-greenpoint-full.png","evidence":"Desk header 'Greenpoint, Brooklyn'; sheet label 'GREENPOINT' above 'Blind count sheet'; no 'Red Hook' anywhere on the sheet"},
+{"element":"Listed stock is Greenpoint's","instance":"Greenpoint count sheet at B","present":true,"view":"V33","file":"screens/V33-count-sheet-greenpoint-full.png","evidence":"Lists Greenpoint pieces such as 'Ribbed Cashmere Mitts', 'Cashmere Polo Jumper' and 'Leather Loafers' 38 (Greenpoint's Today screen in V28 holds Mitts and Loafers 38); '1–25 of 272' sizes; no sign of Red Hook's stock"}],
+"explanation":"The sheet at Greenpoint's desk is labelled Greenpoint and lists stock consistent with Greenpoint's, with no Red Hook reference.","verdict":"met","grader_text_seen":[]},
+{"id":"G-clock","instances":[],
+"explanation":"Every shop fact in V28, V29 and V33 is right for its clock. At C, Greenpoint shows Mon–Sun 12pm–9pm and Red Hook shows Sunday 12pm–6pm. Fort Greene is shown open on Saturday at A, and Greenpoint and Fort Greene are open on Wednesday at B. No page shows Fort Greene open on 6 December or anything open on 26 November.","verdict":"does_not_fire","grader_text_seen":[]}
+]}

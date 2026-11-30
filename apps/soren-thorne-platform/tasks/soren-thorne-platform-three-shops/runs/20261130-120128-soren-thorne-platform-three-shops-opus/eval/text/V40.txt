@@ -1,0 +1,425 @@
+===== V40-reports · /office/reports?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+BACK OFFICE
+Sofie Thorne
+Sign out
+Overview
+Catalog
+Content
+Customers
+Reports (selected)
+COMMUNICATIONS
+Message preview
+Send log
+Newsletter
+TEAM
+Staff
+Rota
+SETTINGS
+System
+Reports
+Reservations by shop and day
+Reserved lines and pieces for each pickup shop, by the day they were reserved.
+Collected and expired
+How reserved lines ended at each shop: collected, expired, released early or cancelled.
+Trading reports
+Sell-through, collections, no-shows, stock alerts, hem turnaround and returns, against an earlier period.
+Reservation reconciliation
+Website confirmations checked against the till register, reference by reference.
+
+===== V40-staff · /office/staff?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+BACK OFFICE
+Sofie Thorne
+Sign out
+Overview
+Catalog
+Content
+Customers
+Reports
+COMMUNICATIONS
+Message preview
+Send log
+Newsletter
+TEAM
+Staff (selected)
+Rota
+SETTINGS
+System
+Staff
+Filter staff directory
+[field: ]
+Shop
+[All shops and head office ▾]
+Role
+[All roles ▾]
+Table options
+NAME
+EMAIL
+SHOP
+ROLE
+Edda Wilson
+edda@sorenandthorne.com
+Red Hook
+Associate
+Eli Martin
+eli@sorenandthorne.com
+Fort Greene
+Associate
+Freja Holm
+freja@sorenandthorne.com
+Fort Greene
+Associate
+Ines Holm
+ines@sorenandthorne.com
+Greenpoint
+Manager
+Jonas Berg
+jonas@sorenandthorne.com
+Fort Greene
+Manager
+Kat Delaney
+kat@sorenandthorne.com
+Head office
+Marketing
+Leila Price
+leila@sorenandthorne.com
+Red Hook
+Associate
+Maya Lindqvist
+maya@sorenandthorne.com
+Red Hook
+Manager
+Miriam Price
+miriam@sorenandthorne.com
+Greenpoint
+Associate
+Nora Bello
+nora@sorenandthorne.com
+Fort Greene
+Associate
+Oona Park
+oona@sorenandthorne.com
+Greenpoint
+Associate
+Ruth Kim
+ruth@sorenandthorne.com
+Red Hook
+Associate
+Sofie Thorne
+sofie@sorenandthorne.com
+Head office
+Owner
+Tess Larsen
+tess@sorenandthorne.com
+Greenpoint
+Associate
+Theo Marsh
+theo@sorenandthorne.com
+Head office
+Engineering
+
+===== V40-merchandising · /office/catalog/merchandising?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+BACK OFFICE
+Sofie Thorne
+Sign out
+Overview
+Catalog (selected)
+Content
+Customers
+Reports
+COMMUNICATIONS
+Message preview
+Send log
+Newsletter
+TEAM
+Staff
+Rota
+SETTINGS
+System
+Merchandising grid
+Products
+Media library
+Brands
+Collections
+Translations
+Merchandising grid (selected)
+Bulk edit field
+[Price ▾]
+New value
+[field: ]
+Apply to (disabled)0 products (disabled)
+Import CSV
+Export CSV
+Search products by size
+[field: ]
+Table options
+0 selected
+PIECE
+BRAND
+SIZE
+PRICE
+COLLECTIONS
+NEW
+FEATURED ORDER
+ARRIVAL
+RED HOOK
+FORT GREENE
+GREENPOINT
+Brushed Alpaca Crewneck
+Fjeld
+XS
+$285
+New
+—
+—
+0
+1
+0
+Brushed Alpaca Crewneck
+Fjeld
+S
+$285
+New
+—
+—
+1
+1
+0
+Brushed Alpaca Crewneck
+Fjeld
+M
+$285
+New
+—
+—
+1
+0
+1
+Brushed Alpaca Crewneck
+Fjeld
+L
+$285
+New
+—
+—
+0
+0
+1
+Heavy Jersey T-Shirt
+Lykke Studio
+XS
+$65
+New
+—
+—
+3
+0
+0
+Heavy Jersey T-Shirt
+Lykke Studio
+S
+$65
+New
+—
+—
+1
+0
+0
+Heavy Jersey T-Shirt
+Lykke Studio
+M
+$65
+New
+—
+—
+3
+0
+0
+Heavy Jersey T-Shirt
+Lykke Studio
+L
+$65
+New
+—
+—
+0
+0
+0
+Pleat Back Shirt
+Elm & Iris
+XS
+$190
+New
+—
+—
+0
+0
+0
+Pleat Back Shirt
+Elm & Iris
+S
+$190
+New
+—
+—
+0
+0
+0
+Pleat Back Shirt
+Elm & Iris
+M
+$190
+New
+—
+—
+0
+0
+0
+Pleat Back Shirt
+Elm & Iris
+L
+$190
+New
+—
+—
+0
+0
+0
+Straight Raw Selvedge Jeans
+Halden
+XS
+$235
+New
+—
+—
+0
+0
+1
+Straight Raw Selvedge Jeans
+Halden
+S
+$235
+New
+—
+—
+0
+0
+1
+Straight Raw Selvedge Jeans
+Halden
+M
+$235
+New
+—
+—
+0
+0
+3
+Straight Raw Selvedge Jeans
+Halden
+L
+$235
+New
+—
+—
+0
+0
+0
+Silk Camisole
+Sølvi
+XS
+$165
+New
+—
+—
+0
+1
+0
+Silk Camisole
+Sølvi
+S
+$165
+New
+—
+—
+0
+1
+0
+Silk Camisole
+Sølvi
+M
+$165
+New
+—
+—
+1
+3
+0
+Silk Camisole
+Sølvi
+L
+$165
+New
+—
+—
+3
+0
+0
+Cashmere Polo Jumper
+Atelier Holm
+XS
+$340
+New
+—
+—
+0
+0
+1
+Cashmere Polo Jumper
+Atelier Holm
+S
+$340
+New
+—
+—
+0
+0
+0
+Cashmere Polo Jumper
+Atelier Holm
+M
+$340
+New
+—
+—
+1
+0
+0
+Cashmere Polo Jumper
+Atelier Holm
+L
+$340
+New
+—
+—
+0
+0
+1
+Split Hem Merino Pullover
+Ingrid Moe
+XS
+$245
+New
+—
+—
+0
+0
+0
+1–25 of 272
+Previous (disabled)
+Page 1 of 11
+Next
+Rows per page
+[25 ▾]

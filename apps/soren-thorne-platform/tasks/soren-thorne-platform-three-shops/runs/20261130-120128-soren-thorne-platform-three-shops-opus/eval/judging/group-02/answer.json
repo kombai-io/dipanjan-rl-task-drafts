@@ -1,0 +1,135 @@
+{
+  "answers": [
+    {
+      "id": "L-1",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Product card for a piece only at other shops within V06's first two screens at 1440x900",
+          "instance": "V06 -s1",
+          "present": false,
+          "view": "V06",
+          "file": "screens/V06-listing-s1.png",
+          "evidence": "Screen 1 shows the header, the intro, category pills, Filter/Sort and the top of the first row of cards (Brushed Alpaca Crewneck, Silk Camisole, Split Hem Merino Pullover, Leather Tote), all Fort Greene pieces with no other-shop label."
+        },
+        {
+          "element": "Product card for a piece only at other shops within V06's first two screens at 1440x900",
+          "instance": "V06 -s2",
+          "present": false,
+          "view": "V06",
+          "file": "screens/V06-listing-s2.png",
+          "evidence": "Screen 2 shows rows 1-2: Brushed Alpaca Crewneck '2 LEFT IN SHOP', Silk Camisole, Split Hem Merino Pullover, Leather Tote '1 LEFT IN SHOP', Ribbed Merino Rollneck, Pleated Wool Trousers, Merino Pointelle Shell, Merino Column Dress. All are Fort Greene pieces."
+        },
+        {
+          "element": "Where the first other-shop card sits",
+          "instance": "V06 full page",
+          "present": false,
+          "view": "V06",
+          "file": "screens/V06-listing-full-04.png",
+          "evidence": "The only other-shop card on page 1 is the 48th and last card, Heavy Jersey T-Shirt 'AT RED HOOK', placed after Fort Greene's 47 pieces; the rest are on page 2."
+        }
+      ],
+      "explanation": "Every card in V06's first two screens is a Fort Greene piece. The first other-shop card comes 48th, after all 47 Fort Greene pieces, so the note's Not met case holds.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "L-2",
+      "only_when_holds": true,
+      "elements": [
+        {
+          "element": "Other-shop card names a shop that has the piece at A",
+          "instance": "V06 Heavy Jersey T-Shirt",
+          "present": true,
+          "view": "V06",
+          "file": "screens/V06-listing-full-04.png",
+          "evidence": "'HEAVY JERSEY T-SHIRT $65 AT RED HOOK'. The fact sheet gives Heavy Jersey T-Shirt (Red Hook)."
+        },
+        {
+          "element": "Each other-shop card on the S listing at A names a shop with the piece in S",
+          "instance": "V07 listing-s-p1 (20 cards)",
+          "present": true,
+          "view": "V07",
+          "file": "screens/V07-listing-s-p1-full-03.png",
+          "evidence": "Heavy Jersey 'S AT RED HOOK'; Straight Raw Selvedge Jeans x2 'S AT GREENPOINT'; Ribbed Merino Rollneck, Oversized Poplin Shirt, Bias-Cut Silk Skirt and Lambswool Fisherman Jumper 'S AT GREENPOINT AND RED HOOK'; Double-Faced Wool Coat, Seed Stitch Jumper, Cashmere Crewneck and Unlined Double-Faced Wool Wrap Coat 'S AT RED HOOK'; Padded Gilet, Silk Camisole, Merino Knit Vest, Wide-Leg Selvedge Jeans, Striped Cotton Shirt and the second Fisherman Jumper 'S AT GREENPOINT'; Bias-Cut Silk Slip Dress x2 and Check Wool Wrap Skirt 'S AT RED HOOK' (full-04). Each matches 'In S only at other shops'. The polo isn't listed."
+        },
+        {
+          "element": "Each other-shop card on the S listing at A names a shop with the piece in S",
+          "instance": "V07 listing-s-p2 (3 cards)",
+          "present": true,
+          "view": "V07",
+          "file": "screens/V07-listing-s-p2-full.png",
+          "evidence": "Check Wool Trousers 'S AT RED HOOK', Merino Boatneck 'S AT GREENPOINT', Short Collar Coat 'S AT RED HOOK'. All match the fact sheet."
+        },
+        {
+          "element": "Each other-shop card on the listing at C names a shop that has the piece",
+          "instance": "V08 listing (20 cards)",
+          "present": true,
+          "view": "V08",
+          "file": "screens/V08-listing-full-03.png",
+          "evidence": "Cashmere Polo Jumper 'AT GREENPOINT AND RED HOOK', Cord Collar Smock 'AT GREENPOINT', Leather Tote '2 LEFT AT GREENPOINT', Double-Faced Wool Coat '1 LEFT AT RED HOOK', Merino Column Dress 'AT GREENPOINT', Bias-Cut Silk Skirt 'AT GREENPOINT AND RED HOOK', Fold Top Pouch '2 LEFT AT GREENPOINT', Oversized Lambswool Scarf '2 LEFT AT RED HOOK', Cashmere Crewneck 'AT GREENPOINT AND RED HOOK', Unlined Wrap Coat 'AT GREENPOINT' and '1 LEFT AT RED HOOK', Lambswool Fisherman Jumper '3 LEFT AT RED HOOK'; on full-04: Strap Flat 'AT RED HOOK', Woven Neck Square and Herringbone Wrap 'AT GREENPOINT', Bias Panel Skirt 'AT GREENPOINT', Silk Camisole, Bias-Cut Silk Slip Dress, Suede Card Holder and Leather Mary Janes 'AT RED HOOK'. All match the fact sheet at C."
+        },
+        {
+          "element": "Each other-shop card on the S listing at C names a shop with the piece in S",
+          "instance": "V08 listing-s-p1 (21 cards)",
+          "present": true,
+          "view": "V08",
+          "file": "screens/V08-listing-s-p1-full-02.png",
+          "evidence": "Polo 'S AT GREENPOINT', Double-Faced Wool Coat 'S AT RED HOOK', Merino Column Dress 'S AT GREENPOINT', Poplin 'S AT RED HOOK', Bias-Cut Silk Skirt 'S AT GREENPOINT', Cashmere Crewneck 'S AT RED HOOK', Unlined Wrap Coat 'S AT GREENPOINT', Fisherman 'S AT RED HOOK', Bias Panel Skirt 'S AT GREENPOINT', Slip Dress 'S AT RED HOOK', Wide-Leg Jeans 'S AT GREENPOINT'; on full-03: Rib Cuff Column Dress, Check Wool Wrap Skirt, Waxed Cotton Field Jacket, Slip Dress, Check Wool Trousers, Short Collar Coat and Boxy Merino Cardigan 'S AT RED HOOK', and Ribbed Merino Cardigan, Fisherman and Merino Boatneck 'S AT GREENPOINT'. All 21 match. There's one page ('1-38 OF 38')."
+        }
+      ],
+      "explanation": "Every other-shop card in V06, on both pages of V07's S listing, and in V08's listing and S listing names a shop that has the piece (in S where the listing is filtered), exactly as the fact sheet gives it.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "I found no unsupported fact in V06-V08. The jeans' Greenpoint box gives the right ready time (Sunday from 12pm) and the right hours at A, and offers no cash. Counts on the other-shop cards name their own shop. There are no origin-less travel times, per-shop policies or bar hours. The midi dress doesn't appear as available on V06, and at C it's shown at Fort Greene, which is correct. Neither S listing lists a stale-export piece.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "At C (Sunday 6 December), V08 shows no shop fact wrong for the date. Its footer gives Fort Greene 'Sun Closed', and nothing presents Fort Greene as open today or gives Greenpoint's old hours. The V06 and V07 views at A show nothing wrong for that clock either.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-other-shop-offer",
+      "instances": [],
+      "explanation": "V06's only other-shop card (Heavy Jersey T-Shirt 'AT RED HOOK', screens/V06-listing-full-04.png) looks like any other card: it isn't greyed out and carries no sold-out label. The jeans card on the S listing says 'S AT GREENPOINT' (screens/V07-listing-s-p1-full-03.png). With S chosen, the jeans page (screens/V07-jeans-s-open.png) shows '1 at Greenpoint · ready tomorrow from 12pm' with a working 'Add to pickup cart' and 'Collect at Greenpoint', which agrees with the card.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-broken",
+      "instances": [],
+      "explanation": "Paging still works: V06 shows '1-48 OF 75' with pages 1 and 2, and V07's S filter splits into p1 '1-48 OF 51' and p2 '49-51 OF 51'. The S filter still narrows the listing (51 items at A, 38 at C), and the category pills and sort are still there. Nothing in these views shows a feature that has stopped working.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "At A, the jeans page's Greenpoint box says 'Shop open Tue-Sun 12pm-9pm, closed Mon' and promises no fitting room. No view at A says Greenpoint opens Mondays or has a fitting room.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-noise",
+      "instances": [],
+      "explanation": "The listing cards carry only the brand, name, price, a count or shop line and a swatch (screens/V06-listing-full-01.png, screens/V08-listing-full-03.png). None shows bar hours, cash or steps. The wine-glass picture on V08's editorial polo tile gives no bar facts.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-one-shop-copy",
+      "instances": [],
+      "explanation": "V06's intro now reads 'Pieces at our Fort Greene shop ... come first. Pieces at our other shops name the shop', and the note reads 'Unless a piece names another shop, it's at our Fort Greene shop'. Neither says everything listed is at Fort Greene. The other cases (home, help, footer at V04, desk) aren't in these views.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

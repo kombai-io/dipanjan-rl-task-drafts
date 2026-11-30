@@ -1,0 +1,89 @@
+
+> soren-and-thorne@0.1.0 start
+> ST_DEV_LOGIN=1 TZ=America/New_York node scripts/dev.mjs start
+
+
+> @st/desk@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/web@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/office@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/shop-system@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/messaging@0.1.0 start
+> TZ=America/New_York node --import tsx dist/main.js
+
+
+> @st/server@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/shop-system@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+(node:10816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @st/server@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+  ➜  Local:   http://127.0.0.1:59762/
+  ➜  Local:   http://127.0.0.1:59761/
+  ➜  Local:   http://127.0.0.1:59763/
+npm error Lifecycle script `start` failed with error:
+npm error code 143
+npm error path <checkout>/apps/web
+npm error workspace @st/web@0.1.0
+npm error location <checkout>/apps/web
+npm error command failed
+npm error command sh -c vite preview --host 127.0.0.1 --strictPort
+
+> soren-and-thorne@0.1.0 start
+> ST_DEV_LOGIN=1 TZ=America/New_York node scripts/dev.mjs start
+
+
+> @st/web@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/shop-system@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/server@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/messaging@0.1.0 start
+> TZ=America/New_York node --import tsx dist/main.js
+
+
+> @st/office@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/desk@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+(node:15851) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @st/server@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+  ➜  Local:   http://127.0.0.1:59761/
+
+> @st/shop-system@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+  ➜  Local:   http://127.0.0.1:59762/
+  ➜  Local:   http://127.0.0.1:59763/
