@@ -90,7 +90,9 @@ export function v3ScoreLines(score) {
   for (const g of score.guards_fired) out.push(`  - ${g.id}: ${g.how}`);
   out.push(`- Gates: ${score.gates.map((g) => `${g.id} ${g.pass ? 'pass' : `**fail** (${g.note})`}`).join(' · ')}`);
   if (score.groups_zeroed.length) out.push(`- Groups scored 0: ${score.groups_zeroed.map((z) => `${z.group} (${z.reason})`).join('; ')}`);
-  if (score.mode) out.push(`- Judging: ${score.mode} mode, ${score.calls?.length ?? '?'} calls${score.judge ? `, ${score.judge}` : ''}`);
+  // The checks asked again alone, with the rest of their call's answers kept (lib/v3/judging.mjs settleAnswers()).
+  const alone = (score.calls ?? []).filter((c) => c.alone?.length).map((c) => `${c.alone.join(', ')} (${c.call})`);
+  if (score.mode) out.push(`- Judging: ${score.mode} mode, ${score.calls?.length ?? '?'} calls${score.judge ? `, ${score.judge}` : ''}${alone.length ? `; re-asked alone, with the rest of the call's answers kept: ${alone.join('; ')}` : ''}`);
   if (score.scorer?.dir) out.push(`- Scored by the task's scorer: ${score.scorer.dir}`);
   for (const note of score.notes ?? []) out.push(`- ${note}`);
   out.push('', '| Item | Group | Verdict | Points | Note |', '| --- | --- | --- | --- | --- |');

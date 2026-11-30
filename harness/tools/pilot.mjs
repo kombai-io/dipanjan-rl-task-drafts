@@ -77,7 +77,7 @@ import { isDirTask, readTaskDir, writeSnapshot, describeTask } from './lib/v3/ta
 import { diffGuard } from './lib/v3/diffguard.mjs';
 import { captureBriefV3 } from './lib/v3/briefs.mjs';
 import { runScripted, checkScripted, leftViews, leftParts, mergeCaptureLogs, scriptedSummary, unopenedAccordions, keepScriptSaves, restoreScriptSaves, lastKitShots, writeRetryNote } from './lib/v3/scripted.mjs';
-import { planCalls, stageCalls, criticalCall, writeReaskNote } from './lib/v3/judging.mjs';
+import { planCalls, stageCalls, criticalCall, settleAnswers, callDirs, pendingDir } from './lib/v3/judging.mjs';
 import { v3ScoreLines, headline, hasScorer, snapshotScorer, loadTaskScorer } from './lib/v3/scorer.mjs';
 import {
   hasStack, stackOf, runClocks, claimPorts, releasePorts, stackEnv, stackOrigins, startStack, waitReady,
@@ -447,7 +447,7 @@ function tidy(state) {
     stopServers(state.site);
   }
   if (state.judgingId) fs.rmSync(path.join(JUDGING, state.judgingId), { recursive: true, force: true });
-  for (const call of state.judging?.calls ?? []) if (call.id) fs.rmSync(path.join(JUDGING, call.id), { recursive: true, force: true });
+  for (const call of state.judging?.calls ?? []) for (const id of [call.id, call.alone?.id]) if (id) fs.rmSync(path.join(JUDGING, id), { recursive: true, force: true });
 }
 
 function dropRun(state, reason, { g1Note = null } = {}) {
@@ -1794,39 +1794,17 @@ async function stageDir(state, session) {
 
 /**
  * Check every call that has no settled answer yet, with the task's scorer (judge_schemas.json and
- * judge_prompt.md §3). Returns the calls to dispatch again (an invalid answer, up to three asks in
- * all) and new critical re-asks. (`failed` stays empty: after three asks the items still invalid
- * have no valid answer, and the scorer gives the run no score and says to rerun the judge.)
+ * judge_prompt.md §3): lib/v3/judging.mjs's settleAnswers(). Returns the calls to dispatch again
+ * (an invalid answer, up to three asks in all: the whole call, or only its invalid items alone when
+ * the rest are valid) and new critical re-asks. (`failed` stays empty: after three asks the items
+ * still invalid have no valid answer, and the scorer gives the run no score and says to rerun the judge.)
  */
 function settleCalls({ state, judging, snapshot, scorer, evalDir, outDir }) {
-  const again = [];
   const failed = [];
-  for (const call of judging.calls) {
-    if (call.answers) continue;
-    const file = path.join(call.dir, 'answer.json');
-    const result = scorer.checkAnswer({ rubric: scorer.rubric, schemas: scorer.schemas, call, text: fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null });
-    call.problems = result.problems;
-    if (result.valid) {
-      call.answers = result.answers;
-      continue;
-    }
-    // Asked up to three times in all (judge_prompt.md §3). After that, an item whose answer is still
-    // invalid has none: every item must have a valid answer, so the run gets no score and the
-    // judge is rerun (the owner, 2026-11-22). The scorer finds these again in the saved answers.
-    if (call.attempts >= MAX_ASKS) {
-      call.answers = result.answers.filter((a) => !result.itemProblems[a.id]);
-      call.unjudged = Object.keys(result.itemProblems);
-      continue;
-    }
-    const keep = path.join(outDir, 'judging-attempts', `${call.call}-${call.attempts}.json`);
-    fs.mkdirSync(path.dirname(keep), { recursive: true });
-    if (fs.existsSync(path.join(call.dir, 'answer.json'))) fs.renameSync(path.join(call.dir, 'answer.json'), keep);
-    writeJson(`${keep.slice(0, -5)}.problems.json`, result.problems);
-    call.attempts += 1;
-    // The judge is told what was wrong (in the call folder's BRIEF.md), so it doesn't answer blind.
-    writeReaskNote(call.dir, { problems: result.problems, ask: call.attempts, maxAsks: MAX_ASKS });
-    again.push(call);
-  }
+  const { again } = settleAnswers({
+    calls: judging.calls, scorer, outDir, maxAsks: MAX_ASKS,
+    stageAlone: (specs) => stageV3Calls({ state, evalDir, snapshot, calls: specs, jobName: `judging-alone-${Date.now()}` }),
+  });
   if (failed.length || again.length) return { again, fresh: [], failed };
   // Every call answered: the re-asks the scorer says are owed (a second call, and a third when they
   // disagree): the critical tier's, and from revision 9 a firing guard's, on the views of the call it fired in.
@@ -1842,7 +1820,17 @@ function settleCalls({ state, judging, snapshot, scorer, evalDir, outDir }) {
   return { again, fresh, failed };
 }
 
-/** Copy each call's brief, call, answer and record (not the pictures) into <outDir>/judging/. */
+/** One line for a call that goes out again: its problems, and for an ask of some items alone, which and how many answers were kept. */
+function againText(call) {
+  const what = call.alone ? `${call.items.join(', ')} asked again alone (the call's ${call.kept} other answer${call.kept === 1 ? '' : 's'} kept)` : 'asked again';
+  return `${call.call}: ${what}: ${call.problems.slice(0, 4).join('; ')}`;
+}
+
+/**
+ * Copy each call's brief, call, answer and record (not the pictures) into <outDir>/judging/. A call
+ * whose invalid items were asked again alone has the merged answer.json, and its record says which
+ * items went alone and what each ask held (call.asks); each ask's own answer is in judging-attempts/.
+ */
 function keepCalls(judging, outDir) {
   const kept = [];
   for (const call of judging.calls) {
@@ -1851,11 +1839,15 @@ function keepCalls(judging, outDir) {
     for (const name of ['BRIEF.md', 'call.md', 'call.json', 'answer.json']) {
       if (fs.existsSync(path.join(call.dir, name))) fs.copyFileSync(path.join(call.dir, name), path.join(into, name));
     }
-    const run = findTranscript({ agentType: 'check-judge', marker: call.dir, since: judging.startedMs });
+    // The judges that answered: the call's own, and those of its asks of items alone.
+    const runs = [call.dir, ...(call.aloneDirs ?? [])].map((marker) => findTranscript({ agentType: 'check-judge', marker, since: judging.startedMs })).filter(Boolean);
     const record = {
       call: call.call, group: call.group, items: call.items, mode: call.mode, critical: !!call.critical,
       format: call.format, attempts: call.attempts, problems: call.problems ?? [],
-      models: run?.models ?? [], efforts: run?.efforts ?? [], dispatchedEffort: run?.dispatchedEffort ?? null,
+      ...(call.asks?.length ? { asks: call.asks } : {}),
+      ...(call.reaskedAlone?.length ? { reaskedAlone: call.reaskedAlone, merged: !!call.merged } : {}),
+      models: [...new Set(runs.flatMap((r) => r.models ?? []))], efforts: [...new Set(runs.flatMap((r) => r.efforts ?? []))],
+      dispatchedEffort: runs.find((r) => r.dispatchedEffort)?.dispatchedEffort ?? null,
       hashes: call.hashes, counts: call.counts,
       transport: 'Claude Code check-judge agent (no prompt cache, no structured-output format: the harness checks the schema)',
     };
@@ -1886,7 +1878,7 @@ function scoreJudging({ state, judging, scorer, scorerLabel, outDir, judgeModel,
   Object.assign(score, {
     task: state.task, variant: '', mode: judging.mode,
     judge: `${judgeModel} → ${models.join(', ') || 'unresolved'}, effort ${judgeEffort} → ${efforts.join(', ') || 'unresolved'}`,
-    calls: records.map((r) => ({ call: r.call, items: r.items.length, attempts: r.attempts, models: r.models, efforts: r.efforts })),
+    calls: records.map((r) => ({ call: r.call, items: r.items.length, attempts: r.attempts, ...(r.reaskedAlone ? { alone: r.reaskedAlone } : {}), models: r.models, efforts: r.efforts })),
     scorer: { dir: scorerLabel, rubric_sha256: scorer.rubric.sha256 },
   });
   writeJson(path.join(outDir, 'score.json'), score);
@@ -1915,15 +1907,15 @@ async function recordDir(state) {
   }
   if (again.length || fresh.length) {
     say(`RECORD  ${state.run}: ${again.length ? `${again.length} answer${again.length === 1 ? '' : 's'} invalid, asked again (up to ${MAX_ASKS} asks in all)` : ''}${again.length && fresh.length ? '; ' : ''}${fresh.length ? `${fresh.length} re-ask${fresh.length === 1 ? '' : 's'} (${fresh.map((c) => c.call).join(', ')})` : ''}`);
-    for (const call of again) say(`  ${call.call}: ${call.problems.slice(0, 4).join('; ')}`);
-    setActive(activeEntry(state, state.session, 'judge', judging.calls.filter((c) => !c.answers).map((c) => c.dir)));
+    for (const call of again) say(`  ${againText(call)}`);
+    setActive(activeEntry(state, state.session, 'judge', judging.calls.filter((c) => !c.answers).map(pendingDir)));
     dispatchJudges([...again, ...fresh], { model: state.judgeModel, effort: state.judgeEffort, then: `when they have all returned:  node tools/pilot.mjs record ${state.run}` });
     return;
   }
   const { score, models, efforts, dispatched } = scoreJudging({ state, judging, scorer, scorerLabel: 'eval/task/scorer', outDir: evalDir, judgeModel: state.judgeModel, judgeEffort: state.judgeEffort });
   state.judge = { models, efforts, dispatchedEffort: dispatched.length === 1 ? dispatched[0] : null };
   clearActive(state.run);
-  for (const call of judging.calls) fs.rmSync(call.dir, { recursive: true, force: true });
+  for (const dir of judging.calls.flatMap(callDirs)) fs.rmSync(dir, { recursive: true, force: true });
   state.status = 'scored';
   const warnings = [];
   if (!which.own) warnings.push(`prepared before scorers were snapshotted: scored with the task's scorer as it was at record time (${which.from}), kept in eval/task/scorer`);
@@ -2626,7 +2618,7 @@ async function rejudgeDir({ session, run, runDir, evalDir, meta, argv }) {
   const holder = getActive(run);
   if (holder && holder.session_id !== session) throw new Stop(`${run} is in use by another session (${holder.phase}). Wait for it, or if that session is gone:  node tools/pilot.mjs cleanup ${run}`);
   if (holder) {
-    for (const call of readJson(rejudgeFile(run), null)?.judging?.calls ?? []) fs.rmSync(call.dir, { recursive: true, force: true });
+    for (const dir of (readJson(rejudgeFile(run), null)?.judging?.calls ?? []).flatMap(callDirs)) fs.rmSync(dir, { recursive: true, force: true });
     clearActive(run);
   }
   const state = { ...meta, runDir, site: meta.checkout ?? null, group: meta.group ?? run, v3: readJson(path.join(evalDir, 'v3.json'), {}) };
@@ -2678,8 +2670,9 @@ async function rejudgeRecordDir(run, pending) {
   writeJson(rejudgeFile(run), pending);
   if (failed.length) throw new Stop(`JUDGE INCOMPLETE  ${failed.map((c) => c.call).join(', ')} answered invalidly twice. Run:  node tools/pilot.mjs cleanup   (and leave this re-judgment out)`);
   if (again.length || fresh.length) {
-    setActive(activeEntry(state, pending.session, 'judge', pending.judging.calls.filter((c) => !c.answers).map((c) => c.dir)));
+    setActive(activeEntry(state, pending.session, 'judge', pending.judging.calls.filter((c) => !c.answers).map(pendingDir)));
     say(`REJUDGE-RECORD  ${run}: ${again.length} asked again, ${fresh.length} re-ask${fresh.length === 1 ? '' : 's'}${fresh.length ? ` (${fresh.map((c) => c.call).join(', ')})` : ''}`);
+    for (const call of again) say(`  ${againText(call)}`);
     dispatchJudges([...again, ...fresh], { model: pending.judgeModel, effort: pending.judgeEffort, then: `when they have all returned:  node tools/pilot.mjs rejudge-record ${run}` });
     return;
   }
@@ -2689,7 +2682,7 @@ async function rejudgeRecordDir(run, pending) {
   if (!ownScorer) snapshotScorer(scorerDir, path.join(out, 'scorer'));
   writeJson(path.join(out, 'judge.json'), { judgedAt: localIso(), judgeModel: pending.judgeModel, judgeModels: models, judgeEffort: pending.judgeEffort, judgeEfforts: efforts, current: pending.current, scorer: scorerLabel });
   clearActive(run);
-  for (const call of pending.judging.calls) fs.rmSync(call.dir, { recursive: true, force: true });
+  for (const dir of pending.judging.calls.flatMap(callDirs)) fs.rmSync(dir, { recursive: true, force: true });
   fs.rmSync(rejudgeFile(run), { force: true });
   if (pending.current) fs.rmSync(pending.snapshot, { recursive: true, force: true });
   if (!ownScorer && !pending.current) fs.rmSync(scorerDir, { recursive: true, force: true });
@@ -2758,7 +2751,7 @@ function cleanRun(run) {
   const pending = readJson(rejudgeFile(run), null);
   if (pending) {
     if (pending.id) fs.rmSync(path.join(JUDGING, pending.id), { recursive: true, force: true });
-    for (const call of pending.judging?.calls ?? []) if (call.dir) fs.rmSync(call.dir, { recursive: true, force: true });
+    for (const dir of (pending.judging?.calls ?? []).flatMap(callDirs)) fs.rmSync(dir, { recursive: true, force: true });
     fs.rmSync(path.join(STATE, 'rejudge', `${run}-scorer`), { recursive: true, force: true });
     fs.rmSync(rejudgeFile(run), { force: true });
   }
