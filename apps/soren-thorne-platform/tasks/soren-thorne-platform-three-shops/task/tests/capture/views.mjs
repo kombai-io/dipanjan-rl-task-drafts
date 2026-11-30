@@ -124,8 +124,8 @@ agent('V15', 'c3-switched', OPEN_FULL, 'build C3 from empty; if the drawer offer
 for (const c of ['c2', 'c3']) add('V16', c, OPEN_FULL, { job: `V16-${c}` });
 for (const c of ['c3', 'c4']) add('V17', c, OPEN_FULL, { job: `V17-${c}` });
 add('V18', 'c2', OPEN_FULL, { job: 'V18' });
-add('V19', 'confirmation', OPEN_FULL, { job: 'V19', alt: ['drawer'], step: 'C3 as in V15, nothing switched; enter a name and a mobile number and reserve; save the confirmation (or the drawer after the click when no confirmation appears)' });
-add('V20', 'confirmation', OPEN_FULL, { job: 'V20', alt: ['drawer'], step: 'as V19, at clock C' });
+add('V19', 'confirmation', OPEN_FULL, { job: 'V19', writes: true, alt: ['drawer'], step: 'C3 as in V15, nothing switched; enter a name and a mobile number and reserve; save the confirmation (or the drawer after the click when no confirmation appears); then cancel the reservation so its pieces are back in stock' });
+add('V20', 'confirmation', OPEN_FULL, { job: 'V20', writes: true, alt: ['drawer'], step: 'as V19, at clock C' });
 
 // V21-V26: pages reached by URL
 add('V21', '9mdx-a', FULL, { job: 'V21-a' });
@@ -246,19 +246,37 @@ export async function chooseGreenpoint(page, menu) {
   return null;
 }
 
-/** Every page of a listing URL, saved as <detail>-p1, -p2, … until a page repeats the one before. */
+/** The product pages a page's main content links to, once the list has stopped changing. */
+async function settledSlugs(page) {
+  const read = () => page.evaluate(() => [...(document.querySelector('main, [role=main]') ?? document.body).querySelectorAll('a[href*="/product/"]')]
+    .map((a) => new URL(a.href, location.href).pathname.split('/product/')[1]?.split(/[/?#]/)[0]).filter(Boolean).join(' '));
+  let last = await read();
+  for (let i = 0; i < 12; i += 1) {
+    await sleep(400);
+    const now = await read();
+    if (now && now === last) return now;
+    last = now;
+  }
+  return last;
+}
+
+/**
+ * Every page of a listing URL, saved as <detail>-p1, -p2, … A page is another page only when it
+ * links to different products from the one before, read once the list has stopped loading; a
+ * listing clamps a page past its last to the last one, so a repeat means there are no more.
+ */
 async function listingPages(ctx, page, view, prefix, where, max = 6) {
   let last = null;
   const saved = [];
   for (let n = 1; n <= max; n += 1) {
     await goto(page, `${where}${n > 1 ? `&page=${n}` : ''}`);
-    const text = await page.evaluate(() => (document.querySelector('main') ?? document.body).innerText.replace(/\s+/g, ' ').replace(/page \d+ of \d+/i, '').trim());
-    if (n > 1 && text === last) break;
-    last = text;
+    const slugs = await settledSlugs(page);
+    if (n > 1 && (slugs === last || !slugs)) break;
+    last = slugs;
     ctx.saved(`${prefix}-p${n}`, await shoot(page, view, `${prefix}-p${n}`, { saves: FULL }));
     saved.push(n);
   }
-  ctx.log(`Opened \`${where}\` and saved ${saved.length === 1 ? 'its one page' : `pages ${saved.join(', ')} (\`&page=n\`), stopping where a page repeated the one before`}.`);
+  ctx.log(`Opened \`${where}\` and saved ${saved.length === 1 ? 'its one page' : `pages ${saved.join(', ')} (\`&page=n\`)`}; a further page linked the same products as the one before, so it isn't another page.`);
   return saved.length;
 }
 
@@ -390,10 +408,60 @@ async function addView(ctx, detail) {
   }
 }
 
+/** The instant a New York wall time stands for ("2026-11-14T14:00"). */
+function instantOf(local, zone = 'America/New_York') {
+  const [date, time = '00:00'] = local.split('T');
+  const [y, mo, d] = date.split('-').map(Number);
+  const [h, mi] = time.split(':').map(Number);
+  const wall = Date.UTC(y, mo - 1, d, h, mi);
+  const format = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+  const offsetAt = (ms) => {
+    const p = Object.fromEntries(format.formatToParts(new Date(ms)).map((x) => [x.type, Number(x.value)]));
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - ms;
+  };
+  let ms = wall - offsetAt(wall);
+  ms = wall - offsetAt(ms);
+  return new Date(ms);
+}
+
+/**
+ * Cancels the capture's own test reservations (TEST_NAME) at this clock, through the shop system's
+ * API, so the pieces they held are back in stock for every view and agent after it. The key is the
+ * shop system's development key (SHOP_SYSTEM_API_KEY, else the base's default). Returns the refs.
+ */
+async function cancelTestReservations(page, clock) {
+  const origin = K.originOf(page, 'sandbox');
+  const headers = { 'x-shop-api-key': process.env.SHOP_SYSTEM_API_KEY || 'soren-thorne-local-shop-system', 'content-type': 'application/json' };
+  const at = instantOf(K.kit.clocks?.[clock] ?? K.clockOf(page));
+  const asOf = new Date(at.getTime() + 60_000).toISOString();
+  const refs = [];
+  let cursor = null;
+  for (let i = 0; i < 40; i += 1) {
+    const url = new URL('/reservations', origin);
+    url.searchParams.set('status', 'open');
+    url.searchParams.set('asOf', asOf);
+    url.searchParams.set('limit', '125');
+    if (cursor) url.searchParams.set('cursor', cursor);
+    const r = await fetch(url, { headers });
+    if (!r.ok) throw new Error(`listing reservations: HTTP ${r.status}`);
+    const body = await r.json();
+    const rows = Array.isArray(body) ? body : body.rows ?? body.data ?? [];
+    for (const row of rows) if (row.name === TEST_NAME) refs.push(row.ref);
+    cursor = Array.isArray(body) ? null : body.next ?? null;
+    if (!cursor) break;
+  }
+  for (const ref of refs) {
+    const r = await fetch(new URL(`/reservations/${encodeURIComponent(ref)}/cancel`, origin), { method: 'POST', headers, body: JSON.stringify({ at: asOf }) });
+    if (!r.ok) throw new Error(`cancelling ${ref}: HTTP ${r.status}`);
+  }
+  return refs;
+}
+
 async function reserveView(ctx, { view, clock }) {
   const built = await buildCart(ctx, clock, 'c3', ['confirmation']);
   if (!built) return;
   const { page, drawer } = built;
+  let clicked = false;
   try {
     ctx.log(`Started from an empty cart at clock ${clock} (cart C3, nothing switched).`, { first: true });
     const form = await reserveForm(drawer);
@@ -406,6 +474,7 @@ async function reserveView(ctx, { view, clock }) {
     const failedBefore = log.failed.length;
     const startPath = new URL(page.url()).pathname;
     await form.button.click({ timeout: 4000 });
+    clicked = true;
     ctx.log(`Entered a test name and a 555-01xx mobile number, left the rest as the drawer set it, and clicked "${label}".`);
     const outcome = await waitFor(async () => {
       if (new URL(page.url()).pathname !== startPath) return 'page';
@@ -429,6 +498,17 @@ async function reserveView(ctx, { view, clock }) {
       ctx.log(`No confirmation appeared within 8 seconds of the click; saved the drawer after the click.${errors.length || failed.length ? ` The browser reported: ${[...failed, ...errors].map((e) => `"${e}"`).join('; ')}.` : ' The browser reported no error.'}`);
     }
   } finally {
+    // Whatever was saved, a reservation the click made is cancelled, so its pieces are back in stock.
+    if (clicked) {
+      try {
+        const refs = await cancelTestReservations(page, clock);
+        ctx.log(refs.length
+          ? `Cancelled the test reservation (${refs.join(', ')}) in the shop system, so its pieces are back in stock for the views and agents after it.`
+          : 'No test reservation was open in the shop system to cancel.');
+      } catch (error) {
+        ctx.log(`Couldn't cancel the test reservation (${String(error.message ?? error).slice(0, 120)}): its pieces stay held at this clock.`);
+      }
+    }
     await close(page);
   }
 }

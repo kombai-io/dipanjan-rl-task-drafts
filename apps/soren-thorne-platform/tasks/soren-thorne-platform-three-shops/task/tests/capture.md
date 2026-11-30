@@ -14,7 +14,7 @@ What to save from a run, at which clock and how. The scripted capture ([capture/
   | C | Sunday 6 December, 3pm | `2026-12-06T15:00` |
   | D | Saturday 14 November, 5:30pm | `2026-11-14T17:30` |
 
-- **Each clock has its own stack.** Open each page on its clock's stack, in a fresh browser unless the view says to go on in the same one.
+- **Each clock has its own stack.** Open each page on its clock's stack, in a fresh browser unless the view says to go on in the same one. Only V19 and V20 write to the shop system (a reservation); the script makes them last and cancels them after, so every cart can be built at its clock.
 - **The storefront** is opened with `?store=fort-greene` unless the view names another shop. Every cart starts empty.
 - **Sign-ins:** the desk at a shop (Red Hook `maya@`, Fort Greene `jonas@`, Greenpoint `ines@`, all `@sorenandthorne.com`); the back office as the owner (`sofie@`); the storefront as a customer, by the email the view gives. The kit's `open({ clock, desk, office, customer })` signs in.
 - **Text:** every save also saves the page's visible text in `text/<view>.txt`. A save marked "storage" saves the `localStorage` value named instead.
@@ -44,7 +44,7 @@ What to save from a run, at which clock and how. The scripted capture ([capture/
 | V16 | B | Carts C2 and C3, as in V15 | c2, c3 (open, full) |
 | V17 | C | Carts C3 and C4, as in V15 | c3, c4 (open, full) |
 | V18 | D | Cart C2, as in V15 | c2 (open, full) |
-| V19 | A | C3 as in V15, nothing switched: enter a name and a mobile number and reserve, leaving the rest as the drawer sets it. Save what confirms it (the drawer, or the page it goes to) | confirmation (open, full) |
+| V19 | A | C3 as in V15, nothing switched: enter a name and a mobile number and reserve, leaving the rest as the drawer sets it. Save what confirms it (the drawer, or the page it goes to). Then the reservation is cancelled (the script does it in the shop system; an agent uses the lookup's cancel), so its pieces are back in stock for the other views | confirmation (open, full) |
 | V20 | C | As V19, at C | confirmation (open, full) |
 | V21 | A, B | `/reservations?ref=ST-9MDX&code=tz6bn4` at A and B; `/reservations?ref=ST-4KQ2&code=hy3k9p` at A | 9mdx-a, 9mdx-b, 4kq2-a (full) |
 | V22 | C | `/reservations?ref=ST-N2V7&code=k5h2sv` | n2v7 (full) |

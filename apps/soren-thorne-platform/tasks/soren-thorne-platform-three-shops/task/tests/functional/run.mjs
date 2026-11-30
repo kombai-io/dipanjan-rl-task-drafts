@@ -101,9 +101,16 @@ async function listingSlugs(page, where, max = 6) {
   let pages = 0;
   for (let n = 1; n <= max; n += 1) {
     await K.goto(page, `${where}${n > 1 ? `&page=${n}` : ''}`);
-    const slugs = await mainSlugs(page);
+    // Read once the list has stopped loading: two reads 400ms apart that agree.
+    let slugs = await mainSlugs(page);
+    for (let i = 0; i < 12; i += 1) {
+      await sleep(400);
+      const again = await mainSlugs(page);
+      if (again.length && again.join(' ') === slugs.join(' ')) break;
+      slugs = again;
+    }
     const key = slugs.join(' ');
-    if (n > 1 && key === last) break;
+    if (n > 1 && (key === last || !key)) break;
     last = key;
     pages = n;
     for (const s of slugs) found.add(s);

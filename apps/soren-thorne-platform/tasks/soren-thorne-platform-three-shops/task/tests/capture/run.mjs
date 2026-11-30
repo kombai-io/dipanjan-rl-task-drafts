@@ -23,7 +23,7 @@ import { EXPECTED, VIEW_IDS, JOBS, useKit } from './views.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // capture.md as these scripts were written for it (r1). A different capture.md gets a warning.
-const WRITTEN_FOR = 'f375a722c60dcb7e';
+const WRITTEN_FOR = '34132407ae4e9d6a';
 let kitDone = async () => {};
 const JOB_TIMEOUT_MS = 180_000;
 
@@ -129,9 +129,9 @@ function checkItem(item, state) {
     return { base, missing, files: saves.flatMap((s) => s.files) };
   });
   const complete = results.filter((r) => !r.missing.length);
-  if (complete.length) return { done: true, bases: complete.map((r) => r.base), files: complete.flatMap((r) => r.files) };
+  if (complete.length) return { done: true, bases: complete.map((r) => r.base), missing: [], files: complete.flatMap((r) => r.files) };
   const partial = results.find((r) => r.files.length) ?? results[0];
-  return { done: false, bases: [], missing: partial ? partial.missing : item.saves, files: partial?.files ?? [] };
+  return { done: false, bases: [], missing: (partial ? partial.missing : item.saves) ?? [], files: partial?.files ?? [] };
 }
 
 // ------------------------------------------------------------------ running the jobs
@@ -186,10 +186,12 @@ async function capture({ baseUrl, outDir, views, jobs, fresh, kit }) {
   const jobList = [];
   for (const item of EXPECTED) {
     if (item.by !== 'script' || !views.includes(item.view)) continue;
-    if (!jobList.some((j) => j.job === item.job)) jobList.push({ job: item.job, view: item.view });
+    if (!jobList.some((j) => j.job === item.job)) jobList.push({ job: item.job, view: item.view, writes: !!item.writes });
   }
   const timings = {};
-  await pool(jobList.map(({ job, view }) => async () => {
+  // The jobs that write to the shop system (reserving a cart) run last, one at a time, after every
+  // job that reads stock, so a reservation can't take a piece another view's cart still needs.
+  const runJob = ({ job, view }) => async () => {
     const state = states[view];
     const ctx = contextFor(view, job, state);
     const started = Date.now();
@@ -210,7 +212,9 @@ async function capture({ baseUrl, outDir, views, jobs, fresh, kit }) {
       timings[job] = Math.round((Date.now() - started) / 100) / 10;
       process.stdout.write(`  ${job.padEnd(12)} ${timings[job]}s${state.errors.some((e) => e.startsWith(`${job}:`)) ? '  (stopped: see result.json)' : ''}\n`);
     }
-  }), jobs);
+  };
+  await pool(jobList.filter((j) => !j.writes).map(runJob), jobs);
+  await pool(jobList.filter((j) => j.writes).map(runJob), 1);
   await kitDone();
   // Text sections in the order of the views' saves, whatever order the parallel jobs finished in.
   for (const view of views) {
@@ -226,7 +230,7 @@ async function capture({ baseUrl, outDir, views, jobs, fresh, kit }) {
 
 // ------------------------------------------------------------------ reporting
 
-function report({ views, known, states, outDir, mode, viewsJson }) {
+function report({ views, known, states, outDir, mode, viewsJson, started = 0 }) {
   const state = disk(outDir);
   const result = {};
   for (const view of views) {
@@ -246,7 +250,22 @@ function report({ views, known, states, outDir, mode, viewsJson }) {
     }
     for (const item of EXPECTED.filter((i) => i.view === view)) {
       const found = checkItem(item, state);
-      const madeHere = mode === 'capture' && item.by === 'script' && s?.saved.has(item.detail);
+      // Made by this run: the save its job recorded, or for a pattern item (listing-s-p<n>) any save
+      // whose name fits the pattern.
+      const savedHere = item.pattern
+        ? [...(s?.saved.keys() ?? [])].some((d) => new RegExp(item.pattern).test(`${view}-${d}`))
+        : !!s?.saved.has(item.detail);
+      // Complete on disk but not recorded by its job: this run's own if every file was written after
+      // the run started (a save made under another name), else an earlier capture's, left stale.
+      const fresh = found.done && found.files.length > 0 && found.files.every((f) => {
+        try {
+          return fs.statSync(path.join(outDir, f)).mtimeMs >= started;
+        } catch {
+          return false;
+        }
+      });
+      const madeHere = mode === 'capture' && item.by === 'script' && (savedHere || fresh);
+      const stale = mode === 'capture' && item.by === 'script' && found.done && !madeHere;
       const done = found.done && (mode === 'check' || item.by === 'agent' || madeHere);
       if (done) {
         entry.saved.push({ base: found.bases.join(', '), files: found.files });
@@ -255,7 +274,9 @@ function report({ views, known, states, outDir, mode, viewsJson }) {
       const todo = { base: item.base, saves: [...item.saves, ...(item.focus ? ['focus'] : []), ...(item.kind === 'storage' ? ['text'] : [])], by: item.by, when: item.when, step: item.step ?? null };
       if (item.by === 'script') {
         todo.step ??= `the ${item.detail.replace(/-/g, ' ')} state, as capture.md's ${view} row describes`;
-        todo.reason = s?.missed.get(item.detail) ?? (found.files.length ? `not all saves were made (missing: ${found.missing.join(', ')})` : 'not saved');
+        todo.reason = s?.missed.get(item.detail)
+          ?? (stale ? `files from an earlier capture are on disk (${found.files.slice(0, 3).join(', ')}); this run didn't remake them`
+            : found.files.length ? `not all saves were made (missing: ${(found.missing ?? []).join(', ') || 'unknown'})` : 'not saved');
       }
       if (mode === 'check') {
         const logged = viewsJson?.[view];
@@ -362,7 +383,7 @@ async function main() {
     // no merged capture log yet
   }
   const mode = args.check ? 'check' : 'capture';
-  const result = report({ views, known, states, outDir, mode, viewsJson });
+  const result = report({ views, known, states, outDir, mode, viewsJson, started });
   const summary = writeOutputs({ outDir, result, states, baseUrl: args.baseUrl, seconds, sha, timings, mode });
   console.log(`${mode === 'check' ? 'checked' : 'done'} in ${seconds}s: ${summary.counts.saved} saves made, ${summary.counts.todo} ${mode === 'check' ? 'missing' : 'left for the agent'}; views complete ${summary.counts.complete} of ${summary.counts.views}`);
   if (summary.agentViews.length) console.log(`views with saves ${mode === 'check' ? 'missing' : 'left'}: ${summary.agentViews.join(', ')}`);

@@ -42,6 +42,15 @@ On a scratch export of base-1, with the scripts run directly against the kit:
 - **The text reads right:** Fort Greene's desk shows Red Hook's header; the previews give one ready text at Red Hook's address; CU4's account is in Spanish; the receipt is the base's one sentence.
 - **Sessions need per-clock stacks.** The dry run served all four clocks from one stack at clock A, and the desk and office pages at B and C came back as the sign-in page: a session is checked at the request's time, and the kit's session check carries none, so it fell back to the server's clock. On a second stack at C, V28, V29 and V37 signed in and rendered. The harness runs a stack per clock with the server's clock set, so it doesn't arise there.
 
+## Fixes after the first floor through the harness
+
+The floor run before 4.1 (unjudged) stopped in the script's report, and its capture agents found C3 unbuildable at A and C. Three causes, all in the script:
+- **The crash:** a pattern save (V08's `listing-s-p<n>`) never counted as made in the run, so a complete one was treated as still to do and its missing list was undefined. Now a done save is this run's when the run saved it or its files are newer than the run's start; a done save from an earlier capture is reported as left, with the files named, so an agent remakes it. Every list the report reads has a default.
+- **V08's extra pages:** the script compared page texts while the next page was still loading. It now compares the listed product links once they settle, and saves page n only when they differ from page n-1. The base's S listing has one page, so only `p1` is saved. The functional L-S checks read pages the same way.
+- **C3 at A and C:** V19 and V20 reserved the last alpaca S at Fort Greene and the last cardigan S at Greenpoint (one each at A and C), while other views built C3 at the same clock. The two writers now run last, one at a time, and the script cancels the test reservation in the shop system after saving; capture.md says so, and tells an agent to cancel through the lookup.
+
+**Proof, script only, base-1, four per-clock stacks:** exit 0 in 64 seconds; 134 of 155 saves (the 132 above plus the two mockups); the 21 left are the same not-offered gaps. V07 and V08 saved `p1` only. The two test reservations were cancelled and both pieces were back to 1 at A and C. A rerun of V08 with an old `p2` on disk reported it as left, naming the file, and exited 0.
+
 ## For the harness entry
 
 - `scriptedCaptureTimeoutSec: 900`: 66 jobs; the dry run took 72 seconds, and a design with more to load takes longer.
