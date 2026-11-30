@@ -91,6 +91,18 @@
     {
       "ok": true,
       "text": "At C, Red Hook's desk has a split whose other part is at Fort Greene"
+    },
+    {
+      "ok": true,
+      "text": "At A, the polo in XS and the jeans in S are only at Greenpoint"
+    },
+    {
+      "ok": true,
+      "text": "Each desk action has a line at its shop and one elsewhere"
+    },
+    {
+      "ok": true,
+      "text": "CU1 has a Greenpoint purchase"
     }
   ],
   "shops": {

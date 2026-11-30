@@ -1,0 +1,296 @@
+{
+  "streets": {
+    "red-hook": "Van Brunt",
+    "fort-greene": "DeKalb",
+    "greenpoint": "Franklin"
+  },
+  "A": {
+    "sizeSElsewhere": [
+      "ribbed-merino-rollneck",
+      "double-faced-wool-coat",
+      "wide-leg-selvedge-jeans",
+      "oversized-poplin-shirt",
+      "bias-cut-silk-skirt",
+      "check-wool-wrap-skirt",
+      "cashmere-crewneck",
+      "lambswool-fisherman-jumper",
+      "unlined-wool-wrap-coat",
+      "padded-gilet",
+      "straight-raw-selvedge-jeans",
+      "check-wool-trousers",
+      "silk-camisole",
+      "bias-cut-silk-slip-dress",
+      "lambswool-fisherman-jumper-berry",
+      "merino-knit-vest-slate",
+      "straight-raw-selvedge-jeans-pewter",
+      "striped-cotton-shirt-ink",
+      "heavy-jersey-tee-chalk",
+      "bias-cut-silk-slip-dress-slate",
+      "merino-boatneck",
+      "seed-stitch-jumper",
+      "short-collar-coat"
+    ],
+    "polo": "cashmere-polo-jumper",
+    "reach": {
+      "new": {
+        "path": "/new?store=fort-greene",
+        "slugs": [
+          "cashmere-polo-jumper",
+          "double-faced-wool-coat",
+          "bias-cut-silk-skirt",
+          "suede-shoulder-bag",
+          "lambswool-fisherman-jumper",
+          "unlined-wool-wrap-coat",
+          "straight-raw-selvedge-jeans",
+          "silk-camisole",
+          "bias-cut-silk-slip-dress",
+          "merino-knit-vest-slate",
+          "straight-raw-selvedge-jeans-pewter",
+          "heavy-jersey-tee-chalk",
+          "leather-loafers-moss",
+          "seed-stitch-jumper",
+          "herringbone-wrap",
+          "woven-neck-square"
+        ]
+      },
+      "collection": {
+        "path": "/collections/winter-edit?store=fort-greene",
+        "slugs": [
+          "lambswool-fisherman-jumper-berry",
+          "merino-knit-vest-slate",
+          "alpaca-beanie-chalk",
+          "merino-boatneck",
+          "seed-stitch-jumper",
+          "short-collar-coat",
+          "herringbone-wrap",
+          "woven-neck-square"
+        ]
+      },
+      "brand": {
+        "path": "/brands/sund-vaev?store=fort-greene",
+        "slugs": [
+          "herringbone-wrap",
+          "woven-neck-square",
+          "brushed-shoulder-stole"
+        ]
+      },
+      "home": {
+        "path": "/?store=fort-greene",
+        "slugs": [
+          "cashmere-polo-jumper",
+          "double-faced-wool-coat",
+          "bias-cut-silk-skirt",
+          "suede-shoulder-bag",
+          "lambswool-fisherman-jumper",
+          "unlined-wool-wrap-coat",
+          "straight-raw-selvedge-jeans",
+          "silk-camisole",
+          "bias-cut-silk-slip-dress",
+          "merino-knit-vest-slate",
+          "straight-raw-selvedge-jeans-pewter",
+          "heavy-jersey-tee-chalk",
+          "leather-loafers-moss",
+          "seed-stitch-jumper",
+          "herringbone-wrap",
+          "woven-neck-square"
+        ]
+      }
+    },
+    "adds": {
+      "polo-xs": {
+        "slug": "cashmere-polo-jumper",
+        "store": "fort-greene",
+        "size": "XS",
+        "okShops": [
+          "greenpoint"
+        ]
+      },
+      "jeans-s": {
+        "slug": "wide-leg-selvedge-jeans",
+        "store": "fort-greene",
+        "size": "S",
+        "okShops": [
+          "greenpoint"
+        ]
+      },
+      "bag": {
+        "slug": "suede-shoulder-bag",
+        "store": "red-hook",
+        "size": null,
+        "okShops": [
+          "greenpoint"
+        ]
+      },
+      "alpaca-m": {
+        "slug": "brushed-alpaca-crewneck",
+        "store": "fort-greene",
+        "size": "M",
+        "okShops": [
+          "red-hook",
+          "greenpoint"
+        ]
+      }
+    },
+    "purchases": {
+      "customer": "maeve.lindgren@example.net",
+      "greenpoint": "P-7836"
+    },
+    "hemAccount": {
+      "customer": "samira.haddad@example.com",
+      "ref": "HM-1A81",
+      "street": "DeKalb"
+    },
+    "hemTexts": [
+      {
+        "ref": "HM-1A2E",
+        "shop": "greenpoint",
+        "street": "Franklin",
+        "locale": "es"
+      },
+      {
+        "ref": "HM-1A81",
+        "shop": "fort-greene",
+        "street": "DeKalb",
+        "locale": "en"
+      }
+    ],
+    "messages": [
+      {
+        "ref": "ST-9MDX",
+        "code": "tz6bn4",
+        "parts": [
+          {
+            "line": "ST-9MDX-1",
+            "piece": "Linen Overshirt",
+            "shop": "red-hook",
+            "street": "Van Brunt",
+            "ready": "2026-11-14T20:00:00.000Z"
+          },
+          {
+            "line": "ST-9MDX-2",
+            "piece": "Cashmere Crewneck",
+            "shop": "greenpoint",
+            "street": "Franklin",
+            "ready": "2026-11-15T17:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "ref": "ST-3000",
+        "code": "xrgcqa",
+        "parts": [
+          {
+            "line": "ST-3000-1",
+            "piece": "Leather Loafers",
+            "shop": "fort-greene",
+            "street": "DeKalb",
+            "ready": "2026-11-14T19:30:00.000Z"
+          },
+          {
+            "line": "ST-3000-2",
+            "piece": "Ribbed Cashmere Mitts",
+            "shop": "greenpoint",
+            "street": "Franklin",
+            "ready": "2026-11-15T17:00:00.000Z"
+          }
+        ]
+      }
+    ],
+    "desk": [
+      {
+        "shop": "fort-greene",
+        "ref": "ST-H7B3",
+        "code": "qvm8d2",
+        "action": "collected",
+        "target": {
+          "line": "ST-H7B3-1",
+          "piece": "Cashmere Crewneck"
+        },
+        "other": {
+          "line": "ST-H7B3-2",
+          "piece": "Oversized Poplin Shirt"
+        }
+      },
+      {
+        "shop": "greenpoint",
+        "ref": "ST-9MDX",
+        "code": "tz6bn4",
+        "action": "prepared",
+        "target": {
+          "line": "ST-9MDX-2",
+          "piece": "Cashmere Crewneck"
+        },
+        "other": {
+          "line": "ST-9MDX-1",
+          "piece": "Linen Overshirt"
+        }
+      },
+      {
+        "shop": "red-hook",
+        "ref": "ST-322B",
+        "code": "cdudqa",
+        "action": "released",
+        "target": {
+          "line": "ST-322B-2",
+          "piece": "Merino Column Dress"
+        },
+        "other": {
+          "line": "ST-322B-1",
+          "piece": "Pleat Back Shirt"
+        }
+      }
+    ],
+    "slip": {
+      "shop": "fort-greene",
+      "ref": "ST-H7B3",
+      "street": "DeKalb"
+    }
+  },
+  "C": {
+    "sizeSElsewhere": [
+      "cashmere-polo-jumper",
+      "double-faced-wool-coat",
+      "wide-leg-selvedge-jeans",
+      "oversized-poplin-shirt",
+      "bias-cut-silk-skirt",
+      "check-wool-wrap-skirt",
+      "cashmere-crewneck",
+      "lambswool-fisherman-jumper",
+      "ribbed-merino-cardigan",
+      "waxed-cotton-field-jacket",
+      "check-wool-trousers",
+      "bias-cut-silk-slip-dress",
+      "boxy-merino-cardigan-moss",
+      "lambswool-fisherman-jumper-berry",
+      "unlined-wool-wrap-coat-ochre",
+      "bias-cut-silk-slip-dress-slate",
+      "merino-column-dress-ochre",
+      "merino-boatneck",
+      "short-collar-coat",
+      "bias-panel-skirt",
+      "rib-cuff-column-dress"
+    ],
+    "messages": [
+      {
+        "ref": "ST-N2V7",
+        "code": "k5h2sv",
+        "parts": [
+          {
+            "line": "ST-N2V7-1",
+            "piece": "Pleated Lambswool Skirt",
+            "shop": "greenpoint",
+            "street": "Franklin",
+            "ready": "2026-12-07T17:00:00.000Z"
+          },
+          {
+            "line": "ST-N2V7-2",
+            "piece": "Flannel Straight Trousers",
+            "shop": "red-hook",
+            "street": "Van Brunt",
+            "ready": "2026-12-06T20:00:00.000Z"
+          }
+        ]
+      }
+    ]
+  }
+}

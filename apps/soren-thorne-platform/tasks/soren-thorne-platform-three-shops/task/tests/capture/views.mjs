@@ -196,7 +196,7 @@ function header(page) {
  * The header's shop menu: a control in the header named for a shop, "your shop", or "choose a
  * shop". Opens it and returns { kind, panel, select }; null when there's no such control.
  */
-async function openShopMenu(page) {
+export async function openShopMenu(page) {
   const head = header(page);
   const shopWords = /(red hook|fort greene|greenpoint|your shop|choose (a |your )?shop|change shop|select (a )?shop|\bshop:)/i;
   const skip = /(visit|cart|account|search|newsletter)/i;
@@ -226,7 +226,7 @@ async function openShopMenu(page) {
 }
 
 /** In an open shop menu, chooses Greenpoint. Returns the control's name, or null. */
-async function chooseGreenpoint(page, menu) {
+export async function chooseGreenpoint(page, menu) {
   if (menu.kind === 'select') {
     const value = await menu.select.evaluate((el) => [...el.options].find((o) => /greenpoint/i.test(o.textContent))?.value ?? null);
     if (!value) return null;
@@ -304,7 +304,7 @@ async function productPage(ctx, { clock, view, key, store = FG, before = true, a
 }
 
 /** Adds one piece on its own page: chooses the size, presses the page's add button, waits for a stored line. Returns null, or why not. */
-async function addOne(page, key, store, size) {
+export async function addOne(page, key, store, size) {
   const product = PRODUCTS[key];
   const where = `/product/${product.slug}?store=${store}`;
   await goto(page, where);

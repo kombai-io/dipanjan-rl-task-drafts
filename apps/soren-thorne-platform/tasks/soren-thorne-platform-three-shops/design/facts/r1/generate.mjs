@@ -4,7 +4,8 @@
 //
 //   cd <scratch export of base-1, installed>
 //   TZ=America/New_York node --import tsx <this file> --base . --sandbox http://127.0.0.1:4100 \
-//     --out <design/facts/r1> --scenario <task/tests/capture/scenario.json>
+//     --out <design/facts/r1> --scenario <task/tests/capture/scenario.json> \
+//     --expect <task/tests/functional/expect.json>
 //
 // It reads the shop system's live state over its API at each clock (stock, the export, shops,
 // reservations, alerts), the platform's seed files for catalog, customers, hems and saved pieces,
@@ -16,7 +17,7 @@ import { pathToFileURL } from 'node:url';
 
 const args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, '')] = process.argv[i + 1];
-for (const k of ['base', 'sandbox', 'out', 'scenario']) if (!args[k]) throw new Error(`--${k} is required`);
+for (const k of ['base', 'sandbox', 'out', 'scenario', 'expect']) if (!args[k]) throw new Error(`--${k} is required`);
 if (process.env.TZ !== 'America/New_York') throw new Error('Run with TZ=America/New_York: pickup.ts reads local time.');
 const base = path.resolve(args.base);
 const KEY = args.key ?? 'soren-thorne-local-shop-system';
@@ -252,6 +253,54 @@ facts.countSheetB = { greenpointPieces: products.filter((p) => has(stockAt.B, p.
 const c = stockAt.C;
 facts.alertsBackOnlyAtGreenpointByC = alerts.filter((x) => shopsWith(c, x.slug, x.size).join() === 'greenpoint' && !shopsWith(stockAt.A, x.slug, x.size).length).map((x) => ({ id: x.id, email: x.email, piece: name(x.slug), size: x.size }));
 
+// The functional checks' expectations: slugs, streets, ready instants, the desk actions. Read by
+// task/tests/functional/run.mjs; facts only, never platform code.
+const STREET = { 'red-hook': 'Van Brunt', 'fort-greene': 'DeKalb', 'greenpoint': 'Franklin' };
+const sizeSElsewhere = (k) => products.filter((p) => p.sizes?.includes('S') && place(stockAt[k], p.slug, 'S') === 'elsewhere').map((p) => p.slug);
+const readyParts = (ref) => resv[ref].items.map((i) => ({ line: i.id, piece: name(i.slug), shop: i.storeId, street: STREET[i.storeId], ready: pickupWindow(shopRec[i.storeId], new Date(resv[ref].createdAt)).ready.toISOString() }));
+const oneSize = (slug) => (bySlug[slug].sizes?.length === 1 ? bySlug[slug].sizes[0] : null);
+const addOf = (slug, store, size) => ({ slug, store, size, okShops: shopsWith(a, slug, size ?? oneSize(slug)) });
+const deskTarget = (shop, ref, action) => {
+  const items = resv[ref].items;
+  const target = items.find((i) => i.storeId === shop);
+  const other = items.find((i) => i.storeId !== shop);
+  return { shop, ref, code: resv[ref].code, action, target: { line: target.id, piece: name(target.slug) }, other: { line: other.id, piece: name(other.slug) } };
+};
+const gpPurchase = facts.account.purchasesCU1.find((p) => p.shop === 'greenpoint');
+const expectations = {
+  streets: STREET,
+  A: {
+    sizeSElsewhere: sizeSElsewhere('A'),
+    polo: 'cashmere-polo-jumper',
+    reach: {
+      new: { path: '/new?store=fort-greene', slugs: products.filter((p) => p.isNew && place(a, p.slug) === 'elsewhere').map((p) => p.slug) },
+      collection: { path: `/collections/winter-edit?store=fort-greene`, slugs: (collections['winter-edit'] ?? []).filter((slug) => place(a, slug) === 'elsewhere') },
+      brand: { path: `/brands/${catalogSlug(gpOnly[0])}?store=fort-greene`, slugs: products.filter((p) => p.brand === gpOnly[0]).map((p) => p.slug) },
+      home: { path: '/?store=fort-greene', slugs: products.filter((p) => p.isNew && place(a, p.slug) === 'elsewhere').map((p) => p.slug) },
+    },
+    adds: {
+      'polo-xs': addOf('cashmere-polo-jumper', 'fort-greene', 'XS'),
+      'jeans-s': addOf('wide-leg-selvedge-jeans', 'fort-greene', 'S'),
+      bag: addOf('suede-shoulder-bag', 'red-hook', null),
+      'alpaca-m': addOf('brushed-alpaca-crewneck', 'fort-greene', 'M'),
+    },
+    purchases: { customer: cu.CU1.email, greenpoint: gpPurchase?.id ?? null },
+    hemAccount: { customer: cu.CU6.email, ref: facts.hems.find((h) => h.customer === 'CU6').ref, street: STREET['fort-greene'] },
+    hemTexts: facts.hems.filter((h) => h.customer === 'CU6' || h.customer === 'CU4').map((h) => ({ ref: h.ref, shop: h.shop, street: STREET[h.shop], locale: h.locale })),
+    messages: ['ST-9MDX', cu4split.ref].map((ref) => ({ ref, code: resv[ref].code, parts: readyParts(ref) })),
+    desk: [deskTarget('fort-greene', 'ST-H7B3', 'collected'), deskTarget('greenpoint', 'ST-9MDX', 'prepared'), deskTarget('red-hook', 'ST-322B', 'released')],
+    slip: { shop: 'fort-greene', ref: 'ST-H7B3', street: STREET['fort-greene'] },
+  },
+  C: {
+    sizeSElsewhere: sizeSElsewhere('C'),
+    messages: [{ ref: 'ST-N2V7', code: resv['ST-N2V7'].code, parts: readyParts('ST-N2V7') }],
+  },
+};
+check(expectations.A.adds['polo-xs'].okShops.join() === 'greenpoint' && expectations.A.adds['jeans-s'].okShops.join() === 'greenpoint', 'At A, the polo in XS and the jeans in S are only at Greenpoint');
+check(expectations.A.desk.every((d) => d.target && d.other), 'Each desk action has a line at its shop and one elsewhere');
+check(!!gpPurchase, 'CU1 has a Greenpoint purchase');
+fs.mkdirSync(path.dirname(args.expect), { recursive: true });
+fs.writeFileSync(args.expect, `${JSON.stringify(expectations, null, 2)}\n`);
 // ---------------------------------------------------------------- write
 fs.mkdirSync(args.out, { recursive: true });
 fs.writeFileSync(path.join(args.out, 'platform.json'), `${JSON.stringify(facts, null, 2)}\n`);
