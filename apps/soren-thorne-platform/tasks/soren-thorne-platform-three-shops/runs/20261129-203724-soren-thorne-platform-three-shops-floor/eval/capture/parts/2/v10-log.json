@@ -1,0 +1,22 @@
+{
+ "add-polo-xs": {
+  "disabled": true,
+  "avail": "XS isn’t on the rail right now.",
+  "button": "Add to pickup cart"
+ },
+ "add-jeans-s": {
+  "disabled": true,
+  "avail": "S isn’t on the rail right now.",
+  "button": "Add to pickup cart"
+ },
+ "add-bag": {
+  "disabled": true,
+  "avail": "Sold out",
+  "button": "Sold out"
+ },
+ "add-alpaca-m": {
+  "disabled": true,
+  "avail": "M isn’t on the rail right now.",
+  "button": "Add to pickup cart"
+ }
+}

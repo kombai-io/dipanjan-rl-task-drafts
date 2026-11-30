@@ -1,0 +1,21 @@
+import { open, goto, shoot, done } from './harness/tools/capture-kit.mjs';
+const run = async (clock, shop, steps) => { const p = await open({ clock, desk: shop }); await steps(p); };
+const S = (p, v, d, s=['full']) => shoot(p, v, d, { saves: s });
+const O = ['open','full'];
+await run('A','red-hook', async p => { await goto(p,'/desk'); await S(p,'V27','today-red-hook',O); await goto(p,'/desk/rail'); await S(p,'V31','rail-red-hook'); });
+await run('A','fort-greene', async p => { await goto(p,'/desk'); await S(p,'V27','today-fort-greene',O);
+ await goto(p,'/desk/reservations/ST-H7B3'); await S(p,'V29','h7b3-fort-greene a');
+ await goto(p,'/desk/stock'); await S(p,'V30','stock');
+ await p.getByLabel('Piece name').fill('polo'); await p.getByRole('button',{name:'Search stock'}).click(); await p.waitForTimeout(1000);
+ await S(p,'V30','stock-polo');
+ await goto(p,'/desk/print/picklist'); await S(p,'V31','picklist-fort-greene');
+ await goto(p,'/desk/print/slip/ST-H7B3'); await S(p,'V32','slip-fort-greene');
+ for (const n of ['returns','gift-cards','issues','events','requests']) { await goto(p,'/desk/'+n); await S(p,'V34',n); }
+ await goto(p,'/desk/hems'); await S(p,'V35','hems-fort-greene');
+});
+await run('A','greenpoint', async p => { await goto(p,'/desk'); await S(p,'V27','today-greenpoint',O); await goto(p,'/desk/day'); await S(p,'V31','day-greenpoint'); });
+await run('C','red-hook', async p => { await goto(p,'/desk'); await S(p,'V28','today-red-hook',O); await goto(p,'/desk/reservations/ST-350F'); await S(p,'V29','350f-red-hook c'); });
+await run('C','greenpoint', async p => { await goto(p,'/desk'); await S(p,'V28','today-greenpoint',O); });
+await run('B','greenpoint', async p => { await goto(p,'/desk/counts?mode=sheet'); await S(p,'V33','count-sheet-greenpoint'); });
+await run('B','fort-greene', async p => { await goto(p,'/desk/deliveries'); await S(p,'V33','deliveries-fort-greene'); });
+await done();

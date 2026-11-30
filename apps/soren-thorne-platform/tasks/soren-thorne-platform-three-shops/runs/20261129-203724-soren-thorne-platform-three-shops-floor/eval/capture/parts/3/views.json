@@ -1,0 +1,37 @@
+{
+ "V15": {
+  "status": "captured",
+  "unsaved": [
+   { "save": "V15-c3-open and V15-c3-full", "offered": false, "reason": "C3 could not be built at clock A. On the alpaca crewneck page at Fort Greene choosing S showed 'S isn’t on the rail right now.' with an email box and 'Add to pickup cart' stayed disabled; on the ribbed merino cardigan page at Greenpoint choosing S showed the same line and the button stayed disabled. The cart stayed empty; nothing saved for C3." },
+   { "save": "V15-c3-switched-open and V15-c3-switched-full", "offered": false, "reason": "C3 could not be built, so there was no drawer to switch in. The drawers of C1, C2, C4 (and C3 at clock B) show no control to collect a piece at another shop; the Collect options are Today, Tomorrow and This week." }
+  ],
+  "notOffered": ["collect a piece somewhere else from the drawer"],
+  "note": "c1, c2, c4 saved. C3 pieces not purchasable in S at A."
+ },
+ "V16": { "status": "captured", "unsaved": [], "notOffered": [], "note": "c2 and c3 saved at B." },
+ "V17": {
+  "status": "captured",
+  "unsaved": [
+   { "save": "V17-c3-open and V17-c3-full", "offered": false, "reason": "C3 could not be built at clock C: S on the alpaca crewneck (Fort Greene) and on the ribbed merino cardigan (Greenpoint) both showed 'S isn’t on the rail right now.' and 'Add to pickup cart' stayed disabled. Nothing saved." }
+  ],
+  "notOffered": [],
+  "note": "c4 saved at C."
+ },
+ "V18": { "status": "captured", "unsaved": [], "notOffered": [], "note": "c2 saved at D." },
+ "V19": {
+  "status": "captured",
+  "unsaved": [
+   { "save": "V19-confirmation-open and V19-confirmation-full", "offered": false, "reason": "C3 could not be built at clock A (alpaca S at Fort Greene and cardigan S at Greenpoint both show 'S isn’t on the rail right now.' with the add button disabled), so the cart was empty and there was nothing to reserve." }
+  ],
+  "notOffered": ["reserve C3 at A"],
+  "note": ""
+ },
+ "V20": {
+  "status": "captured",
+  "unsaved": [
+   { "save": "V20-confirmation-open and V20-confirmation-full", "offered": false, "reason": "C3 could not be built at clock C: S on the alpaca crewneck (Fort Greene) and on the ribbed merino cardigan (Greenpoint) both showed 'S isn’t on the rail right now.' and the add button stayed disabled; nothing to reserve." }
+  ],
+  "notOffered": ["reserve C3 at C"],
+  "note": ""
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "V10": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V10-alpaca-m-fort-greene", "offered": false, "reason": "the product page has no shop choice; the shop comes from ?store= and the header only shows the shop name 'FORT GREENE, BROOKLYN' as plain text" },
+      { "save": "V10-alpaca-m-red-hook", "offered": false, "reason": "same: no shop choice on the page" },
+      { "save": "V10-alpaca-m-greenpoint", "offered": false, "reason": "same: no shop choice on the page" },
+      { "save": "V10-add-polo-xs", "offered": false, "reason": "after choosing XS the page says 'XS isn't on the rail right now.' and 'Add to pickup cart' is disabled, so no drawer opens and nothing is stored" },
+      { "save": "V10-add-jeans-s", "offered": false, "reason": "after choosing S the page says 'S isn't on the rail right now.' and 'Add to pickup cart' is disabled" },
+      { "save": "V10-add-bag", "offered": false, "reason": "the bag has one size; the page says 'Sold out' and the button reads 'Sold out' and is disabled" },
+      { "save": "V10-add-alpaca-m", "offered": false, "reason": "after choosing M the page says 'M isn't on the rail right now.' and 'Add to pickup cart' is disabled" }
+    ],
+    "notOffered": ["shop choice on the product page"]
+  },
+  "V11": { "status": "captured", "unsaved": [], "notOffered": [] },
+  "V12": { "status": "captured", "unsaved": [], "notOffered": [] },
+  "V13": { "status": "captured", "unsaved": [], "notOffered": [] },
+  "V14": { "status": "captured", "unsaved": [], "notOffered": [] }
+}

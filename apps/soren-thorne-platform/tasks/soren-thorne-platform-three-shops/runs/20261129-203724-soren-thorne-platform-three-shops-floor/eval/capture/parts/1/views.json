@@ -1,0 +1,18 @@
+{
+ "V01": {"status":"captured","unsaved":[
+  {"save":"V01-menu-open","offered":false,"reason":"header shows 'FORT GREENE, BROOKLYN' as plain text; clicking it opened nothing"},
+  {"save":"V01-after-greenpoint-full-s1","offered":false,"reason":"no shop menu to choose Greenpoint in"},
+  {"save":"V01-storage-st-store","offered":false,"reason":"no choice made; st-store stayed fort-greene"}],"notOffered":["shop menu in header"],"note":""},
+ "V02": {"status":"captured","unsaved":[{"save":"V02-menu-open","offered":false,"reason":"header shop name is plain text, no menu opens"}],"notOffered":["shop menu in header"],"note":""},
+ "V03": {"status":"captured","unsaved":[{"save":"V03-menu-open","offered":false,"reason":"header shop name is plain text, no menu opens"}],"notOffered":["shop menu in header"],"note":""},
+ "V04": {"status":"captured","unsaved":[],"notOffered":[],"note":""},
+ "V05": {"status":"captured","unsaved":[],"notOffered":[],"note":""},
+ "V06": {"status":"captured","unsaved":[{"save":"V06-listing-expanded-full","offered":false,"reason":"listing shows all 47 items on one page; the only toolbar button, View, toggles density and loads nothing more"}],"notOffered":["control revealing more pieces"],"note":""},
+ "V07": {"status":"captured","unsaved":[
+  {"save":"V07-jeans-open","offered":false,"reason":"S listing (28 items) has no card for the wide-leg selvedge jeans"},
+  {"save":"V07-jeans-full","offered":false,"reason":"same"},
+  {"save":"V07-jeans-s-open","offered":false,"reason":"same"},
+  {"save":"V07-jeans-s-full","offered":false,"reason":"same"}],"notOffered":["page 2 of S listing (single page)"],"note":"All 28 items on one page; ?page=2 not a separate page."},
+ "V08": {"status":"captured","unsaved":[],"notOffered":["pages 2 and 3 of S listing (single page of 17)"],"note":""},
+ "V09": {"status":"captured","unsaved":[],"notOffered":[],"note":""}
+}

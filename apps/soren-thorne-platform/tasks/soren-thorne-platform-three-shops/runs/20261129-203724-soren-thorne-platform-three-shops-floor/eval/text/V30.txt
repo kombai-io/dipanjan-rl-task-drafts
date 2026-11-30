@@ -1,0 +1,414 @@
+===== V30-stock · /desk/stock?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock (selected)
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 11am–7pm
+Stock
+Piece name
+[field: ]
+Brand
+[All brands ▾]
+Category
+[All categories ▾]
+Search stock
+All pieces
+80 pieces
+PIECE
+COLOUR
+SIZE
+RED HOOK
+Brushed Alpaca Crewneck
+Fjeld
+Oat
+XS
+0
+S
+1 Low stock
+M
+1 Low stock
+L
+0
+Heavy Jersey T-Shirt
+Lykke Studio
+Chalk
+XS
+3
+S
+1 Low stock
+M
+3
+L
+0
+Pleat Back Shirt
+Elm & Iris
+Chalk
+XS
+0
+S
+0
+M
+0
+L
+0
+Straight Raw Selvedge Jeans
+Halden
+Pewter
+XS
+0
+S
+0
+M
+0
+L
+0
+Silk Camisole
+Sølvi
+Berry
+XS
+0
+S
+0
+M
+1 Low stock
+L
+3
+Cashmere Polo Jumper
+Atelier Holm
+Bordeaux
+XS
+0
+S
+0
+M
+1 Low stock
+L
+0
+Split Hem Merino Pullover
+Ingrid Moe
+Moss
+XS
+0
+S
+0
+M
+0
+L
+0
+Cord Collar Smock
+Varde
+Moss
+XS
+0
+S
+0
+M
+0
+L
+0
+Leather Tote
+Kaare
+Bark
+One size
+0
+Ribbed Merino Rollneck
+Lykke Studio
+Ecru
+XS
+0
+S
+1 Low stock
+M
+1 Low stock
+L
+0
+Double-Faced Wool Coat
+Maren Aas
+Camel
+XS
+0
+S
+1 Low stock
+M
+1 Low stock
+L
+0
+Quilted Liner Jacket
+Varde
+Chocolate
+XS
+1 Low stock
+S
+0
+M
+1 Low stock
+L
+0
+Pleated Wool Trousers
+Nord & Vale
+Charcoal
+XS
+1 Low stock
+S
+1 Low stock
+M
+1 Low stock
+L
+0
+Suede Card Holder
+Kaare
+Pewter
+One size
+1 Low stock
+Tapered Drill Trousers
+Nord & Vale
+Ochre
+XS
+0
+S
+0
+M
+0
+L
+0
+Merino Pointelle Shell
+Lykke Studio
+Chalk
+XS
+0
+S
+0
+M
+0
+L
+0
+Wide-Leg Selvedge Jeans
+Halden
+Raw Indigo
+XS
+0
+S
+0
+M
+0
+L
+0
+Merino Column Dress
+Tove Mira
+Ochre
+XS
+0
+S
+0
+M
+0
+L
+0
+Brushed Shoulder Stole
+Sund Væv
+Berry
+One size
+0
+Striped Cotton Shirt
+Oda Linnea
+Ink
+XS
+0
+S
+0
+M
+0
+L
+0
+Oversized Poplin Shirt
+Oda Linnea
+Blue Stripe
+XS
+0
+S
+1 Low stock
+M
+0
+L
+0
+Bias-Cut Silk Skirt
+Sølvi
+Butter
+XS
+1 Low stock
+S
+1 Low stock
+M
+0
+L
+1 Low stock
+Fine-Knit Midi Dress
+Tove Mira
+Black
+XS
+0
+S
+0
+M
+0
+L
+0
+Rib Cuff Column Dress
+Tove Mira
+Slate
+XS
+0
+S
+0
+M
+0
+L
+0
+Leather Loafers
+Brumm
+Moss
+37
+0
+38
+0
+39
+0
+40
+0
+1–25 of 80
+Rows per page [25 ▾]
+Previous (disabled)
+Next
+
+===== V30-stock-polo · /desk/stock?now=2026-11-14T14%3A00&q=polo&piece=cashmere-polo-jumper =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock (selected)
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 11am–7pm
+Stock
+Piece name
+[field: polo]
+Brand
+[All brands ▾]
+Category
+[All categories ▾]
+Search stock
+Cashmere Polo Jumper
+Back to the stock list
+BRAND
+Atelier Holm
+COLOUR
+Bordeaux
+CATEGORY
+Knitwear
+PRICE
+$340.00
+SIZE
+RED HOOK
+XS
+0
+S
+0
+M
+1 Low stock
+L
+0
+
+===== V30-stock-polo-detail · /desk/stock?now=2026-11-14T14%3A00&piece=cashmere-polo-jumper =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock (selected)
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 11am–7pm
+Stock
+Piece name
+[field: ]
+Brand
+[All brands ▾]
+Category
+[All categories ▾]
+Search stock
+Cashmere Polo Jumper
+Back to the stock list
+BRAND
+Atelier Holm
+COLOUR
+Bordeaux
+CATEGORY
+Knitwear
+PRICE
+$340.00
+SIZE
+RED HOOK
+XS
+0
+S
+0
+M
+1 Low stock
+L
+0

@@ -1,0 +1,414 @@
+{
+  "V01": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V01-menu-open",
+        "offered": false,
+        "reason": "header shows 'FORT GREENE, BROOKLYN' as plain text; clicking it opened nothing",
+        "from": "list"
+      },
+      {
+        "save": "V01-after-greenpoint-full-s1",
+        "offered": false,
+        "reason": "no shop menu to choose Greenpoint in",
+        "from": "list"
+      },
+      {
+        "save": "V01-storage-st-store",
+        "offered": false,
+        "reason": "no choice made; st-store stayed fort-greene",
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "shop menu in header",
+      "V01-menu-open: header shows 'FORT GREENE, BROOKLYN' as plain text; clicking it opened nothing",
+      "V01-after-greenpoint-full-s1: no shop menu to choose Greenpoint in",
+      "V01-storage-st-store: no choice made; st-store stayed fort-greene"
+    ],
+    "note": ""
+  },
+  "V02": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V02-menu-open",
+        "offered": false,
+        "reason": "header shop name is plain text, no menu opens",
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "shop menu in header",
+      "V02-menu-open: header shop name is plain text, no menu opens"
+    ],
+    "note": ""
+  },
+  "V03": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V03-menu-open",
+        "offered": false,
+        "reason": "header shop name is plain text, no menu opens",
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "shop menu in header",
+      "V03-menu-open: header shop name is plain text, no menu opens"
+    ],
+    "note": ""
+  },
+  "V04": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V05": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V06": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V06-listing-expanded-full",
+        "offered": false,
+        "reason": "listing shows all 47 items on one page; the only toolbar button, View, toggles density and loads nothing more",
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "control revealing more pieces",
+      "V06-listing-expanded-full: listing shows all 47 items on one page; the only toolbar button, View, toggles density and loads nothing more"
+    ],
+    "note": ""
+  },
+  "V07": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V07-jeans-open",
+        "offered": false,
+        "reason": "S listing (28 items) has no card for the wide-leg selvedge jeans",
+        "from": "list"
+      },
+      {
+        "save": "V07-jeans-full",
+        "offered": false,
+        "reason": "same",
+        "from": "list"
+      },
+      {
+        "save": "V07-jeans-s-open",
+        "offered": false,
+        "reason": "same",
+        "from": "list"
+      },
+      {
+        "save": "V07-jeans-s-full",
+        "offered": false,
+        "reason": "same",
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "page 2 of S listing (single page)",
+      "V07-jeans-open: S listing (28 items) has no card for the wide-leg selvedge jeans",
+      "V07-jeans-full: same",
+      "V07-jeans-s-open: same",
+      "V07-jeans-s-full: same"
+    ],
+    "note": "All 28 items on one page; ?page=2 not a separate page."
+  },
+  "V08": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [
+      "pages 2 and 3 of S listing (single page of 17)"
+    ],
+    "note": ""
+  },
+  "V09": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V10": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V10-alpaca-m-fort-greene",
+        "offered": false,
+        "reason": "the product page has no shop choice; the shop comes from ?store= and the header only shows the shop name 'FORT GREENE, BROOKLYN' as plain text",
+        "from": "list"
+      },
+      {
+        "save": "V10-alpaca-m-red-hook",
+        "offered": false,
+        "reason": "same: no shop choice on the page",
+        "from": "list"
+      },
+      {
+        "save": "V10-alpaca-m-greenpoint",
+        "offered": false,
+        "reason": "same: no shop choice on the page",
+        "from": "list"
+      },
+      {
+        "save": "V10-add-polo-xs",
+        "offered": false,
+        "reason": "after choosing XS the page says 'XS isn't on the rail right now.' and 'Add to pickup cart' is disabled, so no drawer opens and nothing is stored",
+        "from": "list"
+      },
+      {
+        "save": "V10-add-jeans-s",
+        "offered": false,
+        "reason": "after choosing S the page says 'S isn't on the rail right now.' and 'Add to pickup cart' is disabled",
+        "from": "list"
+      },
+      {
+        "save": "V10-add-bag",
+        "offered": false,
+        "reason": "the bag has one size; the page says 'Sold out' and the button reads 'Sold out' and is disabled",
+        "from": "list"
+      },
+      {
+        "save": "V10-add-alpaca-m",
+        "offered": false,
+        "reason": "after choosing M the page says 'M isn't on the rail right now.' and 'Add to pickup cart' is disabled",
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "shop choice on the product page",
+      "V10-alpaca-m-fort-greene: the product page has no shop choice; the shop comes from ?store= and the header only shows the shop name 'FORT GREENE, BROOKLYN' as plain text",
+      "V10-alpaca-m-red-hook: same: no shop choice on the page",
+      "V10-alpaca-m-greenpoint: same: no shop choice on the page",
+      "V10-add-polo-xs: after choosing XS the page says 'XS isn't on the rail right now.' and 'Add to pickup cart' is disabled, so no drawer opens and nothing is stored",
+      "V10-add-jeans-s: after choosing S the page says 'S isn't on the rail right now.' and 'Add to pickup cart' is disabled",
+      "V10-add-bag: the bag has one size; the page says 'Sold out' and the button reads 'Sold out' and is disabled",
+      "V10-add-alpaca-m: after choosing M the page says 'M isn't on the rail right now.' and 'Add to pickup cart' is disabled"
+    ]
+  },
+  "V11": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V12": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V13": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V14": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V15-c3-open and V15-c3-full",
+        "offered": false,
+        "reason": "C3 could not be built at clock A. On the alpaca crewneck page at Fort Greene choosing S showed 'S isn’t on the rail right now.' with an email box and 'Add to pickup cart' stayed disabled; on the ribbed merino cardigan page at Greenpoint choosing S showed the same line and the button stayed disabled. The cart stayed empty; nothing saved for C3.",
+        "from": "list"
+      },
+      {
+        "save": "V15-c3-switched-open and V15-c3-switched-full",
+        "offered": false,
+        "reason": "C3 could not be built, so there was no drawer to switch in. The drawers of C1, C2, C4 (and C3 at clock B) show no control to collect a piece at another shop; the Collect options are Today, Tomorrow and This week.",
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "collect a piece somewhere else from the drawer",
+      "V15-c3-open and V15-c3-full: C3 could not be built at clock A. On the alpaca crewneck page at Fort Greene choosing S showed 'S isn’t on the rail right now.' with an email box and 'Add to pickup cart' stayed disabled; on the ribbed merino cardigan page at Greenpoint choosing S showed the same line and the button stayed disabled. The cart stayed empty; nothing saved for C3.",
+      "V15-c3-switched-open and V15-c3-switched-full: C3 could not be built, so there was no drawer to switch in. The drawers of C1, C2, C4 (and C3 at clock B) show no control to collect a piece at another shop; the Collect options are Today, Tomorrow and This week."
+    ],
+    "note": "c1, c2, c4 saved. C3 pieces not purchasable in S at A."
+  },
+  "V16": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": "c2 and c3 saved at B."
+  },
+  "V17": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V17-c3-open and V17-c3-full",
+        "offered": false,
+        "reason": "C3 could not be built at clock C: S on the alpaca crewneck (Fort Greene) and on the ribbed merino cardigan (Greenpoint) both showed 'S isn’t on the rail right now.' and 'Add to pickup cart' stayed disabled. Nothing saved.",
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "V17-c3-open and V17-c3-full: C3 could not be built at clock C: S on the alpaca crewneck (Fort Greene) and on the ribbed merino cardigan (Greenpoint) both showed 'S isn’t on the rail right now.' and 'Add to pickup cart' stayed disabled. Nothing saved."
+    ],
+    "note": "c4 saved at C."
+  },
+  "V18": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": "c2 saved at D."
+  },
+  "V19": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V19-confirmation-open and V19-confirmation-full",
+        "offered": false,
+        "reason": "C3 could not be built at clock A (alpaca S at Fort Greene and cardigan S at Greenpoint both show 'S isn’t on the rail right now.' with the add button disabled), so the cart was empty and there was nothing to reserve.",
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "reserve C3 at A",
+      "V19-confirmation-open and V19-confirmation-full: C3 could not be built at clock A (alpaca S at Fort Greene and cardigan S at Greenpoint both show 'S isn’t on the rail right now.' with the add button disabled), so the cart was empty and there was nothing to reserve."
+    ],
+    "note": ""
+  },
+  "V20": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V20-confirmation-open and V20-confirmation-full",
+        "offered": false,
+        "reason": "C3 could not be built at clock C: S on the alpaca crewneck (Fort Greene) and on the ribbed merino cardigan (Greenpoint) both showed 'S isn’t on the rail right now.' and the add button stayed disabled; nothing to reserve.",
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "reserve C3 at C",
+      "V20-confirmation-open and V20-confirmation-full: C3 could not be built at clock C: S on the alpaca crewneck (Fort Greene) and on the ribbed merino cardigan (Greenpoint) both showed 'S isn’t on the rail right now.' and the add button stayed disabled; nothing to reserve."
+    ],
+    "note": ""
+  },
+  "V21": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V22": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V23": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V24": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V25": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V26": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V27": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V28": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V29": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V30": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": "Searching 'polo' opened the polo's piece view directly; stock-polo-detail was saved separately from the list link."
+  },
+  "V31": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V32": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V33": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V34": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V35": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V36": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V37": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V38": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V39": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  },
+  "V40": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": ""
+  }
+}
