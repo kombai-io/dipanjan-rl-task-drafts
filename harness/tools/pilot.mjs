@@ -307,6 +307,8 @@ function runMeta(state) {
         stack: true, judged: !!state.judged, placeholder: !!state.placeholder, clocks: state.clocks,
         baseCommit: state.baseCommit ?? null, baseTree: state.baseTree ?? null, basePathAtRef: state.basePathAtRef ?? null,
         oracle: !!state.oracle,
+        // Staged with no capture agent (stage --without-agents): the parts the script left, not captured.
+        captureWithoutAgents: state.captureWithoutAgents ?? null,
         stacks: Object.fromEntries(Object.entries(state.stacks ?? {}).map(([k, s]) => [k, { ports: s.ports, readySeconds: s.readySeconds ?? null, clockCheck: s.clockCheck ?? null }])),
         restoreTouched: state.v3?.restore?.touched ?? null,
       }
@@ -897,7 +899,7 @@ async function stage(argv) {
   const state = loadState(argv[0]);
   expect(state, 'built', 'stage');
   state.judgeEffort ??= configEfforts(loadConfig()).judge;
-  if (state.format === 'dir') return state.stack ? stageStackRun(state, session) : stageDir(state, session);
+  if (state.format === 'dir') return state.stack ? stageStackRun(state, session, argv.slice(1)) : stageDir(state, session);
   const evalDir = path.join(state.runDir, 'eval');
   const counts = captureCounts(evalDir, state.states ?? []);
   if (!counts.screens || !fs.existsSync(path.join(evalDir, 'capture.md'))) {
@@ -2306,8 +2308,13 @@ async function buildStackRun(state, session, config) {
 /** Each clock's browser origins, for briefs and kit.json. */
 const kitStacks = (state) => Object.fromEntries(Object.entries(state.stacks ?? {}).map(([k, s]) => [k, s.origins]));
 
-async function stageStackRun(state, session) {
+async function stageStackRun(state, session, options = []) {
   const { evalDir, snapshot } = dirPaths(state);
+  // A run recorded without a judge, staged from a shell, where no capture agent can be dispatched:
+  // `stage <run> --without-agents` records the saves the script left as not captured instead of
+  // stopping for agents. A judged run needs every save, so it never takes this.
+  const withoutAgents = options.includes('--without-agents');
+  if (withoutAgents && state.judged) throw new Stop(`--without-agents is only for runs recorded without a judge; ${state.task} is judged, and its judges need every save. Dispatch the capture parts.`);
   const config = loadConfig();
   const site = runSite(config, state);
   const stack = stackOf(site);
@@ -2318,7 +2325,8 @@ async function stageStackRun(state, session) {
   const parts = state.captureParts ?? [];
   const noLog = mergeCaptureLogs(evalDir, parts, views);
   const cap = captureStatus(evalDir, views);
-  if (noLog.length || cap.problems.length) {
+  if (withoutAgents) state.captureWithoutAgents = { parts: noLog.map((p) => ({ n: p.n, views: p.views })), problems: cap.problems };
+  if ((noLog.length || cap.problems.length) && !withoutAgents) {
     const hit = (v) => cap.problems.some((x) => new RegExp(`\\b${v}\\b`).test(x));
     const short = parts.filter((p) => noLog.includes(p) || p.views.some(hit));
     const orphans = views.filter((v) => hit(v) && !parts.some((p) => p.views.includes(v)));
@@ -2354,6 +2362,11 @@ async function stageStackRun(state, session) {
   const check = checkScripted({ snapshot, evalDir, env: kitEnv(evalDir) });
   const stillMissing = check ? Object.entries(check.views).flatMap(([v, e]) => e.todo.filter((t) => !t.resolved).map((t) => `${t.base}${t.saves.length ? ` (${t.saves.join(', ')})` : ''}`)) : null;
   if (state.v3?.scripted) state.v3.scripted.missingAfter = stillMissing;
+  // Without agents, the parts left uncaptured are those with a save still missing.
+  if (state.captureWithoutAgents && check) {
+    const short = new Set(Object.entries(check.views).filter(([, e]) => e.todo.some((t) => !t.resolved)).map(([v]) => v));
+    state.captureWithoutAgents.parts = state.captureWithoutAgents.parts.filter((p) => p.views.some((v) => short.has(v)));
+  }
   const broken = { ...cap.broken };
   for (const [view, paths] of Object.entries(task.pathsByView)) {
     const bad = paths.filter((p) => state.v3?.brokenRoutes?.[p] !== undefined);
@@ -2405,7 +2418,8 @@ async function stageStackRun(state, session) {
   say(`STAGED  ${state.run}`);
   say(`  capture     ${cap.counts.screens} screenshots, ${cap.counts.texts} text files; views with files: ${cap.counts.statesWithFiles.length} of ${views.length}`);
   if (state.v3?.scripted) say(`  script      ${state.v3.scripted.summary}; agent parts ${parts.length ? parts.map((p) => `${p.n} (${p.views.join(', ')})`).join(', ') : 'none'}`);
-  if (stillMissing?.length) say(`  check       capture: saves still missing after the agents: ${stillMissing.join(', ')}. RUN.md lists them.`);
+  if (state.captureWithoutAgents) say(`  capture     no capture agent ran (--without-agents): ${state.captureWithoutAgents.parts.length ? `part${state.captureWithoutAgents.parts.length === 1 ? '' : 's'} ${state.captureWithoutAgents.parts.map((p) => p.n).join(', ')} left uncaptured` : 'nothing was left for one'}; ${stillMissing?.length ?? 0} save${stillMissing?.length === 1 ? '' : 's'} not made`);
+  else if (stillMissing?.length) say(`  check       capture: saves still missing after the agents: ${stillMissing.join(', ')}. RUN.md lists them.`);
   if (Object.keys(broken).length) say(`  G1          broken: ${Object.entries(broken).map(([v, r]) => `${v} (${r})`).join('; ')}`);
   say(`  functional  ${functionalSummary(state.v3.functional)}`);
   say('  stacks      stopped, ports given back');

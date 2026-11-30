@@ -187,8 +187,8 @@ export function runMd(state, { score, warnings = [], gate = null }) {
   }
   if (state.stack && !state.judged) {
     // A stack task with no judge: the task's script captures; agents only for what it leaves.
-    const parts = state.capture?.parts ?? 0;
-    out.push(`- Capture: the task's script${parts ? ` and ${parts} agent part${parts === 1 ? '' : 's'} (${state.captureModel} → ${models(state.capture?.models)}, effort ${effortText(state.captureEffort, state.capture?.efforts)})` : ', no capture agent'} · Judge: none (no rubric yet)`);
+    const parts = state.captureWithoutAgents ? 0 : state.capture?.parts ?? 0;
+    out.push(`- Capture: the task's script${parts ? ` and ${parts} agent part${parts === 1 ? '' : 's'} (${state.captureModel} → ${models(state.capture?.models)}, effort ${effortText(state.captureEffort, state.capture?.efforts)})` : state.captureWithoutAgents ? ', no capture agent (staged with --without-agents)' : ', no capture agent'} · Judge: none (no rubric yet)`);
   } else if (state.capture?.models || state.judge?.models) {
     out.push(
       `- Capture: ${state.captureModel} → ${models(state.capture?.models)}, effort ${effortText(state.captureEffort, state.capture?.efforts)}` +
@@ -285,9 +285,15 @@ export function runMd(state, { score, warnings = [], gate = null }) {
     const s = state.v3?.scripted;
     if (s) {
       out.push(`- Scripted capture (the task's \`tests/capture/run.mjs\`): ${s.summary}. What it left: [eval/capture/script/missing.md](eval/capture/script/missing.md)`);
-      out.push(`- Capture agents: ${c.parts ? `${c.parts} part${c.parts === 1 ? '' : 's'}, for the saves the script left` : 'none (the script made every save)'}`);
-      if (s.missingAfter?.length) out.push(`- **Saves still missing after the agents**, in views with no step logged as not offered: ${s.missingAfter.join(', ')}`);
-      else if (s.missingAfter) out.push('- Saves still missing after the agents: none, or only in views whose log lists steps not offered');
+      if (state.captureWithoutAgents) {
+        const w = state.captureWithoutAgents;
+        out.push(`- **Capture agents: none ran** (\`stage --without-agents\`, a run with no judge, staged where no agent could be dispatched)${w.parts.length ? `: the parts the script left (${w.parts.map((p) => `${p.n}: ${p.views.join(', ')}`).join('; ')}) weren't captured` : ''}`);
+        out.push(`- Saves not made: ${s.missingAfter?.length ? `${s.missingAfter.length}: ${s.missingAfter.join(', ')}` : 'none'}`);
+      } else {
+        out.push(`- Capture agents: ${c.parts ? `${c.parts} part${c.parts === 1 ? '' : 's'}, for the saves the script left` : 'none (the script made every save)'}`);
+      }
+      if (!state.captureWithoutAgents && s.missingAfter?.length) out.push(`- **Saves still missing after the agents**, in views with no step logged as not offered: ${s.missingAfter.join(', ')}`);
+      else if (s.missingAfter && !state.captureWithoutAgents) out.push('- Saves still missing after the agents: none, or only in views whose log lists steps not offered');
     }
   }
   out.push('');

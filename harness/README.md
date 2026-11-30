@@ -62,7 +62,7 @@ In a Claude Code session opened in the launcher:
 
 Arguments are recognised by their form, in any order: a task as harness.json names it, a model (`sonnet`, `opus`, `haiku`, `fable`), `floor` or `oracle` in place of a model, an effort (`low` … `max`) and a number of runs. Anything else stops with a message; a model the harness doesn't know is never swapped for another.
 
-A run needs the task's files committed (see [Committed state](#committed-state)). The same commands work from a plain shell for a floor or oracle run, with no agent to guard: `PILOT_NO_GUARD_CHECK=1 node tools/pilot.mjs prepare placeholder floor`, then the `start`, `build` and `stage` it prints.
+A run needs the task's files committed (see [Committed state](#committed-state)). The same commands work from a plain shell for a floor or oracle run, with no agent to guard: `PILOT_NO_GUARD_CHECK=1 node tools/pilot.mjs prepare placeholder floor`, then the `start`, `build` and `stage` it prints. A shell can't dispatch capture agents, so when the task's script leaves saves for one, `stage` stops; for a task with no judge yet, `stage <run> --without-agents` records those saves as not made instead (RUN.md and its gate table say so). A judged run always needs its capture agents.
 
 ### Effort
 

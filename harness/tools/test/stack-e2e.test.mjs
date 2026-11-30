@@ -123,17 +123,24 @@ const kit = JSON.parse(fs.readFileSync(a.kit, 'utf8'));
 fs.mkdirSync(path.join(out, 'screens'), { recursive: true });
 fs.mkdirSync(path.join(out, 'text'), { recursive: true });
 const seen = {};
+// LEAVE_FOR_AGENT names a view the script leaves for a capture agent, as a real script does with a step it can't take.
+const leave = process.env.LEAVE_FOR_AGENT || '';
 for (const [v, c, app, p] of want) {
+  if (v === leave) continue;
   const res = await fetch(kit.stacks[c][app] + p + '?now=' + kit.clocks[c]);
   fs.writeFileSync(path.join(out, 'screens', base(v, c) + '-open.png'), 'png');
   fs.appendFileSync(path.join(out, 'text', v + '.txt'), '===== ' + base(v, c) + ' · ' + p + ' =====\\n' + (await res.text()) + '\\n');
   seen[base(v, c)] = res.status;
 }
 const views = {};
-for (const [v, c] of want) (views[v] ??= { clocks: 'A', saved: [], todo: [] }).saved.push({ base: base(v, c), saves: ['open'] });
-fs.writeFileSync(path.join(dir, 'result.json'), JSON.stringify({ views, agentViews: [], counts: { saved: 3, todo: 0, views: 2, complete: 2 }, errors: {}, captureMd: { matches: null }, env: { kit: process.env.CAPTURE_KIT, module: process.env.CAPTURE_KIT_MODULE }, seen }));
+for (const [v, c] of want) {
+  const entry = (views[v] ??= { clocks: 'A', saved: [], todo: [] });
+  if (v === leave) entry.todo.push({ base: base(v, c), saves: ['open'], by: 'agent', when: 'always', step: 'open the desk', reason: 'left for the agent' });
+  else entry.saved.push({ base: base(v, c), saves: ['open'] });
+}
+fs.writeFileSync(path.join(dir, 'result.json'), JSON.stringify({ views, agentViews: leave ? [leave] : [], counts: { saved: leave ? 2 : 3, todo: leave ? 1 : 0, views: 2, complete: leave ? 1 : 2 }, errors: {}, captureMd: { matches: null }, env: { kit: process.env.CAPTURE_KIT, module: process.env.CAPTURE_KIT_MODULE }, seen }));
 fs.writeFileSync(path.join(dir, 'capture.md'), '# Capture log\\n\\n## V01\\n\\nFetched / at A and B.\\n\\n## V02\\n\\nFetched /desk at A.\\n');
-fs.writeFileSync(path.join(dir, 'views.json'), JSON.stringify({ V01: { status: 'captured', notOffered: [] }, V02: { status: 'captured', notOffered: [] } }));
+fs.writeFileSync(path.join(dir, 'views.json'), JSON.stringify(leave === 'V02' ? { V01: { status: 'captured', notOffered: [] } } : { V01: { status: 'captured', notOffered: [] }, V02: { status: 'captured', notOffered: [] } }));
 fs.writeFileSync(path.join(dir, 'missing.md'), 'Nothing.\\n');
 `;
 
@@ -151,7 +158,8 @@ const desk = await kit.signIn('desk', 'fort-greene');
 const account = await kit.signIn('account', 'cu1@sorenandthorne.com');
 const deskSession = await desk.json('/api/desk/session');
 const sent = await kit.runDueMessages();
-const runs = fs.readFileSync(process.env.ST_DATA_PROBE + '/' + a.clock + '/db/sender-runs', 'utf8').trim().split('\\n');
+const runsFile = process.env.ST_DATA_PROBE + '/' + a.clock + '/db/sender-runs';
+const runs = fs.existsSync(runsFile) ? fs.readFileSync(runsFile, 'utf8').trim().split('\\n') : [];
 fs.writeFileSync(a.out, JSON.stringify({ checks: [
   { id: 'clock', pass: clock.now === { A: '2026-11-14T19:00:00.000Z', B: '2026-11-25T19:00:00.000Z' }[a.clock], detail: clock.now },
   { id: 'sandbox', pass: sandbox.status === 200, detail: 'HTTP ' + sandbox.status },
@@ -400,7 +408,7 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
   assert.match(gate, /^\| Score \| not scored: no rubric: the task is recorded with its evidence \| Not measured \|$/m);
   assert.match(gate, /^\| Scripted checks at each clock \| A 5 of 5 · B 5 of 5 \| — \|$/m);
   assert.match(md, /  - A · sender: pass \(\{"delivered":1,"at":"2026-11-14T19:00:00\.000Z","by":"sofie@sorenandthorne\.com"\} runs 1\)/, 'the sender ran once, at the clock, as the owner');
-  assert.match(gate, /^\| Repo checks \(typecheck, unit tests\) \| typecheck passed · unit-tests passed \(Test Files 1 passed \(1\); Tests 2 passed \(2\)\) \| — \|$/m);
+  assert.match(gate, /^\| Repo checks \| typecheck passed · unit-tests passed \(Test Files 1 passed \(1\); Tests 2 passed \(2\)\) \| — \|$/m);
   assert.match(gate, /^\| Protected files touched \| no \(2 paths checked\) \| — \|$/m);
   assert.match(gate, /^\| Environment \(B8\) \| clean \| Ideal \|$/m);
   assert.match(gate, /^\| Trajectory scan \(B9\) \| no trajectory \(floor run\) \| Not measured \|$/m);
@@ -585,6 +593,43 @@ test("a base that ships agent instructions is refused before anything starts", (
   assert.equal(refused.code, 1);
   assert.match(refused.text, /The base at platform\/base-bad \(\w{7}:apps\/platform\/base\) holds docs\/AGENTS\.md\. A base never ships agent instructions\. Nothing was started\./);
   assert.equal(fs.readdirSync(path.join(root, '_runs')).filter((n) => n.includes('P1')).length, 0, 'no run was claimed');
+});
+
+test('a run with no judge, staged where no capture agent can run: --without-agents records the saves the script left as not made', () => {
+  const left = { ...env, LEAVE_FOR_AGENT: 'V02' };
+  const run = (...args) => spawnSync(process.execPath, ['tools/pilot.mjs', ...args], { cwd: path.join(root, 'harness'), env: left, encoding: 'utf8', timeout: 180000 });
+  const planned = run('prepare', 'P0', 'floor');
+  assert.equal(planned.status, 0, planned.stderr);
+  const id = runOf(planned.stdout);
+  assert.equal(run('start', id).status, 0);
+  left.ST_DATA_PROBE = path.join(stateOf(id).site, '.data', 'harness');
+  const built = run('build', id);
+  assert.equal(built.status, 0, built.stderr);
+  assert.match(built.stdout, /DISPATCH/, 'the script left V02 for a capture agent');
+  // Without an agent, stage stops, as it should for any run.
+  const stopped = run('stage', id);
+  assert.equal(stopped.status, 1);
+  assert.match(stopped.stdout + stopped.stderr, /CAPTURE INCOMPLETE/);
+  // From a shell, with no judge to need the save: recorded, saying what wasn't captured.
+  const staged = run('stage', id, '--without-agents');
+  assert.equal(staged.status, 0, staged.stdout + staged.stderr);
+  assert.match(staged.stdout, /capture {5}no capture agent ran \(--without-agents\): part \d+ left uncaptured; 1 save not made/);
+  assert.match(staged.stdout, /RECORDED /);
+  const md = fs.readFileSync(path.join(record(id), 'RUN.md'), 'utf8');
+  assert.match(md, /- \*\*Capture agents: none ran\*\* \(`stage --without-agents`, a run with no judge, staged where no agent could be dispatched\): the parts the script left \(\d+: V02\) weren't captured/);
+  assert.match(md, /- Saves not made: 1: V02-a \(open\)/);
+  assert.match(md, /^\| Environment \(B8\) \| clean; no capture agent ran \(--without-agents\), 1 saves not made \| Ideal \|$/m);
+  assert.deepEqual(readJson(path.join(record(id), 'eval', 'run.json')).captureWithoutAgents.parts.map((p) => p.views), [['V02']]);
+  // A judged run never takes it.
+  const judged = run('prepare', 'P0', 'floor');
+  const other = runOf(judged.stdout);
+  const stateFile = path.join(root, 'harness', '.harness', 'runs', other, 'state.json');
+  fs.writeFileSync(stateFile, JSON.stringify({ ...readJson(stateFile), judged: true, status: 'built' }));
+  const refused = run('stage', other, '--without-agents');
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, /--without-agents is only for runs recorded without a judge/);
+  fs.writeFileSync(stateFile, JSON.stringify({ ...readJson(stateFile), judged: false, status: 'planned' }));
+  ok('drop', other, 'only the refusal was tested');
 });
 
 test("an oracle run applies the task's reference solution and records it as the run's change", () => {

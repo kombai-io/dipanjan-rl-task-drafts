@@ -100,7 +100,7 @@ test("scripted: the logs merge in task order; a view both worked on keeps the sc
   assert.deepEqual(statuses.V03.notOffered, ['-expanded: no reveal control']);
 });
 
-test('-accordions saves: opened by the kit (openAll) or by the scripted capture count; the kit\'s last entry decides a name it logged', () => {
+test('-accordions saves: opened by the kit (openAll) or by the scripted capture count; for a name the kit logged after the script, the last entry decides', () => {
   const evalDir = fs.mkdtempSync(path.join(os.tmpdir(), 'v3-acc-'));
   fs.mkdirSync(path.join(evalDir, 'screens'));
   fs.mkdirSync(path.join(evalDir, 'capture', 'script'), { recursive: true });
@@ -115,6 +115,18 @@ test('-accordions saves: opened by the kit (openAll) or by the scripted capture 
     { name: 'V08-bag-accordions', openAll: false },
   ].map((e) => JSON.stringify(e)).join('\n'));
   assert.deepEqual(unopenedAccordions(evalDir), ['V08-bag-accordions']);
+  // A script that shoots through the kit logs its own shots (openAll false: it opens the sections itself)
+  // before it writes result.json; those count as the script's. An agent's later shot without openAll doesn't.
+  const before = new Date(Date.now() - 60000).toISOString();
+  const later = new Date(Date.now() + 60000).toISOString();
+  fs.writeFileSync(path.join(evalDir, 'capture', 'kit-log.jsonl'), [
+    { name: 'V07-polo-accordions', openAll: false, at: before },
+    { name: 'V07-alpaca-accordions', openAll: false, at: before },
+    { name: 'V05-jeans-accordions', openAll: true, at: later },
+    { name: 'V08-bag-accordions', openAll: false, at: before },
+    { name: 'V08-bag-accordions', openAll: false, at: later },
+  ].map((e) => JSON.stringify(e)).join('\n'));
+  assert.deepEqual(unopenedAccordions(evalDir), ['V08-bag-accordions'], "the script's own logged shots count; the agent's later one decides the bag");
   // With no scripted capture, the script's saves would count as closed.
   fs.rmSync(path.join(evalDir, 'capture', 'script'), { recursive: true });
   assert.deepEqual(unopenedAccordions(evalDir), ['V07-alpaca-accordions', 'V07-polo-accordions', 'V08-bag-accordions']);

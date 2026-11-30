@@ -27,7 +27,7 @@ test("a placeholder run's table: nothing scored is measured; the evidence and th
   assert.match(md, /^## Quality gate$/m);
   assert.match(md, /^\| Score \| not scored: no rubric: the task is recorded with its evidence \| Not measured \|$/m);
   assert.match(md, /^\| Scripted checks at each clock \| A 2 of 2 · B 1 of 2 \| — \|$/m);
-  assert.match(md, /^\| Repo checks \(typecheck, unit tests\) \| typecheck passed · unit-tests passed \(Tests 295 passed \(295\)\) \| — \|$/m);
+  assert.match(md, /^\| Repo checks \| typecheck passed · unit-tests passed \(Tests 295 passed \(295\)\) \| — \|$/m);
   assert.match(md, /^\| Protected files touched \| no \(2 paths checked\) \| — \|$/m);
   assert.match(md, /^\| Judge spread \(B7\) \| not judged \(no score\) \| Not measured \|$/m);
   assert.match(md, /^\| Environment \(B8\) \| clean \| Ideal \|$/m);

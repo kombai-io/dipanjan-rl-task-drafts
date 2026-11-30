@@ -122,7 +122,8 @@ function environmentProblems(state) {
   for (const [k, c] of Object.entries(state.v3?.functional?.clocks ?? {})) {
     if (c && c.ok === false) problems.push(`clock ${k}: the functional layer didn't run (${c.why ?? 'failed'})`);
   }
-  if (state.v3?.scripted?.missingAfter?.length) problems.push(`capture: ${state.v3.scripted.missingAfter.length} saves missing`);
+  // Saves left uncaptured because no agent was asked (stage --without-agents) are the run's choice, not the environment's.
+  if (state.v3?.scripted?.missingAfter?.length && !state.captureWithoutAgents) problems.push(`capture: ${state.v3.scripted.missingAfter.length} saves missing`);
   return problems.filter(Boolean);
 }
 
@@ -183,11 +184,11 @@ export function runGateSection(state, score, { aRows = null, aSource = null, rej
   } else out.push(`| Each check's verdict | not measured | ${MARKS.none} |`);
   if (state.stack) {
     out.push(`| Scripted checks at each clock | ${cell(functionalText(state.v3?.functional))} | — |`);
-    out.push(`| Repo checks (typecheck, unit tests) | ${cell(checksText(state.v3?.checks))} | — |`);
+    out.push(`| Repo checks | ${cell(checksText(state.v3?.checks))} | — |`);
     out.push(`| Protected files touched | ${restore ? (restore.touched ? `yes: ${restore.entries.filter((e) => e.touched).map((e) => e.path).join(', ')} (one deduction)` : `no (${restore.entries.length} paths checked)`) : 'not checked'} | — |`);
   }
   out.push(judgeSpreadRow(score, rejudged));
-  out.push(`| Environment (B8) | ${env.length ? cell(env.join('; ')) : 'clean'}${state.build && !state.build.ok && !state.floor && !state.oracle ? ' (the build failed on the run\'s own change: a valid run)' : ''} | ${state.status === 'planned' ? MARKS.none : env.length ? MARKS.fail : MARKS.ideal} |`);
+  out.push(`| Environment (B8) | ${env.length ? cell(env.join('; ')) : 'clean'}${state.build && !state.build.ok && !state.floor && !state.oracle ? ' (the build failed on the run\'s own change: a valid run)' : ''}${state.captureWithoutAgents ? `; no capture agent ran (--without-agents), ${state.v3?.scripted?.missingAfter?.length ?? 0} saves not made` : ''} | ${state.status === 'planned' ? MARKS.none : env.length ? MARKS.fail : MARKS.ideal} |`);
   const trajectory = state.floor || state.oracle
     ? `no trajectory (${state.floor ? 'floor' : 'oracle'} run)`
     : !state.runner?.trajectory ? "no trajectory (the task-runner's transcript wasn't found)"

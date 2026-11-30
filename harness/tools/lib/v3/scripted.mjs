@@ -161,10 +161,21 @@ export function unopenedAccordions(evalDir) {
     : [];
   const lastShot = new Map(log.map((entry) => [entry.name, entry]));
   const scripted = new Set();
-  const result = readJson(path.join(evalDir, 'capture', 'script', 'result.json'), null);
+  const resultFile = path.join(evalDir, 'capture', 'script', 'result.json');
+  const result = readJson(resultFile, null);
   for (const view of Object.values(result?.views ?? {})) for (const save of view?.saved ?? []) if (save?.base) scripted.add(save.base);
+  // A script that shoots through the kit logs its own shots too, before it writes result.json: those
+  // are the script's, opened by its own opener. A shot logged after that (or with no time, as older
+  // logs have) is an agent's, which needs the kit's openAll.
+  const scriptEnd = result && fs.existsSync(resultFile) ? fs.statSync(resultFile).mtimeMs : -Infinity;
+  const byAgent = (entry) => !entry.at || Date.parse(entry.at) > scriptEnd;
   const screens = path.join(evalDir, 'screens');
   const files = fs.existsSync(screens) ? fs.readdirSync(screens) : [];
   const names = [...new Set(files.filter((f) => /-accordions-/.test(f)).map((f) => f.replace(/-(open|full|s1|s2)(-\d+)?\.png$/, '')))];
-  return names.filter((n) => (lastShot.has(n) ? !lastShot.get(n).openAll : !scripted.has(n))).sort();
+  return names.filter((n) => {
+    const last = lastShot.get(n);
+    if (last && byAgent(last)) return !last.openAll;
+    if (scripted.has(n)) return false;
+    return last ? !last.openAll : true;
+  }).sort();
 }
