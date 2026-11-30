@@ -96,6 +96,13 @@ before(async () => {
       <header><button id="menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded','true');document.getElementById('m').hidden=false">Menu</button><div id="m" hidden>MENU OPEN</div></header>
       <main><details class="acc"><summary>Materials and care</summary><p>Hand wash cold</p></details>
       <button id="sg" aria-expanded="false" onclick="this.setAttribute('aria-expanded','true');document.getElementById('g').hidden=false">Size guide</button><div id="g" hidden>Bust 82 88 94</div></main>`);
+    // A page that shows the base's loading states until its data comes, as the staff apps do.
+    else if (url.pathname === '/slow') response.end(`<!doctype html><meta charset="utf-8"><title>s</title><main><p role="status">Loading…</p>
+      <div id="sk" aria-busy="true" role="status" aria-label="Loading messages…"><span>Loading messages…</span><i></i></div></main>
+      <script>setTimeout(() => { document.querySelector('main').innerHTML = '<h1>Your pickup is ready</h1><p>Collect by Sunday</p><form aria-busy="false"></form>'; }, 2500)</script>`);
+    else if (url.pathname === '/stuck') response.end('<!doctype html><meta charset="utf-8"><title>k</title><main><div aria-busy="true" role="status" aria-label="Loading counter hours…"><span>Loading counter hours…</span></div><p>Desk</p></main>');
+    else if (url.pathname === '/plain') response.end(`<!doctype html><meta charset="utf-8"><title>p</title><main><ul><li class="pending">Loading…</li></ul><p>Loading times vary by shop.</p></main>
+      <script>setTimeout(() => { document.querySelector('li').textContent = 'Fort Greene: 3 to collect'; }, 2500)</script>`);
     else if (url.pathname === '/mail') response.end('<!doctype html><title>m</title><pre style="white-space:pre-wrap">Hi Maeve,\n\nLine one\nLine two</pre>');
     else response.end('<!doctype html><title>tall</title><div style="height:6000px;background:linear-gradient(red,blue)">tall</div>');
   });
@@ -107,10 +114,11 @@ after(() => {
   if (kitBase) fs.rmSync(kitBase, { recursive: true, force: true });
 });
 
-async function runScript(name, script) {
+async function runScript(name, script, extra = {}) {
   const dir = path.join(kitBase, name, 'eval', 'capture');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'kit.json'), JSON.stringify({
+    ...extra,
     baseUrl, evalDir: path.dirname(dir), viewport: { width: 1440, height: 900 }, focusScale: 1,
     clock: { now: '2026-11-14T14:00', timezone: 'America/New_York', nowParam: true, holdAcrossPages: true },
     clocks: { A: '2026-11-14T14:00', B: '2026-11-25T14:00', C: '2026-12-06T15:00', D: '2026-11-14T17:30' },
@@ -182,4 +190,45 @@ await shoot(page, 'V07', 'polo-before', { saves: ['open'] });
   assert.equal(acc.openAll, true);
   assert.deepEqual({ details: acc.opened.details, opened: acc.opened.opened, toggled: acc.opened.toggled, stillClosed: acc.opened.stillClosed }, { details: 1, opened: 1, toggled: 1, stillClosed: 0 });
   assert.equal(log.find((e) => e.name === 'V07-polo-before').openAll, false);
+});
+
+test('kit: goto and shoot wait until the page shows no loading state, then save what loaded', async () => {
+  const { out, evalDir } = await runScript('loading', `
+const page = await open({ clock: 'A' });
+await goto(page, '/slow');
+console.log(JSON.stringify({ afterGoto: await page.locator('main').innerText() }));
+await shoot(page, 'V36', 'slow', { saves: ['full'] });
+await goto(page, '/plain');
+await shoot(page, 'V37', 'plain', { saves: ['full'] });
+`);
+  const seen = JSON.parse(out.trim().split('\n').find((l) => l.startsWith('{')));
+  assert.match(seen.afterGoto, /Your pickup is ready/);
+  const text = fs.readFileSync(path.join(evalDir, 'text', 'V36.txt'), 'utf8');
+  assert.match(text, /Your pickup is ready/);
+  assert.doesNotMatch(text, /Loading/);
+  assert.ok(fs.existsSync(path.join(evalDir, 'screens', 'V36-slow-full.png')));
+  // A plain "Loading…" line waits too; a sentence that only starts with "Loading" doesn't.
+  const plain = fs.readFileSync(path.join(evalDir, 'text', 'V37.txt'), 'utf8');
+  assert.match(plain, /Fort Greene: 3 to collect/);
+  assert.match(plain, /Loading times vary by shop\./);
+});
+
+test('kit: a page still loading after the wait is not saved, says why, and settle: false saves it as it is', async () => {
+  const { out, evalDir } = await runScript('stuck', `
+const page = await open({ clock: 'A' });
+await goto(page, '/stuck');
+const files = await shoot(page, 'V34', 'desk', { saves: ['open', 'full'] });
+console.log(JSON.stringify({ files }));
+await shoot(page, 'V34', 'as-is', { saves: ['full'], settle: false });
+`, { loadingTimeoutMs: 1200 });
+  assert.match(out, /^\{"files":\[\]\}$/m);
+  assert.match(out, /not saved V34-desk: the page was still loading after 1s \(busy: Loading counter hours…; Loading counter hours…\)/);
+  const screens = fs.readdirSync(path.join(evalDir, 'screens'));
+  assert.ok(!screens.some((f) => f.startsWith('V34-desk')), screens.join(', '));
+  assert.ok(screens.includes('V34-as-is-full.png'));
+  const log = fs.readFileSync(path.join(evalDir, 'capture', 'kit-log.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const entry = log.find((e) => e.name === 'V34-desk');
+  assert.equal(entry.notSaved, 'the page was still loading after 1s');
+  assert.ok(entry.loading.includes('busy: Loading counter hours…'));
+  assert.match(fs.readFileSync(path.join(evalDir, 'text', 'V34.txt'), 'utf8'), /V34-as-is[\s\S]*Loading counter hours…/);
 });

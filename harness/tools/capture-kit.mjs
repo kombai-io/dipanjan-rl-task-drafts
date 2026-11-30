@@ -27,6 +27,11 @@
 //                                           guide) left closed (logged in capture/kit-log.jsonl,
 //                                           which stage checks)
 // A save the task's capture script made (capture/script/saves.json) is never saved over.
+// Every wait (goto, shoot) also waits, up to 30 seconds (kit.json "loadingTimeoutMs"), until the
+// page shows no loading state: no visible aria-busy="true", and no visible status or line that
+// reads "Loading…". A page still loading after that isn't saved: shoot() logs why in
+// capture/kit-log.jsonl and returns no files, so the save is left missing. settle: false saves the
+// page as it is.
 // and page text that keeps the line breaks of pre-formatted text (kit.json
 // "text.keepLineBreaks"), so an email or a text message reads as it's sent.
 //
@@ -262,12 +267,70 @@ export async function signIn(page, app, who) {
 }
 
 /**
- * Wait until the page looks the way a customer would see it: scroll through it
- * once so lazy images and scroll-reveal effects have fired, then wait for
- * fonts and images.
+ * What the page shows as still loading, as short labels: a visible element marked
+ * aria-busy="true", a visible role="status" or role="progressbar" that reads "Loading…", or a
+ * visible line of text that reads only "Loading…" (or "Loading messages…"). Empty when none.
+ */
+async function loadingNow(page) {
+  try {
+    return await page.evaluate(() => {
+      const shown = (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+      const said = (el) => (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim();
+      const reads = (text) => /^loading\b[^.!?]{0,60}(…|\.\.\.)?$/i.test(text);
+      const out = [];
+      for (const el of document.querySelectorAll('[aria-busy="true"]')) if (shown(el)) out.push(`busy: ${said(el).slice(0, 60) || el.tagName.toLowerCase()}`);
+      for (const el of document.querySelectorAll('[role="status"], [role="progressbar"]')) if (shown(el) && reads(said(el))) out.push(said(el).slice(0, 60));
+      for (const el of document.body?.querySelectorAll('p, li, span, div, td, h1, h2, h3') ?? []) {
+        if (el.children.length) continue;
+        const text = said(el);
+        if (text.length <= 70 && /^loading\b/i.test(text) && /(…|\.\.\.)$/.test(text) && shown(el)) out.push(text);
+      }
+      return [...new Set(out)];
+    });
+  } catch {
+    // The page is navigating: wait for it, and count it as loading this time.
+    await page.waitForLoadState('load').catch(() => {});
+    return ['the page was navigating'];
+  }
+}
+
+// The URL where each page last ran out the wait, so a page that never stops loading costs the
+// whole wait once per visit, not at every settle.
+const stuckAt = new WeakMap();
+
+/**
+ * Wait, up to kit.json "loadingTimeoutMs" (30 seconds), until the page shows no loading state
+ * twice in a row, a quarter second apart. A page that already ran out the wait at this URL gets a
+ * one-second look. Returns what still showed as loading when the time ran out, or null.
+ */
+export async function waitLoaded(page, timeoutMs = kit.loadingTimeoutMs ?? 30000) {
+  const end = Date.now() + (stuckAt.get(page) === page.url() ? Math.min(timeoutMs, 1000) : timeoutMs);
+  let clear = 0;
+  for (;;) {
+    const now = await loadingNow(page);
+    clear = now.length ? 0 : clear + 1;
+    if (clear >= 2) {
+      stuckAt.delete(page);
+      return null;
+    }
+    if (Date.now() >= end) {
+      if (!now.length) return null;
+      stuckAt.set(page, page.url());
+      return now;
+    }
+    await page.waitForTimeout(250);
+  }
+}
+
+/**
+ * Wait until the page looks the way a customer would see it: wait until it shows
+ * no loading state (waitLoaded()), scroll through it once so lazy images and
+ * scroll-reveal effects have fired, then wait for fonts and images. Returns what
+ * still showed as loading after the wait, or null.
  */
 export async function settle(page) {
   await page.waitForLoadState('load').catch(() => {});
+  await waitLoaded(page);
   await page.evaluate(async () => {
     const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     // A full-page picture shows the whole page at once, so nothing may still be waiting to load.
@@ -295,6 +358,7 @@ export async function settle(page) {
     await Promise.race([loaded, sleep(8000)]);
     await sleep(150);
   });
+  return waitLoaded(page);
 }
 
 const slug = (value) => String(value).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -335,10 +399,17 @@ export async function shoot(page, state, detail, options) {
   }
   const screens = path.join(kit.evalDir, 'screens');
   fs.mkdirSync(screens, { recursive: true });
-  if (wait) await settle(page);
+  let loading = wait ? await settle(page) : null;
   // openAll: every collapsed section of the page opened by the kit itself, not left to the script.
-  const opened = openAll ? await openCollapsed(page) : null;
-  if (opened && wait) await settle(page);
+  const opened = openAll && !loading ? await openCollapsed(page) : null;
+  if (opened && wait) loading = await settle(page);
+  // Still loading after the wait: nothing is saved, so the save is left missing, with the reason.
+  if (loading) {
+    const seconds = Math.round((kit.loadingTimeoutMs ?? 30000) / 1000);
+    logShot({ name, saves: saves ?? null, notSaved: `the page was still loading after ${seconds}s`, loading, url: page.url() });
+    console.log(`not saved ${name}: the page was still loading after ${seconds}s (${loading.join('; ')}). Nothing was saved; try again, or pass settle: false to save it as it is.`);
+    return [];
+  }
   logShot({ name, saves: saves ?? null, openAll, opened, url: page.url() });
 
   const saved = [];
