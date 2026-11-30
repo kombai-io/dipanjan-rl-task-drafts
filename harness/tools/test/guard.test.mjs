@@ -752,6 +752,12 @@ test('in the repo: the task-runner and the capture agent reach nothing of the re
   for (const file of [path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests', 'rubric.json'), path.join(app, 'base', 'package.json'), path.join(site, 'src', 'App.tsx'), path.join(otherSite, 'src', 'App.tsx'), path.join(repo, 'README.md')]) fs.writeFileSync(file, 'x');
   const copy = path.join(harness, '.claude', 'hooks', 'guard.py');
   fs.copyFileSync(GUARD, copy);
+  // The launcher sessions open in, outside the repo, as tools/launcher.mjs records it.
+  const launcher = path.join(lab, 'workspace');
+  fs.mkdirSync(path.join(launcher, 'tools'), { recursive: true });
+  fs.mkdirSync(path.join(harness, '.harness'), { recursive: true });
+  fs.writeFileSync(path.join(harness, '.harness', 'launcher.json'), JSON.stringify({ path: launcher }));
+  const slug = launcher.replace(/[^A-Za-z0-9]/g, '-');
   fs.writeFileSync(path.join(harness, 'harness.json'), JSON.stringify({
     sites: { 'soren-thorne-platform': { name: 'Søren & Thorne platform', base: 'apps/soren-thorne-platform/base', capture: { now: '2026-11-14T14:00' } } },
     tasks: { 'shop-hours': { site: 'soren-thorne-platform', dir: 'apps/soren-thorne-platform/tasks/soren-thorne-shop-hours/task', baseRef: 'soren-thorne-platform/base-1' } },
@@ -793,7 +799,10 @@ test('in the repo: the task-runner and the capture agent reach nothing of the re
       ['a recursive grep of the root', `cd ${site} && grep -rl rubric /`],
       ['Spotlight', `cd ${site} && mdfind rubric.json`],
       ['the locate database', `cd ${site} && locate judge_prompt`],
+      ['the launcher by path', `cd ${site} && ls ${launcher}`],
+      ["the launcher's scratchpad", `cd ${site} && ls /tmp/claude-501/${slug}`],
     ]) blocked(sh('task-runner', command), `the task-runner: ${what}`);
+    blocked(sh('task-runner', 'ls'), 'a bare command in the session\'s folder, the launcher');
     blocked(hook('task-runner', 'Read', { file_path: path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests', 'rubric.json') }), 'the task-runner reading the rubric with its file tool');
     blocked(hook('task-runner', 'Read', { file_path: path.join(otherSite, 'src', 'App.tsx') }), "the task-runner reading another run's copy with its file tool");
     blocked(hook('task-runner', 'Write', { file_path: path.join(otherSite, 'src', 'App.tsx'), content: 'x' }), "the task-runner writing to another run's copy");
@@ -812,6 +821,16 @@ test('in the repo: the task-runner and the capture agent reach nothing of the re
     blocked(hook('capture', 'Read', { file_path: path.join(otherSite, 'src', 'App.tsx') }), "the capture agent reading another run's copy");
     blocked(sh('capture', `cd ${evalDir} && mdfind rubric`), 'the capture agent searching the machine');
     blocked(hook('capture', 'Read', { file_path: path.join(app, 'base-notes', 'x') }), 'the capture agent reading the base notes');
+    blocked(sh('capture', `cd ${evalDir} && cat ${path.join(launcher, 'tools', 'pilot.mjs')}`), 'the capture agent reading the launcher');
+
+    // The heartbeat of a pilot.mjs command carries the folder the session was opened in.
+    const beat = spawnSync('python3', ['-I', copy, 'settings'], {
+      input: JSON.stringify({ session_id: SESSION_A, tool_name: 'Bash', tool_input: { command: 'node tools/pilot.mjs prepare shop-hours opus' }, cwd: launcher }),
+      encoding: 'utf8', env: { ...process.env, GUARD_LOG: '', CLAUDE_PROJECT_DIR: launcher },
+    });
+    assert.equal(beat.status, 0);
+    const beats = fs.readdirSync(path.join(harness, '.harness', 'heartbeat')).map((n) => JSON.parse(fs.readFileSync(path.join(harness, '.harness', 'heartbeat', n), 'utf8')));
+    assert.deepEqual(beats.map((b) => [b.session_id, b.project_dir]), [[SESSION_A, launcher]]);
   } finally {
     fs.rmSync(lab, { recursive: true, force: true });
   }

@@ -63,6 +63,7 @@ import { siteIdOf, taskSite, runSite, siteFields, captureSettings, taskRoot, tas
 import { repoRel, inRepo, head, baseAt, listTree, dirtyPaths, exportTree, showFile, agentFiles, agentFilesIn, taskRevision } from './lib/repo.mjs';
 import { publishRecord, scrubText, slimTrajectory } from './lib/publish.mjs';
 import { aRowsFor, trajectoryFlags, judgeSpreadRow, groupGateSection } from './lib/gate.mjs';
+import { launcherPath, launcherStatus } from './lib/launcher.mjs';
 import { wordsFor } from './lib/wording.mjs';
 import { captureBrief, judgeBrief, rubricFile, stateExamples } from './lib/briefs.mjs';
 import { checkScore, g1Failed } from './lib/score.mjs';
@@ -182,6 +183,16 @@ function preflight(config) {
   // The folders above the checkouts, where the task-runner works: Claude Code reads a CLAUDE.md beside
   // files it opens there.
   for (let dir = CHECKOUTS; path.dirname(dir) !== dir; dir = path.dirname(dir)) look(dir);
+  // The launcher, where pilot sessions open: no instruction file in it (its own .claude/ is the
+  // harness's, made by tools/launcher.mjs) or in any folder above it.
+  const launcher = launcherPath();
+  if (launcher) {
+    for (const name of ['CLAUDE.md', 'CLAUDE.local.md']) if (fs.existsSync(path.join(launcher, name))) found.push(path.join(launcher, name));
+    for (let dir = path.dirname(launcher); ; dir = path.dirname(dir)) {
+      look(dir);
+      if (path.dirname(dir) === dir) break;
+    }
+  }
   const containers = new Set();
   for (const site of Object.values(config.sites ?? {})) {
     const parts = typeof site?.base === 'string' ? site.base.split('/').filter(Boolean) : [];
@@ -190,13 +201,43 @@ function preflight(config) {
   for (const dir of containers) look(dir);
   if (found.length) {
     throw new Stop(
-      `Instruction files sit above the harness (or beside the apps, or above the checkouts), where Claude Code would load them into every agent, the task-runner included:\n${found.map((f) => `  ${f.startsWith(REPO) ? repoRel(f) : f}`).join('\n')}\n` +
+      `Instruction files sit above the harness (or beside the apps, above the checkouts, or in or above the launcher), where Claude Code would load them into every agent, the task-runner included:\n${found.map((f) => `  ${f.startsWith(REPO) ? repoRel(f) : f}`).join('\n')}\n` +
         'Move them out (STRUCTURE.md, "CLAUDE.md files"). Nothing was started.',
     );
+  }
+  // A launcher made from older agents, commands or settings would run them, not the harness's.
+  if (launcher) {
+    const status = launcherStatus();
+    if (!status.ok) throw new Stop(`The launcher (${launcher}) doesn't match the harness: ${status.problems.join('; ')}. Make it again:  node tools/launcher.mjs   then restart Claude Code there. Nothing was started.`);
   }
   const notes = [];
   if (home && fs.existsSync(path.join(home, '.claude', 'CLAUDE.md'))) notes.push('~/.claude/CLAUDE.md exists: Claude Code loads it into every session; the agents are defined with omitClaudeMd so they skip it');
   return notes;
+}
+
+/**
+ * A run with a task-runner is dispatched from a session opened in the launcher: Claude Code tells
+ * every subagent its session's folder and scratchpad, and only the launcher's say nothing of this
+ * repo (lib/launcher.mjs). The guard's heartbeat carries the session's folder (CLAUDE_PROJECT_DIR).
+ * A floor or oracle run dispatches no task-runner, so it may come from anywhere.
+ */
+function requireLauncher(command, args, model) {
+  if (process.env.PILOT_NO_GUARD_CHECK === '1' || model === 'floor' || model === 'oracle') return;
+  const launcher = launcherPath();
+  if (!launcher) {
+    throw new Stop('A run with a task-runner is dispatched from the launcher, a folder outside the repo whose path says nothing of it, and there is none yet. Make it:  node tools/launcher.mjs   then open Claude Code in the folder it names and run /pilot there. Nothing was started.');
+  }
+  const real = (p) => {
+    try {
+      return fs.realpathSync(p);
+    } catch {
+      return path.resolve(p);
+    }
+  };
+  const dirs = [...new Set(heartbeats(command, args).map((beat) => beat.project_dir).filter((d) => typeof d === 'string' && d))];
+  if (!dirs.length || dirs.some((d) => real(d) !== real(launcher))) {
+    throw new Stop(`This session was opened in ${dirs.join(', ') || 'a folder the guard did not report'}, and every agent it starts is told that folder and a scratchpad named after it. Runs with a task-runner come from the launcher: open Claude Code in ${launcher} and run /pilot there. Nothing was started.`);
+  }
 }
 
 function checkInstall() {
@@ -465,6 +506,7 @@ async function prepare(argv) {
   const config = loadConfig();
   for (const note of preflight(config)) say(`NOTE  ${note}`);
   const args = parseArgs(tokens, config);
+  requireLauncher('prepare', argv, args.model);
   const efforts = configEfforts(config);
   const taskConfig = config.tasks[args.task];
   const site = taskSite(config, args.task);

@@ -94,6 +94,17 @@ def find_repo(start):
 
 # Relative folders in harness.json are relative to it.
 REPO = find_repo(ROOT)
+
+
+def launcher():
+    """The launcher: the folder pilot sessions are opened in, outside the repo, as
+    .harness/launcher.json records it (tools/launcher.mjs). None when there is none."""
+    try:
+        with open(os.path.join(STATE, "launcher.json"), encoding="utf-8") as f:
+            value = json.load(f).get("path")
+        return value if isinstance(value, str) and value else None
+    except (OSError, ValueError, AttributeError):
+        return None
 GUARDED = ("task-runner", "capture", "judge", "check-judge")
 
 MESSAGE = "Not permitted in this environment."
@@ -301,12 +312,15 @@ def hidden_patterns(config):
         re.compile(r"\.harness\b"),
         re.compile(r"harness\.json", re.IGNORECASE),
         re.compile(r"(?:^|[^\w.\-])runs/"),
-        # Claude Code names this project's folders after its path: the transcripts
+        # Claude Code names a project's folders after its path: the transcripts
         # (~/.claude/projects/<slug>) and each session's scratchpad
         # (/tmp/claude-<uid>/<slug>/<session>/scratchpad). Subagents are told the
         # dispatcher's scratchpad, and what that session keeps there isn't theirs.
+        # Sessions open in the launcher (or, before there was one, in the harness).
         re.compile(re.escape(re.sub(r"[^A-Za-z0-9]", "-", ROOT))),
     ]
+    if launcher():
+        patterns.append(re.compile(re.escape(re.sub(r"[^A-Za-z0-9]", "-", os.path.abspath(launcher())))))
     return patterns
 
 
@@ -314,7 +328,7 @@ def protected_roots(config):
     """Folders no guarded agent's shell command may name, outside its own folder:
     the home folder, the harness, the repo it lives in, and every site's task
     folder, source repo and the folder that holds the repo."""
-    paths = [HOME, ROOT, REPO] + site_folders(config, "taskDir")
+    paths = [HOME, ROOT, REPO] + ([launcher()] if launcher() else []) + site_folders(config, "taskDir")
     for repo in site_folders(config, "sourceRepo"):
         paths += [repo, os.path.dirname(repo.rstrip(os.sep))]
     return [p for p in roots_of(paths) if p not in ("", os.sep)]
@@ -801,8 +815,11 @@ def heartbeat(data):
         now = time.time()
         name = "%s.%s.json" % (key, re.sub(r"[^A-Za-z0-9_-]", "_", session_id) or "none")
         temp = os.path.join(folder, "%s.%d.tmp" % (name, os.getpid()))
+        # The folder the session was opened in, so pilot.mjs can tell a session in the
+        # launcher from one opened anywhere else.
+        project = os.environ.get("CLAUDE_PROJECT_DIR") or ""
         with open(temp, "w", encoding="utf-8") as f:
-            json.dump({"session_id": session_id, "time": now}, f)
+            json.dump({"session_id": session_id, "time": now, "project_dir": project}, f)
         os.replace(temp, os.path.join(folder, name))
         for other in os.listdir(folder):  # sweep old ones
             path = os.path.join(folder, other)

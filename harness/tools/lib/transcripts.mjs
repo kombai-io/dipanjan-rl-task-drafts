@@ -46,6 +46,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ROOT } from './util.mjs';
+import { launcherPath } from './launcher.mjs';
 
 const HANDBACK = 'SubagentHandback';
 
@@ -55,15 +56,18 @@ function projectsDir() {
 
 function subagentDirs() {
   const projects = projectsDir();
-  const own = ROOT.replace(/[^A-Za-z0-9]/g, '-');
+  // Pilot sessions open in the launcher (lib/launcher.mjs); before there was one, in the harness.
+  const launcher = launcherPath();
+  const own = [launcher, ROOT].filter(Boolean).map((dir) => path.resolve(dir).replace(/[^A-Za-z0-9]/g, '-'));
   let names;
   try {
     names = fs.readdirSync(projects);
   } catch {
     return [];
   }
-  // This project's folder first; the rest only as a fallback.
-  names.sort((a, b) => (b === own) - (a === own));
+  // This project's folders first; the rest only as a fallback.
+  const rank = (name) => (own.includes(name) ? own.indexOf(name) : own.length);
+  names.sort((a, b) => rank(a) - rank(b));
   const dirs = [];
   for (const name of names) {
     let sessions;

@@ -553,7 +553,7 @@ test('preflight: a CLAUDE.md or .claude/ above the harness, or beside the apps, 
     try {
       const refused = pilot('prepare', 'P0', 'floor');
       assert.equal(refused.code, 1, `${planted} should stop the plan`);
-      assert.match(refused.text, /Instruction files sit above the harness \(or beside the apps, or above the checkouts\), where Claude Code would load them into every agent/);
+      assert.match(refused.text, /Instruction files sit above the harness \(or beside the apps, above the checkouts, or in or above the launcher\), where Claude Code would load them into every agent/);
       assert.match(refused.text, /Nothing was started/);
     } finally {
       fs.rmSync(planted, { force: true });
@@ -567,5 +567,64 @@ test('preflight: a CLAUDE.md or .claude/ above the harness, or beside the apps, 
     ok('drop', run, 'only the preflight was tested');
   } finally {
     fs.rmSync(path.join(root, 'apps', 'platform', 'CLAUDE.md'), { force: true });
+  }
+});
+
+test('runs with a task-runner come from a session opened in the launcher; a stale launcher stops every plan', async () => {
+  const harness = path.join(root, 'harness');
+  write(path.join(harness, '.claude', 'settings.json'), JSON.stringify({ hooks: { PreToolUse: [{ matcher: '*', hooks: [{ type: 'command', command: 'python3 -I "$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py" settings' }] }] } }));
+  // As a Claude Code session runs it: no PILOT_NO_GUARD_CHECK, and the guard's heartbeat for the command.
+  const guarded = { ...env };
+  delete guarded.PILOT_NO_GUARD_CHECK;
+  const beat = (projectDir) => {
+    const key = crypto.createHash('sha1').update('prepare P0').digest('hex').slice(0, 16);
+    write(path.join(harness, '.harness', 'heartbeat', `${key}.e2e-session.json`), JSON.stringify({ session_id: 'e2e-session', time: Date.now() / 1000, project_dir: projectDir }));
+  };
+  const plan = (...args) => {
+    const r = spawnSync(process.execPath, ['tools/pilot.mjs', 'prepare', ...args], { cwd: harness, env: guarded, encoding: 'utf8' });
+    return { code: r.status, text: `${r.stdout}${r.stderr}` };
+  };
+  const launcherFile = path.join(harness, '.harness', 'launcher.json');
+  const agent = path.join(harness, '.claude', 'agents', 'task-runner.md');
+  try {
+    beat(harness);
+    const none = plan('P0', 'haiku');
+    assert.equal(none.code, 1);
+    assert.match(none.text, /there is none yet\. Make it: {2}node tools\/launcher\.mjs/);
+
+    // The launcher, made from this harness (its own lib, so its .harness/ holds the record).
+    const { makeLauncher } = await import(path.join(harness, 'tools', 'lib', 'launcher.mjs'));
+    const launcher = path.join(base, 'workspace');
+    makeLauncher(launcher, { harness });
+    assert.deepEqual(JSON.parse(fs.readFileSync(launcherFile, 'utf8')), { path: launcher });
+
+    const elsewhere = plan('P0', 'haiku');
+    assert.equal(elsewhere.code, 1);
+    assert.match(elsewhere.text, new RegExp(`This session was opened in ${harness}, and every agent it starts is told that folder and a scratchpad named after it\\. Runs with a task-runner come from the launcher: open Claude Code in ${launcher}`));
+    const floorAnywhere = plan('P0', 'floor');
+    assert.equal(floorAnywhere.code, 0, `a floor run dispatches no task-runner: ${floorAnywhere.text}`);
+    ok('drop', runOf(floorAnywhere.text), 'only the plan was tested');
+
+    beat(launcher);
+    const fromLauncher = plan('P0', 'haiku');
+    assert.equal(fromLauncher.code, 0, fromLauncher.text);
+    ok('drop', runOf(fromLauncher.text), 'only the plan was tested');
+
+    // The harness's agents change: the launcher no longer matches, and every plan stops until it's made again.
+    fs.writeFileSync(agent, 'y');
+    const stale = pilot('prepare', 'P0', 'floor');
+    assert.equal(stale.code, 1);
+    assert.match(stale.text, new RegExp(`The launcher \\(${launcher}\\) doesn't match the harness: the harness's agents, commands or settings have changed since it was made\\. Make it again: {2}node tools/launcher\\.mjs`));
+    makeLauncher(launcher, { harness });
+    const again = pilot('prepare', 'P0', 'floor');
+    assert.equal(again.code, 0, again.text);
+    ok('drop', runOf(again.text), 'only the plan was tested');
+    // A CLAUDE.md above the launcher stops the plan too.
+    write(path.join(base, 'CLAUDE.md'), 'Notes.\n');
+    assert.equal(pilot('prepare', 'P0', 'floor').code, 1);
+  } finally {
+    fs.rmSync(path.join(base, 'CLAUDE.md'), { force: true });
+    fs.writeFileSync(agent, 'x');
+    fs.rmSync(launcherFile, { force: true });
   }
 });

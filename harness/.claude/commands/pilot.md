@@ -63,7 +63,7 @@ How to read the script's output:
 - `DISPATCH` is one Agent call to make, or, when it says so, several to make together. `THEN` is the command to run once that agent has finished. `NEXT` is the command to run now.
 - **Wait for each agent to finish** before running its `THEN` command. An agent has finished once it has handed back its result: its reply, or a notice that it completed. **When every agent of a `DISPATCH` has handed back, run the `THEN` command at once, in the same turn.** Don't end your turn waiting for a separate completion notice: it can arrive after you've gone idle, and then nothing wakes you. If a completion notice does arrive after a turn you ended with a `THEN` still to run, run it then. Don't poll, and never run the next step before every agent has handed back.
 - `STOP` means the script did not go on. Do what the message says:
-  - Problems with the arguments, a missing tag, a guard that isn't running, uncommitted changes in the task's files, or instruction files above the harness: relay the message to the user and stop. Don't work around it: never commit, move or delete files to get past it.
+  - Problems with the arguments, a missing tag, a guard that isn't running, uncommitted changes in the task's files, instruction files above the harness, a launcher that doesn't match the harness, or a session that isn't opened in the launcher: relay the message to the user and stop. Don't work around it: never commit, move or delete files, or make the launcher, to get past it.
   - `PUBLISH BLOCKED`: the run finished, but its record holds something the repo's public scan refuses, so it wasn't committed. Relay the lines to the user and stop. Never edit the record or the scan to get past it.
   - `REPLY NEEDED`: the reply isn't in the task-runner's transcript either. Save its final message, word for word, to the file the message names (with Write), and run the same command again. If there was no final message at all, run the `drop` command the message gives.
   - `CAPTURE INCOMPLETE` or `JUDGE INCOMPLETE`: dispatch that agent once more with the same values. (For a folder-format task, `CAPTURE INCOMPLETE` prints the capture parts to dispatch again; dispatch exactly those.) If it's incomplete a second time, run the `drop` command the message gives.
@@ -75,9 +75,9 @@ How to read the script's output:
   - For the capture agent and the judge, the next command checks the files they wrote, not what they replied.
 - If an Agent call itself fails (an error, a refusal, or the agent was cancelled or cut off before it finished), don't retry the task-runner: run `node tools/pilot.mjs drop <run> "<what happened>"`. A capture or judge call that fails can be dispatched once more.
 
-One run at a time in this session, in the order listed. To run more at once, the user opens more Claude Code sessions in this folder and runs `/pilot` in each: that is supported, and each session's agents can only reach that session's own run.
+One run at a time in this session, in the order listed. To run more at once, the user opens more Claude Code sessions in the launcher folder and runs `/pilot` in each: that is supported, and each session's agents can only reach that session's own run.
 
-Because of that, **other sessions may be working in this folder while you are.** Runs you didn't prepare in this conversation are not yours. Don't start, continue, drop or clean them up, and don't be surprised by run folders, commits or `judging/` folders that appear while you work.
+Because of that, **other sessions may be running pilots from the same harness while you are.** Runs you didn't prepare in this conversation are not yours. Don't start, continue, drop or clean them up, and don't be surprised by run folders, commits or `judging/` folders that appear while you work.
 
 ## 4. Report
 

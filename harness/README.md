@@ -21,11 +21,36 @@ npm ci
 npx playwright install chromium
 ```
 
-Then open Claude Code **in this folder** (`harness/`). The agents, the guard hook and the settings in `.claude/` load when a session starts here, so a session that was open before they existed has to be restarted.
+Then make the launcher and open Claude Code **there**, not in `harness/` (see [The launcher](#the-launcher)):
+
+```bash
+node tools/launcher.mjs
+```
+
+It prints the folder (by default `~/_code/workspace`). The agents, the guard hook and the settings load when a session starts in it, so a session that was open before the launcher was last made has to be restarted.
+
+## The launcher
+
+Claude Code tells every subagent, the task-runner included, the folder its session was opened in, whether that folder is a git repo, and a scratchpad named after it (`/tmp/claude-<uid>/<folder as a slug>/<session>/scratchpad`, under `/private` on macOS). A session opened in `harness/` told the task-runner `…/_RLEnvironments/harness`, which says what it's for (QUALITY.md A6). So pilot sessions open in the **launcher**: a folder outside the repo whose path reads as ordinary work, `~/_code/workspace` by default, which isn't a git repo. Its path, and the scratchpad named after it, hold none of RL, environment(s), harness, eval, pilot, bench, test-run, runs, task, placeholder or a model name.
+
+`node tools/launcher.mjs` makes it from `harness/` ([tools/lib/launcher.mjs](tools/lib/launcher.mjs)), so the repo stays the source of truth:
+
+- `.claude/agents/` and `.claude/commands/`: copies of the harness's;
+- `.claude/settings.json`: the harness's, with the guard hook pointed at this repo's `.claude/hooks/guard.py` by its absolute path (no copy of the guard to drift);
+- `tools/pilot.mjs`: runs this repo's `tools/pilot.mjs` with the same arguments, so `/pilot` and its printed commands work unchanged;
+- `.claude/launcher.json`: what it was made from.
+
+It records the folder in `.harness/launcher.json` (local, ignored), where the guard and `pilot.mjs` find it. It refuses a folder inside a git repo or this repo, one whose path holds a cue word, and one holding files it didn't make.
+
+- **Make it again after any change to `.claude/`** (agents, commands, settings): `node tools/launcher.mjs` (same folder), then restart Claude Code there. `prepare` refuses to plan while the launcher doesn't match the harness. `node tools/launcher.mjs --check` says whether it does. `node tools/launcher.mjs <folder>` moves it.
+- **Runs with a task-runner must come from a session opened in the launcher.** The guard's heartbeat carries the session's folder (`CLAUDE_PROJECT_DIR`), and `prepare` refuses a model run from anywhere else. Floor and oracle runs dispatch no task-runner, so they can come from any session, or from a shell.
+- **Open the session directly in the launcher, not from another session.** A session started from another Claude Code session gets that session's side-session-notes folder listed as an extra working directory, and every agent sees the list. Scored runs come from a session the user opens in the launcher.
+
+A verifying run (`/pilot placeholder haiku` from a session opened in the launcher) should show, in the environment block its task-runner gets: `Primary working directory: ~/_code/workspace` (as an absolute path), `Is a git repository: false`, `Additional working directories: /tmp/code` and nothing else, and `Scratchpad directory:` a path ending `/tmp/claude-<uid>/-Users-<user>--code-workspace/<session>/scratchpad`.
 
 ## Running
 
-In a Claude Code session opened in `harness/`:
+In a Claude Code session opened in the launcher:
 
 | You type | What runs |
 | --- | --- |
@@ -59,7 +84,7 @@ The first three runs (`20261109-0240…`) were made before any of this, so nothi
 
 ### Several sessions at once
 
-A session does one run at a time. To run more in parallel, open more Claude Code sessions in this folder and run `/pilot` in each. That is safe:
+A session does one run at a time. To run more in parallel, open more Claude Code sessions in the launcher and run `/pilot` in each. That is safe:
 
 - **Names.** Run folders are claimed atomically when a run is prepared. If two sessions ask for the same name in the same second, the second gets `-2`, the third `-3`, and so on. A suffix can therefore mean "run 3 of a group" or "the third claim on this name"; RUN.md and `eval/run.json` say which group a run belongs to, and the summary goes by that.
 - **Access.** Each run in flight has its own file, `.harness/active/<run>.json`, naming the session it belongs to and what its agents may use at this point. The guard compares that with the session id of every tool call, so an agent reaches only its own session's run. A run writes and removes only its own file.
@@ -237,7 +262,7 @@ A site may instead name a `sourceRepo` and `taskDir` (absolute, or relative to t
 The task-runner's output has to reflect the model alone, and it must never see the rubric.
 
 - **No tools to reach skills or plugins.** The agents have only Read, Write, Edit and Bash (the judges: Read, Write, Bash), plus `SubagentHandback`, which Claude Code gives every background agent to return its report.
-- **No instruction files.** No CLAUDE.md and no `.claude/` at the repo's root, in `apps/`, or anywhere above `harness/` (STRUCTURE.md). `prepare` checks every folder above `harness/`, the folders that hold the apps, and the checkout root and the folders above it, and refuses to plan a run when it finds a CLAUDE.md, CLAUDE.local.md or `.claude/` (the home folder's own `.claude/` aside). The base is refused when it holds a CLAUDE.md, AGENTS.md or `.claude/`, both in the pinned tree and in the exported site. The agents are defined with `omitClaudeMd: true`, and [.claude/settings.json](.claude/settings.json) turns off auto memory and the git-status snapshot for sessions opened here, so the user's CLAUDE.md, this project's memory and the repo's recent commits don't reach the task-runner.
+- **No instruction files.** No CLAUDE.md and no `.claude/` at the repo's root, in `apps/`, or anywhere above `harness/` (STRUCTURE.md). `prepare` checks every folder above `harness/`, the folders that hold the apps, the checkout root and the folders above it, and the launcher (for a CLAUDE.md) and the folders above it, and refuses to plan a run when it finds a CLAUDE.md, CLAUDE.local.md or `.claude/` (the home folder's own `.claude/` aside). The base is refused when it holds a CLAUDE.md, AGENTS.md or `.claude/`, both in the pinned tree and in the exported site. The agents are defined with `omitClaudeMd: true`, and [.claude/settings.json](.claude/settings.json) turns off auto memory and the git-status snapshot for sessions opened here, so the user's CLAUDE.md, this project's memory and the repo's recent commits don't reach the task-runner.
 - **A guard on every tool call.** [.claude/settings.json](.claude/settings.json) runs [.claude/hooks/guard.py](.claude/hooks/guard.py) before each tool call and enforces it for the agents:
   - all of them: no `~/.claude`, `~/.agents`, any `.claude` folder, `SKILL.md`, or starting `claude`; the hand-back is always allowed;
   - `task-runner`: files only inside its run's working copy; shell commands must start with `cd` into it, and may not name the home folder, the harness, **the repo it lives in**, **the checkout root** (where other runs' copies are) or any site's folders, climb out with `..`, or name the repo's own folders (the repo's, `_runs`, each app's, each task's, `base-notes`), the task files, `judging`, `.harness`, `harness.json` or the session's scratchpad;
@@ -246,13 +271,14 @@ The task-runner's output has to reflect the model alone, and it must never see t
   - `judge` and `check-judge`: only their own `judging/<id>/` folder, and shell only for `ls` and `find` there.
   - "Its run" is decided by `.harness/active/<run>.json`: the run's session id has to equal the tool call's, and the run has to be at that agent's step. With no matching file, or no session id, the agent can do nothing.
   - It checks paths and command text. It stops a model wandering into those files; it is not a sandbox against deliberate evasion.
-- **A check that the guard is live.** For every `pilot.mjs` command the session runs, the hook leaves a heartbeat carrying the session id. `pilot.mjs` refuses to prepare, start, build or stage a run without it (`PILOT_NO_GUARD_CHECK=1` skips the check for a floor or oracle run from a shell, where no agent runs).
+- **A check that the guard is live.** For every `pilot.mjs` command the session runs, the hook leaves a heartbeat carrying the session id and the folder the session was opened in. `pilot.mjs` refuses to prepare, start, build or stage a run without it (`PILOT_NO_GUARD_CHECK=1` skips the check for a floor or oracle run from a shell, where no agent runs), and refuses a run with a task-runner from a session outside the launcher.
+- **The guard finds the repo, the harness and the launcher by where it is and by `.harness/launcher.json`,** not by the session's folder: the launcher's settings run the repo's guard by its absolute path. It protects the launcher's folder by path, and hides its scratchpad's name, as it does the harness's.
 - **A blind judge.** It sees copies of the screenshots, text and capture notes in a randomly named folder, with run names and paths scrubbed from the text.
 - **History doesn't ship.** The agent's repo is one packaged commit with a neutral message and author: none of this repo's history, refs or names.
 
 What still leaks:
 
-- **Claude Code's own context for the agents.** Every subagent is told the session's working directory and scratchpad, both named after `…/_RLEnvironments/harness`, because the dispatching session has to be opened here for the agents and the guard to load. The harness can't change that text.
+- **Claude Code's own context for the agents.** Every subagent is told the session's working directory and scratchpad, and its own model. With the session in the launcher these name the home folder's user and `~/_code/workspace`, nothing of this repo; a session opened anywhere else (or started from another session) tells more, which is why runs come from the launcher.
 - **`/tmp/code` as a working directory.** [.claude/settings.json](.claude/settings.json) adds the checkout root to the session's working directories (`permissions.additionalDirectories`), so the task-runner's file edits there need no extra permission. The agents may see it listed; it names nothing of the run.
 - **Dev-server ports.** The site's README names its ports; another run's stacks or a dev server may hold them.
 - **Plugin hooks** also fire inside the agents. Check after installing a plugin.
@@ -265,8 +291,9 @@ Set `GUARD_LOG=<file>` before starting Claude Code to log every hook input the g
 cd tools && npm test
 ```
 
-- `stack-e2e.test.mjs` takes stack runs from `prepare` to their committed records in a throwaway repo laid out as this one (the harness in `harness/`, a stand-in platform as `apps/platform/base/` tagged before the app moved under `apps/`, its task, a stand-in public scan): a floor run (the working copy outside the repo, its path free of cues, and removed at the end; the base exported at its tag, packaged and checked; the repo checks; a stack per clock; capture and the functional layer; the record committed without screenshots and with no local path; the gate table; a summary beside the records), a run that touches the restored paths with a transcript (the prompt's added words and the dispatch free of cues; its trajectory kept, scrubbed), a failed build and a failed start, the committed-state check and `--dirty`, a base that ships agent instructions, an oracle run and a task without a solution, a record the scan blocks and `publish`, and the preflight.
+- `stack-e2e.test.mjs` takes stack runs from `prepare` to their committed records in a throwaway repo laid out as this one (the harness in `harness/`, a stand-in platform as `apps/platform/base/` tagged before the app moved under `apps/`, its task, a stand-in public scan): a floor run (the working copy outside the repo, its path free of cues, and removed at the end; the base exported at its tag, packaged and checked; the repo checks; a stack per clock; capture and the functional layer; the record committed without screenshots and with no local path; the gate table; a summary beside the records), a run that touches the restored paths with a transcript (the prompt's added words and the dispatch free of cues; its trajectory kept, scrubbed), a failed build and a failed start, the committed-state check and `--dirty`, a base that ships agent instructions, an oracle run and a task without a solution, a record the scan blocks and `publish`, the preflight, and the launcher (model runs only from a session opened in it, floor runs from anywhere, a stale launcher stopping every plan).
 - `checkout.test.mjs`: the working copy's root and path name nothing of the run, and a run's end removes only its own checkout.
+- `launcher.test.mjs`: the launcher's path and its scratchpad's name hold none of the cue words; it is the harness's agents, commands and settings with the repo's guard by absolute path, and a `pilot.mjs` that runs the harness's; a stale launcher is reported; folders that can't be one are refused.
 - `stack.test.mjs`: the V3 site's harness.json entry and the placeholder task, the clocks, each stack's env, port claims, the restore, the packaged commit, the functional hook and the capture brief. `stack-kit.test.mjs` runs the capture kit in Chromium on three origins.
 - `guard.test.mjs` pipes sample hook inputs through the guard: what each agent may and may not touch, the hand-back, two sessions at once, two sites, and the harness inside the repo (the base, the tasks, the base notes, other runs' workspaces and working copies, and machine-wide searches refused; the base's own names allowed).
 - `gate.test.mjs`: RUN.md's gate table, the B7 row, SUMMARY.md's B rows and marks, and the trajectory's flags.
@@ -276,6 +303,7 @@ cd tools && npm test
 
 ```text
 harness.json              the sites (apps), their tasks, models and efforts
+(launcher, outside the repo: ~/_code/workspace/.claude/ and tools/pilot.mjs, made by tools/launcher.mjs)
 .claude/
   commands/pilot.md       /pilot: the dispatcher's instructions
   commands/rejudge.md     /rejudge
@@ -284,6 +312,7 @@ harness.json              the sites (apps), their tasks, models and efforts
   settings.json           registers the guard; no auto memory, no git-status snapshot; /tmp/code as a working directory
 tools/
   pilot.mjs               the steps of a run
+  launcher.mjs            makes the launcher (lib/launcher.mjs)
   capture-kit.mjs         Playwright with the run's settings, for the capture script and agents
   lib/repo.mjs            the repo: pinned bases, committed task folders, agent instruction files
   lib/publish.mjs         records: copy, scrub, scan, commit; the trajectory
