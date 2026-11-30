@@ -1,0 +1,5 @@
+{
+  "ran": false,
+  "why": "the task has no tests/functional/run.mjs",
+  "clocks": {}
+}

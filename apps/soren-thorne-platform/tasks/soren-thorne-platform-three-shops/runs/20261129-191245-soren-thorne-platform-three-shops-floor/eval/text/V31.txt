@@ -1,0 +1,555 @@
+===== V31-rail-red-hook · /desk/rail?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Maya Lindqvist MANAGER
+Sign out
+COUNTER
+Today
+Hold rail (selected)
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 11am–7pm
+SATURDAY 14 NOVEMBER
+Hold rail
+Print slips (disabled)
+Find on the hold rail
+[field: ]
+Hold status
+[All open holds ▾]
+Hold end date
+[Every date ▾]
+Select reservations from the rail to print their hold slips.
+Thursday 12 November
+SLIP / RELEASE
+REFERENCE
+CUSTOMER
+PIECE
+SIZE
+QTY
+HOLD ENDS ↑
+Release
+ST-3197
+Esme Brooks
+Suede Card Holder
+One size
+1
+Thursday 12 November, 1:13pm Overdue
+Release
+ST-W61P
+Lena Abernathy
+Bias-Cut Silk Skirt
+XS
+1
+Thursday 12 November, 5pm Overdue
+Friday 13 November
+SLIP / RELEASE
+REFERENCE
+CUSTOMER
+PIECE
+SIZE
+QTY
+HOLD ENDS ↑
+Release
+ST-3025
+Anika Diaz
+Silk Camisole
+S
+1
+Friday 13 November, 1:13pm Overdue
+Release
+ST-30DE
+Nina Ross
+Fold Top Pouch
+One size
+1
+Friday 13 November, 1:13pm Overdue
+Saturday 14 November
+SLIP / RELEASE
+REFERENCE
+CUSTOMER
+PIECE
+SIZE
+QTY
+HOLD ENDS ↑
+Release
+ST-3094
+Leila Price
+Linen Camp Shirt
+M
+1
+Saturday 14 November, 2:47pm
+Release
+ST-314D
+Iris Jensen
+Seed Stitch Jumper
+M
+1
+Saturday 14 November, 2:47pm
+Release
+ST-3206
+Mina Park
+Bias Panel Skirt
+XS
+1
+Saturday 14 November, 2:47pm
+Sunday 15 November
+SLIP / RELEASE
+REFERENCE
+CUSTOMER
+PIECE
+SIZE
+QTY
+HOLD ENDS ↑
+Release
+ST-30B9
+Nora Jensen
+Strap Flat
+38
+1
+Sunday 15 November, 2:33pm
+ST-30B9
+Nora Jensen
+Bias-Cut Silk Slip Dress
+XS
+1
+Sunday 15 November, 2:33pm
+Release
+ST-3172
+Beatrice Huang
+Merino Column Dress
+S
+1
+Sunday 15 November, 2:33pm
+ST-3172
+Beatrice Huang
+Brushed Shoulder Stole
+One size
+1
+Sunday 15 November, 2:33pm
+Release
+ST-322B
+Hazel Watanabe
+Pleat Back Shirt
+L
+1
+Sunday 15 November, 2:33pm
+ST-322B
+Hazel Watanabe
+Merino Column Dress
+S
+1
+Sunday 15 November, 2:33pm
+Monday 16 November
+SLIP / RELEASE
+REFERENCE
+CUSTOMER
+PIECE
+SIZE
+QTY
+HOLD ENDS ↑
+Release
+ST-K8LJ
+Hana Okafor
+Padded Gilet
+M
+1
+Monday 16 November, 1pm
+Release
+ST-H7B3
+Samira Haddad
+Cashmere Crewneck
+S
+1
+Monday 16 November, 1pm
+ST-H7B3
+Samira Haddad
+Oversized Poplin Shirt
+XS
+1
+Monday 16 November, 1pm
+Release
+ST-4KQ2
+Clara Mendes
+Ribbed Merino Rollneck
+XS
+1
+Monday 16 November, 1:30pm
+Release
+ST-3103
+Julia Reed
+Suede Card Holder
+One size
+1
+Monday 16 November, 1:33pm
+Release
+ST-304A
+Leila Young
+Suede Card Holder
+One size
+1
+Monday 16 November, 1:53pm
+
+===== V31-picklist-fort-greene · /desk/print/picklist?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list (selected)
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 11am–7pm
+SATURDAY 14 NOVEMBER
+Pick list
+Print pick list
+Search pick list
+[field: ]
+PICKED
+REFERENCE
+CUSTOMER
+PIECE
+SIZE
+QTY
+HOLD ENDS ↑
+ST-3197
+Esme Brooks
+Suede Card Holder
+One size
+1
+Thursday 12 November, 1:13pm
+ST-W61P
+Lena Abernathy
+Bias-Cut Silk Skirt
+XS
+1
+Thursday 12 November, 5pm
+ST-3025
+Anika Diaz
+Silk Camisole
+S
+1
+Friday 13 November, 1:13pm
+ST-30DE
+Nina Ross
+Fold Top Pouch
+One size
+1
+Friday 13 November, 1:13pm
+ST-3094
+Leila Price
+Linen Camp Shirt
+M
+1
+Saturday 14 November, 2:47pm
+ST-314D
+Iris Jensen
+Seed Stitch Jumper
+M
+1
+Saturday 14 November, 2:47pm
+ST-3206
+Mina Park
+Bias Panel Skirt
+XS
+1
+Saturday 14 November, 2:47pm
+ST-30B9
+Nora Jensen
+Strap Flat
+38
+1
+Sunday 15 November, 2:33pm
+ST-30B9
+Nora Jensen
+Bias-Cut Silk Slip Dress
+XS
+1
+Sunday 15 November, 2:33pm
+ST-3172
+Beatrice Huang
+Merino Column Dress
+S
+1
+Sunday 15 November, 2:33pm
+ST-3172
+Beatrice Huang
+Brushed Shoulder Stole
+One size
+1
+Sunday 15 November, 2:33pm
+ST-322B
+Hazel Watanabe
+Pleat Back Shirt
+L
+1
+Sunday 15 November, 2:33pm
+ST-322B
+Hazel Watanabe
+Merino Column Dress
+S
+1
+Sunday 15 November, 2:33pm
+ST-K8LJ
+Hana Okafor
+Padded Gilet
+M
+1
+Monday 16 November, 1pm
+ST-H7B3
+Samira Haddad
+Cashmere Crewneck
+S
+1
+Monday 16 November, 1pm
+ST-H7B3
+Samira Haddad
+Oversized Poplin Shirt
+XS
+1
+Monday 16 November, 1pm
+ST-31BC
+Harper Jensen
+Boxy Merino Cardigan
+S
+1
+Monday 16 November, 1:13pm
+ST-4KQ2
+Clara Mendes
+Ribbed Merino Rollneck
+XS
+1
+Monday 16 November, 1:30pm
+ST-3103
+Julia Reed
+Suede Card Holder
+One size
+1
+Monday 16 November, 1:33pm
+ST-304A
+Leila Young
+Suede Card Holder
+One size
+1
+Monday 16 November, 1:53pm
+ST-3000
+Lucía Vega
+Leather Loafers
+37
+1
+Monday 16 November, 2:30pm
+ST-3000
+Lucía Vega
+Ribbed Cashmere Mitts
+One size
+1
+Monday 16 November, 2:30pm
+ST-306F
+Estelle Costa
+Unlined Double-Faced Wool Wrap Coat
+XS
+1
+Monday 16 November, 2:43pm
+ST-3128
+Elise Evans
+Lambswool Fisherman Jumper
+M
+1
+Monday 16 November, 2:43pm
+ST-31E1
+Nina Ross
+Leather Mary Janes
+38
+1
+Monday 16 November, 2:43pm
+1–25 of 31
+Rows per page [25 ▾]
+Previous (disabled)
+Next
+
+===== V31-day-greenpoint · /desk/day?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Ines Holm MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day (selected)
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 11am–7pm
+SATURDAY 14 NOVEMBER
+End of day
+Download CSV
+Report date
+[field: 2026-11-14]
+View date
+Search the day
+[field: ]
+17
+RESERVED
+0
+COLLECTED
+0
+RELEASED
+Reserved
+REFERENCE
+CUSTOMER
+PIECE
+SIZE
+QTY
+RESERVED AT ↓
+ST-1679
+Alex Tester
+Brushed Alpaca Crewneck
+S
+1
+Saturday 14 November, 2pm
+ST-1679
+Alex Tester
+Ribbed Merino Cardigan
+S
+1
+Saturday 14 November, 2pm
+ST-45AE
+Elin Park
+Oversized Lambswool Scarf
+One size
+1
+Saturday 14 November, 1:23pm
+ST-45AE
+Elin Park
+Lambswool Fisherman Jumper
+L
+1
+Saturday 14 November, 1:23pm
+ST-9MDX
+Maeve Lindgren
+Linen Overshirt
+S
+1
+Saturday 14 November, 1pm
+ST-9MDX
+Maeve Lindgren
+Cashmere Crewneck
+XS
+1
+Saturday 14 November, 1pm
+ST-306F
+Estelle Costa
+Unlined Double-Faced Wool Wrap Coat
+XS
+1
+Saturday 14 November, 12:43pm
+ST-3128
+Elise Evans
+Lambswool Fisherman Jumper
+M
+1
+Saturday 14 November, 12:43pm
+ST-31E1
+Nina Ross
+Leather Mary Janes
+38
+1
+Saturday 14 November, 12:43pm
+ST-3000
+Lucía Vega
+Leather Loafers
+37
+1
+Saturday 14 November, 12:30pm
+ST-3000
+Lucía Vega
+Ribbed Cashmere Mitts
+One size
+1
+Saturday 14 November, 12:30pm
+ST-304A
+Leila Young
+Suede Card Holder
+One size
+1
+Saturday 14 November, 11:53am
+ST-3103
+Julia Reed
+Suede Card Holder
+One size
+1
+Saturday 14 November, 11:33am
+ST-4KQ2
+Clara Mendes
+Ribbed Merino Rollneck
+XS
+1
+Saturday 14 November, 11:30am
+ST-31BC
+Harper Jensen
+Boxy Merino Cardigan
+S
+1
+Saturday 14 November, 11:13am
+ST-H7B3
+Samira Haddad
+Cashmere Crewneck
+S
+1
+Saturday 14 November, 10:15am
+ST-H7B3
+Samira Haddad
+Oversized Poplin Shirt
+XS
+1
+Saturday 14 November, 10:15am
+Collected
+No lines collected on this date.
+Released
+No lines released on this date.

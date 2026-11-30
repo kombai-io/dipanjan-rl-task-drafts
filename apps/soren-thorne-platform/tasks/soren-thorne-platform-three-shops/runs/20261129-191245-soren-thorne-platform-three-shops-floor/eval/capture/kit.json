@@ -1,0 +1,146 @@
+{
+  "baseUrl": "http://127.0.0.1:59700",
+  "evalDir": "_runs/20261129-191245-soren-thorne-platform-three-shops-floor/eval",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "focusScale": 2,
+  "clock": {
+    "now": "2026-11-14T14:00",
+    "timezone": "America/New_York",
+    "nowParam": true,
+    "holdAcrossPages": true
+  },
+  "clocks": {
+    "A": "2026-11-14T14:00",
+    "B": "2026-11-25T14:00",
+    "C": "2026-12-06T15:00",
+    "D": "2026-11-14T17:30"
+  },
+  "locale": "en-US",
+  "states": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08",
+    "V09",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "V29",
+    "V30",
+    "V31",
+    "V32",
+    "V33",
+    "V34",
+    "V35",
+    "V36",
+    "V37",
+    "V38",
+    "V39",
+    "V40"
+  ],
+  "text": {
+    "keepLineBreaks": true
+  },
+  "tileHeight": 2576,
+  "maxPicture": 3000,
+  "stacks": {
+    "A": {
+      "web": "http://127.0.0.1:59700",
+      "desk": "http://127.0.0.1:59701",
+      "office": "http://127.0.0.1:59702",
+      "api": "http://127.0.0.1:59703",
+      "sandbox": "http://127.0.0.1:59704",
+      "messaging": "http://127.0.0.1:59705"
+    },
+    "B": {
+      "web": "http://127.0.0.1:59706",
+      "desk": "http://127.0.0.1:59707",
+      "office": "http://127.0.0.1:59708",
+      "api": "http://127.0.0.1:59709",
+      "sandbox": "http://127.0.0.1:59710",
+      "messaging": "http://127.0.0.1:59711"
+    },
+    "C": {
+      "web": "http://127.0.0.1:59712",
+      "desk": "http://127.0.0.1:59713",
+      "office": "http://127.0.0.1:59714",
+      "api": "http://127.0.0.1:59715",
+      "sandbox": "http://127.0.0.1:59716",
+      "messaging": "http://127.0.0.1:59717"
+    },
+    "D": {
+      "web": "http://127.0.0.1:59718",
+      "desk": "http://127.0.0.1:59719",
+      "office": "http://127.0.0.1:59720",
+      "api": "http://127.0.0.1:59721",
+      "sandbox": "http://127.0.0.1:59722",
+      "messaging": "http://127.0.0.1:59723"
+    }
+  },
+  "apps": {
+    "web": {},
+    "desk": {
+      "prefix": "/desk"
+    },
+    "office": {
+      "prefix": "/office"
+    }
+  },
+  "logins": {
+    "desk": {
+      "page": "/desk/dev-login",
+      "api": "/api/desk/dev-login",
+      "session": "/api/desk/session",
+      "users": {
+        "red-hook": "maya@sorenandthorne.com",
+        "fort-greene": "jonas@sorenandthorne.com",
+        "greenpoint": "ines@sorenandthorne.com"
+      }
+    },
+    "office": {
+      "page": "/office/dev-login",
+      "api": "/api/office/dev-login",
+      "session": "/api/office/session",
+      "users": {
+        "owner": "sofie@sorenandthorne.com"
+      }
+    },
+    "web": {
+      "page": "/account/dev-login",
+      "api": "/api/web/dev-login",
+      "session": "/api/web/session",
+      "users": {}
+    }
+  },
+  "storage": {
+    "cart": "st-pickup-cart"
+  },
+  "sender": {
+    "path": "/api/office/messages/run",
+    "app": "office",
+    "as": "owner"
+  }
+}

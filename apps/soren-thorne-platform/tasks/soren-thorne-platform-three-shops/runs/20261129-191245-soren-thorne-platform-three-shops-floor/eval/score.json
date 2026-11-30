@@ -1,0 +1,33 @@
+{
+  "format": "evidence",
+  "task": "soren-thorne-platform-three-shops",
+  "variant": "",
+  "judged": false,
+  "total": null,
+  "reason": "the task has no \"judge\" in harness.json yet, so nothing is judged or scored",
+  "restoreTouched": false,
+  "functional": "not run: the task has no tests/functional/run.mjs",
+  "checks": [
+    {
+      "id": "typecheck",
+      "ok": true,
+      "summary": "passed"
+    },
+    {
+      "id": "lint",
+      "ok": true,
+      "summary": "passed"
+    },
+    {
+      "id": "check-i18n",
+      "ok": true,
+      "summary": "passed"
+    },
+    {
+      "id": "unit-tests",
+      "ok": true,
+      "summary": "Test Files 73 passed (73); Tests 295 passed (295)"
+    }
+  ],
+  "broken": {}
+}

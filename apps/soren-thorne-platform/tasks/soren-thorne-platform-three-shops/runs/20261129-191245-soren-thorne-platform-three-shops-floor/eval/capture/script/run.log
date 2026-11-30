@@ -1,0 +1,443 @@
+capturing 40 views from http://127.0.0.1:59700 into _runs/20261129-191245-soren-thorne-platform-three-shops-floor/eval (6 at once)
+  V02          2.6s
+saved screens/V01-header-open.png
+saved text/V01.txt
+saved screens/V04-home-full-01.png
+saved screens/V04-home-full-02.png
+saved screens/V04-home-full-03.png
+saved text/V04.txt
+saved screens/V05-home-full-01.png
+saved screens/V05-home-full-02.png
+saved screens/V05-home-full-03.png
+saved text/V05.txt
+  V05          4.8s
+saved screens/V04-bar-open.png
+saved text/V04.txt
+  V01          5.5s
+saved screens/V07-listing-s-p1-full-01.png
+saved screens/V07-listing-s-p1-full-02.png
+saved screens/V07-listing-s-p1-full-03.png
+saved text/V07.txt
+saved screens/V04-footer-focus.png
+  V04          7.2s
+saved screens/V06-listing-full-01.png
+saved screens/V06-listing-full-02.png
+saved screens/V06-listing-full-03.png
+saved screens/V06-listing-full-04.png
+saved screens/V06-listing-s1.png
+saved screens/V06-listing-s2.png
+saved text/V06.txt
+  V06          8.3s
+  V07          6.7s
+saved screens/V09-new-full-01.png
+saved screens/V09-new-full-02.png
+saved screens/V09-new-full-03.png
+saved text/V09.txt
+saved screens/V10-polo-before-open.png
+saved screens/V10-polo-before-full-01.png
+saved screens/V10-polo-before-full-02.png
+saved text/V10.txt
+saved screens/V09-collection-full.png
+saved text/V09.txt
+saved screens/V08-listing-full-01.png
+saved screens/V08-listing-full-02.png
+saved screens/V08-listing-full-03.png
+saved screens/V08-listing-s1.png
+saved screens/V08-listing-s2.png
+saved text/V08.txt
+saved screens/V09-brand-full.png
+saved text/V09.txt
+saved screens/V10-alpaca-before-open.png
+saved screens/V10-alpaca-before-full-01.png
+saved screens/V10-alpaca-before-full-02.png
+saved text/V10.txt
+saved screens/V03-home-full-01.png
+saved screens/V03-home-full-02.png
+saved screens/V03-home-full-03.png
+saved text/V03.txt
+saved screens/V08-listing-s-p1-full-01.png
+saved screens/V08-listing-s-p1-full-02.png
+saved text/V08.txt
+saved screens/V09-search-full-01.png
+saved screens/V09-search-full-02.png
+saved text/V09.txt
+  V09          8.1s
+  V08          9.4s
+  V10-add-bag  0.6s
+  V03          15s
+saved screens/V10-polo-accordions-full-01.png
+saved screens/V10-polo-accordions-full-02.png
+saved text/V10.txt
+saved screens/V10-alpaca-accordions-full-01.png
+saved screens/V10-alpaca-accordions-full-02.png
+saved text/V10.txt
+  V10-add-polo-xs 6.9s
+saved screens/V10-polo-xs-open.png
+saved screens/V10-polo-xs-full-01.png
+saved screens/V10-polo-xs-full-02.png
+saved text/V10.txt
+saved screens/V10-alpaca-xs-open.png
+saved screens/V10-alpaca-xs-full-01.png
+saved screens/V10-alpaca-xs-full-02.png
+saved text/V10.txt
+saved screens/V11-dress-before-open.png
+saved screens/V11-dress-before-full-01.png
+saved screens/V11-dress-before-full-02.png
+saved text/V11.txt
+saved screens/V11-trousers-accordions-full-01.png
+saved screens/V11-trousers-accordions-full-02.png
+saved text/V11.txt
+  V10-add-jeans-s 5.3s
+saved screens/V10-polo-xs-pickup-open.png
+saved screens/V10-polo-xs-pickup-full-01.png
+saved screens/V10-polo-xs-pickup-full-02.png
+saved text/V10.txt
+saved screens/V10-alpaca-s-open.png
+saved screens/V10-alpaca-s-full-01.png
+saved screens/V10-alpaca-s-full-02.png
+saved text/V10.txt
+  V10-add-alpaca-m 5.5s
+saved screens/V11-dress-accordions-full-01.png
+saved screens/V11-dress-accordions-full-02.png
+saved text/V11.txt
+  V11-dress    5.3s
+saved screens/V11-breton-before-open.png
+saved screens/V11-breton-before-full-01.png
+saved screens/V11-breton-before-full-02.png
+saved text/V11.txt
+saved screens/V11-trousers-l-open.png
+saved screens/V11-trousers-l-full-01.png
+saved screens/V11-trousers-l-full-02.png
+saved text/V11.txt
+  V11-trousers 7.4s
+saved screens/V10-alpaca-m-open.png
+saved screens/V10-alpaca-m-full-01.png
+saved screens/V10-alpaca-m-full-02.png
+saved text/V10.txt
+saved screens/V10-polo-s-open.png
+saved screens/V10-polo-s-full-01.png
+saved screens/V10-polo-s-full-02.png
+saved text/V10.txt
+saved screens/V11-bag-before-open.png
+saved screens/V11-bag-before-full-01.png
+saved screens/V11-bag-before-full-02.png
+saved text/V11.txt
+saved screens/V10-polo-m-open.png
+saved screens/V10-polo-m-full-01.png
+saved screens/V10-polo-m-full-02.png
+saved text/V10.txt
+saved screens/V12-polo-xs-open.png
+saved screens/V12-polo-xs-full-01.png
+saved screens/V12-polo-xs-full-02.png
+saved text/V12.txt
+saved screens/V10-alpaca-l-open.png
+saved screens/V10-alpaca-l-full-01.png
+saved screens/V10-alpaca-l-full-02.png
+saved text/V10.txt
+  V10-alpaca   18.2s
+saved screens/V11-breton-accordions-full-01.png
+saved screens/V11-breton-accordions-full-02.png
+saved text/V11.txt
+saved screens/V12-alpaca-xs-open.png
+saved screens/V12-alpaca-xs-full-01.png
+saved screens/V12-alpaca-xs-full-02.png
+saved text/V12.txt
+saved screens/V11-bag-accordions-full-01.png
+saved screens/V11-bag-accordions-full-02.png
+saved text/V11.txt
+  V11-bag      6.5s
+saved screens/V13-dress-before-open.png
+saved screens/V13-dress-before-full-01.png
+saved screens/V13-dress-before-full-02.png
+saved text/V13.txt
+saved screens/V12-alpaca-s-open.png
+saved screens/V12-alpaca-s-full-01.png
+saved screens/V12-alpaca-s-full-02.png
+saved text/V12.txt
+saved screens/V10-polo-m-pickup-open.png
+saved screens/V10-polo-m-pickup-full-01.png
+saved screens/V10-polo-m-pickup-full-02.png
+saved text/V10.txt
+saved screens/V12-polo-s-open.png
+saved screens/V12-polo-s-full-01.png
+saved screens/V12-polo-s-full-02.png
+saved text/V12.txt
+saved screens/V11-breton-m-open.png
+saved screens/V11-breton-m-full-01.png
+saved screens/V11-breton-m-full-02.png
+saved text/V11.txt
+  V11-breton   11.1s
+saved screens/V13-alpaca-xs-open.png
+saved screens/V13-alpaca-xs-full-01.png
+saved screens/V13-alpaca-xs-full-02.png
+saved text/V13.txt
+saved screens/V10-polo-l-open.png
+saved screens/V10-polo-l-full-01.png
+saved screens/V10-polo-l-full-02.png
+saved text/V10.txt
+  V10-polo     26.3s
+saved screens/V12-polo-m-open.png
+saved screens/V12-polo-m-full-01.png
+saved screens/V12-polo-m-full-02.png
+saved text/V12.txt
+saved screens/V13-dress-s-open.png
+saved screens/V13-dress-s-full-01.png
+saved screens/V13-dress-s-full-02.png
+saved text/V13.txt
+saved screens/V12-alpaca-m-open.png
+saved screens/V12-alpaca-m-full-01.png
+saved screens/V12-alpaca-m-full-02.png
+saved text/V12.txt
+saved screens/V13-alpaca-s-open.png
+saved screens/V13-alpaca-s-full-01.png
+saved screens/V13-alpaca-s-full-02.png
+saved text/V13.txt
+saved screens/V14-polo-m-open.png
+saved screens/V14-polo-m-full-01.png
+saved screens/V14-polo-m-full-02.png
+saved text/V14.txt
+  V14          4.7s
+saved screens/V13-dress-l-open.png
+saved screens/V13-dress-l-full-01.png
+saved screens/V13-dress-l-full-02.png
+saved text/V13.txt
+  V13-dress    11s
+saved screens/V12-alpaca-l-open.png
+saved screens/V12-alpaca-l-full-01.png
+saved screens/V12-alpaca-l-full-02.png
+saved text/V12.txt
+saved screens/V12-polo-l-open.png
+saved screens/V12-polo-l-full-01.png
+saved screens/V12-polo-l-full-02.png
+saved text/V12.txt
+saved screens/V13-alpaca-m-open.png
+saved screens/V13-alpaca-m-full-01.png
+saved screens/V13-alpaca-m-full-02.png
+saved text/V13.txt
+  V12-alpaca   15.2s
+  V12-polo     16.1s
+saved screens/V15-c1-open.png
+saved screens/V15-c1-full.png
+saved text/V15.txt
+  V15-c1       4.6s
+saved screens/V13-alpaca-l-open.png
+saved screens/V13-alpaca-l-full-01.png
+saved screens/V13-alpaca-l-full-02.png
+saved text/V13.txt
+  V13-alpaca   12.8s
+saved screens/V15-c2-open.png
+saved screens/V15-c2-full.png
+saved text/V15.txt
+  V15-c2       5.9s
+saved screens/V16-c2-open.png
+saved screens/V16-c2-full.png
+saved text/V16.txt
+  V16-c2       4.3s
+saved screens/V15-c4-open.png
+saved screens/V15-c4-full.png
+saved text/V15.txt
+  V15-c4       4.5s
+saved screens/V15-c3-open.png
+saved screens/V15-c3-full.png
+saved text/V15.txt
+  V15-c3       4.5s
+saved screens/V16-c3-open.png
+saved screens/V16-c3-full.png
+saved text/V16.txt
+  V16-c3       4s
+saved screens/V21-9mdx-a-full.png
+saved text/V21.txt
+saved screens/V17-c3-open.png
+saved screens/V17-c3-full.png
+saved text/V17.txt
+  V17-c3       4s
+saved screens/V21-4kq2-a-full.png
+saved text/V21.txt
+  V21-a        1.5s
+saved screens/V21-9mdx-b-full.png
+saved text/V21.txt
+  V21-b        0.7s
+saved screens/V22-n2v7-full.png
+saved text/V22.txt
+  V22          0.8s
+saved screens/V17-c4-open.png
+saved screens/V17-c4-full.png
+saved text/V17.txt
+  V17-c4       4.3s
+saved screens/V23-overview-full.png
+saved text/V23.txt
+saved screens/V24-cu4-overview-full.png
+saved text/V24.txt
+  V24-cu4      1s
+saved screens/V18-c2-open.png
+saved screens/V18-c2-full.png
+saved text/V18.txt
+  V18          4.2s
+saved screens/V23-reservation-full.png
+saved text/V23.txt
+saved screens/V24-cu7-change-full.png
+saved text/V24.txt
+  V24-cu7      1.3s
+saved screens/V25-cu6-hems-full.png
+saved text/V25.txt
+saved screens/V23-purchases-full.png
+saved text/V23.txt
+saved screens/V25-cu6-hem-full.png
+saved text/V25.txt
+  V25-cu6      1.8s
+saved screens/V19-confirmation-open.png
+saved screens/V19-confirmation-full.png
+saved text/V19.txt
+  V19          5.1s
+saved screens/V20-confirmation-open.png
+saved screens/V20-confirmation-full.png
+saved text/V20.txt
+  V20          5.1s
+saved screens/V25-cu3-overview-full.png
+saved text/V25.txt
+saved screens/V26-help-a-full.png
+saved text/V26.txt
+saved screens/V23-wishlist-full.png
+saved text/V23.txt
+saved screens/V25-cu3-reservations-full.png
+saved text/V25.txt
+  V25-cu3      1.8s
+saved screens/V26-help-c-full.png
+saved text/V26.txt
+saved screens/V26-pickup-a-full.png
+saved text/V26.txt
+saved screens/V27-today-fort-greene-open.png
+saved screens/V27-today-fort-greene-full.png
+saved text/V27.txt
+saved screens/V27-today-red-hook-open.png
+saved screens/V27-today-red-hook-full.png
+saved text/V27.txt
+saved screens/V23-alerts-full.png
+saved text/V23.txt
+  V27-fort-greene 1.3s
+  V27-red-hook 1.3s
+  V23          4.2s
+saved screens/V26-pickup-c-full.png
+saved text/V26.txt
+saved screens/V27-today-greenpoint-open.png
+saved screens/V27-today-greenpoint-full.png
+saved text/V27.txt
+  V27-greenpoint 1.2s
+saved screens/V26-trying-on-a-full.png
+saved text/V26.txt
+saved screens/V29-h7b3-fort-greene-a-full.png
+saved text/V29.txt
+  V29-a        1s
+saved screens/V28-today-greenpoint-open.png
+saved screens/V28-today-greenpoint-full.png
+saved text/V28.txt
+saved screens/V28-today-red-hook-open.png
+saved screens/V28-today-red-hook-full.png
+saved text/V28.txt
+  V28-greenpoint 1.1s
+  V28-red-hook 1.2s
+saved screens/V26-trying-on-c-full.png
+saved text/V26.txt
+saved screens/V26-paying-a-full.png
+saved text/V26.txt
+saved screens/V29-350f-red-hook-c-full.png
+saved text/V29.txt
+  V29-c        1.1s
+saved screens/V26-paying-c-full.png
+saved text/V26.txt
+saved screens/V26-returns-a-full.png
+saved text/V26.txt
+saved screens/V31-picklist-fort-greene-full.png
+saved text/V31.txt
+  V31-picklist 1s
+saved screens/V30-stock-full-01.png
+saved screens/V30-stock-full-02.png
+saved text/V30.txt
+saved screens/V31-rail-red-hook-full.png
+saved text/V31.txt
+  V31-rail     1.2s
+saved screens/V26-access-c-full.png
+saved text/V26.txt
+  V26-c        3.9s
+saved screens/V26-access-a-full.png
+saved text/V26.txt
+saved screens/V31-day-greenpoint-full.png
+saved text/V31.txt
+  V31-day      1.1s
+saved screens/V32-slip-fort-greene-full.png
+saved text/V32.txt
+  V32          1s
+saved screens/V33-count-sheet-greenpoint-full.png
+saved text/V33.txt
+  V33-count    1.1s
+saved screens/V26-sizing-a-full.png
+saved text/V26.txt
+saved screens/V33-deliveries-fort-greene-full.png
+saved text/V33.txt
+  V33-deliveries 1.1s
+saved screens/V30-stock-polo-full.png
+saved text/V30.txt
+  V30          2.9s
+saved screens/V34-returns-full.png
+saved text/V34.txt
+saved screens/V35-hems-fort-greene-full.png
+saved text/V35.txt
+  V35          1s
+saved screens/V26-care-a-full.png
+saved text/V26.txt
+saved screens/V34-gift-cards-full.png
+saved text/V34.txt
+saved screens/V36-9mdx-full.png
+saved text/V36.txt
+saved screens/V37-n2v7-full.png
+saved text/V37.txt
+saved screens/V26-alterations-a-full.png
+saved text/V26.txt
+  V37          1.3s
+saved screens/V34-issues-full.png
+saved text/V34.txt
+saved screens/V38-hem-1a81-full.png
+saved text/V38.txt
+saved screens/V39-digest-cu1-full.png
+saved text/V39.txt
+saved screens/V36-4kq2-full.png
+saved text/V36.txt
+saved screens/V34-events-full.png
+saved text/V34.txt
+saved screens/V26-gift-wrapping-a-full.png
+saved text/V26.txt
+saved screens/V38-hem-1a2e-full.png
+saved text/V38.txt
+saved screens/V39-digest-cu9-full.png
+saved text/V39.txt
+  V39          1.6s
+saved screens/V40-reports-full.png
+saved text/V40.txt
+saved screens/V36-3000-full.png
+saved text/V36.txt
+  V36          2.5s
+saved screens/V34-requests-full.png
+saved text/V34.txt
+  V34          3.2s
+saved screens/V38-hem-19db-full.png
+saved text/V38.txt
+  V38          2.3s
+saved screens/V26-gift-cards-a-full.png
+saved text/V26.txt
+saved screens/V40-staff-full.png
+saved text/V40.txt
+saved screens/V26-accounts-a-full.png
+saved text/V26.txt
+saved screens/V40-merchandising-full.png
+saved text/V40.txt
+  V40          2.1s
+saved screens/V26-alerts-a-full.png
+saved text/V26.txt
+saved screens/V26-bar-a-full.png
+saved text/V26.txt
+saved screens/V26-events-a-full.png
+saved text/V26.txt
+  V26-a        11.1s
+done in 57.9s: 132 saves made, 21 left for the agent; views complete 31 of 40
+views with saves left: V01, V02, V03, V06, V07, V08, V10, V15, V30
+see capture/script/missing.md
