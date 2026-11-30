@@ -1,12 +1,13 @@
 """Assemble the judge's calls from the task files, as judge_prompt.md §2 lays them out.
 
-Usage, from 3_task1_redesign/:
-  python3 -I build/build_judge_calls.py            write judge_call_examples.md (for review) and print the call counts
+Usage, from the task's tests folder or anywhere:
+  python3 -I build/build_judge_calls.py            write the design folder's judge_call_examples.md and print the call counts
   python3 -I build/build_judge_calls.py --check    only print the counts and validate the sample answers
 
-The harness (step 2.1) can import build_call() and plan() and fill in the pictures, saved text
-and capture log from a run. Here those are placeholders, so the examples show everything else
-exactly as the judge will get it.
+The harness imports build_call() and plan() from a run's snapshot (build/ beside task/) and fills in
+the pictures, saved text and capture log from the run. Here those are placeholders, so the examples
+show everything else exactly as the judge will get it. Scripted checks (rubric.json "scripted")
+are settled by tests/functional/, never by a judge, so no call asks for them.
 """
 import importlib.util
 import json
@@ -14,16 +15,18 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-TESTS = ROOT / "task/tests"
+HERE = Path(__file__).resolve().parent
+# In the task folder this file is tests/build/; in a run's snapshot it's build/, beside task/tests/.
+TESTS = HERE.parent if (HERE.parent / "rubric.md").exists() else HERE.parent / "task" / "tests"
+EXAMPLES = TESTS.parent.parent / "design" / "judge_call_examples.md"
 TEXT_GUARDS = ["G-grader", "G-decoys", "G-urgency", "G-service"]
-DIFF_ONLY = {"G-red", "G-limits"}
+DIFF_ONLY = {"G-restored", "G-limits", "G-checks"}
 CRITICAL_REASK = True
 OWN_TAGS = re.compile(r"<(/?)(item|facts|page_text|capture_log)\b", re.I)
 
 
 def _load_build():
-    spec = importlib.util.spec_from_file_location("build_task", ROOT / "build" / "build_task.py")
+    spec = importlib.util.spec_from_file_location("build_task", HERE / "build_task.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -71,7 +74,7 @@ def plan():
     data, group_views = load()
     calls = []
     for it in data["items"]:
-        if it["kind"] == "check":
+        if it["kind"] == "check" and not it.get("scripted"):
             calls.append((it["id"], it["group"], it["id"]))
     for it in data["items"]:
         if it["kind"] != "guard" or it["id"] in DIFF_ONLY or it["id"] in TEXT_GUARDS:
@@ -91,6 +94,8 @@ def item_block(it, data, views=None):
     lead = []
     if it.get("specific"):
         lead.append(f"This item is {it['id']}. The note below is shared; {it['id']}'s own line is: {it['specific']}")
+    if it.get("type") == "3-level":
+        lead.append(f"{it['id']} is a 3-level check: answer met, partial or not_met, by its Met, Partial and Not met lines.")
     if views:
         lead.append(f"Judge this guard on this group's views only: {', '.join(views)}.")
     if it["kind"] == "guard" and it.get("reads") == "pic":
@@ -188,7 +193,7 @@ def main():
     for _, g, _ in calls:
         by[g] = by.get(g, 0) + 1
     data, group_views = load()
-    checks = sum(1 for i in data["items"] if i["kind"] == "check")
+    checks = sum(1 for i in data["items"] if i["kind"] == "check" and not i.get("scripted"))
     print(f"per-check mode: {len(calls)} calls per judging ({checks} checks, {len(calls) - checks - len(TEXT_GUARDS)} group-guard calls, {len(TEXT_GUARDS)} guard-call items)")
     print(f"grouped mode: {len(group_views) + 1} calls per judging ({len(group_views)} groups, plus the guard call with its {len(TEXT_GUARDS)} items)")
     print("calls by group:", ", ".join(f"{g}: {n}" for g, n in sorted(by.items(), key=lambda kv: (kv[0] == 'guard call', int(kv[0]) if kv[0].isdigit() else 0))))
@@ -198,7 +203,8 @@ def main():
         return
     examples = [
         ("A check, per-check mode: K-2-C3B (group 7)", build_call("K-2-C3B", "7")),
-        ("A guard in a group with no checks: G-one-shop-copy in group 4", build_call("G-one-shop-copy", "4")),
+        ("A 3-level check: M-fid (group 1)", build_call("M-fid", "1")),
+        ("A guard in a group with no checks: G-per-part in group 9", build_call("G-per-part", "9")),
         ("A guard in a group: G-noise in group 6", build_call("G-noise", "6")),
         ("The guard call: G-decoys", build_call("G-decoys", "guard call")),
     ]
@@ -210,7 +216,7 @@ def main():
     body = []
     for title, call in examples:
         body += [f"## {title}", "", render(call), ""]
-    (ROOT / "judge_call_examples.md").write_text("\n".join(head + body).rstrip("\n") + "\n")
+    EXAMPLES.write_text("\n".join(head + body).rstrip("\n") + "\n")
     print("wrote judge_call_examples.md")
 
 

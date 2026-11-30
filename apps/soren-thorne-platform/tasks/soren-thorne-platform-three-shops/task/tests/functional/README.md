@@ -23,6 +23,7 @@ The environment the harness sets is listed at the top of `run.mjs`. The script c
 | MS-ready | A, C | set (4 + 2) | the preview's reservation messages | Each part of a split reservation has a text sent at its own ready time naming its own shop's street, and so does every other part of that reservation |
 | DK-slip | A | binary | the hold slip's print text, at Fort Greene's desk | It gives Fort Greene's street and not Red Hook's |
 | DK-act | A | set (3) | the shop system's lines, before and after | A desk's action (Fort Greene collects, Greenpoint prepares, Red Hook returns to the floor) marks its own shop's line and leaves the other shop's unchanged |
+| DG-in | B | binary | the preview's digest for CU1, week of 19 November | It names the boxy merino cardigan, back only at Fort Greene that week |
 | L-S-C | C | set | as L-S-A, at C | As L-S-A |
 
 - **A set's detail starts with "k/n"**: how much of the set is right. The scorer reads the share from it; `pass` is k = n. MS-ready's members are split across A and C, and the scorer adds them up.

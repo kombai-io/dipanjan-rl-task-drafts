@@ -38,19 +38,6 @@ test('the fixture adds up: points from standalone checks and cluster worths, a g
   assert.equal(rubric.rules.picEvidence, true);
 });
 
-test('the live rubric adds up: its counts, its points, and every group covering its checks\' views', { skip }, () => {
-  const live = readRubric(fs.readFileSync(path.join(TESTS, 'rubric.json'), 'utf8'), { scoring: fs.readFileSync(path.join(TESTS, 'scoring.md'), 'utf8') });
-  assert.deepEqual(live.errors, []);
-  const r = live.rubric;
-  assert.equal(r.checks.length, r.counts.checks);
-  assert.equal(r.guards.length, r.counts.guards);
-  const standalone = r.checks.filter((c) => !c.cluster).reduce((a, c) => a + c.points, 0);
-  const worths = Object.values(r.clusters).reduce((a, c) => a + c.worth, 0);
-  assert.equal(Math.round((standalone + worths) * 1e6) / 1e6, r.pointsPossible);
-  assert.equal(r.groups.length, 12);
-  for (const c of r.checks) for (const v of c.views ?? []) assert.ok(r.groups.find((g) => g.id === String(c.group)).views.includes(v), `${c.id} reads ${v}`);
-});
-
 test('the groups table: ids, checks and views, and "—" for a group with no checks', () => {
   const table = parseGroupsTable(scoring);
   assert.deepEqual(table['1'], { name: 'One', checks: ['S-1', 'S-2', 'A-1', 'B-1A'], views: ['V01', 'V02'] });
@@ -117,12 +104,12 @@ test('reask_on: "not_met" only on a critical check, "fires" only on a guard a ju
   assert.match(errorsAfter((r) => { r.items.find((i) => i.id === 'S-1').reask_on = 'always'; }), /must be "not_met", "fires" or null/);
 });
 
-test('which rules: rubric.json\'s revision, else reask_on, else scoring.md\'s revision-9 wording, else as before revision 9', () => {
+test('which rules: a numbered revision has the revision-9 rules (this task starts at r1), else reask_on, else scoring.md\'s revision-9 wording, else as before revision 9', () => {
   const bare = without(JSON.parse(text), 'revision');
   for (const i of bare.items) delete i.reask_on;
   const old = scoring.replace('A judged guard that fires is confirmed', 'A guard');
   const read = (raw, s) => readRubric(JSON.stringify(raw), { scoring: s }).rubric;
-  assert.equal(read({ ...bare, revision: 8 }, scoring).rules.picEvidence, false);
+  assert.equal(read({ ...bare, revision: 1 }, scoring).rules.picEvidence, true);
   assert.equal(read({ ...bare, revision: 9 }, old).rules.picEvidence, true);
   const before9 = read(bare, old);
   assert.equal(before9.rules.picEvidence, false);

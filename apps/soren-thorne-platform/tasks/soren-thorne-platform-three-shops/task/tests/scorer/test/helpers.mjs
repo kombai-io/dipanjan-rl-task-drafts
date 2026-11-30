@@ -17,7 +17,7 @@ export const SCORER = path.join(HERE, '..');
 export const MINI = path.join(HERE, 'fixtures', 'mini');
 export const mini = loadTests(MINI);
 /** The task's tests/ folder: beside the scorer in the redesign folder, or T1V3_TESTS. */
-export const TESTS = process.env.T1V3_TESTS ?? path.join(SCORER, '..', 'task', 'tests');
+export const TESTS = process.env.T1V3_TESTS ?? (fs.existsSync(path.join(SCORER, '..', 'rubric.json')) ? path.join(SCORER, '..') : path.join(SCORER, '..', 'task', 'tests'));
 export const here = fs.existsSync(path.join(TESTS, 'rubric.json'));
 export const skip = here ? false : `the task's tests/ folder isn't at ${TESTS} (set T1V3_TESTS)`;
 export const loaded = here ? loadTests(TESTS) : null;

@@ -4,7 +4,7 @@
 
 ## What's built
 
-- [task/tests/functional/run.mjs](../task/tests/functional/run.mjs): 13 checks, 11 at A and 2 at C. Its [README](../task/tests/functional/README.md) says what each reads and when it passes.
+- [task/tests/functional/run.mjs](../task/tests/functional/run.mjs): 13 checks, 11 at A, 1 at B (DG-in, added in 3.6) and 2 at C (MS-ready's set spans A and C). Its [README](../task/tests/functional/README.md) says what each reads and when it passes.
 - [task/tests/functional/expect.json](../task/tests/functional/expect.json): the expected values, written by [facts/r1/generate.mjs](facts/r1/generate.mjs) (now 24 of 24 invariants, three more for these checks).
 - `views.mjs` now exports `openShopMenu`, `chooseGreenpoint` and `addOne`, so capture and the checks find the menu and the add button the same way.
 
@@ -14,7 +14,7 @@ The plan (§3.2) had 16 scripted positives. r1 has 13:
 
 | Plan | r1 | Note |
 |---|---|---|
-| M-works, L-S-A, L-S-C, L-stale, P-add, AC-purch, HM-acct, HM-text, MS-ready, DK-act, DK-slip | Scripted | As planned |
+| M-works, L-S-A, L-S-C, L-stale, P-add, AC-purch, HM-acct, HM-text, MS-ready, DG-in, DK-act, DK-slip | Scripted | As planned (DG-in added in 3.6) |
 | L-reach | Scripted, 4 members | **Search left out of the set.** Base search follows the export, and both merino pieces that are only elsewhere at A show in the export at Fort Greene, so the floor would earn that member. Search stays with the judge (SR-stale) |
 | AC-change-rm, DK-deliv, A-send | Not in r1 | The multi-step flows; built with the full reference solution |
 
@@ -29,6 +29,7 @@ Run on scratch stacks of base-1 at A and C, each started from the seed with the 
 | Clock | Result | Why each fails |
 |---|---|---|
 | A | 0 of 11 | No shop menu; no other shop's piece in the S listing (0/23) or the other listings (0/4); the four adds can't be made; purchases all "Red Hook"; the hem page, the hem texts and the slip give Van Brunt; one ready text per reservation (0/4); each desk action marks the other shop's line too (0/3) |
+| B | 0 of 1 | CU1's digest is empty: the base counts only pieces back at Red Hook |
 | C | 0 of 2 | The S listing has none of the 21 pieces only elsewhere; ST-N2V7 has one ready text (0/2) |
 
 - **The desk actions go through on the base:** each finds the page's whole-reservation button, confirms its dialog ("Mark collected", "Return to the floor"), and the shop system shows both lines marked. So DK-act fails for the reason it targets, not because the script couldn't act.

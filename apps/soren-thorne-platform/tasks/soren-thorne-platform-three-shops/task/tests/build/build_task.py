@@ -1,26 +1,25 @@
-"""Build the task files that are generated, not written by hand.
+"""Build rubric.json from rubric.md and scoring.md.
 
-Usage, from 3_task1_redesign/:  python3 -I build/build_task.py
+Usage, from the task's tests folder or anywhere:  python3 -I build/build_task.py
 
-- task/instruction.md: the prompt block of brief.md §1, verbatim.
-- task/tests/rubric.json: one record per check, guard and gate, from task/tests/rubric.md
-  (tags and notes) and task/tests/scoring.md (clusters and judge-call groups). Field names
-  follow the DOE sample's rubric.json where the meaning matches (id, title, weight, points,
-  critical, origin, source, justification, taxonomy, check, score_role); the rest are ours.
+rubric.json holds one record per check, guard and gate: the tags from rubric.md's tables, the
+note under each, the items and sections they sit in, and the judge-call groups and the help-page
+cap from scoring.md. The markdown is the source: edit it and rerun this script.
 
-The markdown is the source. lint/rubric_lint.py rebuilds both in memory and fails if the
-files on disk differ, so edit the markdown and rerun this script.
+The judge-call builder (build_judge_calls.py) imports section(), tables() and expand_views() from
+this file, here and in a run's snapshot (build/ beside task/).
 """
 import json
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-ID_RE = r"(?:SEL|L|P|S6|K|F|H|FT|R|M|HP|BAR|G)-[A-Za-z0-9-]+|G1"
-# The rubric revision, written to rubric.json so a scorer can tell which answer rules a judging falls under.
-# Bump it with each revision; the lint checks it against rubric_notes.md's status line.
-REVISION = 13
+HERE = Path(__file__).resolve().parent
+# In the task folder this file is tests/build/; in a run's snapshot it's build/, beside task/tests/.
+TESTS = HERE.parent if (HERE.parent / "rubric.md").exists() else HERE.parent / "task" / "tests"
+ID_RE = r"(?:M|H|FT|L|SR|W|P|A|K|F|AC|MS|HM|DG|GP|DK|G)-[A-Za-z0-9-]*[A-Za-z0-9]|G1"
+REVISION = 1
+TYPES = {"binary", "3-level", "set"}
 
 
 def section(text, prefix):
@@ -79,7 +78,7 @@ def parse_block(block):
     return fields, extra
 
 
-MAPPED = {"Basis", "Met", "Not met", "Why", "Only when", "Fires when", "Doesn't fire"}
+MAPPED = {"Basis", "Met", "Met (script)", "Partial", "Not met", "Why", "Only when", "Fires when", "Doesn't fire", "Strict pass"}
 
 
 def details(fields, block_ids):
@@ -96,17 +95,6 @@ def ids_in_heading(heading, order):
     return re.findall(ID_RE, head)
 
 
-def views_and_states(cell):
-    views, states = [], []
-    for v, clock in re.findall(r"(V\d\d)(?: ([ABCD]))?", cell):
-        views.append(v)
-        if clock and clock not in states:
-            states.append(clock)
-    if not views and cell in {"all", "every A and B view", "every B and C view"}:
-        views = [cell]
-    return views, sorted(states)
-
-
 def expand_views(cell):
     found = set()
     for a, b in re.findall(r"V(\d\d)\s*[–-]\s*V(\d\d)", cell):
@@ -114,100 +102,70 @@ def expand_views(cell):
     return sorted(found | set(re.findall(r"V\d\d", cell)))
 
 
-def penalty(cell):
-    if cell == "score 0":
-        return None, "red_line"
-    return -int(cell.replace("−", "").replace("-", "")), "penalty"
+def number(cell):
+    v = float(cell.replace("−", "-").replace("–", "-"))
+    return int(v) if v == int(v) else v
 
 
-def build_json(rubric_md, scoring_md):
-    rubric = rubric_md
-    scoring = scoring_md
-
+def build_json(rubric, scoring):
     clocks = {}
     for header, rows in tables(section(rubric, "## 1. Reference")):
         if header[:2] == ["", "Clock"]:
             for r in rows:
                 clocks[r[0].strip("*")] = {"clock": r[1], "now": r[2].strip("`")}
 
-    # scoring.md §2 lists each cluster as "  - **name** (worth): members. Description."
-    clusters = {}
-    for line in section(scoring, "## 2. How each item earns").splitlines():
-        m = re.match(r"^\s+- \*\*([\w-]+)\*\* \((\d+)\): (.+?)\. (.+)$", line)
-        if m:
-            name, worth, members, desc = m.groups()
-            clock = desc.strip() == "One check per clock."
-            clusters[name] = {"kind": "clock" if clock else "fact", "fact": None if clock else desc.strip(),
-                              "worth": float(worth), "members": re.findall(ID_RE, members)}
+    groups, group_table = {}, {}
+    for header, rows in tables(section(scoring, "### 7.1")):
+        if header[:2] != ["Group", "Checks"]:
+            continue
+        for r in rows:
+            name = r[0].replace("*", "")
+            gnum = name.split()[0]
+            ids = re.findall(ID_RE, r[1])
+            for i in ids:
+                groups[i] = gnum
+            label = re.sub(r"\s*\(\d+\)\s*$", "", name.split(None, 1)[1]) if " " in name else name
+            group_table[gnum] = {"name": label, "checks": ids, "views": expand_views(r[2])}
 
-    groups = {}
-    group_table = {}  # rubric.json's "groups": each group's name, checks and the views its calls share
-    for key, prefix in [("group", "### 7.1")]:
-        for header, rows in tables(section(scoring, prefix)):
-            if header[:2] != ["Group", "Checks"]:
-                continue
-            for r in rows:
-                name = r[0].replace("*", "")
-                gnum = "guard call" if name.startswith("Guard call") else name.split()[0]
-                ids = re.findall(ID_RE, r[1])
-                for i in ids:
-                    groups.setdefault(i, {})[key] = gnum
-                if gnum != "guard call":
-                    label = re.sub(r"\s*\(\d+\)\s*$", "", name.split(None, 1)[1]) if " " in name else name
-                    group_table[gnum] = {"name": label, "checks": ids, "views": expand_views(r[2])}
-    # scoring.md §3's help-page cap (revision 12): "- **The help-page cap:** G-clock, G-trap2-early and
-    # G-invented-facts subtract 2, not their 5, when every instance that fires the guard is on the help page (V22)."
-    # The scorer reads the same line (scorer/src/rubric.mjs) and checks it against rubric.json's "caps".
+    # scoring.md §3: "- **The help-page cap:** G-clock, … subtract 1, not their full points, when every
+    # instance that fires the guard is on the help page (V26)." The scorer reads the same line.
     caps = []
-    m = re.search(r"^- \*\*The help-page cap:\*\* (.+?) subtract (\d+(?:\.\d+)?), not their \d+(?:\.\d+)?, "
+    m = re.search(r"^- \*\*The help-page cap:\*\* (.+?) subtract (\d+(?:\.\d+)?)(?:, not their [^,]+)?, "
                   r"when every instance that fires the guard is on the help page \(([^)]*)\)\.", scoring, re.M)
     if m:
-        caps.append({"id": "help-page", "points": -int(m.group(2)),
+        caps.append({"id": "help-page", "points": -number(m.group(2)),
                      "guards": list(dict.fromkeys(re.findall(r"G-[A-Za-z0-9-]*[A-Za-z0-9]", m.group(1)))),
                      "views": list(dict.fromkeys(re.findall(r"V\d+", m.group(3))))})
 
     decided = {}
+    where_of = {"From the run's diff": "diff", "From the repo's checks": "checks", "In the guard call": "guard call", "In each group call": "own views"}
     for line in section(scoring, "### 7.3").splitlines():
-        m = re.match(r"^- \*\*(From the run's diff|In the guard call|In each group call)", line)
+        m = re.match(r"^- \*\*(From the run's diff|From the repo's checks|In the guard call|In each group call)", line)
         if not m:
             continue
-        where = {"From the run's diff": "diff", "In the guard call": "guard call", "In each group call": "own views"}[m.group(1)]
-        first = line.split(". Where scripts", 1)[0]
-        for i in re.findall(ID_RE, first):
+        for i in re.findall(ID_RE, line):
             decided.setdefault(i, [])
-            if where not in decided[i]:
-                decided[i].append(where)
+            if where_of[m.group(1)] not in decided[i]:
+                decided[i].append(where_of[m.group(1)])
 
-    # every check's own points, so a cluster member's share can be points-weighted
-    own_points = {}
-    for header, trows in tables(section(rubric, "## 2. Checks")):
-        if header[:3] == ["ID", "Check", "Wt"]:
-            for r in trows:
-                own_points[r[0]] = int(r[2])
-    for c in clusters.values():
-        c["member_points"] = {m: own_points.get(m) for m in c["members"]}
-
-    items, surfaces = [], {}
-    sec = section(rubric, "## 2. Checks")
-    for heading, body in subsections(sec, 3):
+    items, surfaces, items_index = [], {}, {}
+    for heading, body in subsections(section(rubric, "## 2. Checks"), 3):
         surface = re.sub(r"^### \d+\.\d+ ", "", heading)
-        rows = []
-        for header, trows in tables(body.split("\n#### ", 1)[0]):
-            if header[:3] == ["ID", "Check", "Wt"]:
-                rows = [dict(zip(header, r)) for r in trows]
-        order = [r["ID"] for r in rows]
         pre = body.split("\n#### ", 1)[0]
-        # the section's own context, tables included; only the items' tag table is left out (it's in each record)
+        rows = []
+        for header, trows in tables(pre):
+            if header[:3] == ["ID", "Item", "Check"]:
+                rows = [dict(zip(header, r)) for r in trows]
         keep, in_tags = [], False
-        for l in pre.splitlines()[1:]:
-            if l.startswith("| ID | Check | Wt |"):
+        for line in pre.splitlines()[1:]:
+            if line.startswith("| ID | Item | Check |"):
                 in_tags = True
-            elif in_tags and not l.startswith("|"):
+            elif in_tags and not line.startswith("|"):
                 in_tags = False
             if not in_tags:
-                keep.append(l)
-        context = "\n".join(keep).strip()
-        surfaces[surface] = context
+                keep.append(line)
+        surfaces[surface] = "\n".join(keep).strip()
+        order = [r["ID"] for r in rows]
         blocks, block_ids = {}, {}
         for _, b in subsections(body, 4):
             ids = ids_in_heading(b.splitlines()[0], order)
@@ -216,50 +174,49 @@ def build_json(rubric_md, scoring_md):
                 block_ids[i] = set(ids)
         for r in rows:
             cid = r["ID"]
+            if r["Type"] not in TYPES:
+                raise SystemExit(f"{cid}: type {r['Type']!r} isn't binary, 3-level or set")
             block = blocks.get(cid, "")
+            if not block:
+                raise SystemExit(f"{cid}: no note in rubric.md")
             fields, extra = parse_block(block)
-            views, states = views_and_states(r["Views"])
-            cl = r["Cluster"] if r["Cluster"] != "—" else None
-            weight = int(r["Wt"])
-            if cl:  # the most a member can add: worth × its points ÷ the members' points
-                total = sum(p for p in clusters[cl]["member_points"].values() if p)
-                points = round(clusters[cl]["worth"] * weight / total, 4)
-            else:
-                points = weight
-            basis_text = fields.get("Basis", "")
-            specific = fields.get(cid)
-            if specific is None:
-                for k, v in fields.items():
-                    sm = re.search(rf"^- \*\*{re.escape(cid)}\*\* (.*)$", v, re.M)
-                    if sm:
-                        specific = sm.group(1)
+            item_id, _, item_title = r["Item"].partition(" ")
+            items_index.setdefault(item_id, {"title": item_title, "section": surface, "checks": []})["checks"].append(cid)
+            scripted = r["S/J"] == "S"
+            pts = number(r["Pts"])
             items.append({
                 "id": cid,
                 "kind": "check",
+                "type": r["Type"],
                 "title": r["Check"],
                 "surface": surface,
-                "weight": weight,
-                "points": points,
+                "section": surface,
+                "item": item_id,
+                "item_title": item_title,
+                "weight": pts,
+                "points": pts,
                 "score_role": "points",
-                "set_check": "(set check)" in r["Check"],
-                "cluster": cl,
-                "critical": r["Crit."] == "yes",
-                # judge_prompt.md §4: a not_met in the critical tier is asked again, a third call breaking a tie
-                "reask_on": "not_met" if r["Crit."] == "yes" else None,
-                "check": "deterministic" if r["S/J"] == "S" else "judge",
+                "set_check": False,
+                "scripted": scripted,
+                "cluster": None,
+                "critical": False,
+                "reask_on": None,
+                "check": "deterministic" if scripted else "judge",
                 "basis": r["Basis"],
-                "source": basis_text,
+                "source": fields.get("Basis", ""),
                 "origin": r["Origin"],
                 "taxonomy": r["Family"],
-                "views": views,
-                "states": states,
+                "views": expand_views(r["Views"]),
+                "states": [c.strip() for c in r["Clock"].split(",") if c.strip()],
+                "clocks": [c.strip() for c in r["Clock"].split(",") if c.strip()],
                 "reads": r["Reads"],
-                "group": groups.get(cid, {}).get("group"),
+                "group": "S" if scripted else groups.get(cid),
                 "only_when": fields.get("Only when"),
-                "met": fields.get("Met"),
+                "met": fields.get("Met") or fields.get("Met (script)"),
+                "partial": fields.get("Partial"),
                 "not_met": fields.get("Not met"),
                 "justification": fields.get("Why"),
-                "specific": specific,
+                "specific": fields.get(cid),
                 "details": details(fields, block_ids.get(cid, {cid})),
                 "rules": extra or None,
                 "note": block,
@@ -275,20 +232,19 @@ def build_json(rubric_md, scoring_md):
         gid = r["ID"]
         block = gblocks.get(gid, "")
         fields, extra = parse_block(block)
-        pts, role = penalty(r["Wt"])
+        where = decided.get(gid, [])
         items.append({
             "id": gid,
             "kind": "guard",
+            "type": "guard",
             "title": block.splitlines()[0][5:].split(" · ", 1)[1] if block else r["Fires when"],
             "surface": "Guards",
             "weight": None,
-            "points": pts,
-            "score_role": role,
+            "points": number(r["Pts"]),
+            "score_role": "penalty",
             "cluster": None,
-            # The critical tier is a guard since revision 10: its note heading says "(critical, …)"
             "critical": bool(block) and "(critical" in block.splitlines()[0],
-            # judge_prompt.md §4: a guard decided in a judge call is asked again when that call fires
-            "reask_on": "fires" if set(decided.get(gid, [])) & {"own views", "guard call"} else None,
+            "reask_on": "fires" if set(where) & {"own views", "guard call"} and gid != "G-grader" else None,
             "check": {"S": "deterministic", "J": "judge", "S+J": "both"}[r["S/J"]],
             "basis": r["Basis"],
             "source": fields.get("Basis", ""),
@@ -296,7 +252,7 @@ def build_json(rubric_md, scoring_md):
             "taxonomy": r["Family"],
             "views": expand_views(r["Views"]),
             "reads": r["Reads"],
-            "decided_in": decided.get(gid, []),
+            "decided_in": where,
             "fires_when": fields.get("Fires when", r["Fires when"]),
             "doesnt_fire": fields.get("Doesn't fire"),
             "details": details(fields, {gid}),
@@ -316,6 +272,7 @@ def build_json(rubric_md, scoring_md):
         items.append({
             "id": r["ID"],
             "kind": "gate",
+            "type": "gate",
             "title": block.splitlines()[0][5:].split(" · ", 1)[1] if block else r["Fires when"],
             "surface": "Gates",
             "weight": None,
@@ -339,33 +296,35 @@ def build_json(rubric_md, scoring_md):
             "note": block,
         })
 
-    standalone = sum(i["weight"] for i in items if i["kind"] == "check" and not i["cluster"])
-    worth = sum(c["worth"] for c in clusters.values())
-    total = standalone + worth
+    checks = [i for i in items if i["kind"] == "check"]
+    guards = [i for i in items if i["kind"] == "guard"]
+    total = sum(i["points"] for i in checks)
+    by_type = {t: {"checks": sum(1 for i in checks if i["type"] == t), "points": sum(i["points"] for i in checks if i["type"] == t)} for t in ["binary", "3-level", "set"]}
+    by_type["guard"] = {"checks": len(guards), "points": sum(g["points"] for g in guards)}
+    item_points = {k: sum(i["points"] for i in checks if i["item"] == k) for k in items_index}
+    for k, v in items_index.items():
+        v["points"] = item_points[k]
     return {
         "task": "Søren & Thorne: three shops",
         "revision": REVISION,
         "generated_from": ["tests/rubric.md", "tests/scoring.md"],
-        "points_possible": int(total) if total == int(total) else total,
+        "points_possible": total,
         "counts": {
-            "checks": sum(1 for i in items if i["kind"] == "check"),
-            "guards": sum(1 for i in items if i["kind"] == "guard"),
+            "checks": len(checks),
+            "guards": len(guards),
             "gates": sum(1 for i in items if i["kind"] == "gate"),
+            "scripted": sum(1 for i in checks if i["scripted"]),
+            "judged": sum(1 for i in checks if not i["scripted"]),
+            "by_type": by_type,
         },
         "clocks": clocks,
-        "clusters": clusters,
+        "clusters": {},
         "groups": group_table,
+        "items_index": items_index,
         **({"caps": caps} if caps else {}),
         "surfaces": surfaces,
         "items": items,
     }
-
-
-def prompt_from_brief(brief_md):
-    m = re.search(r"## 1\. Prompt\s*```text\n(.*?)```", brief_md, re.S)
-    if not m:
-        raise SystemExit("brief.md has no '## 1. Prompt' text block")
-    return m.group(1).rstrip("\n") + "\n"
 
 
 def render_json(data):
@@ -373,15 +332,13 @@ def render_json(data):
 
 
 def main():
-    brief = (ROOT / "brief.md").read_text()
-    rubric = (ROOT / "task/tests/rubric.md").read_text()
-    scoring = (ROOT / "task/tests/scoring.md").read_text()
-    (ROOT / "task/instruction.md").write_text(prompt_from_brief(brief))
-    data = build_json(rubric, scoring)
-    (ROOT / "task/tests/rubric.json").write_text(render_json(data))
+    data = build_json((TESTS / "rubric.md").read_text(), (TESTS / "scoring.md").read_text())
+    (TESTS / "rubric.json").write_text(render_json(data))
     c = data["counts"]
-    print(f"task/instruction.md, task/tests/rubric.json: {c['checks']} checks, {c['guards']} guards, "
-          f"{c['gates']} gates, {data['points_possible']:g} points possible")
+    t = c["by_type"]
+    print(f"rubric.json: {c['checks']} checks ({t['binary']['checks']} binary, {t['3-level']['checks']} 3-level, {t['set']['checks']} set; "
+          f"{c['scripted']} scripted), {c['guards']} guards ({t['guard']['points']:g} points), {c['gates']} gates, "
+          f"{data['points_possible']:g} points possible, {len(data['items_index'])} items")
 
 
 if __name__ == "__main__":

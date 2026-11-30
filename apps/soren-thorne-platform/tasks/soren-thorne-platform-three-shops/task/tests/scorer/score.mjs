@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Scores a judged run of Task 1 v3 and writes score.json. The judge's per-item answers go in;
+/* Scores a judged run of the three-shops task and writes score.json. The judge's per-item answers go in;
    every number is worked out here.
 
      node score.mjs --rubric <tests/rubric.json> --judging <judging folder> [options]
@@ -9,6 +9,9 @@
    --judging <dir>    the run's saved judge calls, one folder per call (see src/grade.mjs)
    --diff <file>      the diff guard's result ({ fired: {…} }), or the harness's v3.json (its `diff`)
    --broken <file>    the views the agent broke ({ V14: "reason" }), or v3.json (its `broken`)
+   --functional <file> the functional layer's results (the harness's functional.json)
+   --restore <file>   the restore flag ({ touched }), or v3.json (its `restore`)
+   --checks <file>    the repo's checks ({ ran, checks: [{ id, ok, summary }] }), or v3.json (its `checks`)
    --out <file>       where to write score.json (default: print it)
    --max-asks <n>     asks before an invalid answer means rerunning the judge (default 3)
    --check-rubric     only check that the rubric adds up, and say so
@@ -57,7 +60,11 @@ function main() {
   const diff = diffFile ? (diffFile.diff ?? diffFile) : { fired: {} };
   const broken = brokenFile ? (brokenFile.broken ?? (brokenFile.diff ? {} : brokenFile)) : {};
   const calls = readJudging(opt.judging);
-  const result = grade({ rubric, schemas, calls, diff, broken, maxAsks: Number(opt['max-asks'] ?? 3) });
+  const pick = (file, key) => (file ? (readJson(file)[key] ?? readJson(file)) : null);
+  const functional = opt.functional ? pick(opt.functional, 'functional') : null;
+  const restore = opt.restore ? pick(opt.restore, 'restore') : null;
+  const checks = opt.checks ? pick(opt.checks, 'checks') : null;
+  const result = grade({ rubric, schemas, calls, diff, broken, maxAsks: Number(opt['max-asks'] ?? 3), functional, restore, checks });
   const score = {
     ...result.score,
     scorer: { rubric_sha256: rubric.sha256, rubric: files.rubric, judging: opt.judging, calls: result.checked },

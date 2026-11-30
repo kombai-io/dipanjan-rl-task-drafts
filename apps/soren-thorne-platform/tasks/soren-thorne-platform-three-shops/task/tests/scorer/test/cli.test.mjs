@@ -82,6 +82,6 @@ test('--check-rubric says what the live rubric holds, and which rules apply', { 
   const r = run('--rubric', path.join(TESTS, 'rubric.json'), '--check-rubric');
   assert.equal(r.status, 0, r.stderr);
   const { rubric } = loaded;
-  assert.match(r.stdout, new RegExp(`The rubric adds up: ${rubric.checks.length} checks, ${rubric.guards.length} guards, ${rubric.gates.length} gates, ${Object.keys(rubric.clusters).length} clusters, ${rubric.pointsPossible} points, 12 groups\\.`));
+  assert.match(r.stdout, new RegExp(`The rubric adds up: ${rubric.checks.length} checks, ${rubric.guards.length} guards, ${rubric.gates.length} gates, ${Object.keys(rubric.clusters).length} clusters, ${rubric.pointsPossible} points, ${rubric.groups.length} groups\\.`));
   assert.match(r.stdout, /Answer rules: .* \(from rubric\.json revision \d+\)\. Asked again: .*Strict pass: /);
 });

@@ -69,11 +69,13 @@ export function readJudging(dir) {
 
 /**
  * calls: [{ call, group, items, format, critical, attempts, text }]
- * diff: { fired: {…} } from the diff guard. broken: { view: reason } (G1).
+ * diff: { fired: {…} } from the diff guard. broken: { view: reason } (G1). functional: the functional
+ * layer's results ({ ran, clocks: { A: { ok, checks } } }); restore: { touched }; checks: the repo's
+ * checks ({ ran, checks: [{ id, ok, summary }] }).
  * Returns { score, missing, owed, reasks, final, checked: [{ call, valid, problems, notes }] }.
  * With anything missing or owed, score.total is null and score.valid is false.
  */
-export function grade({ rubric, schemas, calls, diff = { fired: {} }, broken = {}, maxAsks = 3 }) {
+export function grade({ rubric, schemas, calls, diff = { fired: {} }, broken = {}, maxAsks = 3, functional = null, restore = null, checks = null }) {
   // Re-asks: the critical checks' in the rubric's order, as the harness sends them, then guards'.
   const rank = (c) => (rubric.critical.includes(c.items[0]) ? rubric.critical.indexOf(c.items[0]) : rubric.critical.length);
   const ordered = [...calls.filter((c) => !c.critical), ...calls.filter((c) => c.critical).sort((a, b) => rank(a) - rank(b) || a.call.localeCompare(b.call))];
@@ -89,7 +91,7 @@ export function grade({ rubric, schemas, calls, diff = { fired: {} }, broken = {
   const ids = (kinds) => [...new Set(incomplete.filter((m) => kinds.includes(m.kind)).map((m) => m.id))];
   // No valid answer (or never asked): the item isn't judged. Answered but not settled (a
   // cannot_verify, a re-ask owed): its verdict stands in the rows, and it still blocks the score.
-  const score = scoreRun({ rubric, answers: final, unjudged: ids(['unanswered', 'not_asked']), blocked: ids(['cannot_verify', 'reask_owed']), diff, broken });
+  const score = scoreRun({ rubric, answers: final, unjudged: ids(['unanswered', 'not_asked']), blocked: ids(['cannot_verify', 'reask_owed']), diff, broken, functional, restore, checks });
   score.reasks = reasks;
   score.missing = incomplete;
   return {

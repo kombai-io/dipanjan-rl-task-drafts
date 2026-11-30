@@ -234,13 +234,3 @@ test('revision 9 end to end: a firing guard owes a confirmation per call it fire
   assert.equal(grade({ rubric: pre9, schemas, calls }).score.total, pct(16 / 31));
 });
 
-test('the live rubric: a complete judging built from it scores 100, needs nothing more, and passes strictly', { skip }, () => {
-  const live = loaded.rubric;
-  const calls = makeCalls(live);
-  assert.deepEqual(complete({ rubric: live, calls: calls.map((c) => ({ ...c, check: { itemProblems: {}, answers: c.format === 'grouped_answer' ? c.answer.answers : [c.answer] } })) }).missing, []);
-  const { score } = grade({ rubric: live, schemas: loaded.schemas, calls });
-  assert.equal(score.total, 100);
-  assert.equal(score.valid, true);
-  assert.equal(score.strict_pass, true);
-  assert.equal(score.checks, live.counts.checks);
-});

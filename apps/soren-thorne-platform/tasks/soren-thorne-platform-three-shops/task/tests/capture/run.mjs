@@ -23,7 +23,7 @@ import { EXPECTED, VIEW_IDS, JOBS, useKit } from './views.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // capture.md as these scripts were written for it (r1). A different capture.md gets a warning.
-const WRITTEN_FOR = 'f5394c8dd58b0e76';
+const WRITTEN_FOR = 'f375a722c60dcb7e';
 let kitDone = async () => {};
 const JOB_TIMEOUT_MS = 180_000;
 

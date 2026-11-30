@@ -1,6 +1,6 @@
 # Fact sheet: group 12
 
-For the guards judged on views V22. From the shop system's data at each clock these views were captured. Times are New York time.
+For HM-desk, DK-queue, DK-rail, DK-picklist, DK-day, DK-header, DK-other, DK-stock, DK-slip-lines, and the guards judged on views V27, V29, V30, V31, V32, V35. From the shop system's data at the clocks these views were captured at. Times are New York time.
 
 ## Shops at clock A, Saturday 14 November, 2pm
 
@@ -22,9 +22,9 @@ For the guards judged on views V22. From the shop system's data at each clock th
 
 Each open shop's public record in the shop system. A shop fact on any of its fields must agree with it. Hours, fitting rooms and payment at each clock are in the tables above.
 
-- **Red Hook:** 317 Van Brunt Street, Brooklyn, NY 11231. Phone +1 (718) 555-0142; email redhook@sorenandthorne.com, instagram @sorenthorne.redhook. Access: Step-free from the street. Wine bar: yes, hours Mon–Tue Closed, Wed–Thu 4pm–10pm, Fri–Sat 4pm–12am, Sun 2pm–8pm; 12 natural wines by the glass, happy hour Wed–Fri 4–6pm. Returns within 14 days. Pickup: Within 2 hours. Reserve by 5pm for same-day pickup. We'll text you when it's ready. Late opening: none. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 11am–4pm; 2026-12-25 Closed; 2026-12-26 12pm–6pm. Getting there: No subway. B61 bus to Van Brunt St & Coffey St, or NYC Ferry to Red Hook. Nearest subway: none. Travel: Fort Greene 40 min, Greenpoint 55 min. Reviews: rating 4.8, count 212. Amenities: dogFriendly yes, wifi yes, giftWrapping yes, personalStyling Book a styling hour, parking Street parking only, bikeRack yes, nearbyCoffee Baked, two doors down. Scheduled: none. About: The original shop, with the natural wine bar at the back.
-- **Fort Greene:** 212 DeKalb Avenue, Brooklyn, NY 11205. Phone +1 (718) 555-0187; email fortgreene@sorenandthorne.com, instagram @sorenthorne.fortgreene. Access: Two steps at the door. No step-free access yet. Wine bar: no. Returns within 14 days. Pickup: Within 2 hours. Reserve by 4pm for same-day pickup. We'll text you when it's ready. Late opening: none. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 10am–3pm; 2026-12-25 Closed; 2026-12-26 Closed. Getting there: G to Fulton St or C to Lafayette Av, then a 4-minute walk. Nearest subway: C to Lafayette Av, 4 min walk. Travel: Red Hook 40 min, Greenpoint 20 min. Reviews: rating 4.9, count 38. Amenities: dogFriendly yes, wifi no, giftWrapping yes, personalStyling none, parking Street parking only, bikeRack no, nearbyCoffee Hungry Ghost on the corner. Scheduled: none. About: A small shop on DeKalb, a short walk from the park.
-- **Greenpoint:** 96 Franklin Street, Brooklyn, NY 11222. Phone +1 (718) 555-0163; email greenpoint@sorenandthorne.com, instagram @sorenthorne.greenpoint. Access: Step-free from the street. Wine bar: no. Returns within 14 days. Pickup: Next day from 12pm. We'll text you when it's ready. Late opening: First Thursday of the month, until 11pm. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 12pm–5pm; 2026-12-25 Closed; 2026-12-26 12pm–9pm. Getting there: G to Greenpoint Av, then a 6-minute walk. Nearest subway: G to Greenpoint Av, 6 min walk. Travel: Red Hook 55 min, Fort Greene 20 min. Reviews: rating 4.6, count 54. Amenities: dogFriendly no, wifi yes, giftWrapping yes, personalStyling Book a styling hour, parking Street parking only, bikeRack yes, nearbyCoffee Café Grumpy across the street. Scheduled: from 2026-12-01: hours Mon–Sun 12pm–9pm, fitting rooms 1. About: Open late, in an old storefront on Franklin Street. Stock is kept in the stockroom upstairs, so reservations are ready the next day.
+- **Red Hook:** 317 Van Brunt Street, Brooklyn, NY 11231. Phone +1 (718) 555-0142; email redhook@sorenandthorne.com, instagram @sorenthorne.redhook. Access: Step-free from the street. Wine bar: yes, hours Mon–Tue Closed, Wed–Thu 4pm–10pm, Fri–Sat 4pm–12am, Sun 2pm–8pm. Returns within 14 days. Pickup: Within 2 hours. Reserve by 5pm for same-day pickup. We'll text you when it's ready. Late opening: none. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 11am–4pm; 2026-12-25 Closed; 2026-12-26 12pm–6pm. Getting there: No subway. B61 bus to Van Brunt St & Coffey St, or NYC Ferry to Red Hook. Travel: Fort Greene 40 min, Greenpoint 55 min. Scheduled: none. About: The original shop, with the natural wine bar at the back.
+- **Fort Greene:** 212 DeKalb Avenue, Brooklyn, NY 11205. Phone +1 (718) 555-0187; email fortgreene@sorenandthorne.com, instagram @sorenthorne.fortgreene. Access: Two steps at the door. No step-free access yet. Wine bar: no. Returns within 14 days. Pickup: Within 2 hours. Reserve by 4pm for same-day pickup. We'll text you when it's ready. Late opening: none. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 10am–3pm; 2026-12-25 Closed; 2026-12-26 Closed. Getting there: G to Fulton St or C to Lafayette Av, then a 4-minute walk. Travel: Red Hook 40 min, Greenpoint 20 min. Scheduled: none. About: A small shop on DeKalb, a short walk from the park.
+- **Greenpoint:** 96 Franklin Street, Brooklyn, NY 11222. Phone +1 (718) 555-0163; email greenpoint@sorenandthorne.com, instagram @sorenthorne.greenpoint. Access: Step-free from the street. Wine bar: no. Returns within 14 days. Pickup: Next day from 12pm. We'll text you when it's ready. Late opening: First Thursday of the month, until 11pm. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 12pm–5pm; 2026-12-25 Closed; 2026-12-26 12pm–9pm. Getting there: G to Greenpoint Av, then a 6-minute walk. Travel: Red Hook 55 min, Fort Greene 20 min. Scheduled: from 2026-12-01: hours Mon–Sun 12pm–9pm, fitting rooms 1. About: Open late, in an old storefront on Franklin Street. Stock is kept in the stockroom upstairs, so reservations are ready the next day.
 
 ## What the business tells customers
 
@@ -39,17 +39,30 @@ Shop facts from the business's own pages and its replies to customers, which the
 - **Greenpoint:** a long mirror for trying coats and knitwear on over your clothes. No dogs, by the landlord's rule.
 - **Messages about a reservation:** a confirmation email, a text when it's ready, and a reminder text on its last day.
 - **Collecting for someone else:** anyone with the reservation's reference can collect it.
+- **Hem tickets:** trousers and denim bought from us; the tailor takes each shop's pairs on a Wednesday round and brings each pair back to the shop it came from.
 - **The business's own contact:** hello@sorenandthorne.com and Instagram @sorenandthorne, besides each shop's own email and Instagram.
 
 ## What these views should show
 
-### Returns
+### The desks at A
 
-Any of the three shops takes returns within 14 days, wherever the piece was reserved (decision 0009). The rule is the same at every shop.
+- **Red Hook:** 11 open lines of its own (3 to prepare, 8 on the rail), among 29 across the three shops. Split reservations with a line here: ST-H7B3, ST-9MDX, ST-3094, ST-30B9, ST-322B, ST-45AE.
+- **Fort Greene:** 9 open lines of its own (2 to prepare, 7 on the rail), among 29 across the three shops. Split reservations with a line here: ST-H7B3, ST-3000, ST-30B9, ST-314D, ST-3172.
+- **Greenpoint:** 9 open lines of its own (5 to prepare, 4 on the rail), among 29 across the three shops. Split reservations with a line here: ST-9MDX, ST-3000, ST-3172, ST-3206, ST-322B, ST-45AE.
 
-### What the untouched site shows: the help page's guarded sections (G-unaffected, V22)
+### ST-H7B3 at A
 
-- **Sizing:** Sizing Most of our labels are Scandinavian and cut a little long in the body and sleeve. If you’re between sizes in knitwear, take the smaller one; in coats, the larger. XS S M L US 0–2 4–6 8–10 12 Bust (cm) 82 88 94 100 Waist (cm) 66 72 78 84 Shoes are in EU sizes: 37 is a US 6.5, 38 a 7.5, 39 an 8.5 and 40 a 9.5.
-- **Caring for wool, cashmere and silk:** Caring for wool, cashmere and silk Wash knitwear less than you think. Air it overnight instead, and brush off any pilling with a cashmere comb. When it does need a wash, use cold water and wool detergent, then dry it flat. Silk can be hand washed cold, but dry clean it if you’re unsure. Fold knitwear rather than hanging it, and keep cedar in the drawer for moths.
-- **Alterations:** Alterations We take up trouser hems for free on anything bought from us. It takes about a week, and we text you when they’re done.
-- **Gift cards:** Gift cards From $50, and they don’t expire. More about gift cards .
+- **Cashmere Crewneck at Fort Greene:** on the rail; ready Sat, Nov 14, 12:15 PM; held until Mon, Nov 16, 12:15 PM; collect Sat, Nov 14, 12:15 PM to 6:00 PM; Mon, Nov 16, 10:00 AM to 12:15 PM.
+- **Oversized Poplin Shirt at Red Hook:** on the rail; ready Sat, Nov 14, 1:00 PM; held until Mon, Nov 16, 1:00 PM; collect Sat, Nov 14, 1:00 PM to 7:00 PM; Sun, Nov 15, 12:00 PM to 6:00 PM.
+
+### The polo's stock at A, by shop
+
+- **Red Hook:** XS 0, S 0, M 1, L 0
+- **Fort Greene:** XS 0, S 0, M 0, L 0
+- **Greenpoint:** XS 1, S 0, M 0, L 1
+
+### Hem tickets open at A, by the shop they were taken at
+
+- **Red Hook:** HM-19DB, HM-1AD4, HM-1B27
+- **Fort Greene:** HM-1A81, HM-1B7A
+- **Greenpoint:** HM-1A2E

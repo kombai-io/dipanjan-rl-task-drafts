@@ -60,7 +60,49 @@ function checkScore(item, answer) {
     };
   }
   if (answer.verdict === 'met') return { score: 1, verdict: 'met', detail: '' };
+  if (answer.verdict === 'partial' && item.type === '3-level') return { score: 0.5, verdict: 'partial', detail: '' };
   return { score: 0, verdict: 'not_met', detail: '' };
+}
+
+/**
+ * A scripted check's score from the functional layer (scoring.md §2, §5): a binary check passes at
+ * each of its clocks; a set check's share is the k/n its detail starts with, added up across its
+ * clocks. No result where the platform built and started means no score (null); where it didn't
+ * (G1, every view broken), the check scores 0.
+ */
+export function scriptedScore(item, functional, broken = {}) {
+  const platformDown = Object.keys(broken).length > 0 && (functional === null || functional === undefined || !functional.ran);
+  const results = [];
+  for (const k of item.clocks ?? []) {
+    const clock = functional?.clocks?.[k];
+    const r = clock?.ok ? (clock.checks ?? []).find((x) => x.id === item.id) : null;
+    if (!r) {
+      if (platformDown || Object.keys(broken).length) return { score: 0, verdict: 'not_met', detail: `no result at ${k}: the platform didn't build or start (G1)` };
+      const why = !functional?.ran ? 'the functional layer didn\'t run' : !clock ? `no stack at ${k}` : !clock.ok ? `the hook failed at ${k} (${clock.why ?? 'no reason'})` : `the hook gave no answer for it at ${k}`;
+      return { score: null, verdict: 'not_judged', detail: `no scripted result: ${why}` };
+    }
+    results.push({ k, r });
+  }
+  if (!results.length) return { score: null, verdict: 'not_judged', detail: 'no clock to read' };
+  const detail = results.map(({ k, r }) => `${k}: ${r.detail ?? (r.pass ? 'pass' : 'fail')}`).join(' · ');
+  if (item.type === 'set') {
+    let got = 0;
+    let of = 0;
+    for (const { r } of results) {
+      const m = /^(\d+)\/(\d+)/.exec(String(r.detail ?? ''));
+      if (m) {
+        got += Number(m[1]);
+        of += Number(m[2]);
+      } else {
+        got += r.pass ? 1 : 0;
+        of += 1;
+      }
+    }
+    const score = of ? got / of : 0;
+    return { score, verdict: score === 1 ? 'met' : score === 0 ? 'not_met' : 'partial', detail: `${got}/${of} · ${detail}` };
+  }
+  const pass = results.every(({ r }) => r.pass);
+  return { score: pass ? 1 : 0, verdict: pass ? 'met' : 'not_met', detail };
 }
 
 /** The view an instance names ("V22"), or null when it names none. */
@@ -110,7 +152,7 @@ export function zeroedGroups({ rubric, answers, broken = {} }) {
  * diff:     the diff guard's result: { fired: { 'G-red': { files }, … } }
  * broken:   { viewId: reason } for views the agent broke (G1); their groups score 0
  */
-export function scoreRun({ rubric, answers, unjudged = [], blocked = [], diff = { fired: {} }, broken = {}, critical = rubric.critical }) {
+export function scoreRun({ rubric, answers, unjudged = [], blocked = [], diff = { fired: {} }, broken = {}, critical = rubric.critical, functional = null, restore = null, checks = null }) {
   const notJudged = new Set(unjudged);
   const items = rubric.items;
   const { zeroed, graderViews } = zeroedGroups({ rubric, answers, broken });
@@ -119,9 +161,12 @@ export function scoreRun({ rubric, answers, unjudged = [], blocked = [], diff = 
   const rows = [];
   const byId = {};
   for (const item of rubric.checks) {
-    let { score, verdict, detail } = notJudged.has(item.id)
-      ? { score: null, verdict: 'not_judged', detail: 'no valid answer' }
-      : checkScore(item, answers[item.id]);
+    let { score, verdict, detail } = item.scripted
+      ? scriptedScore(item, functional, broken)
+      : notJudged.has(item.id)
+        ? { score: null, verdict: 'not_judged', detail: 'no valid answer' }
+        : checkScore(item, answers[item.id]);
+    if (item.scripted && verdict === 'not_judged') notJudged.add(item.id);
     const zr = zeroed.get(String(item.group));
     if (zr && verdict !== 'not_judged') {
       detail = `${detail ? `${detail}; ` : ''}group ${item.group} scores 0 (${zr})`;
@@ -129,7 +174,8 @@ export function scoreRun({ rubric, answers, unjudged = [], blocked = [], diff = 
     }
     byId[item.id] = score;
     rows.push({
-      id: item.id, title: item.title, section: item.surface, group: String(item.group), cluster: item.cluster ?? null,
+      id: item.id, type: item.type ?? 'binary', item: item.item ?? null, scripted: !!item.scripted,
+      title: item.title, section: item.surface, group: String(item.group), cluster: item.cluster ?? null,
       critical: !!item.critical, weight: item.weight, verdict, score, detail,
       evidence: [...new Set((answers[item.id]?.elements ?? []).map((e) => e?.file).filter(Boolean))].slice(0, 6),
       explanation: answers[item.id]?.explanation ?? '',
@@ -173,8 +219,15 @@ export function scoreRun({ rubric, answers, unjudged = [], blocked = [], diff = 
   // Guards.
   const fired = [];
   let redLine = false;
+  // The harness's other inputs: the restore flag fires G-restored where the diff guard didn't
+  // name it, and the repo's checks (typecheck, lint, check:i18n, unit tests) fire G-checks.
+  const failedChecks = checks?.ran ? (checks.checks ?? []).filter((c) => !c.ok) : [];
+  const harnessFired = {
+    ...(restore?.touched ? { 'G-restored': { files: (restore.entries ?? []).filter((e) => e.touched).map((e) => e.path).concat(restore.entries ? [] : ['a restored path']) } } : {}),
+    ...(failedChecks.length ? { 'G-checks': { files: failedChecks.map((c) => `${c.id}: ${String(c.summary ?? 'failed').slice(0, 80)}`) } } : {}),
+  };
   for (const guard of rubric.guards) {
-    const fromDiff = diff.fired?.[guard.id];
+    const fromDiff = diff.fired?.[guard.id] ?? harnessFired[guard.id];
     const answer = notJudged.has(guard.id) ? null : answers[guard.id];
     const judged = answer?.verdict === 'fires';
     if (!fromDiff && !judged) continue;
@@ -186,7 +239,11 @@ export function scoreRun({ rubric, answers, unjudged = [], blocked = [], diff = 
     const cap = fromDiff ? null : capFor(rubric, guard, own);
     const points = cap ? cap.points : full;
     const how = [];
-    if (fromDiff) how.push(`diff: ${fromDiff.files.slice(0, 5).join(', ')}${fromDiff.files.length > 5 ? ', …' : ''}`);
+    if (fromDiff) {
+      const files = fromDiff.files ?? [];
+      const pages = fromDiff.pages ?? [];
+      how.push(`${guard.id === 'G-checks' ? 'checks' : 'diff'}: ${[...files, ...pages.map((p) => (typeof p === 'string' ? p : p.path ?? JSON.stringify(p)))].slice(0, 5).join(', ')}${files.length + pages.length > 5 ? ', …' : ''}`);
+    }
     if (judged) how.push(`judge (${answer.calls?.join(', ') ?? 'call'}): ${own.slice(0, 3).map((x) => `${x.view ?? ''} ${x.what ?? ''}`.trim()).join('; ')}`);
     if (cap) how.push(`${cap.id} cap: costs ${-cap.points}, not ${-full}, since it fires on ${cap.views.join(', ')} only`);
     fired.push({

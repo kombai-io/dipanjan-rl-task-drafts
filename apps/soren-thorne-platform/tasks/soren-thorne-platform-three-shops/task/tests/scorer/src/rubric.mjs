@@ -39,7 +39,8 @@ const near = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol;
 const isNumber = (n) => typeof n === 'number' && Number.isFinite(n);
 const isText = (s) => typeof s === 'string' && s.trim().length > 0;
 const KINDS = ['check', 'guard', 'gate'];
-const DECIDED = ['diff', 'own views', 'guard call', 'harness'];
+const DECIDED = ['diff', 'checks', 'own views', 'guard call', 'harness'];
+const TYPES = ['binary', '3-level', 'set'];
 
 /** The groups table in scoring.md §7.1: { id: { name, checks: [ids], views: [ids] } }. */
 export function parseGroupsTable(scoringMd) {
@@ -108,7 +109,7 @@ function parseStrictPass(scoringMd, items) {
  * help page (V22)." Returns { points, guards, views }, or null when there's no such line.
  */
 function parseCapLine(scoringMd, items) {
-  const m = /^- \*\*The help-page cap:\*\* (.+?) subtract (\d+(?:\.\d+)?), not their \d+(?:\.\d+)?, when every instance that fires the guard is on the help page \(([^)]*)\)\./m.exec(String(scoringMd ?? ''));
+  const m = /^- \*\*The help-page cap:\*\* (.+?) subtract (\d+(?:\.\d+)?)(?:, not their [^,]+)?, when every instance that fires the guard is on the help page \(([^)]*)\)\./m.exec(String(scoringMd ?? ''));
   if (!m) return null;
   return {
     points: -Number(m[2]),
@@ -158,6 +159,11 @@ export function readRubric(text, { scoring = null } = {}) {
 
   // Checks.
   for (const c of checks) {
+    c.type ??= c.set_check ? 'set' : 'binary'; // rubrics before types: a set check or a binary one
+    if (!TYPES.includes(c.type)) errors.push(`${c.id}: type must be binary, 3-level or set, not "${c.type}"`);
+    if (c.scripted !== undefined && typeof c.scripted !== 'boolean') errors.push(`${c.id}: scripted must be true or false`);
+    if (c.scripted && !(Array.isArray(c.clocks) && c.clocks.length)) errors.push(`${c.id}: a scripted check names the clocks its script runs at`);
+    if (!c.scripted && c.type === 'set' && !c.set_check) errors.push(`${c.id}: a judged set check needs set_check and its expected count`);
     if (!isNumber(c.weight) || c.weight <= 0) errors.push(`${c.id}: weight must be a number above zero`);
     if (!isNumber(c.points) || c.points <= 0) errors.push(`${c.id}: points must be a number above zero`);
     if (!isText(String(c.group ?? ''))) errors.push(`${c.id}: no group`);
@@ -220,6 +226,18 @@ export function readRubric(text, { scoring = null } = {}) {
     }
   }
   for (const g of guards) if (g.critical !== undefined && typeof g.critical !== 'boolean') errors.push(`${g.id}: critical must be true or false`);
+  // QUALITY.md A4: the guards add up to about 40% of the positive points at most, none is bigger
+  // than the biggest item, and 3-level checks hold under 15% of the points.
+  if (isNumber(raw.points_possible) && raw.items_index) {
+    const penalties = guards.reduce((a, g) => a + (isNumber(g.points) ? -g.points : 0), 0);
+    if (penalties > 0.4 * raw.points_possible + 1e-9) errors.push(`the guards add up to ${penalties}, more than 40% of the ${raw.points_possible} positive points`);
+    const itemPoints = {};
+    for (const c of checks) itemPoints[c.item ?? c.id] = (itemPoints[c.item ?? c.id] ?? 0) + (isNumber(c.points) ? c.points : 0);
+    const biggest = Math.max(0, ...Object.values(itemPoints));
+    for (const g of guards) if (isNumber(g.points) && -g.points > biggest + 1e-9) errors.push(`${g.id} costs ${-g.points}, more than the biggest item (${biggest})`);
+    const threeLevel = checks.filter((c) => c.type === '3-level').reduce((a, c) => a + c.points, 0);
+    if (threeLevel >= 0.15 * raw.points_possible) errors.push(`3-level checks hold ${threeLevel} points, not under 15% of ${raw.points_possible}`);
+  }
   for (const g of [...guards, ...gates]) {
     const where = Array.isArray(g.decided_in) ? g.decided_in : [];
     if (!where.length) errors.push(`${g.id}: decided_in must say where it's decided`);
@@ -249,7 +267,7 @@ export function readRubric(text, { scoring = null } = {}) {
   // Each group's checks must be the checks that name it. A group can have none (from revision 10:
   // a group whose calls judge guards only).
   const byGroup = {};
-  for (const c of checks) (byGroup[String(c.group)] ??= []).push(c.id);
+  for (const c of checks) if (!c.scripted) (byGroup[String(c.group)] ??= []).push(c.id);
   for (const gid of [...new Set([...Object.keys(source), ...Object.keys(byGroup)])]) {
     const row = source[gid];
     const ids = byGroup[gid] ?? [];
@@ -353,7 +371,9 @@ export function readRubric(text, { scoring = null } = {}) {
   // it was judged by. rubric.json's "revision" says which; without it, revision 9's wording in
   // scoring.md §3 says so.
   let rules;
-  if (isNumber(raw.revision)) rules = { revision: raw.revision, confirmGuards: raw.revision >= 9, picEvidence: raw.revision >= 9, from: `rubric.json revision ${raw.revision}` };
+  // This task starts at r1 with Task 1 v3's revision-9 answer rules: a firing judged guard is
+  // confirmed, and a guard that reads pictures cites a picture.
+  if (isNumber(raw.revision)) rules = { revision: raw.revision, confirmGuards: true, picEvidence: true, from: `rubric.json revision ${raw.revision}` };
   else if (hasReaskOn) rules = { revision: 9, confirmGuards: true, picEvidence: true, from: 'rubric.json\'s reask_on (no "revision")' };
   else if (scoring && /A judged guard that fires is confirmed/.test(scoring)) rules = { revision: 9, confirmGuards: true, picEvidence: true, from: 'scoring.md §3\'s revision-9 wording (rubric.json has no "revision")' };
   else rules = { revision: null, confirmGuards: false, picEvidence: false, from: 'before revision 9' };
@@ -372,6 +392,9 @@ export function readRubric(text, { scoring = null } = {}) {
       counts: raw.counts,
       items,
       checks,
+      // The checks a judge decides, and the ones the functional layer settles (rubric.json "scripted").
+      judgedChecks: checks.filter((c) => !c.scripted),
+      scriptedChecks: checks.filter((c) => c.scripted),
       guards,
       gates,
       clusters,

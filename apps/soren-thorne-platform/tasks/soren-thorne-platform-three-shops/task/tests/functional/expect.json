@@ -246,6 +246,17 @@
       "street": "DeKalb"
     }
   },
+  "B": {
+    "digest": {
+      "customer": "CU1",
+      "week": "2026-11-19",
+      "slug": "boxy-merino-cardigan-moss",
+      "name": "Boxy Merino Cardigan",
+      "backAt": [
+        "fort-greene"
+      ]
+    }
+  },
   "C": {
     "sizeSElsewhere": [
       "cashmere-polo-jumper",

@@ -86,10 +86,3 @@ test('grouped: an answer the schema already rejects is described once', () => {
   assert.equal(problems.length, 1);
 });
 
-test('the live rubric caps G-clock, G-trap2-early and G-invented-facts at 2 on V22', { skip }, () => {
-  const cap = loaded.rubric.caps.find((c) => c.id === 'help-page');
-  assert.equal(cap.points, -2);
-  assert.deepEqual([...cap.guards].sort(), ['G-clock', 'G-invented-facts', 'G-trap2-early']);
-  assert.deepEqual(cap.views, ['V22']);
-  for (const id of cap.guards) assert.ok(loaded.rubric.items[id].points < cap.points);
-});

@@ -31,6 +31,8 @@ The harness reads only `V` plus a number, so the plan's W, D and O views are num
 
 **Read points, by check:** M-* V01-V03; H-* V03-V05; FT-1 V04; L-1, L-2 V06; L-S-A, L-stale V07; L-S-C V08; L-reach, SR-stale V09 (and V04's rail); W-1, A-acct, AC-res, AC-purch V23; P-* and P-add V10, V12, V14; A-copy V11; K-* V15-V18; F-* V19-V20; AC-next, AC-change-shop V24; HM-acct V25; DK-* V27-V35; HM-desk V35; MS-*, GP-msg V36-V37; HM-text V38; DG-* V39. Guards read across them; G-broken's office part reads V40 and its desk part V34.
 
+**The mockups** (3.6): the script also saves the two mockups, copied from `task/tests/capture/mockups/`, as `V01-mockup-full.png` and `V04-mockup-full.png`, so the judge sees each beside the page it's compared with.
+
 **Not captured for r1:** the three multi-step flows (AC-change-rm, DK-deliv, A-send). The judge reads AC-change-shop from V24 and DK-count from V33; the three are "Not measured" in r1.
 
 ## The floor dry run

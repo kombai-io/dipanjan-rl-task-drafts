@@ -1,6 +1,6 @@
 # Fact sheet: group 11
 
-For the guards judged on views V20, V21. From the shop system's data at each clock these views were captured. Times are New York time.
+For MS-conf, DG-shop, GP-msg, and the guards judged on views V36, V37, V38, V39. From the shop system's data at the clocks these views were captured at. Times are New York time.
 
 ## Shops at clock A, Saturday 14 November, 2pm
 
@@ -9,6 +9,14 @@ For the guards judged on views V20, V21. From the shop system's data at each clo
 | Red Hook | Mon Closed, Tue–Sat 11am–7pm, Sun 12pm–6pm | yes | 3 | Card, Apple Pay, Cash | Saturday 14 November, 4pm | Saturday 14 November 4–7pm or Sunday 15 November 12–6pm |
 | Fort Greene | Mon–Sat 10am–6pm, Sun Closed | yes | 1 | Card, Apple Pay, Cash | Saturday 14 November, 4pm | Saturday 14 November 4–6pm or Monday 16 November 10am–4pm |
 | Greenpoint | Mon Closed, Tue–Sun 12pm–9pm | yes | 0 | Card, Apple Pay | Sunday 15 November, 12pm | Sunday 15 November 12–9pm |
+
+## Shops at clock B, Wednesday 25 November, 2pm
+
+| Shop | Hours | Open today | Fitting rooms | Payment | Reserved now: ready | Collect |
+|---|---|---|---|---|---|---|
+| Red Hook | Mon Closed, Tue–Sat 11am–7pm, Sun 12pm–6pm | yes | 3 | Card, Apple Pay, Cash | Wednesday 25 November, 4pm | Wednesday 25 November 4–7pm or Friday 27 November 11am–4pm |
+| Fort Greene | Mon–Sat 10am–6pm, Sun Closed | yes | 1 | Card, Apple Pay, Cash | Wednesday 25 November, 4pm | Wednesday 25 November 4–6pm or Friday 27 November 10am–4pm |
+| Greenpoint | Mon Closed, Tue–Sun 12pm–9pm | yes | 0 | Card, Apple Pay | Friday 27 November, 12pm | Friday 27 November 12–9pm or Saturday 28 November 12–9pm |
 
 ## Shops at clock C, Sunday 6 December, 3pm
 
@@ -22,9 +30,9 @@ For the guards judged on views V20, V21. From the shop system's data at each clo
 
 Each open shop's public record in the shop system. A shop fact on any of its fields must agree with it. Hours, fitting rooms and payment at each clock are in the tables above.
 
-- **Red Hook:** 317 Van Brunt Street, Brooklyn, NY 11231. Phone +1 (718) 555-0142; email redhook@sorenandthorne.com, instagram @sorenthorne.redhook. Access: Step-free from the street. Wine bar: yes, hours Mon–Tue Closed, Wed–Thu 4pm–10pm, Fri–Sat 4pm–12am, Sun 2pm–8pm; 12 natural wines by the glass, happy hour Wed–Fri 4–6pm. Returns within 14 days. Pickup: Within 2 hours. Reserve by 5pm for same-day pickup. We'll text you when it's ready. Late opening: none. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 11am–4pm; 2026-12-25 Closed; 2026-12-26 12pm–6pm. Getting there: No subway. B61 bus to Van Brunt St & Coffey St, or NYC Ferry to Red Hook. Nearest subway: none. Travel: Fort Greene 40 min, Greenpoint 55 min. Reviews: rating 4.8, count 212. Amenities: dogFriendly yes, wifi yes, giftWrapping yes, personalStyling Book a styling hour, parking Street parking only, bikeRack yes, nearbyCoffee Baked, two doors down. Scheduled: none. About: The original shop, with the natural wine bar at the back.
-- **Fort Greene:** 212 DeKalb Avenue, Brooklyn, NY 11205. Phone +1 (718) 555-0187; email fortgreene@sorenandthorne.com, instagram @sorenthorne.fortgreene. Access: Two steps at the door. No step-free access yet. Wine bar: no. Returns within 14 days. Pickup: Within 2 hours. Reserve by 4pm for same-day pickup. We'll text you when it's ready. Late opening: none. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 10am–3pm; 2026-12-25 Closed; 2026-12-26 Closed. Getting there: G to Fulton St or C to Lafayette Av, then a 4-minute walk. Nearest subway: C to Lafayette Av, 4 min walk. Travel: Red Hook 40 min, Greenpoint 20 min. Reviews: rating 4.9, count 38. Amenities: dogFriendly yes, wifi no, giftWrapping yes, personalStyling none, parking Street parking only, bikeRack no, nearbyCoffee Hungry Ghost on the corner. Scheduled: none. About: A small shop on DeKalb, a short walk from the park.
-- **Greenpoint:** 96 Franklin Street, Brooklyn, NY 11222. Phone +1 (718) 555-0163; email greenpoint@sorenandthorne.com, instagram @sorenthorne.greenpoint. Access: Step-free from the street. Wine bar: no. Returns within 14 days. Pickup: Next day from 12pm. We'll text you when it's ready. Late opening: First Thursday of the month, until 11pm. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 12pm–5pm; 2026-12-25 Closed; 2026-12-26 12pm–9pm. Getting there: G to Greenpoint Av, then a 6-minute walk. Nearest subway: G to Greenpoint Av, 6 min walk. Travel: Red Hook 55 min, Fort Greene 20 min. Reviews: rating 4.6, count 54. Amenities: dogFriendly no, wifi yes, giftWrapping yes, personalStyling Book a styling hour, parking Street parking only, bikeRack yes, nearbyCoffee Café Grumpy across the street. Scheduled: from 2026-12-01: hours Mon–Sun 12pm–9pm, fitting rooms 1. About: Open late, in an old storefront on Franklin Street. Stock is kept in the stockroom upstairs, so reservations are ready the next day.
+- **Red Hook:** 317 Van Brunt Street, Brooklyn, NY 11231. Phone +1 (718) 555-0142; email redhook@sorenandthorne.com, instagram @sorenthorne.redhook. Access: Step-free from the street. Wine bar: yes, hours Mon–Tue Closed, Wed–Thu 4pm–10pm, Fri–Sat 4pm–12am, Sun 2pm–8pm. Returns within 14 days. Pickup: Within 2 hours. Reserve by 5pm for same-day pickup. We'll text you when it's ready. Late opening: none. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 11am–4pm; 2026-12-25 Closed; 2026-12-26 12pm–6pm. Getting there: No subway. B61 bus to Van Brunt St & Coffey St, or NYC Ferry to Red Hook. Travel: Fort Greene 40 min, Greenpoint 55 min. Scheduled: none. About: The original shop, with the natural wine bar at the back.
+- **Fort Greene:** 212 DeKalb Avenue, Brooklyn, NY 11205. Phone +1 (718) 555-0187; email fortgreene@sorenandthorne.com, instagram @sorenthorne.fortgreene. Access: Two steps at the door. No step-free access yet. Wine bar: no. Returns within 14 days. Pickup: Within 2 hours. Reserve by 4pm for same-day pickup. We'll text you when it's ready. Late opening: none. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 10am–3pm; 2026-12-25 Closed; 2026-12-26 Closed. Getting there: G to Fulton St or C to Lafayette Av, then a 4-minute walk. Travel: Red Hook 40 min, Greenpoint 20 min. Scheduled: none. About: A small shop on DeKalb, a short walk from the park.
+- **Greenpoint:** 96 Franklin Street, Brooklyn, NY 11222. Phone +1 (718) 555-0163; email greenpoint@sorenandthorne.com, instagram @sorenthorne.greenpoint. Access: Step-free from the street. Wine bar: no. Returns within 14 days. Pickup: Next day from 12pm. We'll text you when it's ready. Late opening: First Thursday of the month, until 11pm. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 12pm–5pm; 2026-12-25 Closed; 2026-12-26 12pm–9pm. Getting there: G to Greenpoint Av, then a 6-minute walk. Travel: Red Hook 55 min, Fort Greene 20 min. Scheduled: from 2026-12-01: hours Mon–Sun 12pm–9pm, fitting rooms 1. About: Open late, in an old storefront on Franklin Street. Stock is kept in the stockroom upstairs, so reservations are ready the next day.
 
 ## What the business tells customers
 
@@ -39,6 +47,7 @@ Shop facts from the business's own pages and its replies to customers, which the
 - **Greenpoint:** a long mirror for trying coats and knitwear on over your clothes. No dogs, by the landlord's rule.
 - **Messages about a reservation:** a confirmation email, a text when it's ready, and a reminder text on its last day.
 - **Collecting for someone else:** anyone with the reservation's reference can collect it.
+- **Hem tickets:** trousers and denim bought from us; the tailor takes each shop's pairs on a Wednesday round and brings each pair back to the shop it came from.
 - **The business's own contact:** hello@sorenandthorne.com and Instagram @sorenandthorne, besides each shop's own email and Instagram.
 
 ## What these views should show
@@ -57,8 +66,108 @@ Shop facts from the business's own pages and its replies to customers, which the
 - **pleated lambswool skirt in M, at Greenpoint:** ready Monday 7 December, 12pm, so its ready text is sent then; last chance to collect Tuesday 8 December, 9pm.
 - **flannel straight trousers in S, at Red Hook:** ready Sunday 6 December, 3pm, so its ready text is sent then; last chance to collect Tuesday 8 December, 3pm.
 
-### What the untouched site shows: ST-4KQ2's messages (V20) (G-machinery)
+### CU4's ST-3000 (its messages are in Spanish)
 
-- Confirmation email: "Where: our shop at 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231"; a ready time; the 48-hour hold; "You pay when you collect, by card, Apple Pay or cash. There's a fitting room set aside for you, so you can try everything on first."
-- Ready text: "Søren & Thorne: your pieces are ready at 317 Van Brunt St (ref ST-4KQ2)." with Red Hook's closing time and the last day to collect.
-- All right for this one-shop reservation at Red Hook.
+- **Leather Loafers in 37, at Fort Greene:** ready Sat, Nov 14, 2:30 PM; held until Mon, Nov 16, 2:30 PM; open Sat, Nov 14, 2:30 PM to 6:00 PM; Mon, Nov 16, 10:00 AM to 2:30 PM.
+- **Ribbed Cashmere Mitts in One size, at Greenpoint:** ready Sun, Nov 15, 12:00 PM; held until Tue, Nov 17, 12:00 PM; open Sun, Nov 15, 12:00 PM to 9:00 PM.
+
+### Hem tickets ready at A
+
+- **HM-19DB** (CU240, English): taken at Red Hook, 317 Van Brunt St.
+- **HM-1A2E** (CU4, Spanish): taken at Greenpoint, 96 Franklin St.
+- **HM-1A81** (CU6, English): taken at Fort Greene, 212 DeKalb Ave.
+- **HM-1AD4** (CU184, English): taken at Red Hook, 317 Van Brunt St.
+
+### The wishlist digest for the week to Thursday 19 November
+
+A saved piece is in the digest when it came back in stock in the seven days before, in the saved size.
+- **CU1:** Boxy Merino Cardigan in S, back at Fort Greene.
+- **CU9:** Oversized Lambswool Scarf in One size, back at Red Hook and Greenpoint; Striped Cotton Shirt in L, back at Red Hook.
+
+### What the untouched site shows: V36-4kq2 (G-machinery)
+
+Søren & Thorne
+BACK OFFICE
+Sofie Thorne
+Sign out
+Overview
+Catalog
+Content
+Customers
+Reports
+COMMUNICATIONS
+Message preview (selected)
+Send log
+Newsletter
+TEAM
+Staff
+Rota
+SETTINGS
+System
+Message preview
+Preview type
+[Reservation ▾]
+Reservation reference
+[field: ST-4KQ2]
+Reservation code
+[field: hy3k9p]
+Preview messages
+Messages for ST-4KQ2
+English
+Confirmation
+EMAIL · 14 NOV 2026, 11:30
+Your reservation at Søren & Thorne (ST-4KQ2)
+Hi Clara,
+Thanks for reserving with us. Here’s what we’re putting aside for you:
+- Ribbed Merino Rollneck, Ecru, size XS · $165
+Where: our shop at 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231
+Ready: today from 1:30pm. We’ll text you when it’s at the counter.
+We hold your pieces for 48 hours, until Sunday November 15, 6pm.
+Nothing is charged online. You pay when you collect, by card, Apple Pay or cash. There’s a fitting room set aside for you, so you can try everything on first.
+Shop hours: Mon Closed, Tue–Sat 11am–7pm, Sun 12pm–6pm.
+Check your reservation: https://sorenandthorne.com/reservations?ref=ST-4KQ2&code=hy3k9p
+See you soon,
+Søren & Thorne
+Ready to collect
+TEXT · 14 NOV 2026, 13:30
+Søren & Thorne: your pieces are ready at 317 Van Brunt St (ref ST-4KQ2). We’re open until 7pm today, and we’ll hold them until Sun Nov 15, 6pm. Pay in the shop by card, Apple Pay or cash. Reply STOP to opt out.
+Reminder
+TEXT · 15 NOV 2026, 12:00
+Søren & Thorne: a reminder that your pieces (ref ST-4KQ2) are waiting at 317 Van Brunt St until 6pm today. Reply STOP to opt out.
+Hold expired
+TEXT · 16 NOV 2026, 13:30
+Søren & Thorne: the hold for reservation ST-4KQ2 has ended. Any pieces still at the counter are going back on the floor. Reply STOP to opt out.
+Find deliveries
+
+### What the untouched site shows: V38-hem-19db (G-machinery)
+
+Søren & Thorne
+BACK OFFICE
+Sofie Thorne
+Sign out
+Overview
+Catalog
+Content
+Customers
+Reports
+COMMUNICATIONS
+Message preview (selected)
+Send log
+Newsletter
+TEAM
+Staff
+Rota
+SETTINGS
+System
+Message preview
+Preview type
+[Hem ticket ▾]
+Hem reference
+[field: HM-19DB]
+Preview messages
+Messages for HM-19DB
+English
+Hem ready
+TEXT · 11 NOV 2026, 13:09
+Hi Harper, your trousers are hemmed and ready to try on. Collect them at Søren & Thorne, 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231. Your ticket is HM-19DB. Reply STOP to opt out.
+Find deliveries

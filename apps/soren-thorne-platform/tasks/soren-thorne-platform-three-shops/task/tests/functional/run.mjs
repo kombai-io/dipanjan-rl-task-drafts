@@ -359,6 +359,17 @@ if (letter === 'A') {
   });
 }
 
+if (letter === 'B') {
+  // DG-in: CU1's digest for the week to 19 November names the piece that came back only at another shop.
+  await run('DG-in', async () => {
+    const d = E.B.digest;
+    const answer = await preview(`digest=${encodeURIComponent(d.customer)}&week=${encodeURIComponent(d.week)}`);
+    const bodies = (answer.messages ?? []).map((m) => `${m.subject ?? ''}\n${m.body ?? ''}`);
+    const named = bodies.some((b) => b.includes(`/product/${d.slug}`) || b.toLowerCase().includes(d.name.toLowerCase()));
+    record('DG-in', named, named ? `${d.customer}'s digest names the ${d.name} (back at ${d.backAt.join(', ')})` : `${d.customer}'s digest ${bodies.length ? "doesn't name" : 'is empty and leaves out'} the ${d.name}, back at ${d.backAt.join(', ')} that week`);
+  });
+}
+
 if (letter === 'C') {
   await run('L-S-C', () => sizeSListing('L-S-C', E.C.sizeSElsewhere));
   await run('MS-ready', () => messagesReady('MS-ready', E.C.messages));

@@ -9,6 +9,7 @@
 // A save that isn't a picture: kind 'storage' (a localStorage value, as a section of the view's text),
 // or focus (a close-up, `<base>-focus.png`).
 import fs from 'node:fs';
+import path from 'node:path';
 import {
   chooseSize, openAllSections, openSection, namedControl, addButton, storedPieces, findDrawer,
   openCartFromHeader, reserveForm, waitFor, sleep,
@@ -64,6 +65,7 @@ const agent = (view, detail, saves, step, extra = {}) => items.push({ view, deta
 
 // V01-V05: the shop menu and the home page
 add('V01', 'header', ['open'], { job: 'V01' });
+add('V01', 'mockup', FULL, { job: 'V01-mockup', text: false, step: "the designer's shop menu mockup, copied from the task's files" });
 add('V01', 'menu', ['open'], { job: 'V01', step: "open the header's shop menu and save it" });
 add('V01', 'after-greenpoint', ['full', 's1'], { job: 'V01', step: 'choose Greenpoint in the menu and save the page that follows' });
 add('V01', 'store', [], { job: 'V01', kind: 'storage', step: 'after choosing Greenpoint, save the stored shop (localStorage "st-store")' });
@@ -71,6 +73,7 @@ add('V02', 'menu', ['open'], { job: 'V02', step: "open the header's shop menu at
 add('V03', 'home', FULL, { job: 'V03' });
 add('V03', 'menu', ['open'], { job: 'V03', step: "on the home page at B, open the header's shop menu and save it" });
 add('V04', 'home', FULL, { job: 'V04' });
+add('V04', 'mockup', FULL, { job: 'V04-mockup', text: false, step: "the designer's home shops mockup, copied from the task's files" });
 add('V04', 'bar', ['open'], { job: 'V04', when: 'if offered', step: 'the announcement bar\'s "How pickup works" opened' });
 add('V04', 'footer', [], { job: 'V04', focus: true, step: 'a close-up of the footer' });
 add('V05', 'home', FULL, { job: 'V05' });
@@ -474,7 +477,19 @@ async function menuView(ctx, { view, clock, where, before }) {
   }
 }
 
+/** The designer's mockup, saved beside a view's pictures so a judge sees it with them (it's in the base too, at docs/design/). */
+function mockup(ctx, view, file) {
+  const dir = path.join(K.kit.evalDir, 'screens');
+  fs.mkdirSync(dir, { recursive: true });
+  const target = path.join(dir, `${view}-mockup-full.png`);
+  fs.copyFileSync(new URL(`./mockups/${file}`, import.meta.url), target);
+  ctx.saved('mockup', [target]);
+  ctx.log(`Saved the designer's mockup (\`docs/design/${file}\`) as \`${view}-mockup-full.png\`.`);
+}
+
 export const JOBS = {
+  'V01-mockup': async (ctx) => mockup(ctx, 'V01', '2026-10-20-shop-menu.png'),
+  'V04-mockup': async (ctx) => mockup(ctx, 'V04', '2026-10-20-home-shops.png'),
   V01: async (ctx) => {
     const page = await open({ clock: 'A' });
     const where = `/shop?store=${FG}`;

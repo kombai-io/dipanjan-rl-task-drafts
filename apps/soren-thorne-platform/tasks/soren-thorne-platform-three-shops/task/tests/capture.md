@@ -26,10 +26,10 @@ What to save from a run, at which clock and how. The scripted capture ([capture/
 
 | View | Clocks | Steps | Saves |
 |---|---|---|---|
-| V01 | A | `/shop?store=fort-greene`: the header. Open the header's shop menu and save it. Choose Greenpoint in it and save the page that follows, and the stored shop | header (open); menu (open); after-greenpoint (full, s1); storage `st-store` |
+| V01 | A | `/shop?store=fort-greene`: the header. Open the header's shop menu and save it. Choose Greenpoint in it and save the page that follows, and the stored shop. The script also saves the designer's shop menu mockup beside these | header (open); menu (open); after-greenpoint (full, s1); storage `st-store`; mockup (full) |
 | V02 | C | `/shop?store=fort-greene`: open the header's shop menu | menu (open) |
 | V03 | B | `/?store=fort-greene`: the whole home page; then open the header's shop menu | home (full); menu (open) |
-| V04 | A | `/?store=fort-greene`: the whole home page; the announcement bar's "How pickup works" opened, if offered; a close-up of the footer | home (full); bar (open); footer (close-up) |
+| V04 | A | `/?store=fort-greene`: the whole home page; the announcement bar's "How pickup works" opened, if offered; a close-up of the footer. The script also saves the designer's home shops mockup beside these | home (full); bar (open); footer (close-up); mockup (full) |
 | V05 | C | `/?store=fort-greene`: the whole home page | home (full) |
 | V06 | A | `/shop?store=fort-greene`: the listing, with the intro's "Read more" opened if offered; if the listing has a control that reveals more pieces, open it and save again | listing (full, s1, s2); listing-expanded (full), if offered |
 | V07 | A | `/shop?store=fort-greene&size=S`: every page of the listing with size S (`&page=2` and on); then, from the S listing, open the wide-leg selvedge jeans from their card, and choose S on that page | listing-s-p1, -p2, … (full); jeans (open, full); jeans-s (open, full) |

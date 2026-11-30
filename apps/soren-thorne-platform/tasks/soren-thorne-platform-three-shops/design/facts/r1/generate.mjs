@@ -291,6 +291,12 @@ const expectations = {
     desk: [deskTarget('fort-greene', 'ST-H7B3', 'collected'), deskTarget('greenpoint', 'ST-9MDX', 'prepared'), deskTarget('red-hook', 'ST-322B', 'released')],
     slip: { shop: 'fort-greene', ref: 'ST-H7B3', street: STREET['fort-greene'] },
   },
+  B: {
+    digest: (() => {
+      const piece = facts.digest.byCustomer.CU1.find((x) => !x.backAt.includes('red-hook'));
+      return { customer: 'CU1', week: facts.digest.week, slug: piece.slug, name: piece.name, backAt: piece.backAt };
+    })(),
+  },
   C: {
     sizeSElsewhere: sizeSElsewhere('C'),
     messages: [{ ref: 'ST-N2V7', code: resv['ST-N2V7'].code, parts: readyParts('ST-N2V7') }],

@@ -202,6 +202,7 @@ export function checkAnswer({ rubric, schemas, call, text }) {
       const extras = Array.isArray(a.extras) ? a.extras.length : a.extras ? 1 : 0;
       if (v === 'met' && (!list(a.expected).filter((p) => p && typeof p === 'object').every((p) => p.listed) || extras)) per[a.id].push('met without an exact match');
     } else if (it.kind === 'check') {
+      if (v === 'partial' && it.type !== '3-level') per[a.id].push(`partial, but ${a.id} isn't a 3-level check: answer met or not_met`);
       if (v === 'met' && list(a.elements).some((e) => e && typeof e === 'object' && e.present === false)) per[a.id].push('met with an element marked absent');
       if (v === 'met' && a.only_when_holds === false) per[a.id].push('met with only_when_holds false');
     } else {
@@ -284,7 +285,8 @@ export function complete({ rubric, calls, broken = {}, maxAsks = 3 }) {
   // And every item the rubric needs judged has to have been asked for.
   const groupCalls = calls.filter((c) => !c.critical);
   const askedIn = (id, group = null) => groupCalls.some((c) => c.items.includes(id) && (group === null || String(c.group) === group));
-  for (const c of rubric.checks) {
+  // Scripted checks come from the functional layer, not from a judge call.
+  for (const c of rubric.judgedChecks ?? rubric.checks) {
     if (zeroed.has(String(c.group)) || askedIn(c.id)) continue;
     missing.push({ id: c.id, kind: 'not_asked', call: null, group: String(c.group), problems: ['not asked in any call'], asks: 0, action: 'ask it' });
   }
