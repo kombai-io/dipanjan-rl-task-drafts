@@ -1607,11 +1607,11 @@ index 4c5d418..f179a33 100644
    return (
      <InfoBox>
        <p className="small">{t('helpContact', { email: shop.contact.email, phone: shop.phone })}</p>
-diff --git a/apps/web/src/features~ b/apps/web/src/features~
+diff --git a/apps/web/src/features/home/Home.test.tsx b/apps/web/src/features/home/Home.test.tsx
 new file mode 100644
 index 0000000..491d480
 --- /dev/null
-+++ b/apps/web/src/features~
++++ b/apps/web/src/features/home/Home.test.tsx
 @@ -0,0 +1,107 @@
 +// @vitest-environment jsdom
 +import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -1720,10 +1720,10 @@ index 0000000..491d480
 +    ),
 +  ).toBeTruthy();
 +});
-diff --git a/apps/web/src/features~ b/apps/web/src/features~
+diff --git a/apps/web/src/features/home/Home.tsx b/apps/web/src/features/home/Home.tsx
 index b68cce6..caaefbb 100644
---- a/apps/web/src/features~
-+++ b/apps/web/src/features~
+--- a/apps/web/src/features/home/Home.tsx
++++ b/apps/web/src/features/home/Home.tsx
 @@ -4,9 +4,19 @@ import { useEffect, useRef, type CSSProperties } from 'react';
  import { useTranslation } from 'react-i18next';
  import { Icon } from '@st/ui';
@@ -1984,10 +1984,10 @@ index b68cce6..caaefbb 100644
 +    </li>
 +  );
 +}
-diff --git a/apps/web/src/features~ b/apps/web/src/features~
+diff --git a/apps/web/src/features/home/home.css b/apps/web/src/features/home/home.css
 index a4ba2b1..3e960da 100644
---- a/apps/web/src/features~
-+++ b/apps/web/src/features~
+--- a/apps/web/src/features/home/home.css
++++ b/apps/web/src/features/home/home.css
 @@ -300,17 +300,13 @@
    gap: 12px;
  }
@@ -3723,7 +3723,7 @@ index bd21fcb..02655e6 100644
  import { CartDrawer } from './CartDrawer.tsx';
 +import { ShopMenu } from './ShopMenu.tsx';
  import { translateSchedule } from '../features/public/schedule.ts';
- import { NewsletterForm } from '../features~';
+ import { NewsletterForm } from '../features/home/NewsletterForm.tsx';
  import { routes } from '../routes.ts';
 @@ -64,7 +65,6 @@ export function Shell({ children }: { children: ReactNode }) {
    const storeId = useStoreId();

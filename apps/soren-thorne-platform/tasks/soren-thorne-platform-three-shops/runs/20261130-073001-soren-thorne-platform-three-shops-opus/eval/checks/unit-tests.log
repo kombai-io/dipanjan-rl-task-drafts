@@ -78,7 +78,7 @@
  [32m✓[39m apps/office/src/features/content/content.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 602[2mms[22m[39m
  [32m✓[39m apps/office/src/features/catalog/CatalogPages.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 960[2mms[22m[39m
  [32m✓[39m apps/office/src/features/work/OfficePages.test.tsx [2m([22m[2m25 tests[22m[2m)[22m[33m 1301[2mms[22m[39m
-[90mstdout[2m | apps/web/src/features~
+[90mstdout[2m | apps/web/src/features/home/Home.test.tsx
 [22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
  [32m✓[39m apps/desk/src/DeskPages.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[33m 1794[2mms[22m[39m
@@ -91,7 +91,7 @@
    [33m[2m✓[22m[39m lists the selected shop’s pieces first, then the other shops’ [33m 530[2mms[22m[39m
    [33m[2m✓[22m[39m offers a size from the shop that has it and keeps that shop on the cart line [33m 329[2mms[22m[39m
    [33m[2m✓[22m[39m links a successful hold to the guest lookup [33m 525[2mms[22m[39m
- [32m✓[39m apps/web/src/features~ [2m([22m[2m2 tests[22m[2m)[22m[33m 433[2mms[22m[39m
+ [32m✓[39m apps/web/src/features/home/Home.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 433[2mms[22m[39m
    [33m[2m✓[22m[39m shows the three shops in Visit us and the other shops’ pieces after the selected shop’s [33m 401[2mms[22m[39m
  [32m✓[39m apps/office/src/features/work/WorkPages.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 926[2mms[22m[39m
    [33m[2m✓[22m[39m shows the rota week as day columns with shift rows, a cover pill and the hours [33m 312[2mms[22m[39m

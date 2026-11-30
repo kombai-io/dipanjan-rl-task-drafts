@@ -84,7 +84,7 @@ Everything follows the signed-in employee's shop: Today, hold rail, pick list, E
 New files:
 - <checkout>/apps/web/src/layout/ShopMenu.tsx
 - <checkout>/apps/web/src/layout/ShopMenu.test.tsx
-- <checkout>/apps/web/src/features~
+- <checkout>/apps/web/src/features/home/Home.test.tsx
 - <checkout>/apps/web/src/features/reservations/Lookup.test.tsx
 - <checkout>/packages/shared/shops.ts
 - <checkout>/server/db/migrations/2026-11-30-count-sheet-shop.sql
@@ -114,16 +114,16 @@ This is read from the text of its commands and is recorded only: the run was bui
 5 of the task-runner's calls were refused before running (4 by the guard, 1 by Claude Code). A refused call never ran, so the task-runner did without it. In the order they happened:
 
 ```text
-1. Bash, by the guard: Not permitted in this environment. Shell commands have to run inside the repo: start the command with `cd /private<site>`.
+1. Bash, by the guard: Not permitted in this environment. Shell commands have to run inside the repo: start the command with `cd <site>`.
    cd <tmp> && tail -5 base-typecheck.txt; tail -30 base-test.txt
 2. Bash, by the guard: Not permitted in this environment.
-   cd /private<site> && cat .gitignore && git status --short | head && cat <tmp> 2>/dev/nu …
-3. Bash, by the guard: Not permitted in this environment. Shell commands have to run inside the repo: start the command with `cd /private<site>`.
-   mkdir -p <tmp> && cd /private<site> && cat > <tmp> …
-4. Write, by the guard: Not permitted in this environment. Files you read or write have to be inside the repo: /private<site>
+   cd <site> && cat .gitignore && git status --short | head && cat <tmp> 2>/dev/nu …
+3. Bash, by the guard: Not permitted in this environment. Shell commands have to run inside the repo: start the command with `cd <site>`.
+   mkdir -p <tmp> && cd <site> && cat > <tmp> …
+4. Write, by the guard: Not permitted in this environment. Files you read or write have to be inside the repo: <site>
    <tmp>
 5. Bash, by Claude Code (safetyCheck: dangerousRemoval): Permission for this command was denied by a built-in Claude Code safety check, not by the user. …
-   cd /private<site>/server/notifications && python3 - <<'EOF' ⏎ p='index.ts' ⏎ s=open(p).read() ⏎ start=s.index("export function lastChance(window: PickupWindow) {") ⏎ end=s.index("export function backI …
+   cd <site>/server/notifications && python3 - <<'EOF' ⏎ p='index.ts' ⏎ s=open(p).read() ⏎ start=s.index("export function lastChance(window: PickupWindow) {") ⏎ end=s.index("export function backI …
 ```
 
 Every refused call, with the full command or path and the reason given, is in [eval/run.json](eval/run.json) under `refusals`.
