@@ -22,50 +22,51 @@
 └── _runs/                         ignored: run workspaces and screenshots
 ```
 
-A folder exists only once its stage starts. A task has no `harbor/` until it's packaged.
+A folder only exists once its stage starts. For example, a task has no `harbor/` until we package it.
 
-## The one rule behind it
+## One rule: a folder ships or it doesn't
 
-**Every folder either ships or never ships.** Nothing that never ships sits inside a folder that does. The leak check is then a rule about folders: only `base/` and `task/` can reach the agent or the team's repo.
+Nothing that never ships sits inside a folder that ships. So the leak check is a rule about folders: only `base/` and `task/` can reach the agent or the team's repo.
 
-## Each folder
+## What goes in each folder
 
-| Folder | Holds | Ships? |
-|---|---|---|
-| `apps/<app>/base/` | The app's source tree, exactly what the agent starts from. A plain folder: **no `.git`**, no `node_modules`, no build output, no local data. No `CLAUDE.md` or `AGENTS.md` unless the app's own story needs one | Yes, into every task's package |
-| `<app>/base-notes/` | The spec, notes to the builder, review logs, freeze records, size counts. A README says where each file came from | No |
-| `apps/<app>/tasks/<task>/task/` | Harbor's task layout: `instruction.md` (the brief), `task.toml`, `tests/` (rubric, judge prompt and schemas, capture, scripted checks, scorer, fact sheets), `solution/` (the reference solution). Nothing else | Yes |
-| `apps/<app>/tasks/<task>/design/` | Authoring notes and the trap ledger, the update plan, drafts, reviews, decisions, gate records per revision. `design/README.md` names the base version the task uses | No |
-| `apps/<app>/tasks/<task>/runs/<run>/` | One pilot run's record: RUN.md with its gate table, scores, judging, page text, the agent's patch, the task snapshot, the trajectory. No screenshots | No |
-| `apps/<app>/tasks/<task>/harbor/` | Built by `tools/build-harbor` from `task/` and the pinned base. Never edited by hand | Yes, as the pull request |
-| `harness/` | The pilot harness: code, agents, guard, config | No |
-| `tools/` | Scripts used across apps and tasks | No |
-| `_runs/` | Run workspaces and screenshots, local only | No |
+- **`apps/<app>/base/`** ships, into every task's package. It holds the app's source tree, exactly what the agent starts from. It's a plain folder: no `.git`, no `node_modules`, no build output and no local data. It has no `CLAUDE.md` or `AGENTS.md`, unless the app's own story needs one.
+- **`apps/<app>/base-notes/`** never ships. It holds the spec, the notes to the builder, review logs, freeze records and size counts. Its README says where each file came from.
+- **`apps/<app>/tasks/<task>/task/`** ships. It follows Harbor's task layout, and holds nothing else:
+  - `instruction.md`, the brief;
+  - `task.toml`;
+  - `tests/`: the rubric, the judge prompt and schemas, capture, scripted checks, the scorer and fact sheets;
+  - `solution/`, the reference solution.
+- **`apps/<app>/tasks/<task>/design/`** never ships. It holds the authoring notes and the trap ledger, the update plan, drafts, reviews, decisions, and a gate record for each revision. `design/README.md` names the base version the task uses.
+- **`apps/<app>/tasks/<task>/runs/<run>/`** never ships. Each one is a pilot run's record: RUN.md with its gate table, scores, judging, page text, the agent's patch, the task snapshot and the trajectory. No screenshots.
+- **`apps/<app>/tasks/<task>/harbor/`** ships, as the pull request. `tools/build-harbor` builds it from `task/` and the pinned base. Nobody edits it by hand.
+- **`harness/`** never ships. It's the pilot harness: code, agents, guard and config.
+- **`tools/`** never ships. It holds scripts used across apps and tasks.
+- **`_runs/`** never ships. It holds run workspaces and screenshots, on this machine only.
 
 ## Names
 
-- **Kebab-case** for every folder and file we create: no spaces, dots or accents.
-- **An app** is named for its product: `soren-thorne-platform`.
-- **A task** is named as it will be in the team's repo, usually the app's short name and the change: `soren-thorne-<change>`. The pull request then maps one to one.
-- **Runs** are named by the harness: `<YYYYMMDD-HHMMSS>-<task>-<model>`.
+- Every folder and file we create is kebab-case: no spaces, dots or accents.
+- An app is named for its product, for example `soren-thorne-platform`.
+- A task is named the way it will be in the team's repo, usually the app's short name plus the change, like `soren-thorne-<change>`. That way the pull request maps one to one.
+- The harness names runs `<YYYYMMDD-HHMMSS>-<task>-<model>`.
 
 ## Versions
 
-- **Git tags, not versioned folders:**
-  - `<app>/base-N` for each frozen base;
-  - `<task-name>/rN` for each rubric revision that gets runs.
-- **A task pins its base:** `design/README.md` names the base tag, and the build script copies that version.
-- **A task that needs a different base gets a new base version.** Older tasks stay pinned to theirs.
-- **Every run records the repo commit it ran,** so any run can be reproduced from the repo.
+We use git tags, not versioned folders:
+- `<app>/base-N` for each frozen base;
+- `<task-name>/rN` for each rubric revision that gets runs.
+
+A task pins its base: `design/README.md` names the base tag, and the build script copies that version. A task that needs a different base gets a new base version, and older tasks stay pinned to theirs. Every run records the repo commit it ran, so we can reproduce any run from the repo.
 
 ## CLAUDE.md files
 
-Claude Code loads every `CLAUDE.md` from the folder a session opens in up to the filesystem root, and passes them to subagents, the harness's task-runner included. A `CLAUDE.md` above `harness/` would tell the agent being measured about the rules it's measured by. So:
+Claude Code loads every `CLAUDE.md` from the folder a session opens in, up to the filesystem root, and passes them all to subagents. That includes the harness's task-runner, the agent being measured. A `CLAUDE.md` above the harness would tell that agent about the rules it's measured by. So:
+- There's no `CLAUDE.md` and no `.claude/` at the repo root, in `apps/`, or anywhere above `harness/`. The harness refuses to start if it finds one.
+- Each app has its own `CLAUDE.md`, for design sessions opened in that app's folder. It holds pointers and how-tos only, with no trap reasoning, rubric items or scores.
+- Harness sessions read task files with scripts, not with Claude's file tools, so an app's `CLAUDE.md` never loads into a run.
+- Model runs start from a launcher folder outside this repo, so the folder the agent is told about says nothing about tests. `harness/README.md` explains it.
 
-- **No `CLAUDE.md` and no `.claude/` at the repo root or in `apps/`,** or anywhere above `harness/`. The harness refuses to start if it finds one.
-- **Each app has its own `CLAUDE.md`,** for design sessions opened in that app's folder. It holds pointers and how-tos only: no trap reasoning, rubric items or scores.
-- **Harness sessions read task files with scripts,** not with Claude's file tools, so an app's `CLAUDE.md` never loads into a run.
+## What git ignores
 
-## Ignored
-
-`_runs/`, `**/harbor/`, `node_modules/`, `dist/`, `.data/`, `.local/`, `coverage/`, `*.tsbuildinfo`, `.DS_Store`, `__pycache__/`, `.denylist.local`.
+`_runs/`, `**/harbor/`, `node_modules/`, `dist/`, `.data/`, `.local/`, `coverage/`, `*.tsbuildinfo`, `.DS_Store`, `__pycache__/` and `.denylist.local`.
