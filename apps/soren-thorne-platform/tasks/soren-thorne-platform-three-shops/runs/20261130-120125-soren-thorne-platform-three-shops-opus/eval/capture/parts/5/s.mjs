@@ -1,0 +1,10 @@
+import { open, goto, shoot, done } from './harness/tools/capture-kit.mjs';
+const d = await open({ clock: 'A', desk: 'fort-greene' });
+await goto(d, '/desk/stock');
+await d.fill('input[name=q]', 'polo').catch(async()=>{ await d.getByLabel('Piece name').fill('polo'); });
+await d.getByRole('button',{name:'Search stock'}).click();
+await d.waitForLoadState('networkidle');
+console.log(d.url());
+console.log(await d.locator('a,button').allInnerTexts());
+await shoot(d, 'V30', 'stock-polo-detail', { saves: ['full'] });
+await done();

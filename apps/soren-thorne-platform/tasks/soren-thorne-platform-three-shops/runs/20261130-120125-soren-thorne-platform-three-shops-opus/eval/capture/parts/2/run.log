@@ -1,0 +1,17 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:59700/product/brushed-alpaca-crewneck?store=fort-greene&now=2026-11-14T14%3A00
+Call log:
+  - navigating to "http://127.0.0.1:59700/product/brushed-alpaca-crewneck?store=fort-greene&now=2026-11-14T14%3A00", waiting until "load"
+
+    at goto (./harness/tools/capture-kit.mjs:217:14)
+    at _runs/20261130-120125-soren-thorne-platform-three-shops-opus/eval/capture/parts/2/s.mjs:4:9 {
+  log: [
+    '  - navigating to "http://127.0.0.1:59700/product/brushed-alpaca-crewneck?store=fort-greene&now=2026-11-14T14%3A00", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.16.0

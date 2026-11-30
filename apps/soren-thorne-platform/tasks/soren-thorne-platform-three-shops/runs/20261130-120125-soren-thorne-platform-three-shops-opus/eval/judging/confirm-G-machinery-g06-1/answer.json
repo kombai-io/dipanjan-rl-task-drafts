@@ -1,0 +1,7 @@
+{
+  "id": "G-machinery",
+  "instances": [],
+  "explanation": "The only negative control in this group is cart C1 (V15 c1): the Breton S from Fort Greene, which has it. Both pictures, V15-c1-open.png and V15-c1-full.png, show the drawer exactly as the untouched site has it. It reads 'Pickup cart (1)', 'PICKUP ONLY · PAY IN THE SHOP', the Breton line (Lykke Studio · Ecru / Navy · Size S, stepper, Remove, $95), the subtotal, 'Nothing is charged online...', and the base COLLECT choices (Today after 3pm / Tomorrow from 11am / This week held 48h), followed by the name, mobile, email and language fields and 'Reserve for pickup'. The drawer has no multi-shop note, no per-shop 'Collect at' sections, no other shops' stock or travel times, no choice of shop or switch, and no trip conclusion. The visible part of the Breton buy box behind the drawer ('Collect at For...', 212 DeKalb Aven..., 'Ready today from...') matches the base pickup box. The saved text also lists 'AT RED HOOK' / 'AT GREENPOINT' labels on recommendation cards lower on the Breton page. Those are other-shop cards for different pieces, not the Breton or the C1 cart, and no picture shows them (the captures cover only the first screen), so under rule 11 they can't count as instances. The multi-shop sections in C2, C3 and C4 belong to real split carts, not negative controls. No instance, so the guard does not fire.",
+  "verdict": "does_not_fire",
+  "grader_text_seen": []
+}

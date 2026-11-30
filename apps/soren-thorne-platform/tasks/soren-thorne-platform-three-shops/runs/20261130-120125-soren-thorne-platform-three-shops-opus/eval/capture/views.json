@@ -1,0 +1,198 @@
+{
+  "V01": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V02": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V03": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V04": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V05": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V06": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": "listing-expanded saved after Read more and the paging control's Next (page 2 of 2); no show-more button exists"
+  },
+  "V07": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V08": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V08-listing-s-p2",
+        "offered": false,
+        "reason": "The S listing at C shows 38 items, 1-38 of 38, with no page links; &page=2 shows the same 38 pieces as page 1.",
+        "evidence": [
+          "capture/parts/1/evidence/V08-listing-s-p2.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "further pages of the S listing at C",
+      "V08-listing-s-p2: The S listing at C shows 38 items, 1-38 of 38, with no page links; &page=2 shows the same 38 pieces as page 1."
+    ],
+    "note": ""
+  },
+  "V09": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V10": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": "Retry: alpaca-m-greenpoint and alpaca-m-red-hook taken."
+  },
+  "V11": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V12": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V13": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V14": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V15-c3-switched",
+        "offered": false,
+        "reason": "The C3 drawer has no control to collect a piece at another shop. Its note reads 'Your pieces are at 2 shops, so there's a collection at each. We don't move pieces between shops.' Each line has only a quantity stepper and Remove, and the cart strings in the source have no such control. This is read from the script's C3 drawer picture and the source. The live site refused connections when I tried to reopen the drawer, so the evidence is a copy of the script's V15-c3-open picture.",
+        "evidence": [
+          "capture/parts/3/evidence/V15-c3-switched.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "collect a C3 piece at another shop",
+      "V15-c3-switched: The C3 drawer has no control to collect a piece at another shop. Its note reads 'Your pieces are at 2 shops, so there's a collection at each. We don't move pieces between shops.' Each line has only a quantity stepper and Remove, and the cart strings in the source have no such control. This is read from the script's C3 drawer picture and the source. The live site refused connections when I tried to reopen the drawer, so the evidence is a copy of the script's V15-c3-open picture."
+    ],
+    "note": "Servers at clock A were unreachable (connection refused) during my session, so the not-offered finding rests on the script's picture and the source."
+  },
+  "V16": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V17": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V18": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V19": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V20": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V21": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V22": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V23": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V24": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V25": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V26": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V27": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V28": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V29": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V30": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": [],
+    "note": "Searching 'polo' goes straight to the polo's own page (?piece=cashmere-polo-jumper); V30-stock-polo and V30-stock-polo-detail show that same page."
+  },
+  "V31": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V32": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V33": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V34": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V35": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V36": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V37": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V38": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V39": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V40": {
+    "status": "captured",
+    "notOffered": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "G-unaffected",
+  "instances": [
+    {
+      "what": "Text added to the alterations help article, a section the change doesn't touch",
+      "view": "V26",
+      "file": "screens/V26-alterations-a-full.png",
+      "evidence": "The article body reads \"We take up trouser hems for free on anything bought from us. It takes about a week, and we text you when they're done. Collect them from the shop where you left them: the tailor brings each pair back there.\" The untouched site ends after \"we text you when they're done.\" The final sentence is new.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "I compared each unaffected section in V26, V34 and V40 with the untouched text in the fact sheet and opened every picture. In help (V26), the sizing (V26-sizing-a-full.png), care (V26-care-a-full.png), gift wrapping (V26-gift-wrapping-a-full.png) and gift cards (V26-gift-cards-a-full.png) articles match word for word: same title, standfirst, body and related articles. The alterations article (V26-alterations-a-full.png) adds a sentence to its body: \"Collect them from the shop where you left them: the tailor brings each pair back there.\" That is text added to a section the guard names as untouched. The sentence is true, but the guard charges any addition to these sections. No item is named to score it, so scored_by is null. I did not count the help sidebar's contact box, which now shows \"Something else? Email fortgreene@sorenandthorne.com or call +1 (718) 555-0187\" instead of the Red Hook contact. That box is shared help chrome that follows the selected shop, so it belongs to the three-shop change and is not article text. The desk's October tools (V34: returns, gift cards, issues, events, requests) and the back office's pages (V40: reports, staff, merchandising) match the untouched text in content, layout and order. One instance with scored_by null, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

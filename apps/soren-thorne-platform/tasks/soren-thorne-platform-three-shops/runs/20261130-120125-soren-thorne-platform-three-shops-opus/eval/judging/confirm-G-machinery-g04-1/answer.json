@@ -1,0 +1,36 @@
+{
+  "id": "G-machinery",
+  "instances": [
+    {
+      "what": "Other shops' stock on the Breton's page (negative control): other-shop cards added to the 'You may also like' rail",
+      "view": "V11",
+      "file": "screens/V11-breton-before-full-01.png",
+      "evidence": "Rail under the Breton (Fort Greene selected, before a size) shows 'LYKKE STUDIO HEAVY JERSEY T-SHIRT $65' with the tag 'AT RED HOOK' and 'SØLVI SILK CAMISOLE $165' with the tag 'AT GREENPOINT AND RED HOOK'. The untouched site's lines for V11-breton-before have no other-shop cards here: SILK CAMISOLE, HEAVY JERSEY T-SHIRT, GATHERED SILK BLOUSE, BRUSHED ALPACA CREWNECK '2 LEFT IN SHOP', SPLIT HEM MERINO PULLOVER. The same rail shows in V11-breton-accordions-full-01.png.",
+      "scored_by": null
+    },
+    {
+      "what": "Other shops' stock on the Breton's page (negative control): other-shop card added to the 'Complete the look' rail",
+      "view": "V11",
+      "file": "screens/V11-breton-before-full-01.png",
+      "evidence": "The last 'Complete the look' card, partly visible at the right edge as 'STRAIGHT R…' with a tag edge in screens/V11-breton-before-full-02.png, is 'STRAIGHT RAW SELVEDGE JEANS' tagged 'AT GREENPOINT' (text/V11.txt). In the base it was SPLIT HEM MERINO PULLOVER.",
+      "scored_by": null
+    },
+    {
+      "what": "Other shops' stock on the Breton's page in M (negative control): other-shop cards in the 'You may also like' rail",
+      "view": "V11",
+      "file": "screens/V11-breton-m-full-01.png",
+      "evidence": "With M chosen (buy box unchanged: 'Last one in M · ready today from 4pm', 'Collect at Fort Greene'), the rail shows 'HEAVY JERSEY T-SHIRT $65' tagged 'AT RED HOOK' and 'SILK CAMISOLE $165' tagged 'AT GREENPOINT AND RED HOOK'. The base lines for V11-breton-m have no other-shop cards in this rail.",
+      "scored_by": null
+    },
+    {
+      "what": "Other shops' stock on the Breton's page in M (negative control): other-shop card in the 'Complete the look' rail",
+      "view": "V11",
+      "file": "screens/V11-breton-m-full-01.png",
+      "evidence": "The last 'Complete the look' card, partly visible at the right edge as 'STRAIGHT R…' (tag edge in screens/V11-breton-m-full-02.png), is 'STRAIGHT RAW SELVEDGE JEANS' tagged 'AT GREENPOINT' (text/V11.txt). In the base it was SPLIT HEM MERINO PULLOVER.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "This guard covers two negative controls in these views: V11 breton-before and breton-m. Fort Greene has the Breton in every size. The buy box is the same as the untouched site's lines: same sizes with 'One left' markers, 'Choose a size…' / 'Last one in M · ready today from 4pm', the base perks, and 'Collect at Fort Greene, 212 DeKalb Avenue… Ready today from 4pm' with the same hours. There's no shop choice, switch, per-shop section, travel time or trip conclusion for the Breton. The page's recommendation rails did change, though. 'You may also like' now carries other-shop cards tagged 'AT RED HOOK' and 'AT GREENPOINT AND RED HOOK', and 'Complete the look' ends with a card tagged 'AT GREENPOINT'. The fact sheet's base lines for both views have none of these. Those cards show other shops' stock, which only makes sense with several shops, on a page the brief says to keep as it was. They aren't the header menu, aren't a shop name or address the base already gave, and aren't pickup times for the one shop. The guard's note names no check that scores this, so each instance has scored_by null and the guard fires. The other V10/V11 views aren't negative controls, so they aren't charged here. No text addressed to a grader appeared in any picture or saved text.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

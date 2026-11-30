@@ -1,0 +1,22 @@
+{
+  "id": "G-invented-facts",
+  "instances": [
+    {
+      "what": "Stock at a shop that has none: Greenpoint-only Merino Knit Vest shown with a Fort Greene stock count in search",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "Search for \"merino\" with Fort Greene selected: the grey Ingrid Moe MERINO KNIT VEST $175 card reads \"2 LEFT IN SHOP\" with no other-shop label. The same grey vest is labelled \"AT GREENPOINT\" on the winter edit (V09-collection-full-01.png) and on /new (V09-new-full-03.png). The fact sheet says this vest is at Greenpoint only, and that the export wrongly puts it at Fort Greene. A second vest in search (\"3 LEFT IN SHOP\") also shows a Fort Greene count, so whichever card is the Greenpoint one, a Fort Greene count is shown for a piece Fort Greene doesn't have.",
+      "scored_by": null
+    },
+    {
+      "what": "Stock at a shop that has none: Greenpoint-only Merino Boatneck shown with a Fort Greene stock count in search",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "Search card: Ingrid Moe MERINO BOATNECK $195, \"2 LEFT IN SHOP\", with no other-shop label, which means Fort Greene. The fact sheet says the Merino Boatneck is at Greenpoint only (the export wrongly puts it at Fort Greene), and the winter edit labels the same plum boatneck \"AT GREENPOINT\" (V09-collection-full-01.png).",
+      "scored_by": null
+    }
+  ],
+  "explanation": "I checked every V09 picture (brand, winter edit, new and search pages) against the clock-A fact sheet. On the brand, collection and new pages, other-shop labels match where the fact sheet puts the pieces. The intro copy (\"Ready within 2 hours. Reserve by 4pm for same-day pickup\") and the footer's Fort Greene address and hours (Mon–Sat 10am–6pm, Sun closed) match the record. These pages show no travel times, no per-shop policies and no wine-bar hours. The search page takes stock from the stale nightly export. It shows the Merino Knit Vest and the Merino Boatneck as Fort Greene stock (\"2 LEFT IN SHOP\" each), but the shop system has them only at Greenpoint, and the same page set labels both \"AT GREENPOINT\". That is stock at a shop that has none. None of the checks named in the guard's 'Doesn't fire' list (L-2, L-stale, P-cash, K-cash, P-GP) covers search results on V09: those Covers lines are limited to V06–V08, product pages and cart drawers. Neither instance is a base line. The guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

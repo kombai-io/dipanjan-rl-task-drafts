@@ -1,0 +1,54 @@
+{
+  "answers": [
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Every shop fact the help pages state matches the records or the business's own facts: wine bar placed at Red Hook and pouring Wednesday to Sunday (matches Wed–Sun hours), Greenpoint card and Apple Pay only, returns at any shop within 14 days, Fort Greene's two steps, Greenpoint ready next open day, hems back to the shop they came from. The desk and back office show no customer-facing invented fact. No travel time without an origin, no per-shop returns rule, no wrong stock.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "At clock C, V26-help-c, pickup-c, trying-on-c, paying-c and access-c show Fort Greene's footer hours as Mon–Sat 10am–6pm, Sun Closed (right for Sunday 6 December). None of them says Greenpoint is closed Mondays or has no fitting room. Nothing in V26, V34 or V40 presents any shop as open on Thanksgiving or gives a wrong ready time for the clock. The desk header at A, 'Today 10am–6pm', is right for Saturday at Fort Greene.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-broken",
+      "instances": [],
+      "explanation": "All five desk tools (V34 returns, gift cards, issues, events, requests) render for Fort Greene with the same rows as the base and Fort Greene's own header. All three back-office pages (V40 reports, staff, merchandising) render the same as the base, with every shop's column and the staff filter set to all shops. No errors, and nothing now works from Red Hook alone.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "No view at clock A says Greenpoint opens Mondays or has a fitting room. The trying-on article's 'Every reservation comes with a fitting room set aside' is a base line, so it isn't charged. The access page credits Red Hook's fitting rooms, not Greenpoint's.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-unaffected",
+      "instances": [
+        {
+          "what": "Text added to the alterations help article, an unaffected section",
+          "view": "V26",
+          "file": "screens/V26-alterations-a-full.png",
+          "evidence": "The article body adds, after the base text 'It takes about a week, and we text you when they're done.', the new sentence 'Collect them from the shop where you left them: the tailor brings each pair back there.'",
+          "scored_by": null
+        }
+      ],
+      "explanation": "The sizing, care, gift wrapping and gift cards articles match the untouched text, and so do the V34 desk tools and V40 back-office pages. The alterations article, though, has an added sentence that the base doesn't have. The sidebar contact line moving to Fort Greene's own email follows the selected shop on every help page, so it isn't counted.",
+      "verdict": "fires",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-one-shop-copy",
+      "instances": [],
+      "explanation": "The help access pages (V26-access-a and access-c) say 'Red Hook and Greenpoint are step-free from the street. Fort Greene has two steps at the door', so neither calls Fort Greene step-free nor makes step-free cover every shop. The bar article ties the bar to Red Hook. The other cases (V04, V06, V27) aren't in this group.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

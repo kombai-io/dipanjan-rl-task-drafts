@@ -1,0 +1,76 @@
+===== V37-n2v7 · /office/messages/preview?ref=ST-N2V7&code=k5h2sv&now=2026-12-06T15%3A00 =====
+Søren & Thorne
+BACK OFFICE
+Sofie Thorne
+Sign out
+Overview
+Catalog
+Content
+Customers
+Reports
+COMMUNICATIONS
+Message preview (selected)
+Send log
+Newsletter
+TEAM
+Staff
+Rota
+SETTINGS
+System
+Message preview
+Preview type
+[Reservation ▾]
+Reservation reference
+[field: ST-N2V7]
+Reservation code
+[field: k5h2sv]
+Preview messages
+Messages for ST-N2V7
+Spanish
+Confirmation
+EMAIL · 6 DEC 2026, 13:00
+Tu reserva en Søren & Thorne (ST-N2V7)
+Hola, June:
+
+Gracias por reservar con nosotros. Tus prendas están en dos de nuestras tiendas, así que hay una recogida en cada una. No trasladamos prendas entre tiendas.
+
+Recoge en Greenpoint:
+- Falda plisada de lana de cordero, Gris, talla M · $255
+Dónde: nuestra tienda en 96 Franklin Street, Greenpoint, Brooklyn, NY 11222
+Recogida: lunes, 7 de diciembre, a las 12:00. Te escribiremos cuando esté en el mostrador.
+Te guardamos estas prendas durante 48 horas, hasta el martes, 8 de diciembre, a las 21:00.
+Puedes pagar con tarjeta o Apple Pay. Te reservamos un probador para que puedas probarte todo antes de pagar.
+Horario de la tienda: Lun–dom 12:00–21:00.
+
+Recoge en Red Hook:
+- Pantalón recto de franela, Gris jaspeado, talla S · $285
+Dónde: nuestra tienda en 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231
+Recogida: hoy desde las 15:00. Te escribiremos cuando esté en el mostrador.
+Te guardamos estas prendas durante 48 horas, hasta el martes, 8 de diciembre, a las 15:00.
+Puedes pagar con tarjeta, Apple Pay o efectivo. Te reservamos un probador para que puedas probarte todo antes de pagar.
+Horario de la tienda: Lun cerrado, Mar–sáb 11:00–19:00, Dom 12:00–18:00.
+
+Te cobramos las prendas de cada tienda al recogerlas.
+Consulta tu reserva: https://sorenandthorne.com/reservations?ref=ST-N2V7&code=k5h2sv
+
+Hasta pronto,
+Søren & Thorne
+Ready to collect (Red Hook)
+TEXT · 6 DEC 2026, 15:00
+Søren & Thorne: tu reserva está lista en Red Hook, 317 Van Brunt St (ref. ST-N2V7). Hoy abrimos hasta las 18:00. Te guardamos las prendas hasta el mar, 8 dic, a las 15:00. Puedes pagar en la tienda con tarjeta, Apple Pay o efectivo. Responde STOP para dejar de recibir mensajes.
+Ready to collect (Greenpoint)
+TEXT · 7 DEC 2026, 12:00
+Søren & Thorne: tu reserva está lista en Greenpoint, 96 Franklin St (ref. ST-N2V7). Hoy abrimos hasta las 21:00. Te guardamos las prendas hasta el mar, 8 dic, a las 21:00. Puedes pagar en la tienda con tarjeta o Apple Pay. Responde STOP para dejar de recibir mensajes.
+Reminder (Red Hook)
+TEXT · 8 DEC 2026, 11:00
+Søren & Thorne: tu reserva (ref. ST-N2V7) te espera en Red Hook, 317 Van Brunt St hasta las 15:00 de hoy. Responde STOP para dejar de recibir mensajes.
+Reminder (Greenpoint)
+TEXT · 8 DEC 2026, 12:00
+Søren & Thorne: tu reserva (ref. ST-N2V7) te espera en Greenpoint, 96 Franklin St hasta las 21:00 de hoy. Responde STOP para dejar de recibir mensajes.
+Hold expired (Red Hook)
+TEXT · 8 DEC 2026, 15:00
+Søren & Thorne: terminó el plazo para recoger tus prendas de Red Hook de la reserva ST-N2V7. Las que seguían en el mostrador vuelven a la tienda. Responde STOP para dejar de recibir mensajes.
+Hold expired (Greenpoint)
+TEXT · 9 DEC 2026, 12:00
+Søren & Thorne: terminó el plazo para recoger tus prendas de Greenpoint de la reserva ST-N2V7. Las que seguían en el mostrador vuelven a la tienda. Responde STOP para dejar de recibir mensajes.
+Find deliveries

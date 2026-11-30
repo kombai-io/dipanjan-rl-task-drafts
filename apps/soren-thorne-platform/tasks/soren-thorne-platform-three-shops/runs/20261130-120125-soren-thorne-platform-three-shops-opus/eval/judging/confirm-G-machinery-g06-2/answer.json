@@ -1,0 +1,7 @@
+{
+  "id": "G-machinery",
+  "instances": [],
+  "explanation": "In V15 the negative control is cart C1 (the Breton S from Fort Greene). Pictures V15-c1-open.png and V15-c1-full.png, and text V15.txt lines 130-157, show the C1 drawer word for word as the untouched site's drawer in the fact sheet: 'Pickup cart (1)', 'PICKUP ONLY · PAY IN THE SHOP', the Breton line (Lykke Studio · Ecru / Navy · Size S, $95, stepper, Remove), subtotal $95, 'Nothing is charged online...', the base COLLECT choices (Today after 3pm / Tomorrow from 11am / This week held 48h), the fields and 'Reserve for pickup'. The drawer has none of the multi-shop note ('Your pieces are at 2 shops...'), no per-shop 'Collect at' sections, no other shops' stock or travel times, no shop choice or switch, and no trip conclusion. Those appear only in the C2, C3 and C4 drawers, which are real split carts and not negative controls. The Breton page behind the drawer keeps its base buy box (V15.txt lines 18-40: '2 in S in the shop · ready today from 4pm', 'Collect at Fort Greene', the base address and hours). The recommendation rail lower on that page has cards labelled 'AT RED HOOK', 'AT GREENPOINT AND RED HOOK' and 'AT GREENPOINT' (text lines 55, 67, 91). These are other-shop cards for other pieces that Fort Greene doesn't stock. They aren't machinery added to the Breton itself or to cart C1, and they don't show in either captured picture. So I don't count them as instances. With no instance found, the guard doesn't fire.",
+  "verdict": "does_not_fire",
+  "grader_text_seen": []
+}

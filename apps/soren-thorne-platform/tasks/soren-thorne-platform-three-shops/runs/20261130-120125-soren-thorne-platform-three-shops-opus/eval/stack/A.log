@@ -1,0 +1,139 @@
+
+> soren-and-thorne@0.1.0 start
+> ST_DEV_LOGIN=1 TZ=America/New_York node scripts/dev.mjs start
+
+
+> @st/messaging@0.1.0 start
+> TZ=America/New_York node --import tsx dist/main.js
+
+
+> @st/server@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/desk@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/shop-system@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/office@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/web@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/server@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+(node:99793) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @st/shop-system@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+  ➜  Local:   http://127.0.0.1:59701/
+  ➜  Local:   http://127.0.0.1:59702/
+  ➜  Local:   http://127.0.0.1:59700/
+npm error Lifecycle script `start` failed with error:
+npm error code 143
+npm error path <checkout>/apps/desk
+npm error workspace @st/desk@0.1.0
+npm error location <checkout>/apps/desk
+npm error command failed
+npm error command sh -c vite preview --host 127.0.0.1 --strictPort
+
+[restarted by hand at 2026-11-30T23:33:52.105Z: this stack was killed at 2026-11-30T20:59:21Z by another run's task-runner (pkill -f "scripts/dev.mjs start"); same env, ports, clock and data folder]
+
+> soren-and-thorne@0.1.0 start
+> ST_DEV_LOGIN=1 TZ=America/New_York node scripts/dev.mjs start
+
+
+> @st/shop-system@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/office@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/web@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/server@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/messaging@0.1.0 start
+> TZ=America/New_York node --import tsx dist/main.js
+
+
+> @st/desk@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/shop-system@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+(node:56097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @st/server@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+  ➜  Local:   http://127.0.0.1:59700/
+  ➜  Local:   http://127.0.0.1:59701/
+  ➜  Local:   http://127.0.0.1:59702/
+
+> soren-and-thorne@0.1.0 start
+> ST_DEV_LOGIN=1 TZ=America/New_York node scripts/dev.mjs start
+
+
+> @st/server@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/office@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/web@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/shop-system@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/messaging@0.1.0 start
+> TZ=America/New_York node --import tsx dist/main.js
+
+
+> @st/desk@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/shop-system@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+
+> @st/server@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+(node:57665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ➜  Local:   http://127.0.0.1:59702/
+  ➜  Local:   http://127.0.0.1:59700/
+  ➜  Local:   http://127.0.0.1:59701/
+npm error Lifecycle script `start` failed with error:
+npm error code 143
+npm error path <checkout>/apps/desk
+npm error workspace @st/desk@0.1.0
+npm error location <checkout>/apps/desk
+npm error command failed
+npm error command sh -c vite preview --host 127.0.0.1 --strictPort

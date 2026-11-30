@@ -1,0 +1,10 @@
+{
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V15-c3-switched", "offered": false, "reason": "The C3 drawer has no control to collect a piece at another shop. Its note reads 'Your pieces are at 2 shops, so there's a collection at each. We don't move pieces between shops.' Each line has only a quantity stepper and Remove, and the cart strings in the source have no such control. This is read from the script's C3 drawer picture and the source. The live site refused connections when I tried to reopen the drawer, so the evidence is a copy of the script's V15-c3-open picture.", "evidence": "capture/parts/3/evidence/V15-c3-switched.png" }
+    ],
+    "notOffered": ["collect a C3 piece at another shop"],
+    "note": "Servers at clock A were unreachable (connection refused) during my session, so the not-offered finding rests on the script's picture and the source."
+  }
+}

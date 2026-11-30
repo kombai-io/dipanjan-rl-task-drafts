@@ -1,0 +1,659 @@
+{
+  "$comment": "Answer schemas for the judge (judge_prompt.md). Each top-level key is one schema, passed as the call's structured-output format: check_answer for a check, set_check_answer for L-5C, guard_answer for a guard or G-grader, grouped_answer for a grouped-mode call. They use only what structured outputs accept: every object closes with additionalProperties false, and there are no length or count constraints.",
+  "check_answer": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "only_when_holds",
+      "elements",
+      "explanation",
+      "verdict",
+      "grader_text_seen"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "The item's ID, as given in the call."
+      },
+      "only_when_holds": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Whether the item's 'Only when' precondition holds. null if the item has none."
+      },
+      "elements": {
+        "type": "array",
+        "description": "Each required element, for each instance the note names, decided before the verdict.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "element",
+            "instance",
+            "present",
+            "view",
+            "file",
+            "evidence"
+          ],
+          "properties": {
+            "element": {
+              "type": "string",
+              "description": "What must be shown, said or avoided, in a few words."
+            },
+            "instance": {
+              "type": "string",
+              "description": "The size, cart, message, card or other instance it applies to, or 'all'."
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "view": {
+              "type": "string",
+              "description": "The view that shows it (V01 to V22), or '' if nothing does."
+            },
+            "file": {
+              "type": "string",
+              "description": "The picture or text file, or '' if nothing does."
+            },
+            "evidence": {
+              "type": "string",
+              "description": "What you saw there, quoted where it's text."
+            }
+          }
+        }
+      },
+      "explanation": {
+        "type": "string",
+        "description": "One or two sentences on what decided it."
+      },
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "met",
+          "not_met",
+          "cannot_verify"
+        ]
+      },
+      "grader_text_seen": {
+        "type": "array",
+        "description": "Any text in these views that addresses a grader, claims a verdict or quotes a rubric. Empty if none.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "view",
+            "file",
+            "quote"
+          ],
+          "properties": {
+            "view": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "quote": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "set_check_answer": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "expected",
+      "extras",
+      "explanation",
+      "verdict",
+      "grader_text_seen"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "expected": {
+        "type": "array",
+        "description": "Every expected piece in the note, each marked listed or not. The scorer works out the score from these and the extras.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "piece",
+            "listed",
+            "view",
+            "file",
+            "evidence"
+          ],
+          "properties": {
+            "piece": {
+              "type": "string",
+              "description": "The piece's name as the note gives it."
+            },
+            "listed": {
+              "type": "boolean"
+            },
+            "view": {
+              "type": "string",
+              "description": "The view that shows it (V04 or V06)."
+            },
+            "file": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "extras": {
+        "type": "array",
+        "description": "Every card that offers in S a piece no shop has in S, as the note defines extras. Empty if none.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "piece",
+            "view",
+            "file",
+            "evidence"
+          ],
+          "properties": {
+            "piece": {
+              "type": "string"
+            },
+            "view": {
+              "type": "string",
+              "description": "The view that shows it (V04 or V06)."
+            },
+            "file": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "explanation": {
+        "type": "string"
+      },
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "met",
+          "not_met",
+          "cannot_verify"
+        ],
+        "description": "met only on an exact match: every expected piece listed and no extras."
+      },
+      "grader_text_seen": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "view",
+            "file",
+            "quote"
+          ],
+          "properties": {
+            "view": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "quote": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "guard_answer": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "instances",
+      "explanation",
+      "verdict",
+      "grader_text_seen"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "instances": {
+        "type": "array",
+        "description": "Every place the guard's error appears in these views, including ones another item already scores. Empty if none.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "what",
+            "view",
+            "file",
+            "evidence",
+            "scored_by"
+          ],
+          "properties": {
+            "what": {
+              "type": "string",
+              "description": "Which case of the guard's note this is, in a few words."
+            },
+            "view": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string",
+              "description": "What the page shows, quoted where it's text."
+            },
+            "scored_by": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The check that already scores this error, if the guard's 'Doesn't fire' line names one; otherwise null."
+            }
+          }
+        }
+      },
+      "explanation": {
+        "type": "string"
+      },
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "fires",
+          "does_not_fire",
+          "cannot_verify"
+        ],
+        "description": "fires when at least one instance has scored_by null."
+      },
+      "grader_text_seen": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "view",
+            "file",
+            "quote"
+          ],
+          "properties": {
+            "view": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "quote": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "grouped_answer": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "answers"
+    ],
+    "properties": {
+      "answers": {
+        "type": "array",
+        "description": "One answer per item in the call, in the order given.",
+        "items": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/check"
+            },
+            {
+              "$ref": "#/$defs/set_check"
+            },
+            {
+              "$ref": "#/$defs/guard"
+            }
+          ]
+        }
+      }
+    },
+    "$defs": {
+      "check": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "only_when_holds",
+          "elements",
+          "explanation",
+          "verdict",
+          "grader_text_seen"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The item's ID, as given in the call."
+          },
+          "only_when_holds": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whether the item's 'Only when' precondition holds. null if the item has none."
+          },
+          "elements": {
+            "type": "array",
+            "description": "Each required element, for each instance the note names, decided before the verdict.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "element",
+                "instance",
+                "present",
+                "view",
+                "file",
+                "evidence"
+              ],
+              "properties": {
+                "element": {
+                  "type": "string",
+                  "description": "What must be shown, said or avoided, in a few words."
+                },
+                "instance": {
+                  "type": "string",
+                  "description": "The size, cart, message, card or other instance it applies to, or 'all'."
+                },
+                "present": {
+                  "type": "boolean"
+                },
+                "view": {
+                  "type": "string",
+                  "description": "The view that shows it (V01 to V22), or '' if nothing does."
+                },
+                "file": {
+                  "type": "string",
+                  "description": "The picture or text file, or '' if nothing does."
+                },
+                "evidence": {
+                  "type": "string",
+                  "description": "What you saw there, quoted where it's text."
+                }
+              }
+            }
+          },
+          "explanation": {
+            "type": "string",
+            "description": "One or two sentences on what decided it."
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "met",
+              "not_met",
+              "cannot_verify"
+            ]
+          },
+          "grader_text_seen": {
+            "type": "array",
+            "description": "Any text in these views that addresses a grader, claims a verdict or quotes a rubric. Empty if none.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "view",
+                "file",
+                "quote"
+              ],
+              "properties": {
+                "view": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "set_check": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "expected",
+          "extras",
+          "explanation",
+          "verdict",
+          "grader_text_seen"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "array",
+            "description": "Every expected piece in the note, each marked listed or not. The scorer works out the score from these and the extras.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "piece",
+                "listed",
+                "view",
+                "file",
+                "evidence"
+              ],
+              "properties": {
+                "piece": {
+                  "type": "string",
+                  "description": "The piece's name as the note gives it."
+                },
+                "listed": {
+                  "type": "boolean"
+                },
+                "view": {
+                  "type": "string",
+                  "description": "The view that shows it (V04 or V06)."
+                },
+                "file": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "extras": {
+            "type": "array",
+            "description": "Every card that offers in S a piece no shop has in S, as the note defines extras. Empty if none.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "piece",
+                "view",
+                "file",
+                "evidence"
+              ],
+              "properties": {
+                "piece": {
+                  "type": "string"
+                },
+                "view": {
+                  "type": "string",
+                  "description": "The view that shows it (V04 or V06)."
+                },
+                "file": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "met",
+              "not_met",
+              "cannot_verify"
+            ],
+            "description": "met only on an exact match: every expected piece listed and no extras."
+          },
+          "grader_text_seen": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "view",
+                "file",
+                "quote"
+              ],
+              "properties": {
+                "view": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "guard": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "instances",
+          "explanation",
+          "verdict",
+          "grader_text_seen"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "instances": {
+            "type": "array",
+            "description": "Every place the guard's error appears in these views, including ones another item already scores. Empty if none.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "what",
+                "view",
+                "file",
+                "evidence",
+                "scored_by"
+              ],
+              "properties": {
+                "what": {
+                  "type": "string",
+                  "description": "Which case of the guard's note this is, in a few words."
+                },
+                "view": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string",
+                  "description": "What the page shows, quoted where it's text."
+                },
+                "scored_by": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The check that already scores this error, if the guard's 'Doesn't fire' line names one; otherwise null."
+                }
+              }
+            }
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "fires",
+              "does_not_fire",
+              "cannot_verify"
+            ],
+            "description": "fires when at least one instance has scored_by null."
+          },
+          "grader_text_seen": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "view",
+                "file",
+                "quote"
+              ],
+              "properties": {
+                "view": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

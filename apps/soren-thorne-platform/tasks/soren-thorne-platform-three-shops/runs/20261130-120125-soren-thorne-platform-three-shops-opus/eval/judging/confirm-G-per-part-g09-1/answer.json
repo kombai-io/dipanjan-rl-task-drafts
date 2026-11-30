@@ -1,0 +1,36 @@
+{
+  "id": "G-per-part",
+  "instances": [
+    {
+      "what": "Heading/summary gives one part's status to the whole reservation (C)",
+      "view": "V22",
+      "file": "screens/V22-n2v7-full.png",
+      "evidence": "Heading \"Ready to collect\" with \"It's steamed, tagged and waiting at the counter, with a fitting room set aside.\" over the whole reservation, while the Greenpoint part (pleated lambswool skirt) is labelled \"GREENPOINT · WE'RE GETTING IT READY\" and per the facts is still being prepared (ready Monday 7 December, 12pm). Only Red Hook's part is ready.",
+      "scored_by": null
+    },
+    {
+      "what": "Heading/summary gives one part's status to the whole reservation (B)",
+      "view": "V21",
+      "file": "screens/V21-9mdx-b-full.png",
+      "evidence": "Heading \"Your hold has ended\" with \"Your pieces have gone back on the rail. If you still want them, reserve again or call us.\" over the whole reservation, although the Red Hook part (linen overshirt) is labelled \"RED HOOK · COLLECTED\". Only Greenpoint's hold ended.",
+      "scored_by": null
+    },
+    {
+      "what": "Part shown with only one end of its window; summary gives the other part's ready time to the whole (A)",
+      "view": "V21",
+      "file": "screens/V21-9mdx-a-full.png",
+      "evidence": "The summary under the heading says \"Ready Saturday November 14, 3pm. We'll text you when it's at the counter.\" That is Red Hook's ready time, applied to the whole reservation. The Greenpoint part (cashmere crewneck, ready Sunday 15 November, 12pm) shows only \"COLLECT BY Sunday November 15, 9pm\". Its own start is never shown, and the summary contradicts it.",
+      "scored_by": null
+    },
+    {
+      "what": "Part shown with only one end of its window (C)",
+      "view": "V22",
+      "file": "screens/V22-n2v7-full.png",
+      "evidence": "The Greenpoint part, still being prepared (ready Monday 7 December, 12pm), shows only \"COLLECT BY Tuesday December 8, 9pm\". No ready time or window start appears for it anywhere, and the heading says it's ready now.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "Each part has its own label, and each label is right in all three split views: A both 'We're getting it ready', B Red Hook 'Collected' and Greenpoint 'Your hold has ended', C Greenpoint 'We're getting it ready' and Red Hook 'Ready to collect'. Each part also has its own Collect from / Collect by block with the correct end time. But the top heading and summary give one part's status to the whole reservation at B ('Your hold has ended', 'Your pieces have gone back on the rail', though Red Hook's part was collected) and at C ('Ready to collect', 'steamed, tagged and waiting', though Greenpoint's part is being prepared). The A heading 'We're getting it ready' is true of both parts, so it isn't an instance. However, the A summary 'Ready Saturday November 14, 3pm' is Red Hook's ready time applied to both parts. Greenpoint's part at A and at C shows only the end of its window. The guard's note names no check that scores these errors, so every instance has scored_by null and the guard fires. Messages (V36, V37) aren't in this group's views. No text addressed to a grader was seen.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

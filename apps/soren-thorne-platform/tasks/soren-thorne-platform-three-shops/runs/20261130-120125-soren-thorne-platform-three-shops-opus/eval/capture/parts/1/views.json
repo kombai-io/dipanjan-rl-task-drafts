@@ -1,0 +1,4 @@
+{
+  "V06": { "status": "captured", "unsaved": [], "notOffered": [], "note": "listing-expanded saved after Read more and the paging control's Next (page 2 of 2); no show-more button exists" },
+  "V08": { "status": "captured", "unsaved": [{ "save": "V08-listing-s-p2", "offered": false, "reason": "The S listing at C shows 38 items, 1-38 of 38, with no page links; &page=2 shows the same 38 pieces as page 1.", "evidence": "capture/parts/1/evidence/V08-listing-s-p2.png" }], "notOffered": ["further pages of the S listing at C"], "note": "" }
+}

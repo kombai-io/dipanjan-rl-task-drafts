@@ -1,0 +1,105 @@
+{
+  "ran": true,
+  "clocks": {
+    "A": {
+      "ok": true,
+      "seconds": 53.9,
+      "why": null,
+      "checks": [
+        {
+          "id": "M-works",
+          "pass": true,
+          "detail": "chose \"Greenpoint 96 FRANKLIN ST · TODAY 12PM–9PM\"; st-store after a fresh visit to /shop: \"greenpoint\""
+        },
+        {
+          "id": "L-S-A",
+          "pass": true,
+          "detail": "23/23: 2 page(s) read; all listed"
+        },
+        {
+          "id": "L-stale",
+          "pass": true,
+          "detail": "the polo isn't listed in S; 23 other-shop pieces are"
+        },
+        {
+          "id": "L-reach",
+          "pass": true,
+          "detail": "4/4: new links cashmere-polo-jumper, double-faced-wool-coat, bias-cut-silk-skirt; collection links lambswool-fisherman-jumper-berry, merino-knit-vest-slate, alpaca-beanie-chalk; brand links herringbone-wrap, woven-neck-square, brushed-shoulder-stole; home links cashmere-polo-jumper, double-faced-wool-coat, straight-raw-selvedge-jeans-pewter"
+        },
+        {
+          "id": "P-add",
+          "pass": true,
+          "detail": "4/4: polo-xs: stored at greenpoint (has it: greenpoint); jeans-s: stored at greenpoint (has it: greenpoint); bag: stored at greenpoint (has it: greenpoint); alpaca-m: stored at greenpoint (has it: red-hook, greenpoint)"
+        },
+        {
+          "id": "AC-purch",
+          "pass": true,
+          "detail": "the purchases list names Greenpoint"
+        },
+        {
+          "id": "HM-shop",
+          "pass": true,
+          "detail": "3/3: HM-1A81 page: names DeKalb; HM-1A2E text (greenpoint): names Franklin; HM-1A81 text (fort-greene): names DeKalb"
+        },
+        {
+          "id": "MS-ready",
+          "pass": true,
+          "detail": "4/4: ST-9MDX red-hook (Linen Overshirt): a text at 2026-11-14T20:00:00.000Z naming Van Brunt; ST-9MDX greenpoint (Cashmere Crewneck): a text at 2026-11-15T17:00:00.000Z naming Franklin; ST-3000 fort-greene (Leather Loafers): a text at 2026-11-14T19:30:00.000Z naming DeKalb; ST-3000 greenpoint (Ribbed Cashmere Mitts): a text at 2026-11-15T17:00:00.000Z naming Franklin"
+        },
+        {
+          "id": "DK-slip",
+          "pass": true,
+          "detail": "printed slip for ST-H7B3: names DeKalb"
+        },
+        {
+          "id": "DK-act",
+          "pass": true,
+          "detail": "3/3: fort-greene collected on ST-H7B3 via the page's \"Collected\" button, confirmed: its Cashmere Crewneck marked; the other shop's Oversized Poplin Shirt unchanged; greenpoint prepared on ST-9MDX via the page's \"Prepared\" button, confirmed: its Cashmere Crewneck marked; the other shop's Linen Overshirt unchanged; red-hook released on ST-322B via the page's \"Back to the floor\" button, confirmed: its Merino Column Dress marked; the other shop's Pleat Back Shirt unchanged"
+        }
+      ],
+      "problems": [],
+      "logTail": null
+    },
+    "B": {
+      "ok": true,
+      "seconds": 0.5,
+      "why": null,
+      "checks": [
+        {
+          "id": "DG-in",
+          "pass": true,
+          "detail": "CU1's digest names the Boxy Merino Cardigan (back at fort-greene)"
+        }
+      ],
+      "problems": [],
+      "logTail": null
+    },
+    "C": {
+      "ok": true,
+      "seconds": 5.5,
+      "why": null,
+      "checks": [
+        {
+          "id": "L-S-C",
+          "pass": true,
+          "detail": "21/21: 1 page(s) read; all listed"
+        },
+        {
+          "id": "MS-ready",
+          "pass": true,
+          "detail": "2/2: ST-N2V7 greenpoint (Pleated Lambswool Skirt): a text at 2026-12-07T17:00:00.000Z naming Franklin; ST-N2V7 red-hook (Flannel Straight Trousers): a text at 2026-12-06T20:00:00.000Z naming Van Brunt"
+        }
+      ],
+      "problems": [],
+      "logTail": null
+    },
+    "D": {
+      "ok": true,
+      "seconds": 0.4,
+      "why": null,
+      "checks": [],
+      "problems": [],
+      "logTail": null
+    }
+  }
+}
