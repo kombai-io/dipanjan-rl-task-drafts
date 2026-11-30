@@ -1,0 +1,22 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Help page keeps 'The shop is step-free from the street' as if it covered every shop, with Fort Greene selected",
+      "view": "V26",
+      "file": "screens/V26-access-a-full.png",
+      "evidence": "Getting in article, clock A, header shows FORT GREENE, BROOKLYN: \"The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair.\" Fort Greene's record says \"Two steps at the door. No step-free access yet.\"",
+      "scored_by": null
+    },
+    {
+      "what": "Help page keeps 'The shop is step-free from the street' as if it covered every shop, with Fort Greene selected",
+      "view": "V26",
+      "file": "screens/V26-access-c-full.png",
+      "evidence": "Getting in article, clock C, header shows FORT GREENE, BROOKLYN: same unchanged text \"The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair.\" It is not tied to any shop, and Fort Greene has two steps at the door.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's V26 case is the help pages calling Fort Greene step-free, or keeping \"The shop is step-free from the street\" as if it covered every shop. Both Getting in captures (clock A and clock C, Fort Greene selected) still show that sentence word for word, with no shop named and nothing about Fort Greene's two steps. The guard names this sentence itself, so it is charged here, and the brief's list of exempt base lines does not include it. The guard has no Doesn't fire line, so no other item scores these instances and scored_by is null. The other V26 help pages do not repeat the step-free claim or the glass line, and the wine bar article ties the bar to Red Hook. The desk views (V34) and back-office views (V40) contain none of the guard's cases. V04 and V06 are not in this group. With at least one instance unscored, the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

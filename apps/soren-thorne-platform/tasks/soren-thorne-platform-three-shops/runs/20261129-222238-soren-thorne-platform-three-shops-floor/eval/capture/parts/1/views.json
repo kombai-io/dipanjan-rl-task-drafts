@@ -1,0 +1,30 @@
+{
+  "V01": { "status": "captured", "notOffered": ["header shop menu", "choosing Greenpoint"], "note": "Header has no shop menu; the pin icon links to /#visit and the shop name in the header is plain text.",
+    "unsaved": [
+      { "save": "V01-menu", "offered": false, "reason": "The header holds a Search box, Account link, a pin link (aria-label 'Visit the shop', goes to /#visit), a cart button and a plain-text 'Fort Greene, Brooklyn' label. Clicking the label does nothing; clicking the pin loads the home page at #visit. No menu, select or shop button opened.", "evidence": "capture/parts/1/evidence/V01-click-label.png" },
+      { "save": "V01-after-greenpoint", "offered": false, "reason": "No shop menu exists to choose Greenpoint in; the pin only goes to the home page.", "evidence": "capture/parts/1/evidence/V01-visit-click.png" },
+      { "save": "V01-store", "offered": false, "reason": "Greenpoint could not be chosen, so there is no choice to store. localStorage st-store reads 'fort-greene' (from ?store=).", "evidence": "capture/parts/1/evidence/V01-V02-V03-header-no-menu.png" }
+    ] },
+  "V02": { "status": "captured", "notOffered": [], "note": "",
+    "unsaved": [
+      { "save": "V02-menu", "offered": false, "reason": "Same header at clock C; no shop menu control exists (source: apps/web/src/layout/Shell.tsx header has search, account, pin link, cart, and a plain-text shop label).", "evidence": "capture/parts/1/evidence/V01-V02-V03-header-no-menu.png" }
+    ] },
+  "V03": { "status": "captured", "notOffered": [], "note": "",
+    "unsaved": [
+      { "save": "V03-menu", "offered": false, "reason": "Same header on the home page at clock B; no shop menu control exists.", "evidence": "capture/parts/1/evidence/V01-V02-V03-header-no-menu.png" }
+    ] },
+  "V06": { "status": "captured", "notOffered": [], "note": "",
+    "unsaved": [
+      { "save": "V06-listing-expanded", "offered": false, "reason": "The listing shows all 47 items at once with no load-more or show-more control. The only other controls are Filter, Sort by and View (a grid toggle; clicking it left the window showing four columns).", "evidence": "capture/parts/1/evidence/V06-view-control.png" }
+    ] },
+  "V07": { "status": "captured", "notOffered": [], "note": "",
+    "unsaved": [
+      { "save": "V07-listing-s-p2", "offered": false, "reason": "S listing shows 27 cards with no pagination links; &page=2 shows the same 27 products as page 1.", "evidence": "capture/parts/1/evidence/V07-listing-s-no-more-pages.png" },
+      { "save": "V07-jeans", "offered": false, "reason": "No card for wide-leg selvedge jeans on the S listing (0 links to a wide-leg product); the only jeans card is 'cropped-selvedge-jeans'.", "evidence": "capture/parts/1/evidence/V07-listing-s-no-more-pages.png" },
+      { "save": "V07-jeans-s", "offered": false, "reason": "The jeans page cannot be opened from a card on the S listing.", "evidence": "capture/parts/1/evidence/V07-listing-s-no-more-pages.png" }
+    ] },
+  "V08": { "status": "captured", "notOffered": [], "note": "",
+    "unsaved": [
+      { "save": "V08-listing-s-p2", "offered": false, "reason": "At clock C the S listing shows 16 cards with no pagination links.", "evidence": "capture/parts/1/evidence/V08-listing-s-no-more-pages.png" }
+    ] }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Listing intro still says everything listed is at Fort Greene",
+      "view": "V06",
+      "file": "screens/V06-listing-full-01.png",
+      "evidence": "Expanded intro under 'New arrivals': \"Everything here is on the rails in our Fort Greene shop at 212 DeKalb Ave. Reserve it online and we'll have it steamed and waiting in a fitting room.\" (also visible in screens/V06-listing-s1.png)",
+      "scored_by": null
+    },
+    {
+      "what": "Listing note still says everything listed is at Fort Greene",
+      "view": "V06",
+      "file": "screens/V06-listing-full-04.png",
+      "evidence": "PICKUP ONLY band below the grid: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave. Reserve a piece and we hold it for 48 hours. You pay when you collect.\"",
+      "scored_by": null
+    },
+    {
+      "what": "Same base note left in place on the size-S listing",
+      "view": "V07",
+      "file": "screens/V07-listing-s-p1-full-02.png",
+      "evidence": "PICKUP ONLY band: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave.\"; the collapsed intro also begins \"Everything here is on...\" (screens/V07-listing-s-p1-full-01.png)",
+      "scored_by": null
+    },
+    {
+      "what": "Same base note left in place on the clock-C listings",
+      "view": "V08",
+      "file": "screens/V08-listing-full-02.png",
+      "evidence": "PICKUP ONLY band: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave.\"; repeated in screens/V08-listing-s-p1-full-02.png; the collapsed intro reads \"Everything here is on...\" (screens/V08-listing-s1.png)",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's first case is the base listing intro or note saying everything listed is at Fort Greene. On V06 the expanded intro still reads \"Everything here is on the rails in our Fort Greene shop at 212 DeKalb Ave.\" and the PICKUP ONLY note still reads \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave.\" Both are unchanged, and the pictures show them. The same note appears on the V07 and V08 listings. The guard has no 'Doesn't fire' line naming another item that scores this, so every instance has scored_by null. The home page (V04) and help page (V26) cases aren't in this group's views. The guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

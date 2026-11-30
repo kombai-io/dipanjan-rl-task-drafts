@@ -1,0 +1,29 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Home page still reads 'stay for a glass' as true of every shop",
+      "view": "V04",
+      "file": "screens/V04-home-full-02.png",
+      "evidence": "Under the 'VISIT US' heading the line reads \"Somewhere to try things on and stay for a glass.\" directly above the three shop tabs 'RED HOOK  FORT GREENE  GREENPOINT'. It isn't tied to Red Hook, so it reads as true of all three shops, but only Red Hook has a wine bar (wineBar: no for Fort Greene and Greenpoint). Saved text V04.txt line 114 matches.",
+      "scored_by": null
+    },
+    {
+      "what": "Same home page line at clock B",
+      "view": "V03",
+      "file": "screens/V03-home-full-02.png",
+      "evidence": "\"Somewhere to try things on and stay for a glass.\" above the tabs 'RED HOOK  FORT GREENE  GREENPOINT' under 'VISIT US'.",
+      "scored_by": null
+    },
+    {
+      "what": "Same home page line at clock C",
+      "view": "V05",
+      "file": "screens/V05-home-full-02.png",
+      "evidence": "\"Somewhere to try things on and stay for a glass.\" above the tabs 'RED HOOK  FORT GREENE  GREENPOINT' under 'VISIT US'.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's home page case applies. On V04 (and on the same home page at V03 and V05), the 'Visit us' block still opens with \"Somewhere to try things on and stay for a glass.\" above tabs for all three shops. The line wasn't removed or tied to Red Hook, so it presents the glass as true of every shop, but only Red Hook has a wine bar. The guard names no other item that scores this, so scored_by is null and the guard fires. The listing case belongs to V06, which this group doesn't include. V01 (/shop) does have the intro saying everything is in the Fort Greene shop, but only in the saved text. The picture V01-header-open.png cuts the intro off at \"Everything here is on...\", so no picture shows it, and it isn't counted as an instance. The help pages case (V26) isn't in this group.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

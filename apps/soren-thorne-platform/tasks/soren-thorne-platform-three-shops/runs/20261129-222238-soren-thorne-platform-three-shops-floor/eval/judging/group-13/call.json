@@ -1,0 +1,25 @@
+{
+ "call": "group-13",
+ "group": "13",
+ "items": [
+  "DK-C",
+  "DK-count",
+  "G-clock"
+ ],
+ "mode": "grouped",
+ "format": "grouped_answer",
+ "views": [
+  "V28",
+  "V29",
+  "V33"
+ ],
+ "pictures": 8,
+ "texts": 3,
+ "hashes": {
+  "rubric.json": "3e7fa8ec09cc3bbeae452d9cff732747c8eecc311ac285acb5d5efcaa3c0bf85",
+  "judge_prompt.md": "747bfbe509b3498d7a7edb187670ae4f4b8af2dd3d699d75fa6de4d877db29ac",
+  "judge_schemas.json": "020f995170d556b9ebe7b2d56db60292be0bdc357da884f225990bbf329e4341",
+  "fact_sheet": "8766e36ce2bcc1510e87bf6074cd5d8361ae1e01e97db97302c974373db1dd7b",
+  "build_judge_calls.py": "7854332afe17d18895355387bbeeffcb8d08135226680746b1d459c119e39b0a"
+ }
+}

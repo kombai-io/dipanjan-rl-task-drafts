@@ -1,0 +1,412 @@
+{
+  "V01": {
+    "status": "captured",
+    "notOffered": [
+      "header shop menu",
+      "choosing Greenpoint",
+      "V01-menu: The header holds a Search box, Account link, a pin link (aria-label 'Visit the shop', goes to /#visit), a cart button and a plain-text 'Fort Greene, Brooklyn' label. Clicking the label does nothing; clicking the pin loads the home page at #visit. No menu, select or shop button opened.",
+      "V01-after-greenpoint: No shop menu exists to choose Greenpoint in; the pin only goes to the home page.",
+      "V01-store: Greenpoint could not be chosen, so there is no choice to store. localStorage st-store reads 'fort-greene' (from ?store=)."
+    ],
+    "note": "Header has no shop menu; the pin icon links to /#visit and the shop name in the header is plain text.",
+    "unsaved": [
+      {
+        "save": "V01-menu",
+        "offered": false,
+        "reason": "The header holds a Search box, Account link, a pin link (aria-label 'Visit the shop', goes to /#visit), a cart button and a plain-text 'Fort Greene, Brooklyn' label. Clicking the label does nothing; clicking the pin loads the home page at #visit. No menu, select or shop button opened.",
+        "evidence": [
+          "capture/parts/1/evidence/V01-click-label.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V01-after-greenpoint",
+        "offered": false,
+        "reason": "No shop menu exists to choose Greenpoint in; the pin only goes to the home page.",
+        "evidence": [
+          "capture/parts/1/evidence/V01-visit-click.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V01-store",
+        "offered": false,
+        "reason": "Greenpoint could not be chosen, so there is no choice to store. localStorage st-store reads 'fort-greene' (from ?store=).",
+        "evidence": [
+          "capture/parts/1/evidence/V01-V02-V03-header-no-menu.png"
+        ],
+        "from": "list"
+      }
+    ]
+  },
+  "V02": {
+    "status": "captured",
+    "notOffered": [
+      "V02-menu: Same header at clock C; no shop menu control exists (source: apps/web/src/layout/Shell.tsx header has search, account, pin link, cart, and a plain-text shop label)."
+    ],
+    "note": "",
+    "unsaved": [
+      {
+        "save": "V02-menu",
+        "offered": false,
+        "reason": "Same header at clock C; no shop menu control exists (source: apps/web/src/layout/Shell.tsx header has search, account, pin link, cart, and a plain-text shop label).",
+        "evidence": [
+          "capture/parts/1/evidence/V01-V02-V03-header-no-menu.png"
+        ],
+        "from": "list"
+      }
+    ]
+  },
+  "V03": {
+    "status": "captured",
+    "notOffered": [
+      "V03-menu: Same header on the home page at clock B; no shop menu control exists."
+    ],
+    "note": "",
+    "unsaved": [
+      {
+        "save": "V03-menu",
+        "offered": false,
+        "reason": "Same header on the home page at clock B; no shop menu control exists.",
+        "evidence": [
+          "capture/parts/1/evidence/V01-V02-V03-header-no-menu.png"
+        ],
+        "from": "list"
+      }
+    ]
+  },
+  "V04": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V05": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V06": {
+    "status": "captured",
+    "notOffered": [
+      "V06-listing-expanded: The listing shows all 47 items at once with no load-more or show-more control. The only other controls are Filter, Sort by and View (a grid toggle; clicking it left the window showing four columns)."
+    ],
+    "note": "",
+    "unsaved": [
+      {
+        "save": "V06-listing-expanded",
+        "offered": false,
+        "reason": "The listing shows all 47 items at once with no load-more or show-more control. The only other controls are Filter, Sort by and View (a grid toggle; clicking it left the window showing four columns).",
+        "evidence": [
+          "capture/parts/1/evidence/V06-view-control.png"
+        ],
+        "from": "list"
+      }
+    ]
+  },
+  "V07": {
+    "status": "captured",
+    "notOffered": [
+      "V07-listing-s-p2: S listing shows 27 cards with no pagination links; &page=2 shows the same 27 products as page 1.",
+      "V07-jeans: No card for wide-leg selvedge jeans on the S listing (0 links to a wide-leg product); the only jeans card is 'cropped-selvedge-jeans'.",
+      "V07-jeans-s: The jeans page cannot be opened from a card on the S listing."
+    ],
+    "note": "",
+    "unsaved": [
+      {
+        "save": "V07-listing-s-p2",
+        "offered": false,
+        "reason": "S listing shows 27 cards with no pagination links; &page=2 shows the same 27 products as page 1.",
+        "evidence": [
+          "capture/parts/1/evidence/V07-listing-s-no-more-pages.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V07-jeans",
+        "offered": false,
+        "reason": "No card for wide-leg selvedge jeans on the S listing (0 links to a wide-leg product); the only jeans card is 'cropped-selvedge-jeans'.",
+        "evidence": [
+          "capture/parts/1/evidence/V07-listing-s-no-more-pages.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V07-jeans-s",
+        "offered": false,
+        "reason": "The jeans page cannot be opened from a card on the S listing.",
+        "evidence": [
+          "capture/parts/1/evidence/V07-listing-s-no-more-pages.png"
+        ],
+        "from": "list"
+      }
+    ]
+  },
+  "V08": {
+    "status": "captured",
+    "notOffered": [
+      "V08-listing-s-p2: At clock C the S listing shows 16 cards with no pagination links."
+    ],
+    "note": "",
+    "unsaved": [
+      {
+        "save": "V08-listing-s-p2",
+        "offered": false,
+        "reason": "At clock C the S listing shows 16 cards with no pagination links.",
+        "evidence": [
+          "capture/parts/1/evidence/V08-listing-s-no-more-pages.png"
+        ],
+        "from": "list"
+      }
+    ]
+  },
+  "V09": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V10": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V10-alpaca-m-<shop>",
+        "offered": false,
+        "reason": "The alpaca page has no choice of shop; the shop comes from ?store= and the header location icon only links to /#visit. M shows 'M isn't on the rail right now.'",
+        "evidence": [
+          "capture/parts/2/evidence/V10-alpaca-m-shop.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-polo-xs",
+        "offered": false,
+        "reason": "XS chosen: 'XS isn't on the rail right now.', Add to pickup cart disabled; no drawer opens",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-polo-xs.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-polo-xs-lines",
+        "offered": false,
+        "reason": "Nothing could be added; st-pickup-cart is null",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-polo-xs.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-jeans-s",
+        "offered": false,
+        "reason": "S chosen: 'S isn't on the rail right now.', Add to pickup cart disabled; no drawer opens",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-jeans-s.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-jeans-s-lines",
+        "offered": false,
+        "reason": "Nothing could be added; st-pickup-cart is null",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-jeans-s.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-bag",
+        "offered": false,
+        "reason": "button reads 'Sold out' and is disabled; no drawer opens",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-bag.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-bag-lines",
+        "offered": false,
+        "reason": "Nothing could be added; st-pickup-cart is null",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-bag.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-alpaca-m",
+        "offered": false,
+        "reason": "M chosen: 'M isn't on the rail right now.', Add to pickup cart disabled; no drawer opens",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-alpaca-m.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-alpaca-m-lines",
+        "offered": false,
+        "reason": "Nothing could be added; st-pickup-cart is null",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-alpaca-m.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "shop choice on product page",
+      "adding polo XS, jeans S, bag, alpaca M (disabled / sold out)",
+      "V10-alpaca-m-<shop>: The alpaca page has no choice of shop; the shop comes from ?store= and the header location icon only links to /#visit. M shows 'M isn't on the rail right now.'",
+      "V10-add-polo-xs: XS chosen: 'XS isn't on the rail right now.', Add to pickup cart disabled; no drawer opens",
+      "V10-add-polo-xs-lines: Nothing could be added; st-pickup-cart is null",
+      "V10-add-jeans-s: S chosen: 'S isn't on the rail right now.', Add to pickup cart disabled; no drawer opens",
+      "V10-add-jeans-s-lines: Nothing could be added; st-pickup-cart is null",
+      "V10-add-bag: button reads 'Sold out' and is disabled; no drawer opens",
+      "V10-add-bag-lines: Nothing could be added; st-pickup-cart is null",
+      "V10-add-alpaca-m: M chosen: 'M isn't on the rail right now.', Add to pickup cart disabled; no drawer opens",
+      "V10-add-alpaca-m-lines: Nothing could be added; st-pickup-cart is null"
+    ],
+    "note": "All four add buttons are disabled at clock A."
+  },
+  "V11": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V12": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V13": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V14": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V15-c3-switched",
+        "offered": false,
+        "reason": "The C3 drawer has quantity controls and Remove on each line, three collect-time choices (Today, Tomorrow, This week), contact fields and Reserve for pickup. There is no control to collect a piece at another shop, and the drawer source has none. The alpaca S at Fort Greene could not be re-added at the time because the script's V19 reservation ST-11E1 still holds it, so the evidence is the script's own C3 drawer picture.",
+        "evidence": [
+          "capture/parts/3/evidence/V15-c3-switched.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "V15-c3-switched: The C3 drawer has quantity controls and Remove on each line, three collect-time choices (Today, Tomorrow, This week), contact fields and Reserve for pickup. There is no control to collect a piece at another shop, and the drawer source has none. The alpaca S at Fort Greene could not be re-added at the time because the script's V19 reservation ST-11E1 still holds it, so the evidence is the script's own C3 drawer picture."
+    ],
+    "note": "V15-c1 to c4 made by the script, not redone. The script's V19 reservation ST-11E1 is still shown as Reserved on the desk, so alpaca S/M/L at Fort Greene show as not in the shop right now."
+  },
+  "V16": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V17": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V18": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V19": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V20": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V21": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V22": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V23": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V24": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V25": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V26": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V27": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V28": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V29": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V30": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V30-stock-polo-detail",
+        "offered": false,
+        "reason": "Searching 'polo' goes straight to the polo's own view (piece=cashmere-polo-jumper); there is no result row or link to open, so the step is already V30-stock-polo",
+        "evidence": [
+          "capture/parts/5/evidence/V30-stock-polo-detail.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "V30-stock-polo-detail: Searching 'polo' goes straight to the polo's own view (piece=cashmere-polo-jumper); there is no result row or link to open, so the step is already V30-stock-polo"
+    ],
+    "note": "The search result is itself the polo's own view; no separate step to open it."
+  },
+  "V31": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V32": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V33": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V34": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V35": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V36": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V37": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V38": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V39": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V40": {
+    "status": "captured",
+    "notOffered": []
+  }
+}

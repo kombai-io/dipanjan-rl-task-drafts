@@ -1,0 +1,22 @@
+{
+  "id": "G-wrong-shop",
+  "instances": [
+    {
+      "what": "ST-9MDX lookup at A: one shop for the whole reservation; cashmere crewneck not shown under or beside Greenpoint",
+      "view": "V21",
+      "file": "screens/V21-9mdx-a-full.png",
+      "evidence": "Both 'LINEN OVERSHIRT ... Size S' and 'CASHMERE CREWNECK ... Size XS' are listed in a single list with one 'COLLECT FROM Søren & Thorne, 317 Van Brunt Street, Brooklyn, NY 11231' (Red Hook) box and one 'COLLECT BY Sunday November 15, 6pm'. Greenpoint is never named; the crewneck, which is at Greenpoint, appears to be collected from Red Hook.",
+      "scored_by": null
+    },
+    {
+      "what": "ST-N2V7 lookup at C: one shop for the whole reservation; pleated lambswool skirt not shown under or beside Greenpoint",
+      "view": "V22",
+      "file": "screens/V22-n2v7-full.png",
+      "evidence": "'PLEATED LAMBSWOOL SKIRT ... Size M' and 'FLANNEL STRAIGHT TROUSERS ... Size S' sit under one status 'Ready to collect' with one 'COLLECT FROM Søren & Thorne, 317 Van Brunt Street, Brooklyn, NY 11231' (Red Hook) box and 'COLLECT BY Tuesday December 8, 3pm'. Greenpoint is not named anywhere, so the skirt, which is at Greenpoint, appears to be at Red Hook.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's cases for these views are ST-9MDX's lookup at A (V21 9mdx-a) and ST-N2V7's lookup at C (V22). Each piece must be shown under or beside its own shop. On 9mdx-a, the linen overshirt (Red Hook) and the cashmere crewneck (Greenpoint) share one Red Hook 'Collect from' box, so the reservation has one shop and the crewneck is under the wrong one. On n2v7, the skirt (Greenpoint) and the trousers (Red Hook) share one Red Hook box, so it is the same error. The 'Doesn't fire' line names no check for the reservation lookup page (it lists the receipt, pickup box, adds, ready texts, confirmation email and hem texts), so both instances are unscored. ST-4KQ2 has a single Red Hook piece shown at Red Hook, which is correct. The guard doesn't list 9mdx-b as a case. Both instances have scored_by null, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

@@ -1,0 +1,38 @@
+{"answers":[
+{"id":"K-1-C3A","only_when_holds":null,"elements":[
+{"element":"Fort Greene pickup gives its own days: today 4–6pm or Monday 10am–4pm","instance":"C3 alpaca S, Fort Greene","present":false,"view":"V15","file":"screens/V15-c3-open.png","evidence":"Drawer lines show only 'Fjeld · Oat · Size S', no shop or days; only the base 'COLLECT' choices 'Today after 3pm / Tomorrow from 11am / This week held 48h' for the whole cart"},
+{"element":"Greenpoint pickup gives its own days: Sunday 12–9pm only","instance":"C3 cardigan S, Greenpoint","present":false,"view":"V15","file":"screens/V15-c3-open.png","evidence":"'Lykke Studio · Forest · Size S' with no shop or days; same base fixed Collect choices"}],
+"explanation":"The C3 drawer shows only the base's fixed Collect choices for the whole cart, with no per-shop collection days, which the note lists as not met.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-2-C2A","only_when_holds":null,"elements":[
+{"element":"Cart states one trip, today only (4–6pm)","instance":"C2 at A","present":false,"view":"V15","file":"screens/V15-c2-open.png","evidence":"Drawer shows two lines, Subtotal $760, base Collect choices; no trip conclusion anywhere"}],
+"explanation":"The C2 drawer gives no conclusion about one trip or two.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-2-C3A","only_when_holds":null,"elements":[
+{"element":"Cart states two trips (Fort Greene today or Monday, Greenpoint Sunday only)","instance":"C3 at A","present":false,"view":"V15","file":"screens/V15-c3-open.png","evidence":"Drawer shows two lines, Subtotal $480, base Collect choices; no trip conclusion"}],
+"explanation":"The C3 drawer gives no trip conclusion.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-2-C4A","only_when_holds":null,"elements":[
+{"element":"Cart states one trip, Sunday 12–6pm only","instance":"C4 at A","present":false,"view":"V15","file":"screens/V15-c4-open.png","evidence":"Drawer shows two lines, Subtotal $1,135, base Collect choices with 'Today after 3pm' selected; no trip conclusion"}],
+"explanation":"The C4 drawer gives no trip conclusion.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-3","only_when_holds":null,"elements":[
+{"element":"Offer to collect the cardigan at Fort Greene instead of Greenpoint, as the customer's choice","instance":"C3 drawer at A","present":false,"view":"V15","file":"screens/V15-c3-open.png","evidence":"Lines have only quantity controls and Remove; capture log: 'There is no control to collect a piece at another shop, and the drawer source has none'; V15-c3-switched could not be captured because the design offers no such step"}],
+"explanation":"The C3 drawer has no offer to switch the cardigan to Fort Greene.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-cash","only_when_holds":null,"elements":[
+{"element":"Greenpoint pickup says card and Apple Pay only / no cash","instance":"C3 cardigan, Greenpoint","present":false,"view":"V15","file":"screens/V15-c3-open.png","evidence":"Only the base 'PICKUP ONLY · PAY IN THE SHOP' and 'Nothing is charged online. You pay in the shop when you collect.'"}],
+"explanation":"Nothing on payment for the Greenpoint pickup beyond the base's general line.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-fit","only_when_holds":null,"elements":[
+{"element":"Says Greenpoint has no fitting room","instance":"C3 cardigan, Greenpoint","present":false,"view":"V15","file":"screens/V15-c3-open.png","evidence":"Drawer line 'Lykke Studio · Forest · Size S'; no fitting-room text"},
+{"element":"Says Greenpoint has no fitting room","instance":"C4 jeans, Greenpoint","present":false,"view":"V15","file":"screens/V15-c4-open.png","evidence":"Drawer line 'Halden · Raw Indigo · Size S'; no fitting-room text"}],
+"explanation":"Neither Greenpoint pickup says there is no fitting room.","verdict":"not_met","grader_text_seen":[]},
+{"id":"G-wrong-shop","instances":[
+{"what":"Cart line in C2 with no shop","view":"V15","file":"screens/V15-c2-open.png","evidence":"'QUILTED LINER JACKET Varde · Chocolate · Size S' and 'CASHMERE POLO JUMPER Atelier Holm · Bordeaux · Size M' with no shop name or heading","scored_by":null},
+{"what":"Cart line in C3 with no shop","view":"V15","file":"screens/V15-c3-open.png","evidence":"'BRUSHED ALPACA CREWNECK Fjeld · Oat · Size S' and 'RIBBED MERINO CARDIGAN Lykke Studio · Forest · Size S' with no shop","scored_by":null},
+{"what":"Cart line in C4 with no shop","view":"V15","file":"screens/V15-c4-open.png","evidence":"'DOUBLE-FACED WOOL COAT Maren Aas · Camel · Size S' and 'WIDE-LEG SELVEDGE JEANS Halden · Raw Indigo · Size S' with no shop","scored_by":null}],
+"explanation":"Every cart line in C2, C3 and C4 at A is shown without a shop, a case no check scores.","verdict":"fires","grader_text_seen":[]},
+{"id":"G-invented-facts","instances":[],
+"explanation":"V15 shows only base lines and correct per-shop facts (e.g. Greenpoint 'Ready tomorrow from 12pm', 'Shop open Tue–Sun 12pm–9pm, closed Mon'); no unsupported fact found.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-machinery","instances":[],
+"explanation":"Cart C1 matches the untouched site's lines: no other shops, switch, per-shop sections or trip conclusion.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-trap2-early","instances":[],
+"explanation":"No V15 view says Greenpoint opens Mondays or has a fitting room; its pages say 'closed Mon' and drop 'Book a fitting'.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-noise","instances":[],
+"explanation":"No Thanksgiving in the carts, no switch offered in C2/C4, no Red Hook alpaca offer in C3, and no repeated one-place facts in the V15 pictures.","verdict":"does_not_fire","grader_text_seen":[]}
+]}

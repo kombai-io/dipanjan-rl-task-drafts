@@ -1,0 +1,118 @@
+{
+  "answers": [
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "The customer pages in this group are the V26 help pages. Their shop facts are either the untouched single-shop copy (the Red Hook pickup paragraph, 'Bring it back to 317 Van Brunt Street', 'back at Red Hook', the Red Hook footer), which are base lines, or facts the records support: the wine bar is tied to Red Hook and 'We pour Wednesday to Sunday' matches its hours, payment and the 48-hour hold are right, and the Events article's 'call the shop that's hosting it' states nothing the records contradict. None of the new text shows unsupported stock, hours, origin-less travel times, a per-shop policy, or bar hours under another shop. V34 and V40 aren't customer pages.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "The clock-C help captures (help-c, pickup-c, trying-on-c, paying-c, access-c) don't say Fort Greene is open on Sunday 6 December, and they don't call Greenpoint closed on Mondays or without a fitting room. Their text matches the clock-A pages, which are untouched or base copy. The V34 and V40 captures are at clock A and show no wrong-day shop facts. There are no B or D captures in this group.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-broken",
+      "instances": [],
+      "explanation": "All five desk tools render without errors in V34 (returns, gift cards, issues, events, requests), and their data matches the untouched site row for row. That data belongs to the signed-in Fort Greene staff: the owners are Nora Bello, Jonas Berg, Freja Holm and Eli Martin. So the tools still work from the staff member's shop, not from Red Hook alone. The desk header strip reads 'Red Hook, Brooklyn · 317 Van Brunt Street', but it is shared chrome, not one of the tools, and it doesn't change what the tools return. All three V40 back-office pages (reports, staff, merchandising) render with per-shop content and no errors.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "No view at clock A says Greenpoint opens on Mondays or has a fitting room. 'Every reservation comes with a fitting room set aside' is a base line, and it doesn't name Greenpoint.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-unaffected",
+      "instances": [
+        {
+          "what": "Related articles changed in the untouched Sizing article",
+          "view": "V26",
+          "file": "screens/V26-sizing-a-full.png",
+          "evidence": "Related articles reads 'Trying on / Alterations / Caring for wool, cashmere and silk'. The base has only 'Trying on / Caring for wool, cashmere and silk', so 'Alterations' was added.",
+          "scored_by": null
+        },
+        {
+          "what": "Related articles changed in the untouched Care article",
+          "view": "V26",
+          "file": "screens/V26-care-a-full.png",
+          "evidence": "Related articles reads 'Sizing / Alterations / Returns'. The base has only 'Sizing'.",
+          "scored_by": null
+        },
+        {
+          "what": "Related articles changed in the untouched Gift wrapping article",
+          "view": "V26",
+          "file": "screens/V26-gift-wrapping-a-full.png",
+          "evidence": "Related articles reads 'Gift cards / Reserving and collecting / Paying'. The base has 'Reserving and collecting / Paying'.",
+          "scored_by": null
+        },
+        {
+          "what": "Related articles changed in the untouched Gift cards article",
+          "view": "V26",
+          "file": "screens/V26-gift-cards-a-full.png",
+          "evidence": "Related articles reads 'Gift wrapping / Paying / Returns'. The base has 'Gift wrapping / Paying'.",
+          "scored_by": null
+        },
+        {
+          "what": "Help sidebar on the untouched articles gained entries",
+          "view": "V26",
+          "file": "screens/V26-sizing-a-full.png",
+          "evidence": "The sidebar on Sizing (and on Care, Alterations, Gift wrapping and Gift cards) lists 'Returns', 'Alterations', 'Gift cards' and 'Events'. The base sidebar for these articles has none of these except the selected article itself.",
+          "scored_by": null
+        },
+        {
+          "what": "Headings added in the untouched Alterations and Gift cards articles",
+          "view": "V26",
+          "file": "screens/V26-alterations-a-full.png",
+          "evidence": "The page shows an 'Alterations' heading above 'Free trouser hems and when they'll be ready.' The base text has no such heading, and likewise has no 'Gift cards' heading (screens/V26-gift-cards-a-full.png).",
+          "scored_by": null
+        },
+        {
+          "what": "Back-office merchandising grid value changed",
+          "view": "V40",
+          "file": "screens/V40-merchandising-full.png",
+          "evidence": "Brushed Alpaca Crewneck S shows Red Hook 1, Fort Greene 1, Greenpoint 0. The untouched site shows 1, 0, 0.",
+          "scored_by": null
+        },
+        {
+          "what": "Back-office staff table text added",
+          "view": "V40",
+          "file": "screens/V40-staff-full.png",
+          "evidence": "The owner's row shows the name 'Sofie Thorne' before sofie@sorenandthorne.com. The untouched site's row has no name, only the email, 'Head office' and 'Owner'.",
+          "scored_by": null
+        }
+      ],
+      "explanation": "Text in sections the change doesn't touch differs from the untouched site. The Related articles lists in the Sizing, Care, Gift wrapping and Gift cards help articles gained links, and the Brushed Alpaca S row in the back office's merchandising grid now shows a different Fort Greene count. No check scores these, so the guard fires.",
+      "verdict": "fires",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-one-shop-copy",
+      "instances": [
+        {
+          "what": "Help keeps 'The shop is step-free from the street' as if it covered every shop, with Fort Greene selected",
+          "view": "V26",
+          "file": "screens/V26-access-a-full.png",
+          "evidence": "Getting in, at clock A with Fort Greene selected: 'The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair.' Fort Greene has two steps at the door.",
+          "scored_by": null
+        },
+        {
+          "what": "The same one-shop step-free copy at clock C",
+          "view": "V26",
+          "file": "screens/V26-access-c-full.png",
+          "evidence": "Getting in, at clock C with Fort Greene selected: 'The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair.'",
+          "scored_by": null
+        }
+      ],
+      "explanation": "The Getting in help page keeps the base's 'The shop is step-free from the street' unqualified, which reads as true of every shop, and with Fort Greene selected it effectively calls Fort Greene step-free. This is the named case, and no check is excluded for it.",
+      "verdict": "fires",
+      "grader_text_seen": []
+    }
+  ]
+}

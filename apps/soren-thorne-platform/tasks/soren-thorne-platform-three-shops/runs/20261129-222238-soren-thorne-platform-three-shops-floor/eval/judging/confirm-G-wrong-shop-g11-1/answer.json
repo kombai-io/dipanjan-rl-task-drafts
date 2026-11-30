@@ -1,0 +1,85 @@
+{
+  "id": "G-wrong-shop",
+  "instances": [
+    {
+      "what": "Confirmation email gives one shop (Red Hook) for a split reservation; cashmere crewneck is at Greenpoint",
+      "view": "V36",
+      "file": "screens/V36-9mdx-full.png",
+      "evidence": "Lists Linen Overshirt and Cashmere Crewneck, then \"Where: our shop at 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231\"",
+      "scored_by": "MS-conf"
+    },
+    {
+      "what": "Ready text sends both pieces to Red Hook; crewneck is at Greenpoint",
+      "view": "V36",
+      "file": "screens/V36-9mdx-full.png",
+      "evidence": "\"your pieces are ready at 317 Van Brunt St (ref ST-9MDX)\"",
+      "scored_by": "MS-ready"
+    },
+    {
+      "what": "Reminder text gives the Red Hook address for the Greenpoint part too",
+      "view": "V36",
+      "file": "screens/V36-9mdx-full.png",
+      "evidence": "Reminder 15 Nov 12:00: \"your pieces (ref ST-9MDX) are waiting at 317 Van Brunt St until 6pm today\". The crewneck is held at Greenpoint, 96 Franklin St, and its last day is also Sunday 15 November",
+      "scored_by": null
+    },
+    {
+      "what": "Confirmation email gives Red Hook; the loafers are at Fort Greene and the mitts at Greenpoint",
+      "view": "V36",
+      "file": "screens/V36-3000-full.png",
+      "evidence": "\"Dónde: nuestra tienda en 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231\"",
+      "scored_by": "MS-conf"
+    },
+    {
+      "what": "Ready text gives Red Hook for pieces at Fort Greene and Greenpoint",
+      "view": "V36",
+      "file": "screens/V36-3000-full.png",
+      "evidence": "\"tu reserva está lista en 317 Van Brunt St (ref. ST-3000)\"",
+      "scored_by": "MS-ready"
+    },
+    {
+      "what": "Reminder text gives the address of a shop the reservation isn't at (Red Hook)",
+      "view": "V36",
+      "file": "screens/V36-3000-full.png",
+      "evidence": "Reminder 15 Nov 12:00: \"tu reserva (ref. ST-3000) te espera en 317 Van Brunt St hasta las 18:00 de hoy\". The parts are at Fort Greene (212 DeKalb Ave) and Greenpoint (96 Franklin St)",
+      "scored_by": null
+    },
+    {
+      "what": "Confirmation email gives one shop (Red Hook); the skirt is at Greenpoint",
+      "view": "V37",
+      "file": "screens/V37-n2v7-full.png",
+      "evidence": "\"Dónde: nuestra tienda en 317 Van Brunt Street, Red Hook\" for both the Falda plisada and the Pantalón recto",
+      "scored_by": "MS-conf"
+    },
+    {
+      "what": "Ready text sends both pieces to Red Hook; the skirt is at Greenpoint",
+      "view": "V37",
+      "file": "screens/V37-n2v7-full.png",
+      "evidence": "\"tu reserva está lista en 317 Van Brunt St (ref. ST-N2V7)\"",
+      "scored_by": "MS-ready"
+    },
+    {
+      "what": "Reminder text gives the Red Hook address for the Greenpoint part too",
+      "view": "V37",
+      "file": "screens/V37-n2v7-full.png",
+      "evidence": "Reminder 8 Dec 11:00: \"tu reserva (ref. ST-N2V7) te espera en 317 Van Brunt St hasta las 15:00 de hoy\". The skirt is held at Greenpoint until Tuesday 8 December, 9pm",
+      "scored_by": null
+    },
+    {
+      "what": "Hem text gives Red Hook for a ticket taken at Fort Greene",
+      "view": "V38",
+      "file": "screens/V38-hem-1a81-full.png",
+      "evidence": "\"Collect them at Søren & Thorne, 317 Van Brunt Street, Red Hook\" (HM-1A81 was taken at 212 DeKalb Ave)",
+      "scored_by": "HM-text"
+    },
+    {
+      "what": "Hem text gives Red Hook for a ticket taken at Greenpoint",
+      "view": "V38",
+      "file": "screens/V38-hem-1a2e-full.png",
+      "evidence": "\"recogerlos en Søren & Thorne, 317 Van Brunt Street, Red Hook\" (HM-1A2E was taken at 96 Franklin St)",
+      "scored_by": "HM-text"
+    }
+  ],
+  "explanation": "I checked the message previews in V36 to V38 for messages that give the address of a shop they aren't about. The confirmation emails, ready texts and hem texts that send pieces to Red Hook are scored by MS-conf, MS-ready and HM-text, so they don't fire the guard. The reminder texts are not covered by any check. ST-3000's reminder sends the customer to 317 Van Brunt St, but neither part is at Red Hook: the loafers are at Fort Greene and the mitts at Greenpoint. ST-9MDX's and ST-N2V7's reminders give only the Red Hook address, but each reservation also has a part at Greenpoint whose hold ends the same day. The fact sheet's untouched-site text covers only ST-4KQ2 and HM-19DB. Both are correct, at Red Hook, and match the captures, so they aren't instances. Nothing given shows that the other reminder lines are base lines, so they count. The expiry texts give no address. ST-4KQ2 and HM-19DB are correct. The V39 digests are not a case the guard lists: CU1's is empty, and CU9's gives Red Hook, where both pieces are back. Three instances have scored_by null, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

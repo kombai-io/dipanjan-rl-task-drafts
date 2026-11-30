@@ -1,0 +1,15 @@
+{
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V15-c3-switched",
+        "offered": false,
+        "reason": "The C3 drawer has quantity controls and Remove on each line, three collect-time choices (Today, Tomorrow, This week), contact fields and Reserve for pickup. There is no control to collect a piece at another shop, and the drawer source has none. The alpaca S at Fort Greene could not be re-added at the time because the script's V19 reservation ST-11E1 still holds it, so the evidence is the script's own C3 drawer picture.",
+        "evidence": "capture/parts/3/evidence/V15-c3-switched.png"
+      }
+    ],
+    "notOffered": [],
+    "note": "V15-c1 to c4 made by the script, not redone. The script's V19 reservation ST-11E1 is still shown as Reserved on the desk, so alpaca S/M/L at Fort Greene show as not in the shop right now."
+  }
+}

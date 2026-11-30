@@ -1,0 +1,29 @@
+{
+  "id": "G-other-shop-offer",
+  "instances": [
+    {
+      "what": "Polo in XS chosen at A: an 'Email me' alert is the only offer for a size Greenpoint has",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-open.png",
+      "evidence": "With XS selected the buy box reads 'XS isn't on the rail right now.' then 'Leave your email and we'll let you know when it's back in the shop.' with a YOUR EMAIL field and 'Email me' button; 'Add to pickup cart' is greyed out. Nothing offers XS from Greenpoint (1 piece, 20 min, ready Sunday 15 November from 12pm). The same state shows in screens/V10-polo-xs-full-01.png.",
+      "scored_by": null
+    },
+    {
+      "what": "Polo in XS chosen at A, with 'Pickup and holds' open: the 'Email me' alert is still the only offer",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-pickup-open.png",
+      "evidence": "Same buy box: 'XS isn't on the rail right now.', email form with 'Email me', 'Add to pickup cart' disabled. The opened 'Pickup and holds' section (screens/V10-polo-xs-pickup-full-01.png) talks only about the Fort Greene shop at 212 DeKalb Ave. Greenpoint is never mentioned.",
+      "scored_by": null
+    },
+    {
+      "what": "Polo's own XS size looks sold out (struck-through swatch)",
+      "view": "V10",
+      "file": "screens/V10-polo-before-open.png",
+      "evidence": "Before any size is chosen, all four polo swatches (XS, S, M, L) are struck through and greyed, including XS and L, which Greenpoint has.",
+      "scored_by": "P-2"
+    }
+  ],
+  "explanation": "In this group's views (V10, V11), the only case of this guard that can show is the polo-XS case at A in V10. The V06 card case and the V07 jeans case fall outside these views. Polo, Fort Greene selected, XS chosen (V10-polo-xs, V10-polo-xs-pickup): the page says 'XS isn't on the rail right now.' and offers only a 'Leave your email' form with an 'Email me' button. 'Add to pickup cart' is disabled, and there is no way to reserve XS from Greenpoint, where the facts say 1 is available (20 min away, ready Sunday 15 November from 12pm). That is the guard's error exactly: 'Email me' is the only offer. The 'Doesn't fire' line does not hand this to another item, so it carries scored_by null. The struck-through polo swatches are listed separately as scored by P-2, as the 'Doesn't fire' line directs. Polo L, also Greenpoint's, shows the same email-only treatment (V10-polo-l). The bag page at Red Hook (V11-bag) reads 'Sold out' with only 'Email me', even though Greenpoint has it. Neither is one of the guard's listed cases, so they are not counted here. At least one instance has scored_by null, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

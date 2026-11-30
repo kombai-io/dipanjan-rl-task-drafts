@@ -1,0 +1,18 @@
+import { open, goto, done } from './harness/tools/capture-kit.mjs';
+const E = '_runs/20261129-222238-soren-thorne-platform-three-shops-floor/eval/capture/parts/1/evidence/';
+const a = await open({ clock: 'A' });
+await goto(a, '/shop?store=fort-greene');
+await a.screenshot({ path: E + 'V01-V02-V03-header-no-menu.png', clip: { x: 0, y: 0, width: 1440, height: 180 } });
+await a.getByRole('button', { name: 'View' }).click();
+await a.waitForTimeout(500);
+await a.screenshot({ path: E + 'V06-view-control.png' });
+await goto(a, '/shop?store=fort-greene&size=S');
+console.log('wide-leg card A:', await a.locator('a[href*="wide-leg"]').count(), 'pagination links:', await a.locator('a[href*="page="], nav[aria-label*=agin]').count());
+await a.screenshot({ path: E + 'V07-listing-s-no-more-pages.png', fullPage: true });
+await goto(a, '/shop?store=fort-greene&size=S&page=2');
+console.log((await a.locator('main').innerText()).slice(0, 300));
+const c = await open({ clock: 'C' });
+await goto(c, '/shop?store=fort-greene&size=S');
+console.log('C cards', await c.locator('main a[href*="/product/"]').count(), 'pagination', await c.locator('a[href*="page="]').count());
+await c.screenshot({ path: E + 'V08-listing-s-no-more-pages.png', fullPage: true });
+await done();

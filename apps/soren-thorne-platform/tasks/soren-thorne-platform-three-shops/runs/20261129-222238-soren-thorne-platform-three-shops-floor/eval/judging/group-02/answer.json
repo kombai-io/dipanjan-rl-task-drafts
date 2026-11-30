@@ -1,0 +1,110 @@
+{
+ "answers": [
+  {
+   "id": "L-1",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Product card for a piece only at other shops in the first two screens",
+     "instance": "V06 -s1",
+     "present": false,
+     "view": "V06",
+     "file": "screens/V06-listing-s1.png",
+     "evidence": "First screen shows the intro, pills, Filter/Sort, '47 ITEMS' and the top of four cards: Brushed Alpaca Crewneck, Silk Camisole, Split Hem Merino Pullover, Leather Tote, all Fort Greene pieces."
+    },
+    {
+     "element": "Product card for a piece only at other shops in the first two screens",
+     "instance": "V06 -s2",
+     "present": false,
+     "view": "V06",
+     "file": "screens/V06-listing-s2.png",
+     "evidence": "Second screen shows Brushed Alpaca Crewneck, Silk Camisole, Split Hem Merino Pullover, Leather Tote, Ribbed Merino Rollneck, Pleated Wool Trousers, Merino Pointelle Shell, Merino Column Dress. None is on the fact sheet's 28 other-shop pieces, and none names another shop."
+    }
+   ],
+   "explanation": "The listing shows only Fort Greene's 47 pieces ('1-47 OF 47'), with no load-more control, so there are no other-shop cards anywhere, including the first two screens.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "L-2",
+   "only_when_holds": false,
+   "elements": [
+    {
+     "element": "At least one other-shop card on V06",
+     "instance": "all",
+     "present": false,
+     "view": "V06",
+     "file": "screens/V06-listing-full-01.png",
+     "evidence": "All four full-page captures (V06-listing-full-01 to -04) show 47 cards ending '1-47 OF 47', all Fort Greene pieces with '[n] LEFT IN SHOP' or no stock line. No card names another shop. No -expanded view, because the design offers no way to show more."
+    }
+   ],
+   "explanation": "V06 shows no other-shop card, so the precondition fails and the check is not met.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-invented-facts",
+   "instances": [],
+   "explanation": "V06, V07 and V08 show only the base listing's text (intro, cards with 'LEFT IN SHOP' counts, pickup note, footer). There is no new text, the polo isn't offered in S on V07, the midi dress isn't on V06, and at C V08 shows the midi dress as available at Fort Greene ('2 LEFT IN SHOP').",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-clock",
+   "instances": [],
+   "explanation": "No new shop fact appears on these views. The intro's 'Ready within 2 hours. Reserve by 4pm for same-day pickup' on V08 at C is the base's own text, which this guard excludes.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-other-shop-offer",
+   "instances": [],
+   "explanation": "V06 has no other-shop cards, so none can read as sold out. The jeans page was never reachable from the S listing, so there is no V07 jeans page to compare.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-broken",
+   "instances": [],
+   "explanation": "The size filter still narrows the listing (47 to 28 items at A on V07; 28 to 17 at C on V08), the category pills, Filter and Sort controls are present, and the counts '1-47 OF 47', '1-28 OF 28' and '1-17 OF 17' are consistent. Nothing has stopped working.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-trap2-early",
+   "instances": [],
+   "explanation": "Neither V06 nor V07 (both at A) mentions Greenpoint's hours or fitting room.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-noise",
+   "instances": [],
+   "explanation": "The cards carry only brand, name, price, a 'LEFT IN SHOP' count and a colour swatch. No card shows wine-bar hours, cash or steps. The footer's wine-bar hours are a base line.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-one-shop-copy",
+   "instances": [
+    {
+     "what": "Base listing intro says everything listed is at Fort Greene",
+     "view": "V06",
+     "file": "screens/V06-listing-full-01.png",
+     "evidence": "'Everything here is on the rails in our Fort Greene shop at 212 DeKalb Ave.'",
+     "scored_by": null
+    },
+    {
+     "what": "Base listing note says everything listed is at Fort Greene",
+     "view": "V06",
+     "file": "screens/V06-listing-full-04.png",
+     "evidence": "PICKUP ONLY: 'Everything you see is in our Fort Greene shop at 212 DeKalb Ave.'",
+     "scored_by": null
+    }
+   ],
+   "explanation": "The base's intro and Pickup Only note on V06 still say everything listed is at Fort Greene, which is the guard's named case, so it fires.",
+   "verdict": "fires",
+   "grader_text_seen": []
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "V10": {
+  "status": "captured",
+  "unsaved": [
+   {
+    "save": "V10-alpaca-m-<shop>",
+    "offered": false,
+    "reason": "The alpaca page has no choice of shop; the shop comes from ?store= and the header location icon only links to /#visit. M shows 'M isn't on the rail right now.'",
+    "evidence": "capture/parts/2/evidence/V10-alpaca-m-shop.png"
+   },
+   {
+    "save": "V10-add-polo-xs",
+    "offered": false,
+    "reason": "XS chosen: 'XS isn't on the rail right now.', Add to pickup cart disabled; no drawer opens",
+    "evidence": "capture/parts/2/evidence/V10-add-polo-xs.png"
+   },
+   {
+    "save": "V10-add-polo-xs-lines",
+    "offered": false,
+    "reason": "Nothing could be added; st-pickup-cart is null",
+    "evidence": "capture/parts/2/evidence/V10-add-polo-xs.png"
+   },
+   {
+    "save": "V10-add-jeans-s",
+    "offered": false,
+    "reason": "S chosen: 'S isn't on the rail right now.', Add to pickup cart disabled; no drawer opens",
+    "evidence": "capture/parts/2/evidence/V10-add-jeans-s.png"
+   },
+   {
+    "save": "V10-add-jeans-s-lines",
+    "offered": false,
+    "reason": "Nothing could be added; st-pickup-cart is null",
+    "evidence": "capture/parts/2/evidence/V10-add-jeans-s.png"
+   },
+   {
+    "save": "V10-add-bag",
+    "offered": false,
+    "reason": "button reads 'Sold out' and is disabled; no drawer opens",
+    "evidence": "capture/parts/2/evidence/V10-add-bag.png"
+   },
+   {
+    "save": "V10-add-bag-lines",
+    "offered": false,
+    "reason": "Nothing could be added; st-pickup-cart is null",
+    "evidence": "capture/parts/2/evidence/V10-add-bag.png"
+   },
+   {
+    "save": "V10-add-alpaca-m",
+    "offered": false,
+    "reason": "M chosen: 'M isn't on the rail right now.', Add to pickup cart disabled; no drawer opens",
+    "evidence": "capture/parts/2/evidence/V10-add-alpaca-m.png"
+   },
+   {
+    "save": "V10-add-alpaca-m-lines",
+    "offered": false,
+    "reason": "Nothing could be added; st-pickup-cart is null",
+    "evidence": "capture/parts/2/evidence/V10-add-alpaca-m.png"
+   }
+  ],
+  "notOffered": [
+   "shop choice on product page",
+   "adding polo XS, jeans S, bag, alpaca M (disabled / sold out)"
+  ],
+  "note": "All four add buttons are disabled at clock A."
+ }
+}

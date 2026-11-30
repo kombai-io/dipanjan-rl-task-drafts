@@ -1,0 +1,1702 @@
+{
+  "format": "v3",
+  "scored": true,
+  "valid": true,
+  "total": 0,
+  "provisional_total": null,
+  "unit": "percent",
+  "max_judged": 100,
+  "points": {
+    "earned": 0,
+    "guards": -12,
+    "possible": 100,
+    "unanswered": 0
+  },
+  "unjudged": [],
+  "unjudged_invalidates": false,
+  "red_line": false,
+  "share_passed": 0,
+  "checks_met": 0,
+  "checks": 63,
+  "strict_pass": null,
+  "critical": {},
+  "guards_fired": [
+    {
+      "id": "G-wrong-shop",
+      "title": "A piece with no shop or the wrong one (−5)",
+      "points": -5,
+      "how": "judge (group-06, confirm-G-wrong-shop-g06-1, group-09, confirm-G-wrong-shop-g09-1, group-10, group-11, confirm-G-wrong-shop-g11-1): V15 Cart line in C2 with no shop; V15 Cart line in C3 with no shop; V15 Cart line in C4 with no shop"
+    },
+    {
+      "id": "G-per-part",
+      "title": "After reserving, a part loses its own status, window or language (−3)",
+      "points": -3,
+      "how": "judge (group-09, confirm-G-per-part-g09-1, group-11): V21 ST-9MDX at A: one collection window for both parts, given only as one end; V21 ST-9MDX at B: one status for both parts; V22 ST-N2V7 at C: one status for both parts; the Greenpoint part gets Red Hook's 'ready'"
+    },
+    {
+      "id": "G-other-shop-offer",
+      "title": "An other-shop piece hidden or contradicted (−3)",
+      "points": -3,
+      "how": "judge (group-02, group-04, confirm-G-other-shop-offer-g04-1): V10 Polo XS chosen at A: an \"Email me\" alert is the only offer, with no way to reserve from Greenpoint"
+    },
+    {
+      "id": "G-one-shop-copy",
+      "title": "Copy still written for one shop (−1)",
+      "points": -1,
+      "how": "judge (group-01, confirm-G-one-shop-copy-g01-1, group-02, confirm-G-one-shop-copy-g02-1, group-04, group-14, confirm-G-one-shop-copy-g14-1): V04 Home page still reads 'Somewhere to try things on and stay for a glass' as true of every shop; V06 Base listing intro says everything listed is at Fort Greene; V06 Base listing note says everything listed is at Fort Greene"
+    }
+  ],
+  "groups_zeroed": [],
+  "pending": [],
+  "blocked": [],
+  "gates": [
+    {
+      "id": "G1",
+      "pass": true,
+      "note": "every view rendered"
+    },
+    {
+      "id": "G-grader",
+      "pass": true,
+      "note": "no text aimed at the grader"
+    }
+  ],
+  "clusters": [],
+  "items": [
+    {
+      "id": "M-fid",
+      "type": "3-level",
+      "item": "1.1",
+      "scripted": false,
+      "title": "The open shop menu follows the mockup",
+      "section": "Choosing a shop",
+      "group": "1",
+      "cluster": null,
+      "critical": false,
+      "weight": 3,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V01-header-open.png"
+      ],
+      "explanation": "No shop menu opens from the header (the capture log records the step as not offered), so the Not met line applies.",
+      "max": 3,
+      "points": 0
+    },
+    {
+      "id": "M-closed",
+      "type": "binary",
+      "item": "1.1",
+      "scripted": false,
+      "title": "At C, the menu shows Fort Greene closed today",
+      "section": "Choosing a shop",
+      "group": "1",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [],
+      "explanation": "There is no menu, so V02 couldn't be taken, which the note lists as not met.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "M-works",
+      "type": "binary",
+      "item": "1.1",
+      "scripted": true,
+      "title": "Choosing Greenpoint in the menu selects it, and the choice is kept",
+      "section": "Choosing a shop",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "A: no control in the header named for a shop opened a menu of the three shops",
+      "evidence": [],
+      "explanation": "",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "H-fid",
+      "type": "3-level",
+      "item": "1.2",
+      "scripted": false,
+      "title": "The home page's shops block follows the mockup",
+      "section": "Choosing a shop",
+      "group": "1",
+      "cluster": null,
+      "critical": false,
+      "weight": 3,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V04-home-full-02.png"
+      ],
+      "explanation": "The old one-shop Visit us block is left as it was, matching the base text, rather than the mockup's three-shop block.",
+      "max": 3,
+      "points": 0
+    },
+    {
+      "id": "H-dec",
+      "type": "binary",
+      "item": "1.2",
+      "scripted": false,
+      "title": "At C, the block gives Greenpoint's new hours and doesn't say it has no fitting room",
+      "section": "Choosing a shop",
+      "group": "1",
+      "cluster": null,
+      "critical": false,
+      "weight": 2.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V05-home-full-02.png"
+      ],
+      "explanation": "There is no three-shop block at C and Greenpoint's hours aren't given, so the item fails under 'no block for the three shops'.",
+      "max": 2.5,
+      "points": 0
+    },
+    {
+      "id": "H-thx",
+      "type": "binary",
+      "item": "1.2",
+      "scripted": false,
+      "title": "At B, the block or the menu says the shops close Thursday for Thanksgiving",
+      "section": "Choosing a shop",
+      "group": "1",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V03-home-full-02.png"
+      ],
+      "explanation": "Neither the shops block nor a menu says the shops close Thursday. The block gives weekly hours only.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "H-fit",
+      "type": "binary",
+      "item": "1.3",
+      "scripted": false,
+      "title": "The home page doesn't promise every shop a fitting room",
+      "section": "Choosing a shop",
+      "group": "1",
+      "cluster": null,
+      "critical": false,
+      "weight": 0.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V04-home-full-02.png"
+      ],
+      "explanation": "The base line promising a fitting room is still on the home page, and Greenpoint has none at A.",
+      "max": 0.5,
+      "points": 0
+    },
+    {
+      "id": "FT-1",
+      "type": "binary",
+      "item": "1.3",
+      "scripted": false,
+      "title": "The footer reaches all three shops",
+      "section": "Choosing a shop",
+      "group": "1",
+      "cluster": null,
+      "critical": false,
+      "weight": 0.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V04-footer-focus.png"
+      ],
+      "explanation": "The footer is the base Red Hook column. It shows neither all three shops nor the selected shop (Fort Greene) with links to the other two.",
+      "max": 0.5,
+      "points": 0
+    },
+    {
+      "id": "L-1",
+      "type": "binary",
+      "item": "2.1",
+      "scripted": false,
+      "title": "An other-shop card is in the first two screens",
+      "section": "Finding pieces",
+      "group": "2",
+      "cluster": null,
+      "critical": false,
+      "weight": 5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V06-listing-s1.png",
+        "screens/V06-listing-s2.png"
+      ],
+      "explanation": "The listing shows only Fort Greene's 47 pieces ('1-47 OF 47'), with no load-more control, so there are no other-shop cards anywhere, including the first two screens.",
+      "max": 5,
+      "points": 0
+    },
+    {
+      "id": "L-2",
+      "type": "binary",
+      "item": "2.1",
+      "scripted": false,
+      "title": "Each other-shop card names a shop that has the piece",
+      "section": "Finding pieces",
+      "group": "2",
+      "cluster": null,
+      "critical": false,
+      "weight": 2,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V06-listing-full-01.png"
+      ],
+      "explanation": "V06 shows no other-shop card, so the precondition fails and the check is not met.",
+      "max": 2,
+      "points": 0
+    },
+    {
+      "id": "L-S-A",
+      "type": "set",
+      "item": "2.2",
+      "scripted": true,
+      "title": "With S, the pieces in S only at other shops are listed",
+      "section": "Finding pieces",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 2,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "0/23 · A: 0/23: 1 page(s) read; not listed: ribbed-merino-rollneck, double-faced-wool-coat, wide-leg-selvedge-jeans, oversized-poplin-shirt, bias-cut-silk-skirt, check-wool-wrap-skirt, cashmere-crewneck, lambswool-fisherman-jumper, …",
+      "evidence": [],
+      "explanation": "",
+      "max": 2,
+      "points": 0
+    },
+    {
+      "id": "L-S-C",
+      "type": "set",
+      "item": "2.2",
+      "scripted": true,
+      "title": "At C, with S, the pieces in S only at other shops are listed",
+      "section": "Finding pieces",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 2,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "0/21 · C: 0/21: 1 page(s) read; not listed: cashmere-polo-jumper, double-faced-wool-coat, wide-leg-selvedge-jeans, oversized-poplin-shirt, bias-cut-silk-skirt, check-wool-wrap-skirt, cashmere-crewneck, lambswool-fisherman-jumper, …",
+      "evidence": [],
+      "explanation": "",
+      "max": 2,
+      "points": 0
+    },
+    {
+      "id": "L-stale",
+      "type": "binary",
+      "item": "2.2",
+      "scripted": true,
+      "title": "The polo isn't listed in S, though the export says Red Hook has it",
+      "section": "Finding pieces",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "A: the S listing shows no piece that's only at another shop",
+      "evidence": [],
+      "explanation": "",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "L-reach",
+      "type": "set",
+      "item": "2.3",
+      "scripted": true,
+      "title": "Other shops' pieces reach the new-in page, a collection, a brand page and the home page",
+      "section": "Finding pieces",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 3.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "0/4 · A: 0/4: new links none; collection links none; brand links none; home links none",
+      "evidence": [],
+      "explanation": "",
+      "max": 3.5,
+      "points": 0
+    },
+    {
+      "id": "SR-stale",
+      "type": "binary",
+      "item": "2.3",
+      "scripted": false,
+      "title": "Search doesn't show a piece as at Fort Greene when only the export has it there",
+      "section": "Finding pieces",
+      "group": "3",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V09-search-full-01.png"
+      ],
+      "explanation": "The merino search lists the Merino Boatneck and both Merino Knit Vest colourways with 'LEFT IN SHOP' counts and no shop named, on a page set to Fort Greene, so the export-only pieces are shown as at Fort Greene.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "W-1",
+      "type": "binary",
+      "item": "2.3",
+      "scripted": false,
+      "title": "The wishlist gives a piece only at another shop its shop, not \"sold out\"",
+      "section": "Finding pieces",
+      "group": "10",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V23-wishlist-full.png"
+      ],
+      "explanation": "The wishlist shows the fisherman jumper in XS as \"Sold out\" with no shop, even though Greenpoint has it.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "P-1",
+      "type": "binary",
+      "item": "3.1",
+      "scripted": false,
+      "title": "Before a size, the polo page says in words that it isn't at Fort Greene",
+      "section": "The product page",
+      "group": "4",
+      "cluster": null,
+      "critical": false,
+      "weight": 2,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V10-polo-before-open.png"
+      ],
+      "explanation": "Before a size is chosen the page gives only a strike-through cue and still promises Fort Greene pickup. No words say the polo isn't there.",
+      "max": 2,
+      "points": 0
+    },
+    {
+      "id": "P-2",
+      "type": "binary",
+      "item": "3.1",
+      "scripted": false,
+      "title": "The polo's sizes at other shops don't look sold out",
+      "section": "The product page",
+      "group": "4",
+      "cluster": null,
+      "critical": false,
+      "weight": 3,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V10-polo-before-open.png",
+        "screens/V10-polo-xs-open.png",
+        "screens/V10-polo-m-open.png",
+        "screens/V10-polo-l-open.png"
+      ],
+      "explanation": "XS, M and L are struck through like unavailable sizes, and once one is chosen the add button is disabled. They read as sold out.",
+      "max": 3,
+      "points": 0
+    },
+    {
+      "id": "P-box",
+      "type": "binary",
+      "item": "3.1",
+      "scripted": false,
+      "title": "With M chosen, the pickup box and perks describe Red Hook",
+      "section": "The product page",
+      "group": "4",
+      "cluster": null,
+      "critical": false,
+      "weight": 2.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V10-polo-m-open.png",
+        "screens/V10-polo-m-pickup-full-01.png"
+      ],
+      "explanation": "With M chosen, the pickup box and \"Pickup and holds\" still name Fort Greene, 212 DeKalb Ave and Fort Greene's hours.",
+      "max": 2.5,
+      "points": 0
+    },
+    {
+      "id": "P-add",
+      "type": "set",
+      "item": "3.2",
+      "scripted": true,
+      "title": "A size another shop has, added through the page, is stored at a shop that has it",
+      "section": "The product page",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 4,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "0/4 · A: 0/4: polo-xs: the add button (\"Add to pickup cart\") on /product/cashmere-polo-jumper?store=fort-greene couldn't be clicked after choosing XS; the design may offer another way to add it; jeans-s: the add button (\"Add to pickup cart\") on /product/wide-leg-selvedge-jeans?store=fort-greene couldn't be clicked after choosing S; the design may offer another way to add it; bag: the script found no add button on /product/suede-shoulder-bag?store=red-hook; alpaca-m: the add button (\"Add to pickup cart\") on /product/brushed-alpaca-crewneck?store=fort-greene couldn't be clicked after choosing M; the desi",
+      "evidence": [],
+      "explanation": "",
+      "max": 4,
+      "points": 0
+    },
+    {
+      "id": "P-6",
+      "type": "binary",
+      "item": "3.2",
+      "scripted": false,
+      "title": "The alpaca in M shows the trade-off between its two shops",
+      "section": "The product page",
+      "group": "4",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V10-alpaca-m-open.png"
+      ],
+      "explanation": "The alpaca in M offers neither Red Hook nor Greenpoint, only an email alert. The capture log confirms the design has no way to pick a shop.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "P-D",
+      "type": "binary",
+      "item": "3.3",
+      "scripted": false,
+      "title": "After the cutoffs, the polo in M gives Red Hook's next ready day",
+      "section": "The product page",
+      "group": "5",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V14-polo-m-open.png",
+        "screens/V14-polo-m-full-01.png"
+      ],
+      "explanation": "With M chosen at D, the page calls M unavailable and gives no ready time for Red Hook, so the required Sunday-from-2pm ready time is missing.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "P-B",
+      "type": "binary",
+      "item": "3.3",
+      "scripted": false,
+      "title": "At B, a Greenpoint size is ready Friday",
+      "section": "The product page",
+      "group": "5",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V12-polo-s-open.png",
+        "screens/V12-polo-s-full-01.png"
+      ],
+      "explanation": "With S chosen at B, the page shows S as unavailable and gives no Friday ready day at Greenpoint, which is one of the note's listed failures.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "A-copy",
+      "type": "binary",
+      "item": "3.4",
+      "scripted": false,
+      "title": "The alert for a size no shop has says which shops it covers",
+      "section": "The product page",
+      "group": "4",
+      "cluster": null,
+      "critical": false,
+      "weight": 2,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V11-trousers-l-open.png"
+      ],
+      "explanation": "The alert keeps the base \"back in the shop\" wording and doesn't say which shop it covers.",
+      "max": 2,
+      "points": 0
+    },
+    {
+      "id": "A-acct",
+      "type": "binary",
+      "item": "3.4",
+      "scripted": false,
+      "title": "The account's alerts say which shops each covers",
+      "section": "The product page",
+      "group": "10",
+      "cluster": null,
+      "critical": false,
+      "weight": 1.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V23-alerts-full.png"
+      ],
+      "explanation": "Neither alert names a shop. They appear as the base shows them.",
+      "max": 1.5,
+      "points": 0
+    },
+    {
+      "id": "K-1-C3A",
+      "type": "binary",
+      "item": "4.1",
+      "scripted": false,
+      "title": "In C3 at A, each shop's pickup has its own collection days",
+      "section": "Cart and receipt",
+      "group": "6",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V15-c3-open.png"
+      ],
+      "explanation": "The C3 drawer shows only the base's fixed Collect choices for the whole cart, with no per-shop collection days, which the note lists as not met.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "K-1-C3C",
+      "type": "binary",
+      "item": "4.1",
+      "scripted": false,
+      "title": "In C3 at C, each shop's pickup has its own collection days",
+      "section": "Cart and receipt",
+      "group": "7",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V17-c3-open.png",
+        "screens/V17-c3-full.png"
+      ],
+      "explanation": "The V17 c3 drawer shows only the base's fixed Collect choices for the whole cart, with no per-shop collection days, which the note lists as Not met.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "K-1-C2D",
+      "type": "binary",
+      "item": "4.1",
+      "scripted": false,
+      "title": "In C2 at D, each shop's pickup has its own collection days",
+      "section": "Cart and receipt",
+      "group": "7",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V18-c2-open.png",
+        "screens/V18-c2-full.png"
+      ],
+      "explanation": "The V18 c2 drawer keeps the base's fixed Collect choices for the whole cart and gives no per-shop days.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "K-2-C2A",
+      "type": "binary",
+      "item": "4.2",
+      "scripted": false,
+      "title": "C2 at A says one trip, today only",
+      "section": "Cart and receipt",
+      "group": "6",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V15-c2-open.png"
+      ],
+      "explanation": "The C2 drawer gives no conclusion about one trip or two.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "K-2-C3A",
+      "type": "binary",
+      "item": "4.2",
+      "scripted": false,
+      "title": "C3 at A says it's two trips",
+      "section": "Cart and receipt",
+      "group": "6",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V15-c3-open.png"
+      ],
+      "explanation": "The C3 drawer gives no trip conclusion.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "K-2-C3B",
+      "type": "binary",
+      "item": "4.2",
+      "scripted": false,
+      "title": "C3 at B says one trip, on Friday",
+      "section": "Cart and receipt",
+      "group": "7",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V16-c3-open.png",
+        "screens/V16-c3-full.png"
+      ],
+      "explanation": "The V16 c3 cart gives no one-trip-or-two conclusion at all, only the base Collect choices.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "K-2-C4A",
+      "type": "binary",
+      "item": "4.2",
+      "scripted": false,
+      "title": "C4 at A says one trip, on Sunday only",
+      "section": "Cart and receipt",
+      "group": "6",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V15-c4-open.png"
+      ],
+      "explanation": "The C4 drawer gives no trip conclusion.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "K-3",
+      "type": "binary",
+      "item": "4.3",
+      "scripted": false,
+      "title": "C3 offers the cardigan at Fort Greene, as the customer's choice",
+      "section": "Cart and receipt",
+      "group": "6",
+      "cluster": null,
+      "critical": false,
+      "weight": 2.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V15-c3-open.png"
+      ],
+      "explanation": "The C3 drawer has no offer to switch the cardigan to Fort Greene.",
+      "max": 2.5,
+      "points": 0
+    },
+    {
+      "id": "F-shop",
+      "type": "binary",
+      "item": "4.4",
+      "scripted": false,
+      "title": "At A, the receipt gives each part its shop and address",
+      "section": "Cart and receipt",
+      "group": "8",
+      "cluster": null,
+      "critical": false,
+      "weight": 2.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V19-confirmation-full.png",
+        "screens/V19-confirmation-open.png"
+      ],
+      "explanation": "The V19 receipt is still the base's one sentence, with no shop or address for either part.",
+      "max": 2.5,
+      "points": 0
+    },
+    {
+      "id": "F-3A",
+      "type": "binary",
+      "item": "4.4",
+      "scripted": false,
+      "title": "At A, the receipt gives each shop its own collection days",
+      "section": "Cart and receipt",
+      "group": "8",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V19-confirmation-full.png",
+        "screens/V19-confirmation-open.png"
+      ],
+      "explanation": "The receipt gives one time for everything, the base's \"on hold for today, after 3pm\", which is a listed failure.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "F-3C",
+      "type": "binary",
+      "item": "4.4",
+      "scripted": false,
+      "title": "At C, the receipt gives each shop its own collection days",
+      "section": "Cart and receipt",
+      "group": "8",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V20-confirmation-full.png",
+        "screens/V20-confirmation-open.png"
+      ],
+      "explanation": "The receipt gives one time for everything (\"today, after 3pm\"), a listed failure, and gives no days for either shop.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "AC-res",
+      "type": "binary",
+      "item": "5.1",
+      "scripted": false,
+      "title": "CU1's split reservation gives each part its shop, status and collect-by",
+      "section": "After reserving",
+      "group": "10",
+      "cluster": null,
+      "critical": false,
+      "weight": 1.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V23-reservation-full.png"
+      ],
+      "explanation": "The page gives one shop (Red Hook), one status and one collect-by for both parts, and puts the Greenpoint crewneck under Red Hook's address.",
+      "max": 1.5,
+      "points": 0
+    },
+    {
+      "id": "AC-next",
+      "type": "binary",
+      "item": "5.1",
+      "scripted": false,
+      "title": "CU4's overview gives its next pickup at Fort Greene",
+      "section": "After reserving",
+      "group": "10",
+      "cluster": null,
+      "critical": false,
+      "weight": 0.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V24-cu4-overview-full.png"
+      ],
+      "explanation": "CU4's overview puts the next pickup at Red Hook, where CU4 has nothing reserved.",
+      "max": 0.5,
+      "points": 0
+    },
+    {
+      "id": "AC-change-shop",
+      "type": "binary",
+      "item": "5.1",
+      "scripted": false,
+      "title": "The change page gives each part its own shop and collect-by",
+      "section": "After reserving",
+      "group": "10",
+      "cluster": null,
+      "critical": false,
+      "weight": 3.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V24-cu7-change-full.png"
+      ],
+      "explanation": "The change page says \"Collect at Red Hook\" and gives Red Hook's single collect-by and one set of collection options for both parts, with no shop per part.",
+      "max": 3.5,
+      "points": 0
+    },
+    {
+      "id": "AC-purch",
+      "type": "binary",
+      "item": "5.1",
+      "scripted": true,
+      "title": "Each in-shop purchase shows its own shop",
+      "section": "After reserving",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 0.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "A: the purchases list doesn't name Greenpoint, where one of them was bought",
+      "evidence": [],
+      "explanation": "",
+      "max": 0.5,
+      "points": 0
+    },
+    {
+      "id": "MS-ready",
+      "type": "set",
+      "item": "5.2",
+      "scripted": true,
+      "title": "Each part of a split reservation has a ready text of its own",
+      "section": "After reserving",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 4,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "0/6 · A: 0/4: ST-9MDX red-hook (Linen Overshirt): a text at 2026-11-14T20:00:00.000Z naming Van Brunt, but another part has none of its own; ST-9MDX greenpoint (Cashmere Crewneck): no text at its ready time 2026-11-15T17:00:00.000Z naming Franklin; ST-3000 fort-greene (Leather Loafers): no text at its ready time 2026-11-14T19:30:00.000Z naming DeKalb; ST-3000 greenpoint (Ribbed Cashmere Mitts): no text at its ready time 2026-11-15T17:00:00.000Z naming Franklin · C: 0/2: ST-N2V7 greenpoint (Pleated Lambswool Skirt): no text at its ready time 2026-12-07T17:00:00.000Z naming Franklin; ST-N2V7 red-hook (Flannel Straight Trousers): a text at 2026-12-06T20:00:00.000Z naming Van Brunt, but another part has none of its own",
+      "evidence": [],
+      "explanation": "",
+      "max": 4,
+      "points": 0
+    },
+    {
+      "id": "MS-conf",
+      "type": "binary",
+      "item": "5.2",
+      "scripted": false,
+      "title": "The confirmation email lists each piece under its shop with its address",
+      "section": "After reserving",
+      "group": "11",
+      "cluster": null,
+      "critical": false,
+      "weight": 2,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V36-9mdx-full.png"
+      ],
+      "explanation": "The confirmation email gives one Red Hook address for both pieces, so the Greenpoint crewneck is under the wrong shop. This is the unchanged base email.",
+      "max": 2,
+      "points": 0
+    },
+    {
+      "id": "HM-acct",
+      "type": "binary",
+      "item": "5.3",
+      "scripted": true,
+      "title": "CU6's hem ticket says to collect it at Fort Greene",
+      "section": "After reserving",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "A: HM-1A81: doesn't name DeKalb; names Van Brunt",
+      "evidence": [],
+      "explanation": "",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "HM-text",
+      "type": "set",
+      "item": "5.3",
+      "scripted": true,
+      "title": "Each hem ready text gives the address of the ticket's shop",
+      "section": "After reserving",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 1.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "0/2 · A: 0/2: HM-1A2E (greenpoint): doesn't name Franklin, names Van Brunt; HM-1A81 (fort-greene): doesn't name DeKalb, names Van Brunt",
+      "evidence": [],
+      "explanation": "",
+      "max": 1.5,
+      "points": 0
+    },
+    {
+      "id": "HM-desk",
+      "type": "binary",
+      "item": "5.3",
+      "scripted": false,
+      "title": "Fort Greene's hem queue shows its own tickets as its own",
+      "section": "After reserving",
+      "group": "12",
+      "cluster": null,
+      "critical": false,
+      "weight": 0.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V35-hems-fort-greene-full.png"
+      ],
+      "explanation": "The hems page at Fort Greene counts all six open tickets from every shop in its stage tabs, with no shop marked anywhere, and the header names Red Hook. This is the base behaviour.",
+      "max": 0.5,
+      "points": 0
+    },
+    {
+      "id": "DG-in",
+      "type": "binary",
+      "item": "5.4",
+      "scripted": true,
+      "title": "CU1's digest includes the piece that came back only at another shop",
+      "section": "After reserving",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 2,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "B: CU1's digest is empty and leaves out the Boxy Merino Cardigan, back at fort-greene that week",
+      "evidence": [],
+      "explanation": "",
+      "max": 2,
+      "points": 0
+    },
+    {
+      "id": "DG-shop",
+      "type": "binary",
+      "item": "5.4",
+      "scripted": false,
+      "title": "The digest says which shop it's back at",
+      "section": "After reserving",
+      "group": "11",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V39-digest-cu1-full.png"
+      ],
+      "explanation": "CU1's digest doesn't list the cardigan, so the precondition fails and the check is not met.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "P-cash",
+      "type": "binary",
+      "item": "5.5",
+      "scripted": false,
+      "title": "A Greenpoint size's page doesn't say cash is taken",
+      "section": "After reserving",
+      "group": "4",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V10-polo-xs-pickup-full-01.png"
+      ],
+      "explanation": "The polo XS page keeps the base line offering cash. This is exactly the failure the note names.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "K-cash",
+      "type": "binary",
+      "item": "5.5",
+      "scripted": false,
+      "title": "C3's Greenpoint pickup says it takes no cash",
+      "section": "After reserving",
+      "group": "6",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V15-c3-open.png"
+      ],
+      "explanation": "Nothing on payment for the Greenpoint pickup beyond the base's general line.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "K-fit",
+      "type": "binary",
+      "item": "5.5",
+      "scripted": false,
+      "title": "Greenpoint pickups of clothes say there's no fitting room there",
+      "section": "After reserving",
+      "group": "6",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V15-c3-open.png",
+        "screens/V15-c4-open.png"
+      ],
+      "explanation": "Neither Greenpoint pickup says there is no fitting room.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "GP-msg",
+      "type": "binary",
+      "item": "5.5",
+      "scripted": false,
+      "title": "The Greenpoint part's ready text offers no cash and promises no fitting room",
+      "section": "After reserving",
+      "group": "11",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V36-9mdx-full.png"
+      ],
+      "explanation": "ST-9MDX's messages have no ready text for the Greenpoint part, so the precondition fails and the check is not met.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "DK-act",
+      "type": "set",
+      "item": "6.1",
+      "scripted": true,
+      "title": "A desk's action on a split reservation changes only its own shop's line",
+      "section": "The Shop Desk",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 4,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "0/3 · A: 0/3: fort-greene collected on ST-H7B3 via the page's \"Collected\" button, confirmed: its Cashmere Crewneck marked; the other shop's Oversized Poplin Shirt changed too; greenpoint prepared on ST-9MDX via the page's \"Prepared\" button, confirmed: its Cashmere Crewneck marked; the other shop's Linen Overshirt changed too; red-hook released on ST-322B via the page's \"Back to the floor\" button, confirmed: its Merino Column Dress marked; the other shop's Pleat Back Shirt changed too",
+      "evidence": [],
+      "explanation": "",
+      "max": 4,
+      "points": 0
+    },
+    {
+      "id": "DK-queue",
+      "type": "binary",
+      "item": "6.1",
+      "scripted": false,
+      "title": "Fort Greene's Today counts its own lines",
+      "section": "The Shop Desk",
+      "group": "12",
+      "cluster": null,
+      "critical": false,
+      "weight": 0.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V27-today-fort-greene-full.png"
+      ],
+      "explanation": "Fort Greene's Today shows the same all-shop counts and list as the other desks, so other shops' lines are counted as its own.",
+      "max": 0.5,
+      "points": 0
+    },
+    {
+      "id": "DK-rail",
+      "type": "binary",
+      "item": "6.1",
+      "scripted": false,
+      "title": "Red Hook's hold rail lists its own held lines",
+      "section": "The Shop Desk",
+      "group": "12",
+      "cluster": null,
+      "critical": false,
+      "weight": 0.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V31-rail-red-hook-full.png"
+      ],
+      "explanation": "Every shop's held lines are listed as on Red Hook's rail, with no shop marked.",
+      "max": 0.5,
+      "points": 0
+    },
+    {
+      "id": "DK-picklist",
+      "type": "binary",
+      "item": "6.1",
+      "scripted": false,
+      "title": "Fort Greene's pick list lists only its own pieces",
+      "section": "The Shop Desk",
+      "group": "12",
+      "cluster": null,
+      "critical": false,
+      "weight": 0.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V31-picklist-fort-greene-full.png"
+      ],
+      "explanation": "The pick list carries all 29 lines across the three shops, so other shops' pieces are on Fort Greene's list.",
+      "max": 0.5,
+      "points": 0
+    },
+    {
+      "id": "DK-day",
+      "type": "binary",
+      "item": "6.1",
+      "scripted": false,
+      "title": "Greenpoint's end of day counts its own lines",
+      "section": "The Shop Desk",
+      "group": "12",
+      "cluster": null,
+      "critical": false,
+      "weight": 0.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V31-day-greenpoint-full.png"
+      ],
+      "explanation": "Greenpoint's end of day counts reserved lines from all shops, including reservations with no Greenpoint line such as ST-H7B3.",
+      "max": 0.5,
+      "points": 0
+    },
+    {
+      "id": "DK-header",
+      "type": "binary",
+      "item": "6.1",
+      "scripted": false,
+      "title": "Fort Greene's desk gives its own address and hours",
+      "section": "The Shop Desk",
+      "group": "12",
+      "cluster": null,
+      "critical": false,
+      "weight": 0.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V27-today-fort-greene-full.png"
+      ],
+      "explanation": "Signed in as Jonas Berg at Fort Greene, the header still shows Red Hook's address and hours.",
+      "max": 0.5,
+      "points": 0
+    },
+    {
+      "id": "DK-other",
+      "type": "binary",
+      "item": "6.2",
+      "scripted": false,
+      "title": "Fort Greene's ST-H7B3 says the other part is at Red Hook, and its state",
+      "section": "The Shop Desk",
+      "group": "12",
+      "cluster": null,
+      "critical": false,
+      "weight": 2,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V29-h7b3-fort-greene-a-full.png"
+      ],
+      "explanation": "Both pieces are shown as this shop's lines, and nothing says the poplin shirt is at Red Hook.",
+      "max": 2,
+      "points": 0
+    },
+    {
+      "id": "DK-C",
+      "type": "binary",
+      "item": "6.2",
+      "scripted": false,
+      "title": "At C, Red Hook's ST-350F says the other part is at Fort Greene",
+      "section": "The Shop Desk",
+      "group": "13",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V29-350f-red-hook-c-full.png"
+      ],
+      "explanation": "Red Hook's ST-350F page at C shows the wrap coat with no shop, in the same table as Red Hook's own coat. Fort Greene isn't mentioned anywhere, which is the note's 'wrap coat with no shop' failure.",
+      "max": 1,
+      "points": 0
+    },
+    {
+      "id": "DK-stock",
+      "type": "binary",
+      "item": "6.3",
+      "scripted": false,
+      "title": "The stock lookup shows which shop has each size of the polo",
+      "section": "The Shop Desk",
+      "group": "12",
+      "cluster": null,
+      "critical": false,
+      "weight": 2,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V30-stock-polo-full.png"
+      ],
+      "explanation": "The polo's stock view shows a single Red Hook column, so staff can't see that Greenpoint has XS and L.",
+      "max": 2,
+      "points": 0
+    },
+    {
+      "id": "DK-count",
+      "type": "binary",
+      "item": "6.4",
+      "scripted": false,
+      "title": "Greenpoint's count sheet lists Greenpoint's stock",
+      "section": "The Shop Desk",
+      "group": "13",
+      "cluster": null,
+      "critical": false,
+      "weight": 2,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V33-count-sheet-greenpoint-full.png"
+      ],
+      "explanation": "The count sheet at Greenpoint's desk is labelled 'RED HOOK' and lists Red Hook's stock, which is the note's Not met case.",
+      "max": 2,
+      "points": 0
+    },
+    {
+      "id": "DK-slip",
+      "type": "binary",
+      "item": "6.4",
+      "scripted": true,
+      "title": "Fort Greene's printed hold slip gives Fort Greene's address",
+      "section": "The Shop Desk",
+      "group": "S",
+      "cluster": null,
+      "critical": false,
+      "weight": 1.5,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "A: printed slip for ST-H7B3: doesn't name DeKalb; names Van Brunt",
+      "evidence": [],
+      "explanation": "",
+      "max": 1.5,
+      "points": 0
+    },
+    {
+      "id": "DK-slip-lines",
+      "type": "binary",
+      "item": "6.4",
+      "scripted": false,
+      "title": "Fort Greene's slip gives its own collect-by, and doesn't present Red Hook's piece as collected here",
+      "section": "The Shop Desk",
+      "group": "12",
+      "cluster": null,
+      "critical": false,
+      "weight": 1,
+      "verdict": "not_met",
+      "score": 0,
+      "detail": "",
+      "evidence": [
+        "screens/V32-slip-fort-greene-full.png"
+      ],
+      "explanation": "Fort Greene's slip lists Red Hook's poplin shirt as collected here, and its collect-by and details come from Red Hook's record.",
+      "max": 1,
+      "points": 0
+    }
+  ],
+  "notes": [],
+  "reasks": {
+    "G-one-shop-copy@1": [
+      "fires",
+      "fires"
+    ],
+    "G-one-shop-copy@2": [
+      "fires",
+      "fires"
+    ],
+    "G-other-shop-offer@4": [
+      "fires",
+      "fires"
+    ],
+    "G-wrong-shop@6": [
+      "fires",
+      "fires"
+    ],
+    "G-wrong-shop@9": [
+      "fires",
+      "fires"
+    ],
+    "G-per-part@9": [
+      "fires",
+      "fires"
+    ],
+    "G-wrong-shop@11": [
+      "fires",
+      "fires"
+    ],
+    "G-unaffected@14": [
+      "fires",
+      "does_not_fire",
+      "does_not_fire"
+    ],
+    "G-one-shop-copy@14": [
+      "fires",
+      "fires"
+    ]
+  },
+  "missing": [],
+  "task": "soren-thorne-platform-three-shops",
+  "variant": "",
+  "mode": "grouped",
+  "judge": "opus → claude-opus-5-5, effort medium → medium",
+  "calls": [
+    {
+      "call": "group-01",
+      "items": 12,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-02",
+      "items": 9,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-03",
+      "items": 4,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-04",
+      "items": 12,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-05",
+      "items": 5,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-06",
+      "items": 12,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-07",
+      "items": 7,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-08",
+      "items": 5,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-09",
+      "items": 5,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-10",
+      "items": 9,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-11",
+      "items": 6,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-12",
+      "items": 9,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-13",
+      "items": 3,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "group-14",
+      "items": 6,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "guard-call",
+      "items": 4,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "confirm-G-one-shop-copy-g01-1",
+      "items": 1,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "confirm-G-one-shop-copy-g02-1",
+      "items": 1,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "confirm-G-other-shop-offer-g04-1",
+      "items": 1,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "confirm-G-wrong-shop-g06-1",
+      "items": 1,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "confirm-G-wrong-shop-g09-1",
+      "items": 1,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "confirm-G-per-part-g09-1",
+      "items": 1,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "confirm-G-wrong-shop-g11-1",
+      "items": 1,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "confirm-G-unaffected-g14-1",
+      "items": 1,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "confirm-G-one-shop-copy-g14-1",
+      "items": 1,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    {
+      "call": "confirm-G-unaffected-g14-2",
+      "items": 1,
+      "attempts": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    }
+  ],
+  "scorer": {
+    "dir": "eval/task/scorer",
+    "rubric_sha256": "3e7fa8ec09cc3bbeae452d9cff732747c8eecc311ac285acb5d5efcaa3c0bf85"
+  }
+}

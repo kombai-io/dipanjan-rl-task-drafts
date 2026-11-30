@@ -1,0 +1,10 @@
+{
+  "V30": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V30-stock-polo-detail", "offered": false, "reason": "Searching 'polo' goes straight to the polo's own view (piece=cashmere-polo-jumper); there is no result row or link to open, so the step is already V30-stock-polo", "evidence": "capture/parts/5/evidence/V30-stock-polo-detail.png" }
+    ],
+    "notOffered": [],
+    "note": "The search result is itself the polo's own view; no separate step to open it."
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "call": "confirm-G-unaffected-g14-2",
+ "group": "14",
+ "items": [
+  "G-unaffected"
+ ],
+ "mode": "per-check",
+ "format": "guard_answer",
+ "views": [
+  "V26",
+  "V34",
+  "V40"
+ ],
+ "pictures": 28,
+ "texts": 3,
+ "hashes": {
+  "rubric.json": "3e7fa8ec09cc3bbeae452d9cff732747c8eecc311ac285acb5d5efcaa3c0bf85",
+  "judge_prompt.md": "747bfbe509b3498d7a7edb187670ae4f4b8af2dd3d699d75fa6de4d877db29ac",
+  "judge_schemas.json": "020f995170d556b9ebe7b2d56db60292be0bdc357da884f225990bbf329e4341",
+  "fact_sheet": "39998a659e203b89c86773fc81f285f1de669bb0c338989e45d5648d6cc1d94b",
+  "build_judge_calls.py": "7854332afe17d18895355387bbeeffcb8d08135226680746b1d459c119e39b0a"
+ }
+}
