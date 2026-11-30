@@ -1,0 +1,158 @@
+===== V29-h7b3-fort-greene-a · /desk/reservations/ST-H7B3?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Fort Greene, Brooklyn
+212 DeKalb Avenue, Brooklyn, NY 11205
+Mon–Sat 10am–6pm, closed Sun
+Today 10am–6pm
+Back to Today
+ST-H7B3 · Samira Haddad
+Print hold slip
+Customer
+Samira Haddad
+Call +1 (347) 555-0193
+Text +1 (347) 555-0193
+Pickup
+Reserved
+Saturday 14 November, 10:15am
+Collection choice
+Today, after 3pm
+Fort Greene
+Ready from Saturday 14 November, 12:15pm · hold ends Monday 16 November, 12:15pm
+Red Hook
+Ready from Saturday 14 November, 1pm · hold ends Monday 16 November, 1pm
+Some pieces on this reservation are at Red Hook · 317 Van Brunt St. Those are prepared and handed over at that shop. The actions below only change the pieces here.
+Lines
+PIECE
+COLLECT AT
+SIZE
+QTY
+PREPARED
+COLLECTED
+BACK TO THE FLOOR
+CANCELLED
+Cashmere Crewneck
+S
+1
+Saturday 14 November, 12:15pm
+—
+—
+—
+Oversized Poplin Shirt
+XS
+1
+Saturday 14 November, 1pm
+—
+—
+—
+Prepared (disabled)
+Collected
+Back to the floor
+Resend ready text
+Notes
+No notes yet.
+Add a note
+[field: ]
+Save note
+Activity history
+No desk actions recorded yet.
+
+===== V29-350f-red-hook-c · /desk/reservations/ST-350F?now=2026-12-06T15%3A00 =====
+Søren & Thorne
+SHOP DESK
+Maya Lindqvist MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 12pm–6pm
+Back to Today
+ST-350F · Jia Reed
+Print hold slip
+Customer
+Jia Reed
+Call +1 (917) 555-4234
+Text +1 (917) 555-4234
+reed.jia@example.com
+Pickup
+Reserved
+Saturday 5 December, 1:33pm
+Collection choice
+Later this week
+Red Hook
+Ready from Saturday 5 December, 3:33pm · hold ends Monday 7 December, 3:33pm
+Fort Greene
+Ready from Saturday 5 December, 3:33pm · hold ends Monday 7 December, 3:33pm
+Some pieces on this reservation are at Fort Greene · 212 DeKalb Ave. Those are prepared and handed over at that shop. The actions below only change the pieces here.
+Lines
+PIECE
+COLLECT AT
+SIZE
+QTY
+PREPARED
+COLLECTED
+BACK TO THE FLOOR
+CANCELLED
+Short Collar Coat
+S
+1
+Saturday 5 December, 3:46pm
+—
+—
+—
+Unlined Double-Faced Wool Wrap Coat
+M
+1
+Saturday 5 December, 3:46pm
+—
+—
+—
+Prepared (disabled)
+Collected
+Back to the floor
+Resend ready text
+Notes
+No notes yet.
+Add a note
+[field: ]
+Save note
+Activity history
+No desk actions recorded yet.

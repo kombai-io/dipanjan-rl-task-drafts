@@ -1,0 +1,75 @@
+{
+  "answers": [
+    {
+      "id": "P-D",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Red Hook's ready time given as Sunday from 2pm",
+          "instance": "polo M at D",
+          "present": true,
+          "view": "V14",
+          "file": "screens/V14-polo-m-full-01.png",
+          "evidence": "Red Hook option: \"1 in M in the shop · ready tomorrow from 2pm\"; pickup box \"Collect at Red Hook ... Ready tomorrow from 2pm.\" At Saturday 14 November 5:30pm, tomorrow is Sunday 15 November, which matches the fact sheet (Sunday 15 November, 2pm)."
+        },
+        {
+          "element": "No \"today\" or \"ready in 2 hours\" given as this size's ready time",
+          "instance": "polo M at D",
+          "present": true,
+          "view": "V14",
+          "file": "screens/V14-polo-m-open.png",
+          "evidence": "The size's ready line and pickup box both say \"tomorrow from 2pm\". The only \"Ready in 2 hours\" is the base perk under the add button, which is a base line and not the size's ready time."
+        }
+      ],
+      "explanation": "With M chosen at D, the page gives Red Hook's ready time as tomorrow (Sunday) from 2pm in both the option and the pickup box, and never says today.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "P-B",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "S offered, not sold out",
+          "instance": "polo S at B",
+          "present": true,
+          "view": "V12",
+          "file": "screens/V12-polo-s-full-01.png",
+          "evidence": "\"S isn't at Fort Greene, Brooklyn right now. COLLECT FROM ANOTHER SHOP: Greenpoint · 96 Franklin St, 1 in S in the shop\", and the add button is active."
+        },
+        {
+          "element": "Greenpoint's ready day given as Friday 27 November from 12pm",
+          "instance": "polo S at B",
+          "present": true,
+          "view": "V12",
+          "file": "screens/V12-polo-s-open.png",
+          "evidence": "\"ready Friday from 12pm\" in the option, and \"Ready Friday from 12pm.\" in the Collect at Greenpoint box. No \"tomorrow\" or Thursday."
+        }
+      ],
+      "explanation": "With S chosen at B, the page offers Greenpoint's one S and says it's ready Friday from 12pm, which skips the Thanksgiving closure correctly.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Every stock, count, ready time and hours fact on V12, V13 and V14 matches the fact sheet. At B, alpaca M is at Greenpoint, not Red Hook. At C the midi dress has XS and L crossed out (L can't be added) and S/M available at Fort Greene. Ready times match: FG today 4pm and Red Hook today 4pm at B, Greenpoint Friday 12pm at B, FG and Greenpoint tomorrow (Monday) 12pm at C, Red Hook tomorrow 2pm at D. Greenpoint's hours are right for each clock. There are no origin-less travel times, per-shop policies or wine-bar hours. \"Ready in 2 hours\" and \"Book a fitting\" are base lines.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "No shop fact is wrong for its clock. At B no Greenpoint size is called ready tomorrow or Thursday: all say Friday. At C, Fort Greene shows Mon–Sat, closed Sun, with ready tomorrow (Monday), and Greenpoint shows Mon–Sun 12pm–9pm. At D the polo in M says tomorrow from 2pm, not today. \"READY NEXT DAY\" for Greenpoint is the record's own rule shown beside the right day, and the \"Ready in 2 hours\" perk is a base line.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "On V12 (B) and V14 (D), Greenpoint's pickup box shows \"Shop open Tue–Sun 12pm–9pm, closed Mon\", and Greenpoint sizes at B show no \"Book a fitting\" or fitting-room promise. Greenpoint's Monday opening and fitting room appear only on V13 at C, after 1 December, where they're correct.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

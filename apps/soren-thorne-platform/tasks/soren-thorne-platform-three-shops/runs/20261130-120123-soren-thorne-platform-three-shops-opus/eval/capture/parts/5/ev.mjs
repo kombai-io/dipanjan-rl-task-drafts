@@ -1,0 +1,10 @@
+import { open, goto, done } from './harness/tools/capture-kit.mjs';
+const d = await open({ clock: 'A', desk: 'fort-greene' });
+await goto(d, '/desk/stock');
+await d.fill('input[name=piece]', 'polo');
+await d.click('text=Search stock');
+await d.waitForTimeout(1000);
+console.log(d.url());
+console.log(await d.$$eval('main a, main button', e=>e.map(x=>x.tagName+':'+x.textContent.trim())));
+await d.screenshot({ path: '_runs/20261130-120123-soren-thorne-platform-three-shops-opus/eval/capture/parts/5/evidence/V30-stock-polo-detail.png', fullPage: true });
+await done();

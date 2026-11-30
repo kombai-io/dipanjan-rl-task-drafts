@@ -1,0 +1,9 @@
+{
+  "checks": [
+    {
+      "id": "DG-in",
+      "pass": true,
+      "detail": "CU1's digest names the Boxy Merino Cardigan (back at fort-greene)"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "V01": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V02": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V03": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V04": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V05": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V06": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V06-listing-expanded",
+        "offered": false,
+        "reason": "The listing has no control that reveals more pieces on the same page. The only buttons are the shop buttons and the intro's Read more (already open in the script's pictures). The page-number links (1, 2, Next) load a separate page (page=2).",
+        "evidence": [
+          "capture/parts/1/evidence/V06-listing-bottom.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "V06-listing-expanded: The listing has no control that reveals more pieces on the same page. The only buttons are the shop buttons and the intro's Read more (already open in the script's pictures). The page-number links (1, 2, Next) load a separate page (page=2)."
+    ]
+  },
+  "V07": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V08": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V08-listing-s-p<n>",
+        "offered": false,
+        "reason": "At C the S listing (38 items) has no page links and no Next. Opening &page=2 by hand shows the same 38 products as page 1, so there is no second page.",
+        "evidence": [
+          "capture/parts/1/evidence/V08-listing-s-p2.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "V08-listing-s-p<n>: At C the S listing (38 items) has no page links and no Next. Opening &page=2 by hand shows the same 38 products as page 1, so there is no second page."
+    ]
+  },
+  "V09": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V10": {
+    "status": "captured",
+    "unsaved": [],
+    "notOffered": []
+  },
+  "V11": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V12": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V13": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V14": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V15-c3-switched",
+        "offered": false,
+        "reason": "The C3 drawer has per-line quantity and Remove controls and per-shop collection time choices, but no control to collect a piece at another shop; its note says pieces are not moved between shops.",
+        "evidence": [
+          "capture/parts/3/evidence/V15-c3-switched.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "V15-c3-switched: The C3 drawer has per-line quantity and Remove controls and per-shop collection time choices, but no control to collect a piece at another shop; its note says pieces are not moved between shops."
+    ],
+    "note": "Script's c1-c4 saves left as they were."
+  },
+  "V16": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V17": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V18": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V19": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V20": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V21": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V22": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V23": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V24": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V25": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V26": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V27": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V28": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V29": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V30": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V30-stock-polo-detail",
+        "offered": false,
+        "reason": "Searching 'polo' matches one piece and the page goes straight to that piece's view (URL gains piece=cashmere-polo-jumper), which is what V30-stock-polo shows. There is no link or button named for the polo to open a further view.",
+        "evidence": [
+          "capture/parts/5/evidence/V30-stock-polo-detail.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "V30-stock-polo-detail: Searching 'polo' matches one piece and the page goes straight to that piece's view (URL gains piece=cashmere-polo-jumper), which is what V30-stock-polo shows. There is no link or button named for the polo to open a further view."
+    ]
+  },
+  "V31": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V32": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V33": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V34": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V35": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V36": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V37": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V38": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V39": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V40": {
+    "status": "captured",
+    "notOffered": []
+  }
+}

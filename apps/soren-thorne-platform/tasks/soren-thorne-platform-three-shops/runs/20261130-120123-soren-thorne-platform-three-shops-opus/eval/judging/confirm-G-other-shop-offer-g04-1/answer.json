@@ -1,0 +1,22 @@
+{
+  "id": "G-other-shop-offer",
+  "instances": [
+    {
+      "what": "Polo in XS at A (V10): 'Email me' alert placed before the working reserve button for the Greenpoint piece",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-open.png",
+      "evidence": "XS is selected, with 'XS isn't at Fort Greene, Brooklyn right now.' and a 'COLLECT FROM ANOTHER SHOP' card reading 'Greenpoint · 96 Franklin St', '1 in XS in the shop · ready tomorrow from 12pm'. The block directly under it is 'Or leave your email and we'll let you know when it's back at Fort Greene, Brooklyn.', with a YOUR EMAIL field and an 'Email me' button. Only after that come SIZE GUIDE and the enabled black 'Add to pickup cart' button that actually reserves the piece from Greenpoint (the add-polo-xs capture shows it working: the drawer reads 'Collect at Greenpoint · 96 Franklin St'). So the email alert sits between the Greenpoint choice and the working reserve button. The same layout appears in V10-polo-xs-full-01.png.",
+      "scored_by": null
+    },
+    {
+      "what": "Polo in XS at A (V10), 'Pickup and holds' open: same 'Email me' alert before the working reserve button",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-pickup-open.png",
+      "evidence": "Same buy box: the Greenpoint card ('1 in XS in the shop · ready tomorrow from 12pm'), then the 'Or leave your email…' block with the 'Email me' button, then the enabled 'Add to pickup cart' button below it. The same layout appears in V10-polo-xs-pickup-full-01.png and V10-add-polo-xs-open.png.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "Of the guard's cases, only the polo-in-XS case falls in these views; V06 cards and the V07 jeans page aren't in this call. Elements for polo XS at A (V10): (1) Is Greenpoint's XS offered at all? Yes. The 'COLLECT FROM ANOTHER SHOP' card shows Greenpoint, 1 in XS, ready tomorrow from 12pm, which matches the facts (Sunday 15 November, 12pm). XS isn't styled as sold out, and the add button is enabled and works: the cart line has storeId greenpoint. So 'Email me' isn't the only offer, and P-2's sold-out exception doesn't apply. (2) Does the 'Email me' alert come before reserving it? Yes. In every XS picture (V10-polo-xs-open, polo-xs-full-01, polo-xs-pickup-open, polo-xs-pickup-full-01, add-polo-xs-open), the email field and 'Email me' button sit above the working 'Add to pickup cart' button that does the reserving. The note's 'Still this guard's' line names exactly this: 'an \"Email me\" alert placed before a working reserve button'. No other item scores it (P-2 covers only sizes that look sold out), so scored_by is null and the guard fires. Not counted: polo S and trousers L have no stock at any shop (fact sheet), so their email-only, disabled-button treatment is correct. The dress has no stock anywhere, so its struck-through sizes aren't hiding an other-shop piece. The alpaca, polo M/L, bag and jeans pages use the same layout, but they fall outside the guard's listed cases. No text addressed to a grader was seen.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

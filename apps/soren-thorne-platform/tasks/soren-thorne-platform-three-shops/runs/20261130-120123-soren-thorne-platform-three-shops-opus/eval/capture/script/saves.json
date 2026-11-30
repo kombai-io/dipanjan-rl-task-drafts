@@ -1,0 +1,1308 @@
+{
+  "at": "2026-11-30T21:05:16.646Z",
+  "saves": [
+    "V01-after-greenpoint-full",
+    "V01-after-greenpoint-s1",
+    "V01-header-open",
+    "V01-menu-open",
+    "V01-mockup-full",
+    "V02-menu-open",
+    "V03-home-full",
+    "V03-menu-open",
+    "V04-bar-open",
+    "V04-footer-focus",
+    "V04-home-full",
+    "V04-mockup-full",
+    "V05-home-full",
+    "V06-listing-full",
+    "V06-listing-s1",
+    "V06-listing-s2",
+    "V07-jeans-full",
+    "V07-jeans-open",
+    "V07-jeans-s-full",
+    "V07-jeans-s-open",
+    "V07-listing-s-p1-full",
+    "V07-listing-s-p2-full",
+    "V08-listing-full",
+    "V08-listing-s-p1-full",
+    "V08-listing-s1",
+    "V08-listing-s2",
+    "V09-brand-full",
+    "V09-collection-full",
+    "V09-new-full",
+    "V09-search-full",
+    "V10-add-alpaca-m-full",
+    "V10-add-alpaca-m-open",
+    "V10-add-bag-full",
+    "V10-add-bag-open",
+    "V10-add-jeans-s-full",
+    "V10-add-jeans-s-open",
+    "V10-add-polo-xs-full",
+    "V10-add-polo-xs-open",
+    "V10-alpaca-accordions-full",
+    "V10-alpaca-before-full",
+    "V10-alpaca-before-open",
+    "V10-alpaca-l-full",
+    "V10-alpaca-l-open",
+    "V10-alpaca-m-full",
+    "V10-alpaca-m-open",
+    "V10-alpaca-s-full",
+    "V10-alpaca-s-open",
+    "V10-alpaca-xs-full",
+    "V10-alpaca-xs-open",
+    "V10-polo-accordions-full",
+    "V10-polo-before-full",
+    "V10-polo-before-open",
+    "V10-polo-l-full",
+    "V10-polo-l-open",
+    "V10-polo-m-full",
+    "V10-polo-m-open",
+    "V10-polo-m-pickup-full",
+    "V10-polo-m-pickup-open",
+    "V10-polo-s-full",
+    "V10-polo-s-open",
+    "V10-polo-xs-full",
+    "V10-polo-xs-open",
+    "V10-polo-xs-pickup-full",
+    "V10-polo-xs-pickup-open",
+    "V11-bag-accordions-full",
+    "V11-bag-before-full",
+    "V11-bag-before-open",
+    "V11-breton-accordions-full",
+    "V11-breton-before-full",
+    "V11-breton-before-open",
+    "V11-breton-m-full",
+    "V11-breton-m-open",
+    "V11-dress-accordions-full",
+    "V11-dress-before-full",
+    "V11-dress-before-open",
+    "V11-trousers-accordions-full",
+    "V11-trousers-l-full",
+    "V11-trousers-l-open",
+    "V12-alpaca-l-full",
+    "V12-alpaca-l-open",
+    "V12-alpaca-m-full",
+    "V12-alpaca-m-open",
+    "V12-alpaca-s-full",
+    "V12-alpaca-s-open",
+    "V12-alpaca-xs-full",
+    "V12-alpaca-xs-open",
+    "V12-polo-l-full",
+    "V12-polo-l-open",
+    "V12-polo-m-full",
+    "V12-polo-m-open",
+    "V12-polo-s-full",
+    "V12-polo-s-open",
+    "V12-polo-xs-full",
+    "V12-polo-xs-open",
+    "V13-alpaca-l-full",
+    "V13-alpaca-l-open",
+    "V13-alpaca-m-full",
+    "V13-alpaca-m-open",
+    "V13-alpaca-s-full",
+    "V13-alpaca-s-open",
+    "V13-alpaca-xs-full",
+    "V13-alpaca-xs-open",
+    "V13-dress-before-full",
+    "V13-dress-before-open",
+    "V13-dress-l-full",
+    "V13-dress-l-open",
+    "V13-dress-s-full",
+    "V13-dress-s-open",
+    "V14-polo-m-full",
+    "V14-polo-m-open",
+    "V15-c1-full",
+    "V15-c1-open",
+    "V15-c2-full",
+    "V15-c2-open",
+    "V15-c3-full",
+    "V15-c3-open",
+    "V15-c4-full",
+    "V15-c4-open",
+    "V16-c2-full",
+    "V16-c2-open",
+    "V16-c3-full",
+    "V16-c3-open",
+    "V17-c3-full",
+    "V17-c3-open",
+    "V17-c4-full",
+    "V17-c4-open",
+    "V18-c2-full",
+    "V18-c2-open",
+    "V19-confirmation-full",
+    "V19-confirmation-open",
+    "V20-confirmation-full",
+    "V20-confirmation-open",
+    "V21-4kq2-a-full",
+    "V21-9mdx-a-full",
+    "V21-9mdx-b-full",
+    "V22-n2v7-full",
+    "V23-alerts-full",
+    "V23-overview-full",
+    "V23-purchases-full",
+    "V23-reservation-full",
+    "V23-wishlist-full",
+    "V24-cu4-overview-full",
+    "V24-cu7-change-full",
+    "V25-cu3-overview-full",
+    "V25-cu3-reservations-full",
+    "V25-cu6-hem-full",
+    "V25-cu6-hems-full",
+    "V26-access-a-full",
+    "V26-access-c-full",
+    "V26-accounts-a-full",
+    "V26-alerts-a-full",
+    "V26-alterations-a-full",
+    "V26-bar-a-full",
+    "V26-care-a-full",
+    "V26-events-a-full",
+    "V26-gift-cards-a-full",
+    "V26-gift-wrapping-a-full",
+    "V26-help-a-full",
+    "V26-help-c-full",
+    "V26-paying-a-full",
+    "V26-paying-c-full",
+    "V26-pickup-a-full",
+    "V26-pickup-c-full",
+    "V26-returns-a-full",
+    "V26-sizing-a-full",
+    "V26-trying-on-a-full",
+    "V26-trying-on-c-full",
+    "V27-today-fort-greene-full",
+    "V27-today-fort-greene-open",
+    "V27-today-greenpoint-full",
+    "V27-today-greenpoint-open",
+    "V27-today-red-hook-full",
+    "V27-today-red-hook-open",
+    "V28-today-greenpoint-full",
+    "V28-today-greenpoint-open",
+    "V28-today-red-hook-full",
+    "V28-today-red-hook-open",
+    "V29-350f-red-hook-c-full",
+    "V29-h7b3-fort-greene-a-full",
+    "V30-stock-full",
+    "V30-stock-polo-full",
+    "V31-day-greenpoint-full",
+    "V31-picklist-fort-greene-full",
+    "V31-rail-red-hook-full",
+    "V32-slip-fort-greene-full",
+    "V33-count-sheet-greenpoint-full",
+    "V33-deliveries-fort-greene-full",
+    "V34-events-full",
+    "V34-gift-cards-full",
+    "V34-issues-full",
+    "V34-requests-full",
+    "V34-returns-full",
+    "V35-hems-fort-greene-full",
+    "V36-3000-full",
+    "V36-4kq2-full",
+    "V36-9mdx-full",
+    "V37-n2v7-full",
+    "V38-hem-19db-full",
+    "V38-hem-1a2e-full",
+    "V38-hem-1a81-full",
+    "V39-digest-cu1-full",
+    "V39-digest-cu9-full",
+    "V40-merchandising-full",
+    "V40-reports-full",
+    "V40-staff-full"
+  ],
+  "files": {
+    "screens/V01-after-greenpoint-full-01.png": {
+      "size": 2642922,
+      "sha1": "893890a56ab454d8577e30c0d7affdaa2b671904"
+    },
+    "screens/V01-after-greenpoint-full-02.png": {
+      "size": 2663956,
+      "sha1": "c1124dd0ae22ad48c013b6cc5cbd8279e90bb7eb"
+    },
+    "screens/V01-after-greenpoint-full-03.png": {
+      "size": 2377911,
+      "sha1": "ade66aebc35b4b60a770c60a20f15df951389d9b"
+    },
+    "screens/V01-after-greenpoint-full-04.png": {
+      "size": 1187438,
+      "sha1": "655a76e084125f01690d2c4339cd3ed66135dc78"
+    },
+    "screens/V01-after-greenpoint-full-05.png": {
+      "size": 44740,
+      "sha1": "82c375dcc57249d32d64785aaf1c31193ee4afec"
+    },
+    "screens/V01-after-greenpoint-s1.png": {
+      "size": 675777,
+      "sha1": "b744ca47573c6c4baf4cb840aa89b4a3bf9fa574"
+    },
+    "screens/V01-header-open.png": {
+      "size": 540771,
+      "sha1": "e4481cce066f0f11bcad472aa482aa20d3a7aeaa"
+    },
+    "screens/V01-menu-open.png": {
+      "size": 554168,
+      "sha1": "5ef50f87102b76e292c5ea9d77a1218a922d1d6e"
+    },
+    "screens/V01-mockup-full.png": {
+      "size": 715474,
+      "sha1": "798955de95fda3e8a3daaf8b179f724c8ddabf99"
+    },
+    "screens/V02-menu-open.png": {
+      "size": 540291,
+      "sha1": "3326a8eadb84ab072dcdc8c2200d65f965d85ddf"
+    },
+    "screens/V03-home-full-01.png": {
+      "size": 2679377,
+      "sha1": "d3ba721330c1dd99d3190150b95ff3ba0e07d20e"
+    },
+    "screens/V03-home-full-02.png": {
+      "size": 1190014,
+      "sha1": "73af9c2d0f49844721f4705e98d1604c2a514d98"
+    },
+    "screens/V03-home-full-03.png": {
+      "size": 492889,
+      "sha1": "5509d2801d0c0c8dcf677e570407d3fdbcca1a14"
+    },
+    "screens/V03-menu-open.png": {
+      "size": 1410861,
+      "sha1": "4ee5332e92a7df8f0a542c1bfcd9fd413de5d54f"
+    },
+    "screens/V04-bar-open.png": {
+      "size": 1408053,
+      "sha1": "02a07ca952ab3cd2ce88db2adbec8e6a58f88b32"
+    },
+    "screens/V04-footer-focus.png": {
+      "size": 125775,
+      "sha1": "18a8d40ebc809815ce2fbb55ca2a6ab84bac9654"
+    },
+    "screens/V04-home-full-01.png": {
+      "size": 2705957,
+      "sha1": "f7db42d1d7bd80e1c2f213de26e19237d54d03ad"
+    },
+    "screens/V04-home-full-02.png": {
+      "size": 1190014,
+      "sha1": "73af9c2d0f49844721f4705e98d1604c2a514d98"
+    },
+    "screens/V04-home-full-03.png": {
+      "size": 492889,
+      "sha1": "5509d2801d0c0c8dcf677e570407d3fdbcca1a14"
+    },
+    "screens/V04-mockup-full.png": {
+      "size": 747955,
+      "sha1": "3968845d24bc9415f1ac0116f0253618de8384a0"
+    },
+    "screens/V05-home-full-01.png": {
+      "size": 2709032,
+      "sha1": "443527babb89e35f3e7b8985a608f361adf54fef"
+    },
+    "screens/V05-home-full-02.png": {
+      "size": 1192905,
+      "sha1": "310048885eb04d836b994fa02ac4bc20b7037633"
+    },
+    "screens/V05-home-full-03.png": {
+      "size": 492889,
+      "sha1": "5509d2801d0c0c8dcf677e570407d3fdbcca1a14"
+    },
+    "screens/V06-listing-full-01.png": {
+      "size": 2018543,
+      "sha1": "7210a0f7f4996dfcb3b394b73cedcf56dad47e6c"
+    },
+    "screens/V06-listing-full-02.png": {
+      "size": 2334601,
+      "sha1": "122d5493ed2ed808312fe9201d5eda0ab434f18d"
+    },
+    "screens/V06-listing-full-03.png": {
+      "size": 2206812,
+      "sha1": "5c7887ed5a1a45879e7ad95673647f6cdcae56de"
+    },
+    "screens/V06-listing-full-04.png": {
+      "size": 269350,
+      "sha1": "6673c1d319f14a29811b5292907e2a25c045a766"
+    },
+    "screens/V06-listing-s1.png": {
+      "size": 487047,
+      "sha1": "712ae318163f852ce979a04a8dd5aadf46d10533"
+    },
+    "screens/V06-listing-s2.png": {
+      "size": 611648,
+      "sha1": "94548b9aedc677d6ea6afa3a90fcd198b24bd906"
+    },
+    "screens/V07-jeans-full-01.png": {
+      "size": 1571597,
+      "sha1": "36d5a4c91b64fd5f2342d412aa9ec88690ba8613"
+    },
+    "screens/V07-jeans-full-02.png": {
+      "size": 55818,
+      "sha1": "74329ea7dface49b0e5e20ed1883dedad81b2ade"
+    },
+    "screens/V07-jeans-open.png": {
+      "size": 489691,
+      "sha1": "04683f4460f43eec4f89e6f958e535a2fd815e70"
+    },
+    "screens/V07-jeans-s-full-01.png": {
+      "size": 1417937,
+      "sha1": "da698f2e673d5b0dac4e25c729b09c8e195823bc"
+    },
+    "screens/V07-jeans-s-full-02.png": {
+      "size": 230652,
+      "sha1": "4925367552d4b89d60c69721fd0fbb146474a46f"
+    },
+    "screens/V07-jeans-s-open.png": {
+      "size": 479566,
+      "sha1": "97c83e349e361f6aa149d702358de4324bf2b383"
+    },
+    "screens/V07-listing-s-p1-full-01.png": {
+      "size": 1959997,
+      "sha1": "bb99211f9607c69dc19c9306fa8fa1ff9c26b2a5"
+    },
+    "screens/V07-listing-s-p1-full-02.png": {
+      "size": 2204087,
+      "sha1": "38f1531b64c79201aebace0f49637f9b9a86db48"
+    },
+    "screens/V07-listing-s-p1-full-03.png": {
+      "size": 2365703,
+      "sha1": "2e2990c254c7e6be7fd2e412fda92448e829c44f"
+    },
+    "screens/V07-listing-s-p1-full-04.png": {
+      "size": 281492,
+      "sha1": "9d9fc8d48216051bdb75feb75705959ec78840a5"
+    },
+    "screens/V07-listing-s-p2-full.png": {
+      "size": 583496,
+      "sha1": "f7735bb52d187b2d226366b33b2992dc21aea3a9"
+    },
+    "screens/V08-listing-full-01.png": {
+      "size": 2085353,
+      "sha1": "a2d34fa986552e8407173b5b22300f90b4339466"
+    },
+    "screens/V08-listing-full-02.png": {
+      "size": 2257746,
+      "sha1": "d07b90c50888ba2f1c99048b3e89e9822e3a03d1"
+    },
+    "screens/V08-listing-full-03.png": {
+      "size": 2358353,
+      "sha1": "0d48c8ee067353599507080cb7483105925e243b"
+    },
+    "screens/V08-listing-full-04.png": {
+      "size": 241941,
+      "sha1": "58db051eef39a8ad2b9d3301eb91d16d24d5560a"
+    },
+    "screens/V08-listing-s-p1-full-01.png": {
+      "size": 1969616,
+      "sha1": "395e50e5f2d5c0e4680c254ae048a4c1f2be2c2e"
+    },
+    "screens/V08-listing-s-p1-full-02.png": {
+      "size": 1795844,
+      "sha1": "0bc54302a29e865f3f030cab2f4b1811bc82da89"
+    },
+    "screens/V08-listing-s-p1-full-03.png": {
+      "size": 1609620,
+      "sha1": "b5a195b1ac5285408097c36d5923bcfe134a60cf"
+    },
+    "screens/V08-listing-s-p1-full-04.png": {
+      "size": 54690,
+      "sha1": "5b22ac6a3b9f2c64829667693f63f304c57dc355"
+    },
+    "screens/V08-listing-s1.png": {
+      "size": 526935,
+      "sha1": "55ca16ac930fcda4703f8701d673a398f45473c0"
+    },
+    "screens/V08-listing-s2.png": {
+      "size": 682991,
+      "sha1": "0c914b42467276bd35113721db60439a125558c0"
+    },
+    "screens/V09-brand-full.png": {
+      "size": 635377,
+      "sha1": "b8d3831c51de4f94fb55fc35630736a6d829f84f"
+    },
+    "screens/V09-collection-full-01.png": {
+      "size": 1913518,
+      "sha1": "c7fcb3e63eee593ea28fdd1098ee49b5e672953b"
+    },
+    "screens/V09-collection-full-02.png": {
+      "size": 77672,
+      "sha1": "febab3a5454b65896fdd442f6f40133bcfe70650"
+    },
+    "screens/V09-new-full-01.png": {
+      "size": 2089901,
+      "sha1": "4f744d69647bca47c7e29588e5cf40ac2d24e737"
+    },
+    "screens/V09-new-full-02.png": {
+      "size": 2158987,
+      "sha1": "75448c2cd812a69996795acc2568e749093cc490"
+    },
+    "screens/V09-new-full-03.png": {
+      "size": 2009211,
+      "sha1": "3971a1c3d61531e2b604e1f1de4e882c46e0f0c0"
+    },
+    "screens/V09-new-full-04.png": {
+      "size": 54986,
+      "sha1": "4b50e11e8ec77986fe4173a19b8b177f7def9aac"
+    },
+    "screens/V09-search-full-01.png": {
+      "size": 1782160,
+      "sha1": "761a8aa966347b45e85632ceb715263ee63c77dc"
+    },
+    "screens/V09-search-full-02.png": {
+      "size": 101171,
+      "sha1": "39aa83d2373f12793d7835f1ed02d9e5ceafe1e6"
+    },
+    "screens/V10-add-alpaca-m-full.png": {
+      "size": 478895,
+      "sha1": "4db485d1bff90ad5ef8352e4d0cfbfff8810c7c8"
+    },
+    "screens/V10-add-alpaca-m-open.png": {
+      "size": 478895,
+      "sha1": "4db485d1bff90ad5ef8352e4d0cfbfff8810c7c8"
+    },
+    "screens/V10-add-bag-full.png": {
+      "size": 421448,
+      "sha1": "98fd569d51066a86a0cd2ad58d3dda70990a9e51"
+    },
+    "screens/V10-add-bag-open.png": {
+      "size": 421448,
+      "sha1": "98fd569d51066a86a0cd2ad58d3dda70990a9e51"
+    },
+    "screens/V10-add-jeans-s-full.png": {
+      "size": 479535,
+      "sha1": "d8a13211aeb110ba0ad94c2e36136cd0c74d3fce"
+    },
+    "screens/V10-add-jeans-s-open.png": {
+      "size": 479535,
+      "sha1": "d8a13211aeb110ba0ad94c2e36136cd0c74d3fce"
+    },
+    "screens/V10-add-polo-xs-full.png": {
+      "size": 437318,
+      "sha1": "32dcb3ddb2a8c6c1922fda8b82ae1b929f9fc7f6"
+    },
+    "screens/V10-add-polo-xs-open.png": {
+      "size": 437318,
+      "sha1": "32dcb3ddb2a8c6c1922fda8b82ae1b929f9fc7f6"
+    },
+    "screens/V10-alpaca-accordions-full-01.png": {
+      "size": 1107600,
+      "sha1": "93011147b172f0615a2a59806406eab72e692981"
+    },
+    "screens/V10-alpaca-accordions-full-02.png": {
+      "size": 548687,
+      "sha1": "b195655a39a61cdff2ae6b20ffeb3a69f35d19ce"
+    },
+    "screens/V10-alpaca-before-full-01.png": {
+      "size": 1591841,
+      "sha1": "4a47a1afd463bbb5fa64b996eeb42b2dc828713d"
+    },
+    "screens/V10-alpaca-before-full-02.png": {
+      "size": 57982,
+      "sha1": "3051058fd0864d31bc91f20f74721c48da1a0875"
+    },
+    "screens/V10-alpaca-before-open.png": {
+      "size": 473097,
+      "sha1": "cd2b29f2e0177a6df293205a67c142f934020bc1"
+    },
+    "screens/V10-alpaca-l-full-01.png": {
+      "size": 1384244,
+      "sha1": "173a60ffe46247a68b400739c19d5743161ef2f2"
+    },
+    "screens/V10-alpaca-l-full-02.png": {
+      "size": 287739,
+      "sha1": "100af1b6750d30adfb18a019d73f1fd6c94c8535"
+    },
+    "screens/V10-alpaca-l-open.png": {
+      "size": 460974,
+      "sha1": "d76ad372113b42af9855cb081433b54d0685403e"
+    },
+    "screens/V10-alpaca-m-full-01.png": {
+      "size": 1257102,
+      "sha1": "fd5d8dbda255a51c6745f575463c8c282c5dd361"
+    },
+    "screens/V10-alpaca-m-full-02.png": {
+      "size": 420122,
+      "sha1": "3225687dee4cad015574b81c8a3da82f5d62a6ef"
+    },
+    "screens/V10-alpaca-m-open.png": {
+      "size": 461085,
+      "sha1": "7602c4c2ea5656768174815f4eb44b88ed219604"
+    },
+    "screens/V10-alpaca-s-full-01.png": {
+      "size": 1592044,
+      "sha1": "1caf0b500febd3e8e5ae1074707f1e76a301b895"
+    },
+    "screens/V10-alpaca-s-full-02.png": {
+      "size": 57982,
+      "sha1": "3051058fd0864d31bc91f20f74721c48da1a0875"
+    },
+    "screens/V10-alpaca-s-open.png": {
+      "size": 473330,
+      "sha1": "41a18efefcf373ed5d473043176ae7925ad6f0a9"
+    },
+    "screens/V10-alpaca-xs-full-01.png": {
+      "size": 1592057,
+      "sha1": "f0813c6e3c1eaf9ba675ed551e8f7ce06bc65dcd"
+    },
+    "screens/V10-alpaca-xs-full-02.png": {
+      "size": 57982,
+      "sha1": "3051058fd0864d31bc91f20f74721c48da1a0875"
+    },
+    "screens/V10-alpaca-xs-open.png": {
+      "size": 473352,
+      "sha1": "1040fd806b99397ec4455d88f21083472ba1d4ed"
+    },
+    "screens/V10-polo-accordions-full-01.png": {
+      "size": 1064386,
+      "sha1": "ef58b5b21839bf6596dbcdadfde63d9dfcf4563f"
+    },
+    "screens/V10-polo-accordions-full-02.png": {
+      "size": 524439,
+      "sha1": "fb3235d418648b6f64faef14d671f4dbd77e7c94"
+    },
+    "screens/V10-polo-before-full-01.png": {
+      "size": 1536498,
+      "sha1": "6d5cff4406087c8c12de5f0046d4f3053052ccbf"
+    },
+    "screens/V10-polo-before-full-02.png": {
+      "size": 58257,
+      "sha1": "aa8259cd45fbe02e6e6f9b9c16e67d2ecb7ccf49"
+    },
+    "screens/V10-polo-before-open.png": {
+      "size": 448359,
+      "sha1": "6f9408a2816ec618242921e2f96f9a8b34d8bcf2"
+    },
+    "screens/V10-polo-l-full-01.png": {
+      "size": 1364370,
+      "sha1": "609bf82b1f8fae39b64cab6b8f30cf93a1bd786d"
+    },
+    "screens/V10-polo-l-full-02.png": {
+      "size": 247513,
+      "sha1": "662be15a8de92db724ca4aa7a4e5cce5e88650bc"
+    },
+    "screens/V10-polo-l-open.png": {
+      "size": 433914,
+      "sha1": "8b5aa9fd1afa08a2bd09eea914e115ad7a9a75ec"
+    },
+    "screens/V10-polo-m-full-01.png": {
+      "size": 1365412,
+      "sha1": "5661cbf642377011eef051430348761ecaf4749e"
+    },
+    "screens/V10-polo-m-full-02.png": {
+      "size": 247513,
+      "sha1": "662be15a8de92db724ca4aa7a4e5cce5e88650bc"
+    },
+    "screens/V10-polo-m-open.png": {
+      "size": 434839,
+      "sha1": "194658abc5ef5e421d0fded9bbfb275ac94593ad"
+    },
+    "screens/V10-polo-m-pickup-full-01.png": {
+      "size": 1175498,
+      "sha1": "393c63f586f2f5ce13eb5328db30eb8878b95e13"
+    },
+    "screens/V10-polo-m-pickup-full-02.png": {
+      "size": 468762,
+      "sha1": "f5deaa3a1d144d06b78712844709776267d9afdf"
+    },
+    "screens/V10-polo-m-pickup-open.png": {
+      "size": 434761,
+      "sha1": "a5a45f2aa338d4a284bb05249594ba767f615237"
+    },
+    "screens/V10-polo-s-full-01.png": {
+      "size": 1497043,
+      "sha1": "32b0b165d66451a28e060c044d0fcfb7b90e17f5"
+    },
+    "screens/V10-polo-s-full-02.png": {
+      "size": 104163,
+      "sha1": "677ecba7dfc9afcfe7479861ab0fd108a4795591"
+    },
+    "screens/V10-polo-s-open.png": {
+      "size": 435483,
+      "sha1": "5318bcb843571ff04f89489178567801e7671555"
+    },
+    "screens/V10-polo-xs-full-01.png": {
+      "size": 1365117,
+      "sha1": "2f0f994d8ab262093acf0aff95a75358a061f1a8"
+    },
+    "screens/V10-polo-xs-full-02.png": {
+      "size": 247513,
+      "sha1": "662be15a8de92db724ca4aa7a4e5cce5e88650bc"
+    },
+    "screens/V10-polo-xs-open.png": {
+      "size": 434822,
+      "sha1": "32be5183791e1897775865d4cefd9c3ef92f940c"
+    },
+    "screens/V10-polo-xs-pickup-full-01.png": {
+      "size": 1171481,
+      "sha1": "cb77b7c0e5eb3f7e2ced9c600d8529f45e5e8e00"
+    },
+    "screens/V10-polo-xs-pickup-full-02.png": {
+      "size": 468762,
+      "sha1": "f5deaa3a1d144d06b78712844709776267d9afdf"
+    },
+    "screens/V10-polo-xs-pickup-open.png": {
+      "size": 434777,
+      "sha1": "6b535282581fd8af3e519146ff191f40e4348882"
+    },
+    "screens/V11-bag-accordions-full-01.png": {
+      "size": 1102402,
+      "sha1": "521fdb0c55b39c2581ea0753cab93f108d5c027b"
+    },
+    "screens/V11-bag-accordions-full-02.png": {
+      "size": 554602,
+      "sha1": "139306669ef1b7b140912a7c7a73355d8b628983"
+    },
+    "screens/V11-bag-before-full-01.png": {
+      "size": 1466297,
+      "sha1": "379213c8aca9938c9ebe577b6bdc44e4fd3cc2a3"
+    },
+    "screens/V11-bag-before-full-02.png": {
+      "size": 177701,
+      "sha1": "b1cc2d6e396677577e06d60790f983ba0b7650b5"
+    },
+    "screens/V11-bag-before-open.png": {
+      "size": 419554,
+      "sha1": "88567b217428a8273bc8703064e54c9c37dcd404"
+    },
+    "screens/V11-breton-accordions-full-01.png": {
+      "size": 1189382,
+      "sha1": "65ca988b6d8e7558eda407470b0a797634d79330"
+    },
+    "screens/V11-breton-accordions-full-02.png": {
+      "size": 483578,
+      "sha1": "b580a148bb96345bed5d21ec57401153c774bdbc"
+    },
+    "screens/V11-breton-before-full-01.png": {
+      "size": 1618830,
+      "sha1": "e44c63d0fab49ebc67cc971d0c2039fab71eabd8"
+    },
+    "screens/V11-breton-before-full-02.png": {
+      "size": 58263,
+      "sha1": "a79daaeddcfaee858dcbfed31aa6a5cd63b71003"
+    },
+    "screens/V11-breton-before-open.png": {
+      "size": 521184,
+      "sha1": "52563fb6617d52525625ed48bfec2ea00d358a83"
+    },
+    "screens/V11-breton-m-full-01.png": {
+      "size": 1618841,
+      "sha1": "2141d146d37dedb250f132bc807067c05d136db8"
+    },
+    "screens/V11-breton-m-full-02.png": {
+      "size": 58263,
+      "sha1": "a79daaeddcfaee858dcbfed31aa6a5cd63b71003"
+    },
+    "screens/V11-breton-m-open.png": {
+      "size": 521204,
+      "sha1": "e937dd843da3eb5f2398d584721b4e36c69324eb"
+    },
+    "screens/V11-dress-accordions-full-01.png": {
+      "size": 1044465,
+      "sha1": "ce05476ba5e7b7e8cfe2a11ab361d9f5d388c8ef"
+    },
+    "screens/V11-dress-accordions-full-02.png": {
+      "size": 465930,
+      "sha1": "4e017e3763e06236c49245275cc7555897fdf839"
+    },
+    "screens/V11-dress-before-full-01.png": {
+      "size": 1400667,
+      "sha1": "57976bd04dbdfef9a6d6164379e47cc0f7c083dc"
+    },
+    "screens/V11-dress-before-full-02.png": {
+      "size": 57986,
+      "sha1": "8c01837957038514231c8b4608622ef810e847cc"
+    },
+    "screens/V11-dress-before-open.png": {
+      "size": 368054,
+      "sha1": "52125d8cdca3b92e236728d9294ce0bf34506541"
+    },
+    "screens/V11-trousers-accordions-full-01.png": {
+      "size": 1105693,
+      "sha1": "fe46beb3c7a06931ebdfe491900544e890779cf3"
+    },
+    "screens/V11-trousers-accordions-full-02.png": {
+      "size": 465930,
+      "sha1": "4e017e3763e06236c49245275cc7555897fdf839"
+    },
+    "screens/V11-trousers-l-full-01.png": {
+      "size": 1430515,
+      "sha1": "a95ac3b6e2c2c50b49f1bc5e2b87e9e3883d657d"
+    },
+    "screens/V11-trousers-l-full-02.png": {
+      "size": 119052,
+      "sha1": "69ef4946787d99918949f520d876b0e3c2c38771"
+    },
+    "screens/V11-trousers-l-open.png": {
+      "size": 403763,
+      "sha1": "b418a5242e6913876b89842a669339246cd1c1d2"
+    },
+    "screens/V12-alpaca-l-full-01.png": {
+      "size": 1406353,
+      "sha1": "d80f543a8ec271a936c913e16a3d45440808d1b0"
+    },
+    "screens/V12-alpaca-l-full-02.png": {
+      "size": 299533,
+      "sha1": "1708a4bb62701148e210c17d9b272d6b4aeb4cf7"
+    },
+    "screens/V12-alpaca-l-open.png": {
+      "size": 460736,
+      "sha1": "c2938c689cc00434b4ac4a361f6496de6c7c9234"
+    },
+    "screens/V12-alpaca-m-full-01.png": {
+      "size": 1406485,
+      "sha1": "05e3ed062351f0d538ae7fcd06965a1b428e1b76"
+    },
+    "screens/V12-alpaca-m-full-02.png": {
+      "size": 299533,
+      "sha1": "1708a4bb62701148e210c17d9b272d6b4aeb4cf7"
+    },
+    "screens/V12-alpaca-m-open.png": {
+      "size": 460875,
+      "sha1": "42f82e265b7700e8e35127b01247badbf8ef2191"
+    },
+    "screens/V12-alpaca-s-full-01.png": {
+      "size": 1628495,
+      "sha1": "4320cf324a16c03cd9fb77cddbb7ffcf910babf0"
+    },
+    "screens/V12-alpaca-s-full-02.png": {
+      "size": 57837,
+      "sha1": "f5ced0f1355a0caa1f38fb2c51ad8f6133551dd9"
+    },
+    "screens/V12-alpaca-s-open.png": {
+      "size": 473330,
+      "sha1": "41a18efefcf373ed5d473043176ae7925ad6f0a9"
+    },
+    "screens/V12-alpaca-xs-full-01.png": {
+      "size": 1628512,
+      "sha1": "aca6d0fac1603b4f30639d8dd6df9a59d428908a"
+    },
+    "screens/V12-alpaca-xs-full-02.png": {
+      "size": 57837,
+      "sha1": "f5ced0f1355a0caa1f38fb2c51ad8f6133551dd9"
+    },
+    "screens/V12-alpaca-xs-open.png": {
+      "size": 473352,
+      "sha1": "1040fd806b99397ec4455d88f21083472ba1d4ed"
+    },
+    "screens/V12-polo-l-full-01.png": {
+      "size": 1375547,
+      "sha1": "38a29a47709a4ba4367f36a77c1478d329253ee6"
+    },
+    "screens/V12-polo-l-full-02.png": {
+      "size": 259696,
+      "sha1": "70d32a473689630840b7ff3a11ddd177ca6b1421"
+    },
+    "screens/V12-polo-l-open.png": {
+      "size": 433339,
+      "sha1": "2c1a309d9916d3c9c489c0d17669a0729c63b4e3"
+    },
+    "screens/V12-polo-m-full-01.png": {
+      "size": 1377220,
+      "sha1": "60b984db33bc73b664852f527fadf12ab24833f1"
+    },
+    "screens/V12-polo-m-full-02.png": {
+      "size": 259696,
+      "sha1": "70d32a473689630840b7ff3a11ddd177ca6b1421"
+    },
+    "screens/V12-polo-m-open.png": {
+      "size": 434612,
+      "sha1": "113609a6c8590dd0b754ab55924ce6d81d888c3d"
+    },
+    "screens/V12-polo-s-full-01.png": {
+      "size": 1375866,
+      "sha1": "28c064cf504eff2d157f54bd11f6ebf3cbe5c911"
+    },
+    "screens/V12-polo-s-full-02.png": {
+      "size": 259696,
+      "sha1": "70d32a473689630840b7ff3a11ddd177ca6b1421"
+    },
+    "screens/V12-polo-s-open.png": {
+      "size": 433707,
+      "sha1": "3a535bf35f07d277bd37420974208ee899a3564b"
+    },
+    "screens/V12-polo-xs-full-01.png": {
+      "size": 1376348,
+      "sha1": "d65250eb6571bc162268f1d26d0fc6e612e1185d"
+    },
+    "screens/V12-polo-xs-full-02.png": {
+      "size": 259696,
+      "sha1": "70d32a473689630840b7ff3a11ddd177ca6b1421"
+    },
+    "screens/V12-polo-xs-open.png": {
+      "size": 434306,
+      "sha1": "47ab30aabeb88be38a0788289026523bdc96759d"
+    },
+    "screens/V13-alpaca-l-full-01.png": {
+      "size": 1402175,
+      "sha1": "245efd92e237deaf104f3f79161d81e12d0581c7"
+    },
+    "screens/V13-alpaca-l-full-02.png": {
+      "size": 287160,
+      "sha1": "9fe21f570061067667c11cfefe1e4c8eeecd78df"
+    },
+    "screens/V13-alpaca-l-open.png": {
+      "size": 462015,
+      "sha1": "a89ace4ddab8bc808cbb270c7a2457a186e2ac2c"
+    },
+    "screens/V13-alpaca-m-full-01.png": {
+      "size": 1402413,
+      "sha1": "edd22f6dac1a5c4e6f173a06cdf79ead211dafca"
+    },
+    "screens/V13-alpaca-m-full-02.png": {
+      "size": 287160,
+      "sha1": "9fe21f570061067667c11cfefe1e4c8eeecd78df"
+    },
+    "screens/V13-alpaca-m-open.png": {
+      "size": 462236,
+      "sha1": "5640a5df0896ab20f8c9d6508f172be0b266aa28"
+    },
+    "screens/V13-alpaca-s-full-01.png": {
+      "size": 1611448,
+      "sha1": "4801367515741920f431f2b1440993fc117c8170"
+    },
+    "screens/V13-alpaca-s-full-02.png": {
+      "size": 57451,
+      "sha1": "1b7c19e5c47d167beac3c6b050af48eac39e6ccc"
+    },
+    "screens/V13-alpaca-s-open.png": {
+      "size": 473652,
+      "sha1": "a6ed89e8546c90e444c9779e9c6fb25211295c4c"
+    },
+    "screens/V13-alpaca-xs-full-01.png": {
+      "size": 1611642,
+      "sha1": "a5b1fc3ad386c98a8e659d67e368e616e5ffc875"
+    },
+    "screens/V13-alpaca-xs-full-02.png": {
+      "size": 57451,
+      "sha1": "1b7c19e5c47d167beac3c6b050af48eac39e6ccc"
+    },
+    "screens/V13-alpaca-xs-open.png": {
+      "size": 473887,
+      "sha1": "fb480880e5cfce5d1215eef533dcfd8b623bff28"
+    },
+    "screens/V13-dress-before-full-01.png": {
+      "size": 1447692,
+      "sha1": "58b274f939a5e335fb01f71cee98469c4c390e9b"
+    },
+    "screens/V13-dress-before-full-02.png": {
+      "size": 57054,
+      "sha1": "276de706072c96ef5bf4dd447b321672d149bae0"
+    },
+    "screens/V13-dress-before-open.png": {
+      "size": 368814,
+      "sha1": "beb64c0744bc354f3d8c6fc3aa1f2779bf7ac3be"
+    },
+    "screens/V13-dress-l-full-01.png": {
+      "size": 1379924,
+      "sha1": "215378044baf1186149e40dd309d477e8e5e8540"
+    },
+    "screens/V13-dress-l-full-02.png": {
+      "size": 130041,
+      "sha1": "cce91fdebf45d55db3712519ed679796be2dcb3a"
+    },
+    "screens/V13-dress-l-open.png": {
+      "size": 358567,
+      "sha1": "cd592574a12284f3d6ee5ac42e05c05f31034702"
+    },
+    "screens/V13-dress-s-full-01.png": {
+      "size": 1447976,
+      "sha1": "78d6bc40816faed66c3ac949a03b8673ca1f6613"
+    },
+    "screens/V13-dress-s-full-02.png": {
+      "size": 57054,
+      "sha1": "276de706072c96ef5bf4dd447b321672d149bae0"
+    },
+    "screens/V13-dress-s-open.png": {
+      "size": 368986,
+      "sha1": "8baefceb73952e4508bc2931ecbb32aca3b5db59"
+    },
+    "screens/V14-polo-m-full-01.png": {
+      "size": 1366134,
+      "sha1": "b1c8db37bc520e05128f469a34fdf68d13f59b06"
+    },
+    "screens/V14-polo-m-full-02.png": {
+      "size": 247513,
+      "sha1": "662be15a8de92db724ca4aa7a4e5cce5e88650bc"
+    },
+    "screens/V14-polo-m-open.png": {
+      "size": 435380,
+      "sha1": "9b32a4e491839f6295804c2bb37543a68ad15840"
+    },
+    "screens/V15-c1-full.png": {
+      "size": 529322,
+      "sha1": "a5ab38b71243835b0f4b9399c70bf820d8e3eac6"
+    },
+    "screens/V15-c1-open.png": {
+      "size": 529322,
+      "sha1": "a5ab38b71243835b0f4b9399c70bf820d8e3eac6"
+    },
+    "screens/V15-c2-full.png": {
+      "size": 512884,
+      "sha1": "0395df328969d4edeef76fc54ffdec02f057d75a"
+    },
+    "screens/V15-c2-open.png": {
+      "size": 480391,
+      "sha1": "d83e456e030acef13991044f0d8a12fc8616aadf"
+    },
+    "screens/V15-c3-full.png": {
+      "size": 540000,
+      "sha1": "370fd526d4172aa76d0d3ef8a615e9f8abf986f4"
+    },
+    "screens/V15-c3-open.png": {
+      "size": 501776,
+      "sha1": "d87bde04575c354dd97ee6fcb0f210a6634ee149"
+    },
+    "screens/V15-c4-full.png": {
+      "size": 558574,
+      "sha1": "28d323cbf505d21b8e96ac9c78b119760ddf7aa9"
+    },
+    "screens/V15-c4-open.png": {
+      "size": 519816,
+      "sha1": "b5503f47fe71f6194aac57014f2c7d852147434c"
+    },
+    "screens/V16-c2-full.png": {
+      "size": 511934,
+      "sha1": "3a5f2cca03be003b52d417d26a2c2b50f23d2334"
+    },
+    "screens/V16-c2-open.png": {
+      "size": 479441,
+      "sha1": "4ce9c8f418061ba1003a3cbbc25f7095e221ef97"
+    },
+    "screens/V16-c3-full.png": {
+      "size": 538124,
+      "sha1": "1f6d0a716c0e218d8695ac592ded23e287f055cd"
+    },
+    "screens/V16-c3-open.png": {
+      "size": 499847,
+      "sha1": "8611d9874532a3017634a0e4ed6e5feba04d90a8"
+    },
+    "screens/V17-c3-full.png": {
+      "size": 539839,
+      "sha1": "134cb311229f01a997ac4a70780fe9596143dcd0"
+    },
+    "screens/V17-c3-open.png": {
+      "size": 501601,
+      "sha1": "58ca9b3eada7baedcc37e454b94c8439cd50acc0"
+    },
+    "screens/V17-c4-full.png": {
+      "size": 557749,
+      "sha1": "57550ceef5d2e445ed85ad2e065762a977cf5539"
+    },
+    "screens/V17-c4-open.png": {
+      "size": 518607,
+      "sha1": "514715a1701c43050eeb837ae6200ad7f600b005"
+    },
+    "screens/V18-c2-full.png": {
+      "size": 510767,
+      "sha1": "3853e409c79246d9afd762bf86545c0a43138830"
+    },
+    "screens/V18-c2-open.png": {
+      "size": 478248,
+      "sha1": "80b8e99eb2154326020f911c80e9b97e3bbc2474"
+    },
+    "screens/V19-confirmation-full.png": {
+      "size": 447777,
+      "sha1": "6041a1b36fdcc1614095ea3843d8060a1823101b"
+    },
+    "screens/V19-confirmation-open.png": {
+      "size": 447777,
+      "sha1": "6041a1b36fdcc1614095ea3843d8060a1823101b"
+    },
+    "screens/V20-confirmation-full.png": {
+      "size": 449291,
+      "sha1": "df86f3e57a5a962abe6b7e996fd8d77902cbfbc6"
+    },
+    "screens/V20-confirmation-open.png": {
+      "size": 449291,
+      "sha1": "df86f3e57a5a962abe6b7e996fd8d77902cbfbc6"
+    },
+    "screens/V21-4kq2-a-full.png": {
+      "size": 165176,
+      "sha1": "5e41ef39d080f785eab982c2a9bacf7027a1f17c"
+    },
+    "screens/V21-9mdx-a-full.png": {
+      "size": 235684,
+      "sha1": "9aab592cb54626a31abbef717ff411d74c03be03"
+    },
+    "screens/V21-9mdx-b-full.png": {
+      "size": 229134,
+      "sha1": "efd23b33b49793a982aee6764bb9cca79d2287b2"
+    },
+    "screens/V22-n2v7-full.png": {
+      "size": 235934,
+      "sha1": "9526cfff954348ff5a8294c41c2c1559ad8e917f"
+    },
+    "screens/V23-alerts-full.png": {
+      "size": 138244,
+      "sha1": "2a08a2b80aea2d8ede0b83f70a6c3c631b022eb1"
+    },
+    "screens/V23-overview-full.png": {
+      "size": 128897,
+      "sha1": "22433cc204e894fb748ff31dadf935613f0b5615"
+    },
+    "screens/V23-purchases-full.png": {
+      "size": 149907,
+      "sha1": "de68af19e212fd5343732b13da92b5c6afdb009e"
+    },
+    "screens/V23-reservation-full.png": {
+      "size": 186690,
+      "sha1": "5748ea5a555bfe91b075a860d5d852a698a1842d"
+    },
+    "screens/V23-wishlist-full.png": {
+      "size": 181038,
+      "sha1": "72fbf5ba5e55232f4e2628a88013b80afb1f4f62"
+    },
+    "screens/V24-cu4-overview-full.png": {
+      "size": 136024,
+      "sha1": "ccbae37c1404ad92b8a928125130c2937970bd38"
+    },
+    "screens/V24-cu7-change-full.png": {
+      "size": 176727,
+      "sha1": "2edf0391bed718126d4ae816aa0fdf6e5fe924e4"
+    },
+    "screens/V25-cu3-overview-full.png": {
+      "size": 128670,
+      "sha1": "e4db04ca1c814aee98796c0064dcac5ed416fea6"
+    },
+    "screens/V25-cu3-reservations-full.png": {
+      "size": 129822,
+      "sha1": "5521a0c6938ba6e6ee03ecf17b3c9bcad9bb18ff"
+    },
+    "screens/V25-cu6-hem-full.png": {
+      "size": 141369,
+      "sha1": "f9053b3e3e27e1250b880dffca125475c5c69fec"
+    },
+    "screens/V25-cu6-hems-full.png": {
+      "size": 125847,
+      "sha1": "47865a0fb101dfa4c4a52ffe5ae096e49ebae86b"
+    },
+    "screens/V26-access-a-full.png": {
+      "size": 144415,
+      "sha1": "b996c6d0f7409742cd9f5e2fe12c8a1217f471ec"
+    },
+    "screens/V26-access-c-full.png": {
+      "size": 144415,
+      "sha1": "b996c6d0f7409742cd9f5e2fe12c8a1217f471ec"
+    },
+    "screens/V26-accounts-a-full.png": {
+      "size": 145892,
+      "sha1": "544da447d5b6a4b6b8f254dd17dfb8044bc5f31e"
+    },
+    "screens/V26-alerts-a-full.png": {
+      "size": 150052,
+      "sha1": "9ac5c097a7a29048e7fe67126f5a79ba0d43c618"
+    },
+    "screens/V26-alterations-a-full.png": {
+      "size": 135699,
+      "sha1": "58b1aaf5f413fc42a45455d58daa57a9163aef81"
+    },
+    "screens/V26-bar-a-full.png": {
+      "size": 139432,
+      "sha1": "9e546c80857c3a6b3ed9eb3a649398c36c7b8239"
+    },
+    "screens/V26-care-a-full.png": {
+      "size": 152557,
+      "sha1": "b0bb24432a36bd50501319df0148faf084293d2e"
+    },
+    "screens/V26-events-a-full.png": {
+      "size": 136097,
+      "sha1": "cbf9aad28186f5610f288c475dc0c657d50f0d86"
+    },
+    "screens/V26-gift-cards-a-full.png": {
+      "size": 128998,
+      "sha1": "978ee282843eee1ecd78f699418d0cd38298e26f"
+    },
+    "screens/V26-gift-wrapping-a-full.png": {
+      "size": 131354,
+      "sha1": "53463b01a5da109119dfded3a1be24d2628ef6a9"
+    },
+    "screens/V26-help-a-full.png": {
+      "size": 190450,
+      "sha1": "2c3a7e9a209e2955b28e9e1581e91cfe4069bb9c"
+    },
+    "screens/V26-help-c-full.png": {
+      "size": 190450,
+      "sha1": "2c3a7e9a209e2955b28e9e1581e91cfe4069bb9c"
+    },
+    "screens/V26-paying-a-full.png": {
+      "size": 136573,
+      "sha1": "682ac81b406246d31f92f90f49f84f8287066216"
+    },
+    "screens/V26-paying-c-full.png": {
+      "size": 136573,
+      "sha1": "682ac81b406246d31f92f90f49f84f8287066216"
+    },
+    "screens/V26-pickup-a-full.png": {
+      "size": 187160,
+      "sha1": "ffffb9e4efb7e6142e87a4448e1c51d2883fd1ab"
+    },
+    "screens/V26-pickup-c-full.png": {
+      "size": 187160,
+      "sha1": "ffffb9e4efb7e6142e87a4448e1c51d2883fd1ab"
+    },
+    "screens/V26-returns-a-full.png": {
+      "size": 139118,
+      "sha1": "0802edc5b0284770069f289457dbfa5eea9449cc"
+    },
+    "screens/V26-sizing-a-full.png": {
+      "size": 148370,
+      "sha1": "85732b4b4d884e96e94cb1b5f81b853ef50f8d74"
+    },
+    "screens/V26-trying-on-a-full.png": {
+      "size": 149693,
+      "sha1": "906eac2cce604cd7437985677e0cff8511db2f94"
+    },
+    "screens/V26-trying-on-c-full.png": {
+      "size": 149693,
+      "sha1": "906eac2cce604cd7437985677e0cff8511db2f94"
+    },
+    "screens/V27-today-fort-greene-full.png": {
+      "size": 89456,
+      "sha1": "be11fd0e16b95ba02eb0180b32d8c265e9b850c7"
+    },
+    "screens/V27-today-fort-greene-open.png": {
+      "size": 89456,
+      "sha1": "be11fd0e16b95ba02eb0180b32d8c265e9b850c7"
+    },
+    "screens/V27-today-greenpoint-full.png": {
+      "size": 106901,
+      "sha1": "b394574849e9ec62d2998b17e2359088f4e4ca0e"
+    },
+    "screens/V27-today-greenpoint-open.png": {
+      "size": 106901,
+      "sha1": "b394574849e9ec62d2998b17e2359088f4e4ca0e"
+    },
+    "screens/V27-today-red-hook-full.png": {
+      "size": 98109,
+      "sha1": "fed8ca4f0b5a2c4af0461ca4454093754c82f590"
+    },
+    "screens/V27-today-red-hook-open.png": {
+      "size": 98109,
+      "sha1": "fed8ca4f0b5a2c4af0461ca4454093754c82f590"
+    },
+    "screens/V28-today-greenpoint-full.png": {
+      "size": 99873,
+      "sha1": "59f612e4d76327139e945834e3cd7654c1480489"
+    },
+    "screens/V28-today-greenpoint-open.png": {
+      "size": 99873,
+      "sha1": "59f612e4d76327139e945834e3cd7654c1480489"
+    },
+    "screens/V28-today-red-hook-full.png": {
+      "size": 94622,
+      "sha1": "af69f7c76e0cbfc1a18d268ac91c52cd3b013b12"
+    },
+    "screens/V28-today-red-hook-open.png": {
+      "size": 94622,
+      "sha1": "af69f7c76e0cbfc1a18d268ac91c52cd3b013b12"
+    },
+    "screens/V29-350f-red-hook-c-full.png": {
+      "size": 132211,
+      "sha1": "adabb2763ffb82458851720686728e27ef50b21a"
+    },
+    "screens/V29-h7b3-fort-greene-a-full.png": {
+      "size": 129930,
+      "sha1": "2e05cb730f2d67e987f456d39d45e4c51e0aaf05"
+    },
+    "screens/V30-stock-full-01.png": {
+      "size": 256516,
+      "sha1": "260bdf476d444d72ba95150b4075c192a3a33daf"
+    },
+    "screens/V30-stock-full-02.png": {
+      "size": 81514,
+      "sha1": "9e13cc735c0a2d41cd9279910823930477c76a6e"
+    },
+    "screens/V30-stock-polo-full.png": {
+      "size": 79558,
+      "sha1": "b1f92f378fd218a6495cb2b26dd7f269eb7f3c16"
+    },
+    "screens/V31-day-greenpoint-full.png": {
+      "size": 110886,
+      "sha1": "181e98e3fd3b6bdc4f008c02085592940d4944da"
+    },
+    "screens/V31-picklist-fort-greene-full.png": {
+      "size": 111563,
+      "sha1": "2e3d772645fa061b0e6297514231fac771843532"
+    },
+    "screens/V31-rail-red-hook-full.png": {
+      "size": 157748,
+      "sha1": "4432b1bbbbaf3dcaa537d155f262a73627f8d625"
+    },
+    "screens/V32-slip-fort-greene-full.png": {
+      "size": 86280,
+      "sha1": "2db814308cb20ead66dcf4e21c60d60495cdc6f1"
+    },
+    "screens/V33-count-sheet-greenpoint-full.png": {
+      "size": 159568,
+      "sha1": "34a4eceea1c8cd217b80b86a7345f9c8aab73800"
+    },
+    "screens/V33-deliveries-fort-greene-full.png": {
+      "size": 68215,
+      "sha1": "6ce89af3ec2ce1a39684c521d18dbe5c93d71ae6"
+    },
+    "screens/V34-events-full.png": {
+      "size": 74990,
+      "sha1": "b112ac705274cf510e2c5986ca9f8c6e902676d4"
+    },
+    "screens/V34-gift-cards-full.png": {
+      "size": 102862,
+      "sha1": "9b36272c42531a4dbc82e5bd425df701ea516339"
+    },
+    "screens/V34-issues-full.png": {
+      "size": 134584,
+      "sha1": "5d9ebbe7e6e40cfe8fa1705bfecd763257d39386"
+    },
+    "screens/V34-requests-full.png": {
+      "size": 82870,
+      "sha1": "19eb3352da5c26992ea22c2f0854ebec01b0202a"
+    },
+    "screens/V34-returns-full.png": {
+      "size": 148576,
+      "sha1": "b5d715b7b38b059548bfefdf3b13e46341e01881"
+    },
+    "screens/V35-hems-fort-greene-full.png": {
+      "size": 72671,
+      "sha1": "d30634785daa9d81c43426915e9a6e0de002da54"
+    },
+    "screens/V36-3000-full.png": {
+      "size": 257096,
+      "sha1": "b87d7193bd201971393040cecae5846ac6d24c5f"
+    },
+    "screens/V36-4kq2-full.png": {
+      "size": 161635,
+      "sha1": "444634d6ef93a4a06847f4ece37a8e2f494dd67c"
+    },
+    "screens/V36-9mdx-full.png": {
+      "size": 244373,
+      "sha1": "df3ae1130035a44e35250d5f9f30860fb06abc8e"
+    },
+    "screens/V37-n2v7-full.png": {
+      "size": 266058,
+      "sha1": "07f186234f216c94a70a56896066c361227def2a"
+    },
+    "screens/V38-hem-19db-full.png": {
+      "size": 66146,
+      "sha1": "951550574a94dd49505872a9aaedf42d01cb9106"
+    },
+    "screens/V38-hem-1a2e-full.png": {
+      "size": 69200,
+      "sha1": "3f550eafcddeb27fa493b10e2a0de5712ad6b28d"
+    },
+    "screens/V38-hem-1a81-full.png": {
+      "size": 66565,
+      "sha1": "37ac1c8ab63f4502bf92932fc90c9820d9cde600"
+    },
+    "screens/V39-digest-cu1-full.png": {
+      "size": 86525,
+      "sha1": "488bd66736af055f6b8a572dca6473e2de58c14f"
+    },
+    "screens/V39-digest-cu9-full.png": {
+      "size": 115226,
+      "sha1": "65bc50a963c6f52321400735fe49bce074c9b0f6"
+    },
+    "screens/V40-merchandising-full.png": {
+      "size": 200612,
+      "sha1": "f31d80be3d84bc260ad417035f39941c37eaa011"
+    },
+    "screens/V40-reports-full.png": {
+      "size": 67389,
+      "sha1": "a984730ace131404ad353d09acad61adb1dad65e"
+    },
+    "screens/V40-staff-full.png": {
+      "size": 118038,
+      "sha1": "bd11ed8100a223c284dd1f23537ef696f91b815b"
+    }
+  }
+}

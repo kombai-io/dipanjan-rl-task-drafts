@@ -1,0 +1,4 @@
+{
+  "V06": { "status": "captured", "unsaved": [{ "save": "V06-listing-expanded", "offered": false, "reason": "The listing has no control that reveals more pieces on the same page. The only buttons are the shop buttons and the intro's Read more (already open in the script's pictures). The page-number links (1, 2, Next) load a separate page (page=2).", "evidence": "capture/parts/1/evidence/V06-listing-bottom.png" }], "notOffered": [] },
+  "V08": { "status": "captured", "unsaved": [{ "save": "V08-listing-s-p<n>", "offered": false, "reason": "At C the S listing (38 items) has no page links and no Next. Opening &page=2 by hand shows the same 38 products as page 1, so there is no second page.", "evidence": "capture/parts/1/evidence/V08-listing-s-p2.png" }], "notOffered": [] }
+}

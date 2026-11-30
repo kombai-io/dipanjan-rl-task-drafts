@@ -1,0 +1,10 @@
+{
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V15-c3-switched", "offered": false, "reason": "The C3 drawer has per-line quantity and Remove controls and per-shop collection time choices, but no control to collect a piece at another shop; its note says pieces are not moved between shops.", "evidence": "capture/parts/3/evidence/V15-c3-switched.png" }
+    ],
+    "notOffered": [],
+    "note": "Script's c1-c4 saves left as they were."
+  }
+}

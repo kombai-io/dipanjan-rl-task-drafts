@@ -1,0 +1,9 @@
+{
+  "V30": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V30-stock-polo-detail", "offered": false, "reason": "Searching 'polo' matches one piece and the page goes straight to that piece's view (URL gains piece=cashmere-polo-jumper), which is what V30-stock-polo shows. There is no link or button named for the polo to open a further view.", "evidence": "capture/parts/5/evidence/V30-stock-polo-detail.png" }
+    ],
+    "notOffered": []
+  }
+}

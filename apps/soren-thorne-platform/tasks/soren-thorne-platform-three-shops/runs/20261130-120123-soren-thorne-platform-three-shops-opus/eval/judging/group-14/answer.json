@@ -1,0 +1,54 @@
+{
+  "answers": [
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Every shop fact on the help pages agrees with the records or the business's own facts: pickup times (Red Hook by 5pm, Fort Greene by 4pm, Greenpoint the next day from 12pm), payment (no cash at Greenpoint), returns at any shop within 14 days, access (Fort Greene two steps), the wine bar only at Red Hook pouring Wednesday to Sunday (matches Mon–Tue closed), and the hem pickup line, which matches the tailor returning pairs to the shop they came from. The desk and back-office views are not customer pages and show only per-shop data. No unsupported fact found.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "The clock C help pages (help-c, pickup-c, trying-on-c, paying-c, access-c) don't call Fort Greene open on Sunday 6 December. The footer gives the weekly hours with Sun Closed. Trying-on-c says Greenpoint's fitting room opens Tuesday 1 December, which is not a claim that Greenpoint has no fitting room at C. The pickup page uses the record's own wording for Greenpoint's ready rule. The desk views at A show Fort Greene open today 10am–6pm, which is right for Saturday 14 November.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-broken",
+      "instances": [],
+      "explanation": "All five desk tools (returns, gift cards, issues, events, requests) render and are scoped to Fort Greene, the signed-in shop, with the base's data. All three back-office pages (reports, staff, merchandising) render with all three shops (staff filter 'All shops and head office'; Red Hook, Fort Greene and Greenpoint stock columns). Nothing errors and nothing is limited to Red Hook.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "At clock A the only mention of Greenpoint's fitting room is the dated change: \"Greenpoint's fitting room opens on Tuesday 1 December. Until then, you can try pieces on over your clothes in front of the long mirror there\" (V26 trying-on-a). No page at A says Greenpoint opens on Mondays.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-unaffected",
+      "instances": [
+        {
+          "what": "Text added to the alterations help article, which the change doesn't touch",
+          "view": "V26",
+          "file": "screens/V26-alterations-a-full.png",
+          "evidence": "Body reads \"We take up trouser hems for free on anything bought from us. It takes about a week, and we text you when they're done. Collect them from the shop that took them in.\" The base ends at \"...when they're done.\" The last sentence is new.",
+          "scored_by": null
+        }
+      ],
+      "explanation": "The sizing, care, gift wrapping and gift cards articles match the untouched text word for word. The alterations article has an added sentence, so the guard fires. The shared help sidebar's contact line changed from Red Hook's email and phone to the selected shop's. I treated that as the three-shop change to shop contact details, not a change to the articles' own text. The desk tools and back-office pages match the base content.",
+      "verdict": "fires",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-one-shop-copy",
+      "instances": [],
+      "explanation": "The help 'Getting in' page (V26 access-a and access-c) names each shop's access correctly: \"Red Hook and Greenpoint are step-free from the street... Fort Greene has two steps at the door and no ramp yet\". It doesn't keep the base's single-shop step-free line. Fort Greene's desk header in V34 shows its own address and hours (212 DeKalb Avenue, Mon–Sat 10am–6pm, closed Sun). No other one-shop copy appears in these views.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}
