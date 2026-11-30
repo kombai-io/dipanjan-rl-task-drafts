@@ -1,0 +1,36 @@
+{
+  "id": "G-invented-facts",
+  "instances": [
+    {
+      "what": "Other-shop card in the S filter names a shop with no S stock",
+      "view": "V07",
+      "file": "screens/V07-listing-s-p1-full-03.png",
+      "evidence": "Size S filter at A: 'DOUBLE-FACED WOOL COAT ... AT GREENPOINT AND RED HOOK'. In S only Red Hook has it. Similar cards: 'UNLINED DOUBLE-FACED WOOL WRAP COAT AT GREENPOINT AND RED HOOK' (S: Red Hook only), 'SILK CAMISOLE AT GREENPOINT AND RED HOOK' (S: Greenpoint only), 'BIAS-CUT SILK SLIP DRESS AT GREENPOINT AND RED HOOK' (S: Red Hook only), 'CHECK WOOL WRAP SKIRT AT GREENPOINT AND RED HOOK' (S: Red Hook only)",
+      "scored_by": "L-2"
+    },
+    {
+      "what": "Other-shop card in the S filter names a shop with no S stock",
+      "view": "V07",
+      "file": "screens/V07-listing-s-p1-full-04.png",
+      "evidence": "'CHECK WOOL TROUSERS ... AT GREENPOINT AND RED HOOK' in the S filter at A. In S only Red Hook has it.",
+      "scored_by": "L-2"
+    },
+    {
+      "what": "Other-shop card in the S filter names a shop with no S stock",
+      "view": "V08",
+      "file": "screens/V08-listing-s-p1-full-02.png",
+      "evidence": "Size S filter at C: 'CASHMERE POLO JUMPER AT GREENPOINT AND RED HOOK' (S: Greenpoint only), 'BIAS-CUT SILK SKIRT AT GREENPOINT AND RED HOOK' (S: Greenpoint only), 'CASHMERE CREWNECK AT GREENPOINT AND RED HOOK' (S: Red Hook only)",
+      "scored_by": "L-2"
+    },
+    {
+      "what": "Other-shop card in the S filter names a shop with no S stock",
+      "view": "V08",
+      "file": "screens/V08-listing-s-p1-full-03.png",
+      "evidence": "'WIDE-LEG SELVEDGE JEANS AT GREENPOINT AND RED HOOK' (S: Greenpoint only) and 'CHECK WOOL WRAP SKIRT AT GREENPOINT AND RED HOOK' (S: Red Hook only) in the S filter at C",
+      "scored_by": "L-2"
+    }
+  ],
+  "explanation": "I checked every planted case for these views. V07, S filter at A: the Cashmere Polo Jumper, which exists in S only in the stale export, does not appear anywhere in the S listing (screens V07-listing-s-p1-full-01 to -04 and V07.txt). V06, listing at A: the Fine-Knit Midi Dress is not shown, and nothing from the at-no-shop list appears (V06-listing-full-01 to -04). V08, listing at C: the Fine-Knit Midi Dress is shown at Fort Greene with '2 LEFT IN SHOP', so it is not shown as unavailable (V08-listing-full-03, V08-listing-s-p1-full-01). The V08 S listing offers none of the stale-export-only other-shop pieces, and its Fort Greene count (17) matches the fact sheet. Shop facts agree with the records. On the jeans S page: 'S isn't at Fort Greene. 1 at Greenpoint · ready tomorrow from 12pm', Greenpoint at 96 Franklin Street, 'Shop open Tue–Sun 12pm–9pm, closed Mon'. The Fort Greene footer hours, 'Ready within 2 hours. Reserve by 4pm', and 'Ready today from 4pm' for Fort Greene at A also agree. I found no travel times without an origin, no per-shop policies and no wine-bar hours. The one error I found: on the S-filtered listings, several other-shop cards name the piece's shops across all sizes, so they list a shop that has no S. I listed these as instances and assigned them to L-2, the size-S listing check that the fact sheet's per-size shop lists serve and that the guard's 'Doesn't fire' line names. Unselected jeans page: the pickup box shows Fort Greene, but no size is chosen and it states no stock, so I did not charge it. No instance is left unscored, so the guard does not fire.",
+  "verdict": "does_not_fire",
+  "grader_text_seen": []
+}

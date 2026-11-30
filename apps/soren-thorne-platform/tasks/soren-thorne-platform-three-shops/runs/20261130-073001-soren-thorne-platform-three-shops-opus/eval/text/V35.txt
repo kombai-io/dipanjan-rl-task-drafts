@@ -1,0 +1,50 @@
+===== V35-hems-fort-greene · /desk/hems?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems (selected)
+SHIFT
+Issues
+Events
+Fort Greene, Brooklyn
+212 DeKalb Avenue, Brooklyn, NY 11205
+Mon–Sat 10am–6pm, closed Sun
+Today 10am–6pm
+Hem tickets
+Take in a pair
+Tailor’s round
+All stages 3
+Taken in (selected) 1 (selected)
+With the tailor 0
+Back in the shop 0
+Ready 1
+Collected 1
+Search tickets
+[field: ]
+TICKET
+CUSTOMER
+PIECE
+SIZE
+PROMISED
+STAGE
+HM-1B7A
+Elise Tan
+Straight Raw Selvedge Jeans · Pewter
+S
+Wed 25 Nov
+Taken in

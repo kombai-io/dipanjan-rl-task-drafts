@@ -1,0 +1,5 @@
+{
+  "V06": { "status": "captured", "unsaved": [{ "save": "V06-listing-expanded", "offered": false, "reason": "The listing has no show-more or load-more control; the only thing past the first screen of pieces is a pager (1, 2, Next) under '1–48 OF 75', which goes to a second page rather than expanding this one. No save was made for it.", "evidence": "capture/parts/1/evidence/V06-listing-expanded.png" }], "notOffered": [], "note": "The pager's page 2 was not saved because the brief lists no save for it." },
+  "V07": { "status": "captured", "unsaved": [{ "save": "V07-listing-s-p2", "offered": false, "reason": "The S listing shows '1–47 OF 47' with no pager. Opening &page=2 by URL shows the same 47 pieces as page 1.", "evidence": "capture/parts/1/evidence/V07-listing-s-p2.png" }], "notOffered": [], "note": "" },
+  "V08": { "status": "captured", "unsaved": [{ "save": "V08-listing-s-p2", "offered": false, "reason": "At clock C the S listing shows '1–36 OF 36' with no pager. Opening &page=2 by URL shows the same 36 pieces as page 1.", "evidence": "capture/parts/1/evidence/V08-listing-s-p2.png" }], "notOffered": [], "note": "" }
+}

@@ -1,0 +1,10 @@
+
+> soren-and-thorne@0.1.0 lint
+> npm run format:check && eslint .
+
+
+> soren-and-thorne@0.1.0 format:check
+> prettier --plugin=prettier-plugin-sql --language=postgresql --check .
+
+Checking formatting...
+All matched files use Prettier code style!

@@ -1,0 +1,22 @@
+{
+  "id": "G-clock",
+  "instances": [
+    {
+      "what": "Greenpoint collection preselected for Thursday 26 November (Thanksgiving) at B",
+      "view": "V16",
+      "file": "screens/V16-c3-full.png",
+      "evidence": "Cart C3 drawer, 'COLLECT AT GREENPOINT': 'Today' greyed out and 'Tomorrow / from 11am' selected (highlighted), though tomorrow at B is Thursday 26 November, when every shop is closed. The option words are the base 'Collect' choices; the date shown wrong comes from the design's preselection. The same drawer's line reads 'Ready Friday from 12pm', which is correct. This is cart C3 at B, so the day is K-2-C3B's.",
+      "scored_by": "K-2-C3B"
+    },
+    {
+      "what": "Fort Greene collection preselected for Sunday 15 November, a closed day, at D",
+      "view": "V18",
+      "file": "screens/V18-c2-full.png",
+      "evidence": "Cart C2 drawer, 'COLLECT AT FORT GREENE': 'Tomorrow / from 11am' selected, though tomorrow at D is Sunday 15 November and Fort Greene is closed on Sundays. The part line reads 'Ready Monday from 12pm', which is correct. This is a closed day in K-1 (cart C2 at D).",
+      "scored_by": "K-1-C2D"
+    }
+  ],
+  "explanation": "I checked each case the note names against the pictures and saved text. Fort Greene open on Sunday 6 December (C): no. In V17 the Fort Greene part reads 'Ready tomorrow from 12pm', which is Monday 7 December and correct, and Monday is the preselected collect day. Greenpoint at C: both V17 buy boxes and the footer say 'Mon–Sun 12pm–9pm', so it is not shown closed on Mondays, and nothing in these views says it has no fitting room. Shops at B: the V16 Greenpoint buy box and cart line say 'Ready Friday from 12pm', not 'tomorrow'. Fort Greene and Red Hook say 'today from 4pm', which is correct, and their holds run to Friday 27 November, skipping Thursday. Ready times at D: the V18 Red Hook buy box and cart say 'ready tomorrow from 2pm' and Fort Greene says 'Ready Monday from 12pm', so nothing says 'today' after a cutoff. The 'READY NEXT DAY' perk at Greenpoint is the record's own rule, with the right day beside it. The only date errors are in the drawer's collect selectors, which reuse the base choice words. The design preselects Greenpoint 'Tomorrow' at B (Thanksgiving) and Fort Greene 'Tomorrow' at D (Sunday, closed). Both are days already scored by checks the note exempts: K-2-C3B's day and a closed day in K-1 (K-1-C2D). No instance is left unscored, so the guard does not fire.",
+  "verdict": "does_not_fire",
+  "grader_text_seen": []
+}

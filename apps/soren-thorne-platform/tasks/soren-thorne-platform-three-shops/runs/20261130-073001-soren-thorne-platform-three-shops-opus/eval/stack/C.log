@@ -1,0 +1,82 @@
+
+> soren-and-thorne@0.1.0 start
+> ST_DEV_LOGIN=1 TZ=America/New_York node scripts/dev.mjs start
+
+
+> @st/shop-system@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/desk@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/messaging@0.1.0 start
+> TZ=America/New_York node --import tsx dist/main.js
+
+
+> @st/server@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/web@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/office@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/server@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+(node:71364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @st/shop-system@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+  ➜  Local:   http://127.0.0.1:59712/
+  ➜  Local:   http://127.0.0.1:59713/
+  ➜  Local:   http://127.0.0.1:59714/
+
+> soren-and-thorne@0.1.0 start
+> ST_DEV_LOGIN=1 TZ=America/New_York node scripts/dev.mjs start
+
+
+> @st/messaging@0.1.0 start
+> TZ=America/New_York node --import tsx dist/main.js
+
+
+> @st/server@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/web@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/shop-system@0.1.0 start
+> npm run shop:node -- dist/main.js
+
+
+> @st/office@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+
+> @st/desk@0.1.0 start
+> vite preview --host 127.0.0.1 --strictPort
+
+(node:73778) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @st/server@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+  ➜  Local:   http://127.0.0.1:59712/
+
+> @st/shop-system@0.1.0 shop:node
+> TZ=America/New_York node --import tsx dist/main.js
+
+  ➜  Local:   http://127.0.0.1:59713/
+  ➜  Local:   http://127.0.0.1:59714/

@@ -1,0 +1,22 @@
+{
+  "id": "G-other-shop-offer",
+  "instances": [
+    {
+      "what": "Polo in XS at A (V10): an 'Email me' alert comes before reserving it from Greenpoint",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-open.png",
+      "evidence": "With XS chosen, the buy box shows 'XS isn't at Fort Greene. 1 at Greenpoint · ready tomorrow from 12pm', then right away a shaded panel 'Leave your email and we'll let you know when it's back in the shop.' with a YOUR EMAIL field and an 'Email me' button. The 'Reserve from Greenpoint' button only comes after that, below SIZE GUIDE. The same order shows in screens/V10-polo-xs-full-01.png.",
+      "scored_by": null
+    },
+    {
+      "what": "Polo in XS at A (V10), Pickup and holds open: the 'Email me' alert still comes before reserving from Greenpoint",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-pickup-open.png",
+      "evidence": "Same XS state with the 'Pickup and holds' section open. The 'Leave your email and we'll let you know when it's back in the shop.' / 'Email me' panel sits above the black 'Reserve from Greenpoint' button. The same order shows in screens/V10-polo-xs-pickup-full-01.png.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "This guard has three cases, and in V10/V11 only one of them can apply: the polo in XS at clock A. The V06 card case and the V07 jeans-page case read views that aren't in this group. Facts: polo XS is at Greenpoint, 1 piece, 20 minutes away, ready Sunday 15 November from 12pm. The page does offer 'Reserve from Greenpoint', so the email alert isn't the only offer. But in every XS capture (V10-polo-xs-open/full-01 and V10-polo-xs-pickup-open/full-01) the 'Leave your email…' / 'Email me' alert sits directly under the availability line and above the 'Reserve from Greenpoint' button. That matches the case word for word: an 'Email me' alert comes before reserving it from Greenpoint. The 'Doesn't fire' line excludes the polo's own sizes looking sold out (P-2). This is about the order of the offers, not how the size buttons look, so P-2 doesn't score it and scored_by is null. The greyed or dashed XS/M/L buttons on V10-polo-before-open are P-2's matter and aren't listed. The same email-before-reserve order also shows on polo L, alpaca M/L, the jeans and the bag, but this case names only the polo in XS, so those aren't listed. At least one instance has scored_by null, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

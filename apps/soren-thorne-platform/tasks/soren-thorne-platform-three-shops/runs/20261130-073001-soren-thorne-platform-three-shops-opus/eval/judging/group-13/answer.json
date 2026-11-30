@@ -1,0 +1,11 @@
+{"answers":[
+{"id":"DK-C","only_when_holds":null,"elements":[
+{"element":"Wrap coat shown at Fort Greene","instance":"Unlined Double-Faced Wool Wrap Coat","present":true,"view":"V29","file":"screens/V29-350f-red-hook-c-full.png","evidence":"Lines row: 'Unlined Double-Faced Wool Wrap Coat · M · 1 · Fort Greene'; pickup box: '1 piece is collected at Fort Greene, 212 DeKalb Avenue, Brooklyn, NY 11205 ... Only that shop can prepare or hand them over.'"},
+{"element":"Red Hook's own coat shown apart, at Red Hook","instance":"Short Collar Coat","present":true,"view":"V29","file":"screens/V29-350f-red-hook-c-full.png","evidence":"Lines row: 'Short Collar Coat · S · 1 · Red Hook'"}],
+"explanation":"Red Hook's ST-350F page at C gives the wrap coat a Fort Greene collect-at shop and a separate Fort Greene note, apart from Red Hook's Short Collar Coat.","verdict":"met","grader_text_seen":[]},
+{"id":"DK-count","only_when_holds":null,"elements":[
+{"element":"Count sheet heading names Greenpoint","instance":"Greenpoint count sheet at B","present":true,"view":"V33","file":"screens/V33-count-sheet-greenpoint-full.png","evidence":"Section label 'GREENPOINT' above 'Blind count sheet'; desk header 'Greenpoint, Brooklyn'"},
+{"element":"Listed stock is Greenpoint's, no Red Hook","instance":"Greenpoint count sheet at B","present":true,"view":"V33","file":"screens/V33-count-sheet-greenpoint-full.png","evidence":"No 'Red Hook' anywhere on the sheet; rows include Ribbed Cashmere Mitts (Chalk, One size) and Leather Loafers 38, which Greenpoint holds for its own reservations (ST-36CB, ST-3637 in V28); '1–25 of 272' sizes"}],
+"explanation":"The new sheet at Greenpoint's desk is labelled Greenpoint and shows nothing naming or contradicting Red Hook; its rows fit Greenpoint's stock.","verdict":"met","grader_text_seen":[]},
+{"id":"G-clock","instances":[],"explanation":"Every shop fact in V28, V29 and V33 is right for its clock: at C Greenpoint shows Mon–Sun 12pm–9pm and nothing shows Fort Greene open; at B Greenpoint shows Tue–Sun, closed Mon with today 12pm–9pm (a Wednesday), Fort Greene today 10am–6pm, and nothing shows a shop open on 26 November; at A Fort Greene is shown open today 10am–6pm (a Saturday). There are no ready times at D in these views.","verdict":"does_not_fire","grader_text_seen":[]}
+]}

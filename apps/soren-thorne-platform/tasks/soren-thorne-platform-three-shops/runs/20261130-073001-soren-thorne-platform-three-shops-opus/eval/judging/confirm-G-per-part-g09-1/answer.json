@@ -1,0 +1,22 @@
+{
+  "id": "G-per-part",
+  "instances": [
+    {
+      "what": "Lookup gives one status for both parts at B: the collected Red Hook part is given Greenpoint's hold-ended status",
+      "view": "V21",
+      "file": "screens/V21-9mdx-b-full.png",
+      "evidence": "The reservation heading reads \"Your hold has ended\" and \"Your pieces have gone back on the rail. If you still want them, reserve again or call us.\" That covers both pieces, but the linen overshirt at Red Hook was collected (its own line reads \"COLLECT FROM RED HOOK · COLLECTED\"). Only Greenpoint's hold ended.",
+      "scored_by": null
+    },
+    {
+      "what": "Lookup gives one status for both parts at C: the Greenpoint part, still being prepared, is given Red Hook's ready status",
+      "view": "V22",
+      "file": "screens/V22-n2v7-full.png",
+      "evidence": "The reservation heading reads \"Ready to collect\" and \"It's steamed, tagged and waiting at the counter\" for the whole reservation, while the Greenpoint skirt is \"COLLECT FROM GREENPOINT · WE'RE GETTING IT READY\" and won't be ready until Monday December 7, 12pm. Only Red Hook's trousers are ready.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "What the guard checks: each part keeps its own status in each lookup (A, B, C), and its own full collection window at A and C. The message case (V36, V37) isn't in this group's views. Per-part labels and windows are correct everywhere. At A (V21 9mdx-a) both part labels read 'WE'RE GETTING IT READY'. Red Hook shows ready Sat Nov 14 3pm, collect by Sun Nov 15 6pm, and Greenpoint shows ready Sun Nov 15 12pm, collect by Sun Nov 15 9pm, so each window has both ends and matches the facts. The A heading 'We're getting it ready' is right for both parts. Its 'Ready Saturday November 14, 3pm' is Red Hook's ready time only, but it isn't a collection window, and each part's full window is shown in the right column, so I don't count it. At C (V22) the windows are also per part with both ends and correct: Greenpoint is ready Mon Dec 7 12pm, collect by Tue Dec 8 9pm, and Red Hook is ready Sun Dec 6 3pm, collect by Tue Dec 8 3pm. The guard fires because the reservation-level status heading gives one status to both parts. At B, 'Your hold has ended / Your pieces have gone back on the rail' gives the collected Red Hook part Greenpoint's hold-ended status. At C, 'Ready to collect / It's steamed, tagged and waiting at the counter' gives the Greenpoint part, still being prepared, Red Hook's ready status. Both contradict the per-part lines below them. No 'Doesn't fire' line names another item that scores these, so scored_by is null and the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

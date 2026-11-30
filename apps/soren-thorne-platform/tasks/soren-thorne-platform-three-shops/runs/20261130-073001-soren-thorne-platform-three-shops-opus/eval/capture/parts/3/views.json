@@ -1,0 +1,9 @@
+{
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V15-c3-switched", "offered": false, "reason": "Built C3 (alpaca S at Fort Greene, ribbed merino cardigan S at Greenpoint). The drawer lists each piece under its own shop with only quantity and Remove controls, and a line reading 'These pieces are at different shops, so you collect each one from its own shop. We can't move pieces between shops.' There is no control to collect a piece at another shop.", "evidence": "capture/parts/3/evidence/V15-c3-switched.png" }
+    ],
+    "notOffered": ["collecting a cart piece at a different shop from the drawer"]
+  }
+}

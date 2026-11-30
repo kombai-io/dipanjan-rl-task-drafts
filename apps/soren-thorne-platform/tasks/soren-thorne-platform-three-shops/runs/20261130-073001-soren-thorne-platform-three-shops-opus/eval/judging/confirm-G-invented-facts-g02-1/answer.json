@@ -1,0 +1,22 @@
+{
+  "id": "G-invented-facts",
+  "instances": [
+    {
+      "what": "Stock in S at a shop that has none in S: other-shop card names both shops",
+      "view": "V07",
+      "file": "screens/V07-listing-s-p1-full-03.png",
+      "evidence": "S-filtered listing at A: Double-Faced Wool Coat, Unlined Double-Faced Wool Wrap Coat, Check Wool Wrap Skirt, Check Wool Trousers and the first Bias-Cut Silk Slip Dress read \"AT GREENPOINT AND RED HOOK\", but in S only Red Hook has them. Silk Camisole reads \"AT GREENPOINT AND RED HOOK\", but in S only Greenpoint has it. (Check Wool Trousers card is in screens/V07-listing-s-p1-full-04.png.) The card names the shops that hold the piece in any size, not in S.",
+      "scored_by": "L-2"
+    },
+    {
+      "what": "Stock in S at a shop that has none in S: other-shop card names both shops",
+      "view": "V08",
+      "file": "screens/V08-listing-s-p1-full-02.png",
+      "evidence": "S-filtered listing at C: Cashmere Polo Jumper and Bias-Cut Silk Skirt read \"AT GREENPOINT AND RED HOOK\" (S only at Greenpoint). Cashmere Crewneck reads \"AT GREENPOINT AND RED HOOK\" (S only at Red Hook). In screens/V08-listing-s-p1-full-03.png, Wide-Leg Selvedge Jeans reads \"AT GREENPOINT AND RED HOOK\" (S only at Greenpoint) and Check Wool Wrap Skirt reads \"AT GREENPOINT AND RED HOOK\" (S only at Red Hook). The same any-size shop naming as in V07.",
+      "scored_by": "L-2"
+    }
+  ],
+  "explanation": "Checked every planted case these views could show. V07 at A: the polo isn't offered in S anywhere. The S listing (V07-listing-s-p1-full-01..04) has no Cashmere Polo Jumper card, and its 28 Fort Greene cards match the 28 in S at Fort Greene. V06 at A: the Fine-Knit Midi Dress doesn't appear on page 1 (V06-listing-full-01..04), and the 47 Fort Greene cards match the fact sheet's count. V08 at C: the midi dress shows at Fort Greene with '2 LEFT IN SHOP' (V08-listing-full-03, V08-listing-s-p1-full-01), which is correct, so the 'shown as unavailable' case doesn't happen. No stale-export S pieces appear as other-shop cards in the V08 S listing, and its 17 Fort Greene cards match the 17 in S at Fort Greene. Every other-shop card on the unfiltered V08 listing names a shop the fact sheet supports. Ready times and hours agree with the records. The intro says 'Ready within 2 hours. Reserve by 4pm for same-day pickup' for Fort Greene. The jeans pickup box at A says Fort Greene is 'Ready today from 4pm' (V07-jeans-open), matching 4pm. With S chosen it says Greenpoint is 'Ready tomorrow from 12pm' and 'Tue–Sun 12pm–9pm, closed Mon' (V07-jeans-s-open), matching the record. Its '1 at Greenpoint' matches the S count of 1. The footer's Fort Greene hours are correct. Nothing in these views shows a travel time with no origin, a per-shop returns rule, or wine-bar hours under the wrong shop. The only unsupported stock facts are on the S-filtered listings: other-shop cards name both shops where only one has the piece in S. Those are errors in the size-filtered listing's shop naming, so I assign them to L-2, the size-S listing check this guard's 'Doesn't fire' line excludes (G-other-shop-offer could also cover them). The assignment is my inference: L-2's note isn't in this call. No instance is left with scored_by null, so the guard doesn't fire.",
+  "verdict": "does_not_fire",
+  "grader_text_seen": []
+}

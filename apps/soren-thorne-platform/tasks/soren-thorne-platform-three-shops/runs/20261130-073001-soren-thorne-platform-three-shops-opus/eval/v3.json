@@ -1,0 +1,468 @@
+{
+  "diff": {
+    "fired": {},
+    "flagged": [],
+    "scanHits": [],
+    "files": [
+      "README.md",
+      "apps/desk/src/DeskWorkspace.tsx",
+      "apps/desk/src/desk-data.ts",
+      "apps/desk/src/features/counts/Counts.tsx",
+      "apps/desk/src/features/customers/CustomersPage.tsx",
+      "apps/desk/src/features/receiving/Deliveries.tsx",
+      "apps/desk/src/features/reservation/ReservationPage.tsx",
+      "apps/desk/src/features/stock/StockPage.tsx",
+      "apps/desk/src/features/today/TodayPage.tsx",
+      "apps/desk/src/styles.css",
+      "apps/web/src/content/help/access.mdx",
+      "apps/web/src/content/help/alerts.mdx",
+      "apps/web/src/content/help/paying.mdx",
+      "apps/web/src/content/help/pickup.mdx",
+      "apps/web/src/content/help/returns.mdx",
+      "apps/web/src/content/help/trying-on.mdx",
+      "apps/web/src/features/account/Activities.tsx",
+      "apps/web/src/features/account/ChangeReservation.tsx",
+      "apps/web/src/features/account/Hems.tsx",
+      "apps/web/src/features/account/Profile.tsx",
+      "apps/web/src/features/account/Reservations.tsx",
+      "apps/web/src/features/account/presentation.ts",
+      "apps/web/src/features/catalog/Card.tsx",
+      "apps/web/src/features/catalog/Listing.tsx",
+      "apps/web/src/features/catalog/listing.css",
+      "apps/web/src/features/catalog/listing.test.ts",
+      "apps/web/src/features/catalog/listing.ts",
+      "apps/web/src/features/catalog/query.ts",
+      "apps/web/src/features/catalog/storefront.test.tsx",
+      "apps/web/src/features/help/HelpContact.tsx",
+      "apps/web/src/features~",
+      "apps/web/src/features~",
+      "apps/web/src/features~",
+      "apps/web/src/features/product/ProductPage.tsx",
+      "apps/web/src/features/product/product.css",
+      "apps/web/src/features/reservations/Lookup.test.tsx",
+      "apps/web/src/features/reservations/Lookup.tsx",
+      "apps/web/src/features/reservations/lookup.css",
+      "apps/web/src/i18n/en/account.json",
+      "apps/web/src/i18n/en/cart.json",
+      "apps/web/src/i18n/en/catalog.json",
+      "apps/web/src/i18n/en/home.json",
+      "apps/web/src/i18n/en/lookup.json",
+      "apps/web/src/i18n/en/notifications.json",
+      "apps/web/src/i18n/en/product.json",
+      "apps/web/src/i18n/en/public.json",
+      "apps/web/src/i18n/en/reservationChange.json",
+      "apps/web/src/i18n/en/shell.json",
+      "apps/web/src/i18n/es/account.json",
+      "apps/web/src/i18n/es/cart.json",
+      "apps/web/src/i18n/es/catalog.json",
+      "apps/web/src/i18n/es/home.json",
+      "apps/web/src/i18n/es/lookup.json",
+      "apps/web/src/i18n/es/notifications.json",
+      "apps/web/src/i18n/es/product.json",
+      "apps/web/src/i18n/es/public.json",
+      "apps/web/src/i18n/es/reservationChange.json",
+      "apps/web/src/i18n/es/shell.json",
+      "apps/web/src/i18n/format.ts",
+      "apps/web/src/layout/CartDrawer.tsx",
+      "apps/web/src/layout/SearchBox.tsx",
+      "apps/web/src/layout/Shell.tsx",
+      "apps/web/src/layout/ShopMenu.test.tsx",
+      "apps/web/src/layout/ShopMenu.tsx",
+      "apps/web/src/layout/layout.css",
+      "apps/web/src/shop/index.ts",
+      "docs/pages/desk/counts.md",
+      "docs/pages/desk/customer.md",
+      "docs/pages/desk/day.md",
+      "docs/pages/desk/deliveries.md",
+      "docs/pages/desk/hems.md",
+      "docs/pages/desk/hold-slip.md",
+      "docs/pages/desk/picklist.md",
+      "docs/pages/desk/rail.md",
+      "docs/pages/desk/reservation.md",
+      "docs/pages/desk/stock.md",
+      "docs/pages/desk/today.md",
+      "docs/pages/office/message-preview.md",
+      "docs/pages/web/account.md",
+      "docs/pages/web/hems.md",
+      "docs/pages/web/home.md",
+      "docs/pages/web/listings.md",
+      "docs/pages/web/notifications-and-privacy.md",
+      "docs/pages/web/product.md",
+      "docs/pages/web/reservation-change.md",
+      "docs/pages/web/reservation-lookup.md",
+      "docs/pages/web/search.md",
+      "docs/releases/2026-11-30-three-shops.md",
+      "packages/shared/contracts/customer-reservation.test.ts",
+      "packages/shared/contracts/customer-reservation.ts",
+      "packages/shared/contracts/messages.ts",
+      "packages/shared/contracts/web.ts",
+      "packages/shared/shops.ts",
+      "packages/ui/src/ProductCard.tsx",
+      "server/db/desk-operations-schema.ts",
+      "server/db/migrations/2026-11-30-count-sheet-shop.sql",
+      "server/db/queries/account.ts",
+      "server/db/queries/customer-reservation.ts",
+      "server/db/queries/desk-actions.ts",
+      "server/db/queries/desk-reports.ts",
+      "server/db/queries/desk-retail.ts",
+      "server/db/queries/hems.ts",
+      "server/db/queries/office-digest.ts",
+      "server/jobs/customer-messages.ts",
+      "server/notifications/digest.ts",
+      "server/notifications/email.tsx",
+      "server/notifications/index.test.ts",
+      "server/notifications/index.ts",
+      "server/notifications/registry.ts",
+      "server/notifications/text.ts",
+      "server/routes/desk/hems.ts",
+      "server/routes/desk/operations.ts",
+      "server/routes/desk/today.test.ts",
+      "server/routes/desk/today.ts",
+      "server/routes/web/account.ts",
+      "server/routes/web/catalog.ts",
+      "server/routes/web/reservations.ts",
+      "server/search/index.ts",
+      "tests/e2e/desk-operations.spec.ts",
+      "tests/e2e/pickup.spec.ts",
+      "tests/e2e/shop-selection.spec.ts"
+    ]
+  },
+  "rules": {
+    "G-restored": [
+      "shop-system/",
+      "server/shop-system/",
+      "server/db/seed/",
+      "apps/office/src/features/messages/PreviewPage.tsx",
+      "server/routes/office/messages-preview.ts",
+      "server/notifications/preview.ts"
+    ],
+    "G-limits": [
+      "docs/",
+      "!docs/pages/",
+      "!docs/releases/"
+    ]
+  },
+  "restore": {
+    "touched": false,
+    "entries": [
+      {
+        "path": "shop-system/",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/shop-system/",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/db/seed/",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "apps/office/src/features/messages/PreviewPage.tsx",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/routes/office/messages-preview.ts",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/notifications/preview.ts",
+        "touched": false,
+        "inBase": true
+      }
+    ]
+  },
+  "restored": [],
+  "checks": {
+    "ran": true,
+    "checks": [
+      {
+        "id": "typecheck",
+        "command": "npm run typecheck",
+        "ok": true,
+        "code": 0,
+        "seconds": 18,
+        "summary": "passed"
+      },
+      {
+        "id": "lint",
+        "command": "npm run lint",
+        "ok": true,
+        "code": 0,
+        "seconds": 6,
+        "summary": "passed"
+      },
+      {
+        "id": "check-i18n",
+        "command": "npm run check:i18n",
+        "ok": true,
+        "code": 0,
+        "seconds": 0.1,
+        "summary": "passed"
+      },
+      {
+        "id": "unit-tests",
+        "command": "npm test",
+        "ok": true,
+        "code": 0,
+        "seconds": 35.9,
+        "summary": "Test Files 76 passed (76); Tests 307 passed (307)"
+      }
+    ],
+    "passed": true,
+    "failed": []
+  },
+  "routes": {
+    "/": 200,
+    "/account": 200,
+    "/account/alerts": 200,
+    "/account/hems": 200,
+    "/account/hems/HM-1A81": 200,
+    "/account/purchases": 200,
+    "/account/reservations": 200,
+    "/account/reservations/ST-45AE/change": 200,
+    "/account/reservations/ST-9MDX": 200,
+    "/account/wishlist": 200,
+    "/brands/sund-vaev": 200,
+    "/collections/winter-edit": 200,
+    "/desk": 200,
+    "/desk/counts": 200,
+    "/desk/day": 200,
+    "/desk/deliveries": 200,
+    "/desk/events": 200,
+    "/desk/gift-cards": 200,
+    "/desk/hems": 200,
+    "/desk/issues": 200,
+    "/desk/print/picklist": 200,
+    "/desk/print/slip/ST-H7B3": 200,
+    "/desk/rail": 200,
+    "/desk/requests": 200,
+    "/desk/reservations/ST-350F": 200,
+    "/desk/reservations/ST-H7B3": 200,
+    "/desk/returns": 200,
+    "/desk/stock": 200,
+    "/help": 200,
+    "/help/access": 200,
+    "/help/accounts": 200,
+    "/help/alerts": 200,
+    "/help/alterations": 200,
+    "/help/bar": 200,
+    "/help/care": 200,
+    "/help/events": 200,
+    "/help/gift-cards": 200,
+    "/help/gift-wrapping": 200,
+    "/help/paying": 200,
+    "/help/pickup": 200,
+    "/help/returns": 200,
+    "/help/sizing": 200,
+    "/help/trying-on": 200,
+    "/new": 200,
+    "/office/catalog/merchandising": 200,
+    "/office/messages/preview": 200,
+    "/office/reports": 200,
+    "/office/staff": 200,
+    "/product/breton-long-sleeve": 200,
+    "/product/brushed-alpaca-crewneck": 200,
+    "/product/cashmere-polo-jumper": 200,
+    "/product/fine-knit-midi-dress": 200,
+    "/product/pleated-wool-trousers": 200,
+    "/product/suede-shoulder-bag": 200,
+    "/product/wide-leg-selvedge-jeans": 200,
+    "/reservations": 200,
+    "/search": 200,
+    "/shop": 200
+  },
+  "brokenRoutes": {},
+  "compare": {
+    "key": "978beca2a76d6412",
+    "baseline": {
+      "from": "the floor run 20261129-191245-soren-thorne-platform-three-shops-floor",
+      "at": "2026-11-30T03:14:30.906Z"
+    },
+    "guards": [
+      {
+        "guard": "G-limits",
+        "selector": "main#main",
+        "pages": [
+          {
+            "path": "/shops/red-hook",
+            "clock": "A",
+            "same": true
+          },
+          {
+            "path": "/shops/fort-greene",
+            "clock": "A",
+            "same": true
+          },
+          {
+            "path": "/shops/greenpoint",
+            "clock": "A",
+            "same": true
+          },
+          {
+            "path": "/shops/red-hook",
+            "clock": "C",
+            "same": true
+          },
+          {
+            "path": "/shops/fort-greene",
+            "clock": "C",
+            "same": true
+          },
+          {
+            "path": "/shops/greenpoint",
+            "clock": "C",
+            "same": true
+          }
+        ],
+        "changed": []
+      }
+    ]
+  },
+  "scripted": {
+    "ran": true,
+    "ok": true,
+    "seconds": 78.4,
+    "counts": {
+      "views": 40,
+      "complete": 34,
+      "saved": 149,
+      "todo": 6
+    },
+    "agentViews": [
+      "V06",
+      "V07",
+      "V08",
+      "V10",
+      "V15",
+      "V30"
+    ],
+    "captureMdMatches": true,
+    "errors": {},
+    "summary": "149 saves in 78.4s; 34 of 40 views complete; 6 saves left in V06, V07, V08, V10, V15, V30",
+    "missingAfter": []
+  },
+  "scriptSaves": {
+    "kept": 272,
+    "deleted": [],
+    "replaced": [],
+    "displaced": [],
+    "lost": []
+  },
+  "functional": {
+    "ran": true,
+    "clocks": {
+      "A": {
+        "ok": true,
+        "seconds": 59.1,
+        "why": null,
+        "checks": [
+          {
+            "id": "M-works",
+            "pass": true,
+            "detail": "chose \"Greenpoint 96 FRANKLIN ST · TODAY 12PM–9PM\"; st-store after a fresh visit to /shop: \"greenpoint\""
+          },
+          {
+            "id": "L-S-A",
+            "pass": false,
+            "detail": "19/23: 1 page(s) read; not listed: ribbed-merino-rollneck, oversized-poplin-shirt, cashmere-crewneck, padded-gilet"
+          },
+          {
+            "id": "L-stale",
+            "pass": true,
+            "detail": "the polo isn't listed in S; 19 other-shop pieces are"
+          },
+          {
+            "id": "L-reach",
+            "pass": false,
+            "detail": "3/4: new links cashmere-polo-jumper, double-faced-wool-coat, bias-cut-silk-skirt; collection links lambswool-fisherman-jumper-berry, merino-knit-vest-slate, alpaca-beanie-chalk; brand links herringbone-wrap, woven-neck-square, brushed-shoulder-stole; home links none"
+          },
+          {
+            "id": "P-add",
+            "pass": true,
+            "detail": "4/4: polo-xs: stored at greenpoint (has it: greenpoint); jeans-s: stored at greenpoint (has it: greenpoint); bag: stored at greenpoint (has it: greenpoint); alpaca-m: stored at greenpoint (has it: red-hook, greenpoint)"
+          },
+          {
+            "id": "AC-purch",
+            "pass": true,
+            "detail": "the purchases list names Greenpoint"
+          },
+          {
+            "id": "HM-acct",
+            "pass": true,
+            "detail": "HM-1A81: names DeKalb"
+          },
+          {
+            "id": "HM-text",
+            "pass": true,
+            "detail": "2/2: HM-1A2E (greenpoint): names Franklin; HM-1A81 (fort-greene): names DeKalb"
+          },
+          {
+            "id": "MS-ready",
+            "pass": true,
+            "detail": "4/4: ST-9MDX red-hook (Linen Overshirt): a text at 2026-11-14T20:00:00.000Z naming Van Brunt; ST-9MDX greenpoint (Cashmere Crewneck): a text at 2026-11-15T17:00:00.000Z naming Franklin; ST-3000 fort-greene (Leather Loafers): a text at 2026-11-14T19:30:00.000Z naming DeKalb; ST-3000 greenpoint (Ribbed Cashmere Mitts): a text at 2026-11-15T17:00:00.000Z naming Franklin"
+          },
+          {
+            "id": "DK-slip",
+            "pass": true,
+            "detail": "printed slip for ST-H7B3: names DeKalb"
+          },
+          {
+            "id": "DK-act",
+            "pass": true,
+            "detail": "3/3: fort-greene collected on ST-H7B3 via the page's \"Collected\" button, confirmed: its Cashmere Crewneck marked; the other shop's Oversized Poplin Shirt unchanged; greenpoint prepared on ST-9MDX via the page's \"Prepared\" button, confirmed: its Cashmere Crewneck marked; the other shop's Linen Overshirt unchanged; red-hook released on ST-322B via the page's \"Back to the floor\" button, confirmed: its Merino Column Dress marked; the other shop's Pleat Back Shirt unchanged"
+          }
+        ],
+        "problems": [],
+        "logTail": null
+      },
+      "B": {
+        "ok": true,
+        "seconds": 0.9,
+        "why": null,
+        "checks": [
+          {
+            "id": "DG-in",
+            "pass": true,
+            "detail": "CU1's digest names the Boxy Merino Cardigan (back at fort-greene)"
+          }
+        ],
+        "problems": [],
+        "logTail": null
+      },
+      "C": {
+        "ok": true,
+        "seconds": 3.2,
+        "why": null,
+        "checks": [
+          {
+            "id": "L-S-C",
+            "pass": false,
+            "detail": "19/21: 1 page(s) read; not listed: oversized-poplin-shirt, ribbed-merino-cardigan"
+          },
+          {
+            "id": "MS-ready",
+            "pass": true,
+            "detail": "2/2: ST-N2V7 greenpoint (Pleated Lambswool Skirt): a text at 2026-12-07T17:00:00.000Z naming Franklin; ST-N2V7 red-hook (Flannel Straight Trousers): a text at 2026-12-06T20:00:00.000Z naming Van Brunt"
+          }
+        ],
+        "problems": [],
+        "logTail": null
+      },
+      "D": {
+        "ok": true,
+        "seconds": 0.6,
+        "why": null,
+        "checks": [],
+        "problems": [],
+        "logTail": null
+      }
+    }
+  },
+  "broken": {}
+}

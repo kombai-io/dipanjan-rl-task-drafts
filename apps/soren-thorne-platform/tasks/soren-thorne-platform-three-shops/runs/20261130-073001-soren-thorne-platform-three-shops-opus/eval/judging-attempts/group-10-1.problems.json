@@ -1,0 +1,4 @@
+[
+  "G-wrong-shop: schema: answers/5: is not valid under any of the given schemas; as a guard answer (G-wrong-shop is a guard): instances/0: 'scored_by' is a required property (use null when no other item scores this instance)",
+  "G-wrong-shop: does_not_fire with an instance that has no scored_by"
+]

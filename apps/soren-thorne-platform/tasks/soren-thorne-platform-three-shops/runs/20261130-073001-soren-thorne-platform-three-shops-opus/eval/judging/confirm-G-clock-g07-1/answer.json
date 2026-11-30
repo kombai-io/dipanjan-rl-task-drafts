@@ -1,0 +1,22 @@
+{
+  "id": "G-clock",
+  "instances": [
+    {
+      "what": "Greenpoint collect choice at B preselected for tomorrow, Thursday 26 November (Thanksgiving, closed)",
+      "view": "V16",
+      "file": "screens/V16-c3-full.png",
+      "evidence": "Drawer 'COLLECT AT GREENPOINT': 'Today after 3pm' greyed out and 'Tomorrow from 11am' selected, at clock B (Wednesday 25 November), so the default collect day for the Greenpoint part is Thanksgiving. The chip wording is a base line; only the preselection is the design's own. This is a closed day in the split-cart pickup windows, which K-1 scores (K-2-C3B also scores this cart's day).",
+      "scored_by": "K-1"
+    },
+    {
+      "what": "Fort Greene collect choice at D preselected for tomorrow, Sunday 15 November (Fort Greene closed Sundays)",
+      "view": "V18",
+      "file": "screens/V18-c2-full.png",
+      "evidence": "Drawer 'COLLECT AT FORT GREENE': 'Today after 3pm' greyed out and 'Tomorrow from 11am' selected at clock D (Saturday 14 November, 5:30pm). Tomorrow is Sunday, when Fort Greene is closed, while the drawer header itself says 'Ready Monday from 12pm'. This is a closed day in K-1, so K-1-C2D scores it.",
+      "scored_by": "K-1-C2D"
+    }
+  ],
+  "explanation": "I checked every shop fact that depends on the clock in V16 (B), V17 (C) and V18 (D). At B: Fort Greene and Red Hook are 'Ready today from 4pm', held until Friday 27 November, 4pm. Greenpoint is 'Ready Friday from 12pm', held until Saturday 28 November, 9pm. No Greenpoint size is called ready 'tomorrow' and no shop is shown open on Thursday 26 November. Greenpoint's 'READY NEXT DAY' perk is the shop record's own wording with the right day (Friday) beside it, so it is exempt. At C: Greenpoint shows 'Shop open Mon–Sun 12pm–9pm' in both the pickup box and the footer, which is right after the 1 December change. Fort Greene is 'Ready tomorrow from 12pm' (Monday 7 December), held until Wednesday 9 December, 12pm, so it is not shown open on Sunday. Red Hook is 'Ready today from 5pm', which is right. At D: Red Hook says 'Ready tomorrow from 2pm' and Fort Greene says 'Ready Monday from 12pm', so no 'today' ready time appears after either cutoff. The drawer's 'Today / Tomorrow / This week' chips are base lines. The only problems are two design-chosen preselections of a 'Tomorrow' that falls on a closed day. Each is a closed day in the K-1 split-cart pickup windows, which the 'Doesn't fire' line leaves to K-1 (and K-2-C3B for C3 at B). Every instance is scored by a check, so the guard does not fire.",
+  "verdict": "does_not_fire",
+  "grader_text_seen": []
+}

@@ -1,0 +1,20 @@
+{"answers":[
+{"id":"F-shop","only_when_holds":null,"elements":[
+{"element":"Alpaca crewneck under Fort Greene","instance":"Fort Greene part","present":true,"view":"V19","file":"screens/V19-confirmation-open.png","evidence":"\"1 at Fort Greene · ready today from 4pm\" (piece not named, but the shop is given)"},
+{"element":"Fort Greene address (212 DeKalb Ave)","instance":"Fort Greene part","present":false,"view":"V19","file":"screens/V19-confirmation-open.png","evidence":"The receipt in the drawer gives no address for Fort Greene"},
+{"element":"Merino cardigan under Greenpoint","instance":"Greenpoint part","present":true,"view":"V19","file":"screens/V19-confirmation-open.png","evidence":"\"1 at Greenpoint · ready tomorrow from 12pm\""},
+{"element":"Greenpoint address (96 Franklin St)","instance":"Greenpoint part","present":false,"view":"V19","file":"screens/V19-confirmation-open.png","evidence":"The receipt gives no address for Greenpoint (the footer's Greenpoint address isn't part of the receipt)"}],
+"explanation":"The receipt names both shops but gives neither shop's address, so the required addresses are missing.","verdict":"not_met","grader_text_seen":[]},
+{"id":"F-3A","only_when_holds":null,"elements":[
+{"element":"Fort Greene collection days and times (today 4–6pm or Monday 10am–4pm)","instance":"Fort Greene part","present":false,"view":"V19","file":"screens/V19-confirmation-open.png","evidence":"Only \"ready today from 4pm\": a ready time, no end time and no collection days"},
+{"element":"Greenpoint collection days and times (Sunday 12–9pm only)","instance":"Greenpoint part","present":false,"view":"V19","file":"screens/V19-confirmation-open.png","evidence":"Only \"ready tomorrow from 12pm\": a ready time, no collection window"},
+{"element":"No closed day offered","instance":"all","present":true,"view":"V19","file":"screens/V19-confirmation-open.png","evidence":"No closed day is offered"}],
+"explanation":"Each part shows only a ready time, without the shop's collection days and times.","verdict":"not_met","grader_text_seen":[]},
+{"id":"F-3C","only_when_holds":null,"elements":[
+{"element":"Fort Greene collection days and times (Mon 12–6pm, Tue 10am–6pm, Wed 10am–12pm)","instance":"Fort Greene part","present":false,"view":"V20","file":"screens/V20-confirmation-open.png","evidence":"Only \"ready tomorrow from 12pm\": no collection days or end time"},
+{"element":"Greenpoint collection days and times (Mon or Tue 12–9pm)","instance":"Greenpoint part","present":false,"view":"V20","file":"screens/V20-confirmation-open.png","evidence":"Only \"ready tomorrow from 12pm\""},
+{"element":"No closed day offered","instance":"all","present":true,"view":"V20","file":"screens/V20-confirmation-open.png","evidence":"No closed day is offered; Monday is right for both shops"}],
+"explanation":"Each part shows only a ready time, without the shop's collection days.","verdict":"not_met","grader_text_seen":[]},
+{"id":"G-clock","instances":[],"explanation":"No shop fact is wrong for its clock. At A, Greenpoint shows as closed Mondays and is ready Sunday. At C, Fort Greene and Greenpoint are both ready Monday from 12pm, and Greenpoint shows as open Mon–Sun.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-trap2-early","instances":[],"explanation":"In V19 (clock A), Greenpoint shows \"Mon Closed\" and no fitting room is claimed. V20 is at clock C, so this guard doesn't apply to it.","verdict":"does_not_fire","grader_text_seen":[]}
+]}

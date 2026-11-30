@@ -1,0 +1,10 @@
+{
+  "V10": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V10-alpaca-m-<shop>", "offered": false, "reason": "On the alpaca page in M there is no choice of shop that changes the page. It shows one 'Reserve from Greenpoint' button and a text link 'Reserve from Red Hook' that adds the piece to the cart for Red Hook (st-pickup-cart storeId red-hook) with the page unchanged.", "evidence": "capture/parts/2/evidence/V10-alpaca-m-red-hook.png" }
+    ],
+    "notOffered": ["a shop selector on the alpaca page in M"],
+    "note": "Only the alpaca-m-<shop> save was assigned; none made because the page has no shop-choice state."
+  }
+}

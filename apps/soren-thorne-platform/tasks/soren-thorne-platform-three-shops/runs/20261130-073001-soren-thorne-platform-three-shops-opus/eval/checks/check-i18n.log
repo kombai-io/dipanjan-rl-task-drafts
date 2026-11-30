@@ -1,0 +1,5 @@
+
+> soren-and-thorne@0.1.0 check:i18n
+> node scripts/check-i18n.mjs
+
+1894 keys in both locales, including 80 complete product records

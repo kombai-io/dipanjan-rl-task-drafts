@@ -1,0 +1,199 @@
+===== V33-count-sheet-greenpoint · /desk/counts?mode=sheet&now=2026-11-25T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Ines Holm MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts (selected)
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Greenpoint, Brooklyn
+96 Franklin Street, Brooklyn, NY 11222
+Tue–Sun 12pm–9pm, closed Mon
+Today 12pm–9pm
+Stock counts
+Count history
+GREENPOINT
+Blind count sheet
+Enter the quantities you counted. Expected stock appears in the variance review.
+Search count sizes
+[field: ]
+Group sizes by
+[Brand ▾]
+Brand
+[All brands ▾]
+PIECE
+COLOUR
+SIZE
+COUNTED
+Atelier Holm
+Cashmere Polo Jumper
+Bordeaux
+XS
+[field: ]
+Cashmere Polo Jumper
+Bordeaux
+S
+[field: ]
+Cashmere Polo Jumper
+Bordeaux
+M
+[field: ]
+Cashmere Polo Jumper
+Bordeaux
+L
+[field: ]
+Ribbed Cashmere Mitts
+Chalk
+One size
+[field: ]
+Cashmere Crewneck
+Oat
+XS
+[field: ]
+Cashmere Crewneck
+Oat
+S
+[field: ]
+Cashmere Crewneck
+Oat
+M
+[field: ]
+Cashmere Crewneck
+Oat
+L
+[field: ]
+Cashmere Gloves
+Berry
+One size
+[field: ]
+Cashmere Gloves
+Charcoal
+One size
+[field: ]
+Brumm
+Leather Loafers
+Moss
+37
+[field: ]
+Leather Loafers
+Moss
+38
+[field: ]
+Leather Loafers
+Moss
+39
+[field: ]
+Leather Loafers
+Moss
+40
+[field: ]
+Leather Mary Janes
+Black
+37
+[field: ]
+Leather Mary Janes
+Black
+38
+[field: ]
+Leather Mary Janes
+Black
+39
+[field: ]
+Leather Mary Janes
+Black
+40
+[field: ]
+Strap Flat
+Bark
+37
+[field: ]
+Strap Flat
+Bark
+38
+[field: ]
+Strap Flat
+Bark
+39
+[field: ]
+Strap Flat
+Bark
+40
+[field: ]
+Leather Loafers
+Black
+37
+[field: ]
+Leather Loafers
+Black
+38
+[field: ]
+1–25 of 272
+Rows per page [25 ▾]
+Previous (disabled)
+Next
+Submit for variance review
+0 sizes counted
+
+===== V33-deliveries-fort-greene · /desk/deliveries?now=2026-11-25T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries (selected)
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Fort Greene, Brooklyn
+212 DeKalb Avenue, Brooklyn, NY 11205
+Mon–Sat 10am–6pm, closed Sun
+Today 10am–6pm
+Deliveries
+FORT GREENE
+Search expected deliveries
+[field: ]
+Delivery status
+[Expected ▾]
+PURCHASE ORDER
+BRAND
+EXPECTED DATE ↑
+RECEIVED
+LINES
+PO-2026-0532
+Fjeld
+Thu 10 Dec
+—
+1
+PO-2026-0533
+Ingrid Moe
+Mon 14 Dec
+—
+3

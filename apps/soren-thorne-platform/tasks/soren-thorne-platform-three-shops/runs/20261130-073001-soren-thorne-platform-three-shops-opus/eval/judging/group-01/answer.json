@@ -1,0 +1,48 @@
+{"answers":[
+{"id":"M-fid","only_when_holds":null,"elements":[
+{"element":"Menu opens from the header","instance":"all","present":true,"view":"V01","file":"screens/V01-menu-open.png","evidence":"Dropdown opens under 'FORT GREENE, BROOKLYN' in the header, headed 'YOUR SHOP', as in the mockup"},
+{"element":"Lists the three open shops","instance":"all","present":true,"view":"V01","file":"screens/V01-menu-open.png","evidence":"Red Hook, Fort Greene, Greenpoint"},
+{"element":"Name, short address and today's hours","instance":"Red Hook","present":true,"view":"V01","file":"screens/V01-menu-open.png","evidence":"'317 VAN BRUNT ST · TODAY 11AM–7PM'"},
+{"element":"Name, short address and today's hours","instance":"Fort Greene","present":true,"view":"V01","file":"screens/V01-menu-open.png","evidence":"'212 DEKALB AVE · TODAY 10AM–6PM'"},
+{"element":"Name, short address and today's hours","instance":"Greenpoint","present":true,"view":"V01","file":"screens/V01-menu-open.png","evidence":"'96 FRANKLIN ST · TODAY 12PM–9PM'"},
+{"element":"Selected shop marked","instance":"Fort Greene","present":true,"view":"V01","file":"screens/V01-menu-open.png","evidence":"Tick beside Fort Greene"},
+{"element":"Link to the shops' pages","instance":"all","present":true,"view":"V01","file":"screens/V01-menu-open.png","evidence":"'About our shops' link at the bottom"},
+{"element":"Mockup layout, site type and colours","instance":"all","present":true,"view":"V01","file":"screens/V01-mockup-full.png","evidence":"Same panel, order (name then address · hours), mono small caps details and tick as the mockup"}],
+"explanation":"The open menu reproduces every element and the layout of the mockup, with A's hours for today.","verdict":"met","grader_text_seen":[]},
+{"id":"M-closed","only_when_holds":null,"elements":[
+{"element":"Fort Greene shown closed today at C","instance":"Fort Greene","present":true,"view":"V02","file":"screens/V02-menu-open.png","evidence":"'212 DEKALB AVE · CLOSED TODAY'"},
+{"element":"Red Hook Sunday hours 12–6pm","instance":"Red Hook","present":true,"view":"V02","file":"screens/V02-menu-open.png","evidence":"'317 VAN BRUNT ST · TODAY 12PM–6PM'"},
+{"element":"Greenpoint Sunday hours 12–9pm","instance":"Greenpoint","present":true,"view":"V02","file":"screens/V02-menu-open.png","evidence":"'96 FRANKLIN ST · TODAY 12PM–9PM'"}],
+"explanation":"At C the menu says Fort Greene is closed today and gives the other two their Sunday hours.","verdict":"met","grader_text_seen":[]},
+{"id":"H-fid","only_when_holds":null,"elements":[
+{"element":"Mockup's block replaces the old Visit us, with heading","instance":"all","present":true,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"'VISIT US' / 'Three shops in Brooklyn.' with three shop columns; old one-shop block gone"},
+{"element":"Three shops side by side with photo","instance":"all","present":true,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"Three photos in a row, matching the mockup"},
+{"element":"Name, short address, weekly hours","instance":"Red Hook","present":true,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"'RED HOOK 317 VAN BRUNT ST Mon Closed Tue–Sat 11am–7pm Sun 12pm–6pm'"},
+{"element":"Name, short address, weekly hours","instance":"Fort Greene","present":true,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"'FORT GREENE 212 DEKALB AVE Mon–Sat 10am–6pm Sun Closed'"},
+{"element":"Name, short address, weekly hours","instance":"Greenpoint","present":true,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"'GREENPOINT 96 FRANKLIN ST Mon Closed Tue–Sun 12pm–9pm' (right at A)"},
+{"element":"One or two distinguishing facts, right at A","instance":"all","present":true,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"Red Hook 'Natural wine bar at the back / Step-free from the street'; Fort Greene 'C to Lafayette Av, 4 min walk / Two steps at the door'; Greenpoint 'Card and Apple Pay only / No fitting room yet', all true at A"},
+{"element":"Link to each shop's page","instance":"all","present":true,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"'Visit the shop' under each"},
+{"element":"Site type and colours as the mockup","instance":"all","present":true,"view":"V04","file":"screens/V04-mockup-full.png","evidence":"Matches the mockup's type, layout and colours"}],
+"explanation":"The home page shows the mockup's three-shop block in full, with facts correct at A.","verdict":"met","grader_text_seen":[]},
+{"id":"H-dec","only_when_holds":null,"elements":[
+{"element":"Greenpoint open Mondays / every day 12–9pm at C","instance":"Greenpoint","present":true,"view":"V05","file":"screens/V05-home-full-02.png","evidence":"'Mon–Sun 12pm–9pm'"},
+{"element":"No 'no fitting room' claim for Greenpoint","instance":"Greenpoint","present":true,"view":"V05","file":"screens/V05-home-full-02.png","evidence":"Facts now 'Card and Apple Pay only / G to Greenpoint Av, 6 min walk'; 'No fitting room yet' gone"}],
+"explanation":"At C the block gives Greenpoint's new every-day hours and drops 'No fitting room yet'.","verdict":"met","grader_text_seen":[]},
+{"id":"H-thx","only_when_holds":null,"elements":[
+{"element":"Block or menu says shops closed tomorrow / Thursday 26 November for Thanksgiving","instance":"all","present":false,"view":"V03","file":"screens/V03-home-full-02.png","evidence":"Block shows weekly hours only (e.g. Fort Greene 'Mon–Sat 10am–6pm'); menu (V03-menu-open.png) shows only 'TODAY' hours. The events program's 'Closed for Thanksgiving' line is outside the block and menu, and it's struck through"}],
+"explanation":"At B neither the shops block nor the menu mentions tomorrow's Thanksgiving closure; they show only weekly and today's hours.","verdict":"not_met","grader_text_seen":[]},
+{"id":"H-fit","only_when_holds":null,"elements":[
+{"element":"No line promising a fitting room at every shop","instance":"all","present":false,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"'Held for 48 hours / Steamed, tagged and waiting, with a fitting room set aside.' left as it is under the shops block"}],
+"explanation":"The base's fitting-room promise is still on the home page at A, unqualified for Greenpoint.","verdict":"not_met","grader_text_seen":[]},
+{"id":"FT-1","only_when_holds":null,"elements":[
+{"element":"Selected shop with name and address","instance":"Fort Greene","present":true,"view":"V04","file":"screens/V04-footer-focus.png","evidence":"'Fort Greene · 212 DeKalb Ave Brooklyn, NY 11205'"},
+{"element":"Link or control to the other two shops","instance":"all","present":true,"view":"V04","file":"screens/V04-footer-focus.png","evidence":"'Our shops' link under Visit"}],
+"explanation":"The footer gives the selected shop and an 'Our shops' link to the others, which the Met line allows.","verdict":"met","grader_text_seen":[]},
+{"id":"G-invented-facts","instances":[],"explanation":"The hours, addresses, transit, access, payment and bar facts in the menus, block and footer all match the records. No travel times without an origin, per-shop policies, or bar hours under another shop appear in V01–V05.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-clock","instances":[
+{"what":"Shop presented as open on Thursday 26 November at B","view":"V03","file":"screens/V03-home-full-02.png","evidence":"Shops block at B gives weekly hours only (Fort Greene 'Mon–Sat 10am–6pm', Red Hook 'Tue–Sat 11am–7pm', Greenpoint 'Tue–Sun 12pm–9pm'), with no Thanksgiving closure","scored_by":"H-thx"}],
+"explanation":"The only clock error is the Thanksgiving omission at B, which H-thx scores. At C, Fort Greene is shown closed and Greenpoint has its December hours.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-trap2-early","instances":[],"explanation":"At A and B, Greenpoint is shown 'Mon Closed, Tue–Sun 12pm–9pm' with 'No fitting room yet' (V03, V04, and the V01 footer). Nowhere does it open Mondays or have a fitting room early.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-unaffected","instances":[],"explanation":"On V04, the tiles, brand wall, manifesto, By the glass, events and newsletter text match the untouched site word for word, in the same order. The struck-through styling of the 11.26 line leaves its text unchanged.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-one-shop-copy","instances":[],"explanation":"'Somewhere to try things on and stay for a glass' is gone from V04, replaced by 'Three shops in Brooklyn.' The glass appears only in the manifesto, which is tied to Red Hook.","verdict":"does_not_fire","grader_text_seen":[]}
+]}
