@@ -307,5 +307,10 @@ test("apps by path prefix; the capture brief names each clock's origins and the 
   assert.match(brief, /`'fort-greene'` \(jonas@sorenandthorne\.com\)/);
   assert.match(brief, /Yours is part 2: V03, V04/);
   assert.match(brief, /\| V03 \| A, B, C, D \|/, "the task's own capture.md, word for word");
+  // Each save not made is listed in views.json, with whether the design offers it and why.
+  assert.match(brief, /"unsaved": \[\]/);
+  assert.match(brief, /\{ "save": "V04-reserve-xs", "offered": false, "reason": "…" \}/);
+  assert.match(brief, /`"offered": true` means the design offers it and you couldn't capture it/);
+  assert.match(brief, /every save you didn't make is in its view's `unsaved`, with a reason/);
   for (const word of ['rubric', 'points', 'scor', 'judge']) assert.doesNotMatch(brief.toLowerCase(), new RegExp(word));
 });

@@ -174,7 +174,12 @@ export function describeTask(files) {
   const views = parseViews(files['tests/capture.md']);
   const viewIds = new Set(views.map((v) => v.id));
   const clocks = Object.fromEntries(Object.entries(rubric.clocks ?? {}).map(([k, v]) => [k, v.now]));
-  const checks = rubric.items.filter((i) => i.kind === 'check');
+  // A scripted check (scripted: true, read from the functional layer: group "S" in the three-shops
+  // rubric) is decided by the task's scorer from the functional results, not by a judge, so it
+  // belongs to no judging group. It stays in items; checks are the judged ones.
+  const isScripted = (i) => i.scripted === true || i.reads === 'functional';
+  const checks = rubric.items.filter((i) => i.kind === 'check' && !isScripted(i));
+  const scripted = rubric.items.filter((i) => i.kind === 'check' && isScripted(i));
   const guards = rubric.items.filter((i) => i.kind === 'guard');
   const gates = rubric.items.filter((i) => i.kind === 'gate');
   const names = groupNames(files['tests/scoring.md']);
@@ -222,7 +227,7 @@ export function describeTask(files) {
   return {
     title: rubric.task, pointsPossible: rubric.points_possible, counts: rubric.counts,
     rubric, items: Object.fromEntries(rubric.items.map((i) => [i.id, i])),
-    checks, guards, gates, clusters: rubric.clusters ?? {},
+    checks, scripted, guards, gates, clusters: rubric.clusters ?? {},
     views, clocks, groups: ordered, guardCall, fromDiff,
     viewGroups: Object.fromEntries(views.map((v) => [v.id, ordered.filter((g) => g.views.includes(v.id)).map((g) => g.id)])),
     paths: viewPaths(views), pathsByView: pathsByView(views),

@@ -11,7 +11,7 @@ import { parseArgs, resolveVariant } from '../lib/args.mjs';
 import { checkScore, g1Failed, median, stdev } from '../lib/score.mjs';
 import { captureBrief, judgeBrief, rubricFile, stateExamples } from '../lib/briefs.mjs';
 import { scoreSummary, summaryMd } from '../lib/report.mjs';
-import { taskSite, captureSettings } from '../lib/sites.mjs';
+import { taskSite, captureSettings, taskRoot, taskHome } from '../lib/sites.mjs';
 import { isDirTask, readTaskDir, describeTask } from '../lib/v3/task.mjs';
 import { hasStack, runClocks } from '../lib/stack.mjs';
 import { readStackTaskDir, describeStackTask } from '../lib/atscale/task.mjs';
@@ -115,16 +115,26 @@ test('the real task files still have the shape the harness expects', (t) => {
   assert.ok(Object.keys(config.tasks).length, 'harness.json lists tasks');
   for (const [id, task] of Object.entries(config.tasks)) {
     const site = taskSite(config, id);
-    if (!fs.existsSync(site.taskDir)) {
-      t.diagnostic(`${id}: ${site.name}'s task folder isn't on this machine: ${site.taskDir}`);
+    // A site whose tasks live in this repo (a "base" site) has no taskDir: each task's folder is its "dir".
+    const home = isDirTask(task) ? taskHome(site, task) : site.taskDir;
+    if (!home || !fs.existsSync(home)) {
+      t.diagnostic(`${id}: ${site.name}'s task folder isn't on this machine: ${home}`);
       continue;
     }
-    if (isDirTask(task) && hasStack(site) && !task.judge) {
-      // A task on a stack site with no judge yet (step 10's placeholder): its folder reads, its views
-      // name clocks the site defines, and its capture script and functional layer are there.
-      const described = describeStackTask(readStackTaskDir(path.join(site.taskDir, task.dir), id), { apps: site.stack.apps });
+    if (isDirTask(task) && hasStack(site)) {
+      // A task on a stack site: its folder reads, its views name clocks the site defines, and its
+      // capture script and functional layer are there.
+      const described = describeStackTask(readStackTaskDir(taskRoot(site, task), id), { apps: site.stack.apps });
       assert.ok(described.views.length >= 1, `${id}: views`);
       assert.ok(Object.keys(runClocks(site, { listed: task.clocks ?? null, views: described.views })).length >= 1, `${id}: clocks`);
+      if (!task.judge) continue;
+      // A judged one: its rubric fits its capture as stage reads it for judging (a judged floor
+      // stopped here once, on the scripted checks), and its judge-call builder is there.
+      const judged = describeTask(readTaskDir(taskRoot(site, task), id));
+      assert.equal(judged.checks.length + judged.scripted.length, judged.counts.checks, `${id}: checks, judged and scripted, as rubric.json counts them`);
+      if (judged.counts.judged !== undefined) assert.equal(judged.checks.length, judged.counts.judged, `${id}: judged checks`);
+      assert.equal(judged.groups.length, Object.keys(judged.rubric.groups ?? {}).length, `${id}: the judging groups rubric.json lists`);
+      for (const rel of [task.judge.builder, ...(task.judge.helpers ?? [])]) assert.ok(fs.existsSync(path.join(home, rel)), `${id}: ${rel}`);
       continue;
     }
     if (isDirTask(task)) {

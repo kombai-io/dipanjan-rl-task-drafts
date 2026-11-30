@@ -77,15 +77,17 @@ ${scriptedLogNote}
 
 \`\`\`json
 {
-  "V01": { "status": "captured", "notOffered": [] },
-  "V05": { "status": "captured", "notOffered": ["choose S on the jeans page: the page offers no S"] },
-  "V14": { "status": "page-broken", "notOffered": [], "note": "the page showed an error after Reserve: TypeError …" }
+  "V01": { "status": "captured", "unsaved": [], "notOffered": [] },
+  "V05": { "status": "captured", "unsaved": [{ "save": "V05-jeans-s", "offered": false, "reason": "the jeans page shows sizes 26 to 32 and no S" }], "notOffered": [] },
+  "V14": { "status": "page-broken", "unsaved": [], "notOffered": [], "note": "the page showed an error after Reserve: TypeError …" }
 }
 \`\`\`
 
-- \`captured\`: every save the view asks for was made. A step the design gives no way to take goes in \`notOffered\`, in a few words; that is a fact about the design, not a failure.
+- \`unsaved\` lists every save the view asks for that you didn't make, by its name, each \`{ "save", "offered", "reason" }\`. \`"offered": false\` means the design gives no way to take the step (the button stays disabled, the page has no such choice): a fact about the design, not a failure. \`"offered": true\` means the design offers it and you couldn't capture it. Every entry has a reason: what you tried and what you saw. With every save made, \`unsaved\` is \`[]\`.
+- \`captured\`: every save the view asks for was made, or each one you didn't make is in \`unsaved\` with \`"offered": false\`.
 - \`page-broken\`: a page of the view returns an error (a 404 or 5xx), or throws on load and its main content doesn't render, in a fresh browser at the view's clock. Quote the error in \`note\`.
-- \`not-reached\`: the page renders and the element is there, but you couldn't capture it. Say why in \`note\`. Try hard before using this.
+- \`not-reached\`: the page renders and the element is there, but you couldn't capture it. Those saves go in \`unsaved\` with \`"offered": true\`; say why in \`note\`. Try hard before using this.
+- \`notOffered\`: any other step the design gives no way to take, in a few words, that isn't a save of its own.
 
 Each of your views (${viewIds.join(', ')}) has an entry, and only those.
 
@@ -117,6 +119,6 @@ await done();                                            // closes the browser; 
 
 ## When you're finished
 
-Check a few of your pictures, drawers and close-ups especially, against what each view asks for, and fix what's wrong. Read your capture.md once more and take out anything that assesses the design. Then reply with a short summary: the views you captured, and any marked \`page-broken\` or \`not-reached\`.
+Check a few of your pictures, drawers and close-ups especially, against what each view asks for, and fix what's wrong. Read your capture.md once more and take out anything that assesses the design. Check that every save you didn't make is in its view's \`unsaved\`, with a reason. Then reply with a short summary: the views you captured, and any marked \`page-broken\` or \`not-reached\`.
 `;
 }

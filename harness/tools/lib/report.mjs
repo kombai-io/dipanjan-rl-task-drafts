@@ -318,6 +318,8 @@ export function runMd(state, { score, warnings = [], gate = null }) {
     out.push(`- G1, views broken: ${broken.length ? broken.map(([v, r]) => `${v} (${r})`).join('; ') : 'none'}`);
     const offered = Object.entries(state.capture?.notOffered ?? {});
     out.push(`- Steps the design doesn't offer (capture log): ${offered.length ? offered.map(([v, steps]) => `${v}: ${steps.join('; ')}`).join(' · ') : 'none'}`);
+    const settled = Object.entries(state.capture?.settled ?? {});
+    if (settled.length) out.push(`- Views counted as captured though their agent marked them ${[...new Set(settled.map(([, x]) => x.from))].join(' or ')}, because every save the agent didn't make is logged as not offered with a reason: ${settled.map(([v, x]) => `${v}${x.prose ? ' (read from the capture log\'s prose, not its unsaved list)' : ''}`).join(', ')}`);
     if (state.stack) out.push(...functionalLines(state.v3.functional));
     out.push('');
   }

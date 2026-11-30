@@ -1480,8 +1480,25 @@ function wholeViewParts(state, { evalDir, files, task, config, views, taken }) {
 }
 
 /** Put the capture logs together (the scripted capture's and the parts'; see mergeCaptureLogs). Returns the parts with no log. */
-function mergeCaptureParts(evalDir, parts, views) {
-  return mergeCaptureLogs(evalDir, parts, views);
+function mergeCaptureParts(evalDir, parts, views, missing = null) {
+  return mergeCaptureLogs(evalDir, parts, views, { missing });
+}
+
+/**
+ * The saves the task's script finds missing in each view after the agents (its --check, run before
+ * the logs are merged): { view: [save name] }, or null when the task has no script or the check
+ * fails. A view an agent marked not-reached counts as captured only when it lists each of these.
+ */
+function missingSaves(snapshot, evalDir, env = {}) {
+  const check = checkScripted({ snapshot, evalDir, env });
+  return check?.views ? Object.fromEntries(Object.entries(check.views).map(([v, e]) => [v, (e.todo ?? []).map((t) => t.base)])) : null;
+}
+
+/** The views whose logged status the harness changed from their unsaved saves: { view: { from, to, prose } }. */
+function settledViews(statuses) {
+  return Object.fromEntries(Object.entries(statuses ?? {}).filter(([, s]) => s?.statusAsLogged).map(([v, s]) => [v, {
+    from: s.statusAsLogged, to: s.status, prose: (s.unsaved ?? []).some((u) => u.from !== 'list'),
+  }]));
 }
 
 /** The capture log's view statuses, and what's missing from it. */
@@ -1494,6 +1511,8 @@ function captureStatus(evalDir, views) {
   if (!statuses || typeof statuses !== 'object') problems.push('there is no capture/views.json (or it is not valid JSON)');
   const byView = statuses && typeof statuses === 'object' ? statuses : {};
   const notReached = views.filter((v) => byView[v]?.status === 'not-reached');
+  // A save an agent says it couldn't take though the design offers it, or one it gave no reason for.
+  for (const v of notReached) if (byView[v]?.unsavedProblems?.length) problems.push(`${v}: ${byView[v].unsavedProblems.join('; ')}`);
   const broken = Object.fromEntries(views.filter((v) => byView[v]?.status === 'page-broken').map((v) => [v, byView[v].note ?? 'page broken']));
   // A view with no pictures is fine when the design offers none of its steps (the log says which), or its page is broken.
   const nothingToSave = (v) => byView[v]?.status === 'captured' && Array.isArray(byView[v].notOffered) && byView[v].notOffered.length > 0;
@@ -1585,7 +1604,7 @@ async function stageDir(state, session) {
   const task = describeTask(files);
   const views = task.views.map((v) => v.id);
   const parts = state.captureParts ?? [{ n: 1, views, brief: path.join(evalDir, 'capture', 'BRIEF.md') }];
-  const noLog = mergeCaptureParts(evalDir, parts, views);
+  const noLog = mergeCaptureParts(evalDir, parts, views, missingSaves(snapshot, evalDir));
   const cap = captureStatus(evalDir, views);
   if (noLog.length || cap.problems.length) {
     // Only the parts that came back short go again.
@@ -1622,7 +1641,8 @@ async function stageDir(state, session) {
   state.capture = {
     ...cap.counts, parts: parts.length,
     models: [...new Set(captureRuns.flatMap((r) => r.models ?? []))], efforts: [...new Set(captureRuns.flatMap((r) => r.efforts ?? []))],
-    dispatchedEffort: captureRuns[0]?.dispatchedEffort ?? null, notOffered: Object.fromEntries(Object.entries(cap.statuses).filter(([, s]) => s?.notOffered?.length).map(([v, s]) => [v, s.notOffered])) };
+    dispatchedEffort: captureRuns[0]?.dispatchedEffort ?? null, notOffered: Object.fromEntries(Object.entries(cap.statuses).filter(([, s]) => s?.notOffered?.length).map(([v, s]) => [v, s.notOffered])),
+    settled: settledViews(cap.statuses) };
   state.v3.broken = broken;
 
   if (state.judgeMode !== 'grouped') {
@@ -1644,6 +1664,8 @@ async function stageDir(state, session) {
   }
   const offered = Object.entries(state.capture.notOffered);
   if (offered.length) say(`  steps the design doesn't offer: ${offered.map(([v, s]) => `${v} (${s.length})`).join(', ')}`);
+  const settled = Object.entries(state.capture.settled ?? {});
+  if (settled.length) say(`  settled  ${settled.map(([v, x]) => `${v} logged ${x.from}, counted ${x.to}${x.prose ? ' (read from the log\'s prose)' : ''}`).join('; ')}: every save it didn't make is logged as not offered, with a reason`);
   if (Object.keys(broken).length) say(`  G1       broken: ${Object.entries(broken).map(([v, r]) => `${v} (${r})`).join('; ')}`);
   sayEffort('effort   ', 'the capture agent', state.captureEffort, state.capture);
   say(`  judging  grouped mode: ${calls.length} calls (${calls.map((c) => `${c.call} ${c.items.length}`).join(', ')})`);
@@ -2326,7 +2348,7 @@ async function stageStackRun(state, session, options = []) {
   const task = describeStackTask(files, { apps: stack.apps });
   const views = task.views.map((v) => v.id);
   const parts = state.captureParts ?? [];
-  const noLog = mergeCaptureLogs(evalDir, parts, views);
+  const noLog = mergeCaptureLogs(evalDir, parts, views, { missing: missingSaves(snapshot, evalDir, kitEnv(evalDir)) });
   const cap = captureStatus(evalDir, views);
   if (withoutAgents) state.captureWithoutAgents = { parts: noLog.map((p) => ({ n: p.n, views: p.views })), problems: cap.problems };
   if ((noLog.length || cap.problems.length) && !withoutAgents) {
@@ -2414,6 +2436,7 @@ async function stageStackRun(state, session, options = []) {
     models: [...new Set(captureRuns.flatMap((r) => r.models ?? []))], efforts: [...new Set(captureRuns.flatMap((r) => r.efforts ?? []))],
     dispatchedEffort: captureRuns[0]?.dispatchedEffort ?? null,
     notOffered: Object.fromEntries(Object.entries(cap.statuses).filter(([, s]) => s?.notOffered?.length).map(([v, s]) => [v, s.notOffered])),
+    settled: settledViews(cap.statuses),
   };
   state.v3.broken = broken;
   saveState(state);
@@ -2423,6 +2446,7 @@ async function stageStackRun(state, session, options = []) {
   if (state.v3?.scripted) say(`  script      ${state.v3.scripted.summary}; agent parts ${parts.length ? parts.map((p) => `${p.n} (${p.views.join(', ')})`).join(', ') : 'none'}`);
   if (state.captureWithoutAgents) say(`  capture     no capture agent ran (--without-agents): ${state.captureWithoutAgents.parts.length ? `part${state.captureWithoutAgents.parts.length === 1 ? '' : 's'} ${state.captureWithoutAgents.parts.map((p) => p.n).join(', ')} left uncaptured` : 'nothing was left for one'}; ${stillMissing?.length ?? 0} save${stillMissing?.length === 1 ? '' : 's'} not made`);
   else if (stillMissing?.length) say(`  check       capture: saves still missing after the agents: ${stillMissing.join(', ')}. RUN.md lists them.`);
+  for (const [v, x] of Object.entries(state.capture.settled ?? {})) say(`  settled     ${v}: logged ${x.from}, counted ${x.to}; every save it didn't make is logged as not offered, with a reason${x.prose ? ' (read from the log\'s prose)' : ''}`);
   if (Object.keys(broken).length) say(`  G1          broken: ${Object.entries(broken).map(([v, r]) => `${v} (${r})`).join('; ')}`);
   say(`  functional  ${functionalSummary(state.v3.functional)}`);
   say('  stacks      stopped, ports given back');

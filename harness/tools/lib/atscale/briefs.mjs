@@ -77,7 +77,18 @@ Two files under \`${logDir}/\` in your folder.
 
 **\`${logDir}/capture.md\`**: one section per view, headed \`## ${viewIds[0]}\` and so on, in order, each with **What I did** (the steps, in a customer's or a staff member's terms), **Files** (what was saved) and, only where it helps the reviewer find their way, **On screen** (plain facts: a count, where something is, words quoted exactly). Never say whether something works, is clear or good, what a page lacks, or what a customer would think. The one absence you report is a step you couldn't take: say what you tried and what you saw.
 
-**\`${logDir}/views.json\`**: for each of your views, \`{ "status": "captured" | "page-broken" | "not-reached", "notOffered": [], "note": "…" }\`. \`captured\`: every save was made; a step the design gives no way to take goes in \`notOffered\`. \`page-broken\`: a page returns an error or doesn't render; quote it in \`note\`. \`not-reached\`: the page renders but you couldn't capture it; say why. Each of your views (${viewIds.join(', ')}) has an entry, and only those.
+**\`${logDir}/views.json\`**: for each of your views, \`{ "status": "captured" | "page-broken" | "not-reached", "unsaved": [], "notOffered": [], "note": "…" }\`. Each of your views (${viewIds.join(', ')}) has an entry, and only those.
+
+- \`unsaved\` lists every save the view asks for that you didn't make, by the name this brief gives it, each \`{ "save": "V04-reserve-xs", "offered": false, "reason": "…" }\`. \`"offered": false\` means the design gives no way to take the step (the button stays disabled, the page has no such choice): a fact about the design, not a failure. \`"offered": true\` means the design offers it and you couldn't capture it. Every entry has a reason: what you tried and what you saw. With every save made, \`unsaved\` is \`[]\`.
+- \`captured\`: every save was made, or each one you didn't make is in \`unsaved\` with \`"offered": false\`. \`page-broken\`: a page returns an error or doesn't render; quote it in \`note\`. \`not-reached\`: the page renders but you couldn't capture something it offers; those saves are in \`unsaved\` with \`"offered": true\`.
+- \`notOffered\`: any other step the design gives no way to take, in a few words, that isn't a save of its own.
+
+\`\`\`json
+{
+  "V03": { "status": "captured", "unsaved": [], "notOffered": [] },
+  "V04": { "status": "captured", "unsaved": [{ "save": "V04-reserve-xs", "offered": false, "reason": "after choosing XS the Reserve button stays disabled, so no drawer opens" }], "notOffered": [] }
+}
+\`\`\`
 
 ## The kit
 
@@ -103,6 +114,6 @@ await done();                                                     // without it 
 
 ## When you're finished
 
-Check a few pictures against what each view asks for, and fix what's wrong. Read your capture.md once more and take out anything that assesses the design. Then reply with a short summary: the views you captured, and any marked \`page-broken\` or \`not-reached\`.
+Check a few pictures against what each view asks for, and fix what's wrong. Read your capture.md once more and take out anything that assesses the design. Check that every save you didn't make is in its view's \`unsaved\`, with a reason. Then reply with a short summary: the views you captured, and any marked \`page-broken\` or \`not-reached\`.
 `;
 }

@@ -100,13 +100,95 @@ export function scriptedLog(evalDir) {
   return { sections, statuses: readJson(path.join(scriptDir(evalDir), 'views.json'), {}) ?? {} };
 }
 
+const SAVE_NAME = /`(V\d+-[^`\s]+)`/g;
+const NOT_SAVED = /(?:not saved|not taken|unsaved|didn't save|did not save)\s*:([^\n]*)/gi;
+
+/**
+ * The saves a capture agent says it didn't make in a view, each { save, offered, reason, from }.
+ * From the view's views.json "unsaved" list (from: 'list'), which the brief asks for:
+ *   { "save": "V10-add-polo-xs", "offered": false, "reason": "the add button stays disabled for XS" }
+ * offered false: the design gives no way to take the step (a fact about the design); true: it does,
+ * and the agent couldn't capture it (a failure); anything else is kept as null (not said). A log
+ * without the list is read leniently: a notOffered entry "<save>: <reason>" (from: 'notOffered'),
+ * and the saves named on a "Not saved:" line of the view's capture.md section, with the view's note
+ * (or else its other notOffered entries) as their reason (from: 'prose'). The reason may be empty
+ * here; settleView never takes a save with no reason as not offered.
+ */
+export function unsavedOf(view, entry, lines = []) {
+  const name = (s) => {
+    const base = String(s).trim().replace(/^`|`$/g, '').replace(/\.(png|txt)$/, '');
+    return base.startsWith(`${view}-`) ? base : `${view}-${base}`;
+  };
+  if (Array.isArray(entry?.unsaved)) {
+    return entry.unsaved
+      .filter((u) => u && typeof u === 'object' && String(u.save ?? '').trim())
+      .map((u) => ({ save: name(u.save), offered: typeof u.offered === 'boolean' ? u.offered : null, reason: String(u.reason ?? '').trim(), from: 'list' }));
+  }
+  const out = [];
+  const words = [];
+  for (const text of Array.isArray(entry?.notOffered) ? entry.notOffered : []) {
+    // "<save>: <reason>", where the save is one name (V10-alpaca-m-<shop>, alpaca-m-<shop>), not a step in words.
+    const m = /^\s*`?((?:V\d+-)?[A-Za-z0-9<][A-Za-z0-9<>._-]*)`?\s*:\s*(\S.*)$/.exec(String(text));
+    if (m && /-|</.test(m[1])) out.push({ save: name(m[1]), offered: false, reason: m[2].trim(), from: 'notOffered' });
+    else if (String(text).trim()) words.push(String(text).trim());
+  }
+  const reason = String(entry?.note ?? '').trim() || words.join('; ');
+  for (const [, rest] of lines.join('\n').matchAll(NOT_SAVED)) {
+    for (const [, save] of rest.matchAll(SAVE_NAME)) {
+      if (save.startsWith(`${view}-`) && !out.some((u) => u.save === save)) out.push({ save, offered: false, reason, from: 'prose' });
+    }
+  }
+  return out;
+}
+
+/**
+ * A view's log entry, settled from the saves its agent says it didn't make (unsavedOf), and from
+ * the saves the task's script still finds missing in it (missing: its --check's todo names, or
+ * null when there's no script). A save blocks when the design offers it (offered true), when the
+ * agent doesn't say (null), or when it has no reason. "not-reached" counts as "captured" when no
+ * save blocks and every save still missing is one the agent lists; "captured" becomes
+ * "not-reached" when one blocks. Each save not offered is added to notOffered ("<save>: <reason>")
+ * for the judges, marked when it was read from prose. The status as logged is kept in
+ * statusAsLogged when it changes, and what blocks in unsavedProblems.
+ */
+export function settleView(view, entry, lines = [], missing = null) {
+  if (!entry || typeof entry !== 'object' || entry.status === 'page-broken') return entry;
+  const unsaved = unsavedOf(view, entry, lines);
+  if (!unsaved.length) return entry;
+  const problems = unsaved.filter((u) => u.offered !== false || !u.reason).map((u) => {
+    if (u.offered === true) return `${u.save} (offered, not captured${u.reason ? `: ${u.reason}` : ''})`;
+    if (u.offered === null) return `${u.save} (the log doesn't say whether the design offers it)`;
+    return `${u.save} (no reason given)`;
+  });
+  let status = entry.status;
+  if (status === 'not-reached' && !problems.length) {
+    // Only every save the script finds missing, accounted for, overrules the agent's "not-reached".
+    const unlisted = (missing ?? []).filter((base) => !base.endsWith('*') && !unsaved.some((u) => u.save === base));
+    if (unlisted.length) problems.push(...unlisted.map((base) => `${base} (not saved, and not listed as unsaved)`));
+    else status = 'captured';
+  }
+  if (status === 'captured' && problems.length) status = 'not-reached';
+  const notOffered = [...(Array.isArray(entry.notOffered) ? entry.notOffered : [])];
+  for (const u of unsaved.filter((x) => x.offered === false && x.reason)) {
+    const short = u.save.slice(view.length + 1);
+    if (!notOffered.some((x) => String(x).includes(u.save) || String(x).startsWith(`${short}:`))) {
+      notOffered.push(`${u.save}: ${u.reason}${u.from === 'prose' ? " (read from the capture log's prose)" : ''}`);
+    }
+  }
+  return {
+    ...entry, status, notOffered, unsaved,
+    ...(status !== entry.status ? { statusAsLogged: entry.status } : {}),
+    ...(problems.length ? { unsavedProblems: problems } : {}),
+  };
+}
+
 /**
  * Put the capture logs together: eval/capture.md (views in task order) and eval/capture/views.json,
  * from the scripted capture's log (capture/script/) and the parts' logs (capture/parts/N/). A view
  * both worked on has the script's section, then the agent's lines under the same heading; the
  * agent's status wins. Only a part's own views are taken from its log. Returns the parts with no log.
  */
-export function mergeCaptureLogs(evalDir, parts, views = parts.flatMap((p) => p.views)) {
+export function mergeCaptureLogs(evalDir, parts, views = parts.flatMap((p) => p.views), { missing = null } = {}) {
   const { sections, statuses } = scriptedLog(evalDir);
   const incomplete = [];
   for (const part of parts) {
@@ -129,7 +211,8 @@ export function mergeCaptureLogs(evalDir, parts, views = parts.flatMap((p) => p.
     for (const [v, lines] of Object.entries(mine)) {
       sections[v] = sections[v] ? [...trimEnd(sections[v]), '', ...trimStart(lines.slice(1))] : lines;
     }
-    for (const v of part.views) if (vj[v]) statuses[v] = vj[v];
+    // Each view's entry settled from the saves its agent says it didn't make (settleView).
+    for (const v of part.views) if (vj[v]) statuses[v] = settleView(v, vj[v], mine[v] ?? [], missing?.[v] ?? null);
   }
   const body = views.filter((v) => sections[v]).map((v) => sections[v].join('\n').trim()).join('\n\n');
   fs.writeFileSync(path.join(evalDir, 'capture.md'), `# Capture log\n\n${body}\n`);
