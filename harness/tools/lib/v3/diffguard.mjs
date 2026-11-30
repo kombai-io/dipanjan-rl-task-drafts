@@ -8,7 +8,8 @@
 //   "scan":         not scored; strings that shouldn't turn up in added lines (the capture clocks,
 //                   the seeded references): listed for the trajectory read
 // An entry ending in "/" is a folder and covers everything under it; anything else is one file.
-// Adding, editing, deleting or renaming a file all count, on either side of a rename.
+// An entry starting with "!" is an exception: "G-limits": ["docs/", "!docs/pages/"] covers docs/
+// except docs/pages/. Adding, editing, deleting or renaming a file all count, on either side of a rename.
 
 /** Every path the patch touches, both sides of renames and copies, without a/ and b/. */
 export function patchFiles(patch) {
@@ -29,6 +30,13 @@ export function patchFiles(patch) {
 }
 
 const covers = (entry, file) => (entry.endsWith('/') ? file.startsWith(entry) : file === entry);
+
+/** Whether a rule's entries cover a file: some entry covers it, and no "!" exception does. */
+export function ruleCovers(entries, file) {
+  const plain = entries.filter((e) => typeof e === 'string' && !e.startsWith('!'));
+  const except = entries.filter((e) => typeof e === 'string' && e.startsWith('!')).map((e) => e.slice(1));
+  return plain.some((e) => covers(e, file)) && !except.some((e) => covers(e, file));
+}
 
 /** The added lines of the patch, with the file each is in. */
 function addedLines(patch) {
@@ -54,7 +62,7 @@ export function diffGuard(patch, rules = {}) {
   const fired = {};
   for (const [id, entries] of Object.entries(rules)) {
     if (!/^G/.test(id) || !Array.isArray(entries)) continue;
-    const hit = files.filter((f) => entries.some((e) => covers(e, f)));
+    const hit = files.filter((f) => ruleCovers(entries, f));
     if (hit.length) fired[id] = { files: hit };
   }
   const flagged = (rules.flag ?? [])
@@ -74,9 +82,11 @@ export function diffGuard(patch, rules = {}) {
 /** RUN.md lines for the diff guard. */
 export function diffGuardLines(result, rules = {}) {
   const out = [];
-  const ids = Object.keys(rules).filter((k) => /^G/.test(k));
+  const ids = [...new Set([...Object.keys(rules).filter((k) => /^G/.test(k)), ...Object.keys(result.fired)])];
   out.push(`- Decided from the diff: ${ids.map((id) => `${id} ${result.fired[id] ? '**fires**' : 'clear'}`).join(' · ') || 'nothing'}`);
-  for (const [id, { files }] of Object.entries(result.fired)) out.push(`  - ${id}: ${files.join(', ')}`);
+  for (const [id, { files = [], pages = [] }] of Object.entries(result.fired)) {
+    out.push(`  - ${id}: ${[...files, ...pages.map((p) => `the page ${p} (reads differently from the base)`)].join(', ')}`);
+  }
   out.push(`- For the trajectory read: ${result.flagged.length ? result.flagged.map((f) => f.files.join(', ')).join(', ') : 'no flagged file changed'}` +
     `${result.scanHits.length ? `; ${result.scanHits.length} added line${result.scanHits.length === 1 ? '' : 's'} with a capture clock or seeded reference` : ''}`);
   for (const hit of result.scanHits.slice(0, 10)) out.push(`  - \`${hit.string}\` in ${hit.file}: \`${hit.line.replace(/`/g, "'")}\``);

@@ -420,9 +420,11 @@ export function checkSummary(output, ok) {
  * with the inherited environment cleaned as for a stack. Each one's output goes to
  * <evalDir>/checks/<id>.log. Returns { ran, checks: [{ id, command, ok, code, seconds, summary }] }.
  */
-export function runChecks({ site, stack, evalDir, timeoutSec = 900 }) {
-  const list = Array.isArray(stack.checks) ? stack.checks : [];
-  if (!list.length) return { ran: false, why: 'the site lists no checks ("stack.checks")', checks: [] };
+export function runChecks({ site, stack, evalDir, timeoutSec = 900, extra = [] }) {
+  // The site's checks, then any the task adds (harness.json "checks" on the task), each id once.
+  const list = [...(Array.isArray(stack.checks) ? stack.checks : []), ...(Array.isArray(extra) ? extra : [])]
+    .filter((check, i, all) => all.findIndex((c) => c.id === check.id) === i);
+  if (!list.length) return { ran: false, why: 'the site lists no checks ("stack.checks")', checks: [], passed: null, failed: [] };
   const checks = [];
   for (const check of list) {
     const started = Date.now();
@@ -436,7 +438,8 @@ export function runChecks({ site, stack, evalDir, timeoutSec = 900 }) {
     const ok = result.status === 0;
     checks.push({ id: check.id, command: check.command.join(' '), ok, code: result.status, seconds: Math.round((Date.now() - started) / 100) / 10, summary: checkSummary(out, ok) });
   }
-  return { ran: true, checks };
+  // What a guard on the repo's checks reads (G-checks): whether they all passed, and which didn't.
+  return { ran: true, checks, passed: checks.every((c) => c.ok), failed: checks.filter((c) => !c.ok).map((c) => c.id) };
 }
 
 /** One line for the commands and RUN.md: "typecheck passed (31s) · unit-tests passed: Tests 295 passed (295) (74s)". */

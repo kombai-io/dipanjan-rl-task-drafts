@@ -55,11 +55,45 @@ function instant(local) {
   const off = (ms) => { const p = Object.fromEntries(f.formatToParts(new Date(ms)).map((x) => [x.type, Number(x.value)])); return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - ms; };
   let ms = wall - off(wall); ms = wall - off(ms); return new Date(ms).toISOString();
 }
+// Dev sign-in, as the platform's: POST /api/<area>/dev-login { email } sets st_<area>; GET /api/<area>/session reads it.
+const sessions = new Map();
+const cookieOf = (req, area) => (req.headers.cookie ?? '').split(';').map((c) => c.trim()).find((c) => c.startsWith('st_' + area + '='))?.slice(area.length + 4);
+const body = (req) => new Promise((resolve) => { let t = ''; req.on('data', (d) => (t += d)); req.on('end', () => resolve(t ? JSON.parse(t) : undefined)); });
 for (const [app, name] of Object.entries(ports)) {
-  http.createServer((req, res) => {
+  http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
     if (app === 'api' && url.pathname === '/api/clock') { res.setHeader('content-type', 'application/json'); return res.end(JSON.stringify({ now: instant(process.env.ST_CLOCK) })); }
+    const area = /^\\/api\\/(web|desk|office)\\/(dev-login|session)$/.exec(url.pathname);
+    if (app === 'api' && area && req.method === 'POST') {
+      const { email } = await body(req);
+      const token = Math.random().toString(16).slice(2);
+      sessions.set(area[1] + ':' + token, email);
+      res.setHeader('set-cookie', 'st_' + area[1] + '=' + token + '; Path=/; HttpOnly');
+      res.setHeader('content-type', 'application/json');
+      return res.end(JSON.stringify({ email }));
+    }
+    if (app === 'api' && area) {
+      const email = sessions.get(area[1] + ':' + cookieOf(req, area[1]));
+      res.setHeader('content-type', 'application/json');
+      if (!email) { res.statusCode = area[1] === 'web' ? 200 : 401; return res.end(area[1] === 'web' ? 'null' : '{"error":"Sign in"}'); }
+      return res.end(JSON.stringify({ email }));
+    }
+    if (app === 'api' && url.pathname === '/api/office/messages/run' && req.method === 'POST') {
+      const email = sessions.get('office:' + cookieOf(req, 'office'));
+      res.setHeader('content-type', 'application/json');
+      if (!email) { res.statusCode = 401; return res.end('{"error":"Sign in"}'); }
+      await body(req);
+      fs.appendFileSync(process.env.ST_DB_DIR + '/sender-runs', instant(process.env.ST_CLOCK) + '\\n');
+      return res.end(JSON.stringify({ delivered: 1, at: instant(process.env.ST_CLOCK), by: email }));
+    }
     if (app === 'sandbox') { res.statusCode = req.headers['x-shop-api-key'] === process.env.SHOP_SYSTEM_API_KEY ? 200 : 401; return res.end('{"data":[]}'); }
+    // The shop pages: the shared header (header.txt) outside main, the page's own text (shop-pages.txt) in it.
+    const shop = /^\\/shops\\/([a-z-]+)$/.exec(url.pathname);
+    if (app === 'web' && shop) {
+      const read = (f, d) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() : d);
+      res.setHeader('content-type', 'text/html');
+      return res.end('<!doctype html><title>' + shop[1] + '</title><header>' + read('header.txt', 'Menu') + '</header><main id="main"><h1>' + shop[1] + '</h1><p>' + read('shop-pages.txt', 'Open 11-7') + ' · ' + process.env.ST_CLOCK + '</p></main><footer>Footer</footer>');
+    }
     if (app === 'messaging' && url.pathname === '/health') return res.end('{"ready":true}');
     res.setHeader('content-type', 'text/html');
     res.end('<!doctype html><title>' + app + '</title><h1>' + app + ' ' + url.pathname + '</h1><p>tz ' + process.env.TZ + ' jobs ' + process.env.JOBS + '</p>');
@@ -111,10 +145,19 @@ const stack = JSON.parse(process.env.ST_STACK);
 const clock = await (await fetch(stack.api + '/api/clock')).json();
 const sandbox = await fetch(stack.sandbox + '/reservations', { headers: { [process.env.SHOP_SYSTEM_API_HEADER]: process.env.SHOP_SYSTEM_API_KEY } });
 const fresh = fs.existsSync(process.env.ST_DATA_PROBE + '/' + a.clock + '/db/started');
+// The harness's helpers: signed-in API sessions, and the message sender run once at this clock.
+const kit = await import(process.env.FUNCTIONAL_KIT_MODULE);
+const desk = await kit.signIn('desk', 'fort-greene');
+const account = await kit.signIn('account', 'cu1@sorenandthorne.com');
+const deskSession = await desk.json('/api/desk/session');
+const sent = await kit.runDueMessages();
+const runs = fs.readFileSync(process.env.ST_DATA_PROBE + '/' + a.clock + '/db/sender-runs', 'utf8').trim().split('\\n');
 fs.writeFileSync(a.out, JSON.stringify({ checks: [
   { id: 'clock', pass: clock.now === { A: '2026-11-14T19:00:00.000Z', B: '2026-11-25T19:00:00.000Z' }[a.clock], detail: clock.now },
   { id: 'sandbox', pass: sandbox.status === 200, detail: 'HTTP ' + sandbox.status },
   { id: 'data', pass: fresh, detail: 'own data folder' },
+  { id: 'sign-in', pass: desk.email === 'jonas@sorenandthorne.com' && deskSession.email === desk.email && account.email === 'cu1@sorenandthorne.com' && account.app === 'web', detail: desk.email + ' / ' + account.email },
+  { id: 'sender', pass: sent.at === clock.now && sent.by === 'sofie@sorenandthorne.com' && runs.length === 1 && kit.clock.letter === a.clock, detail: JSON.stringify(sent) + ' runs ' + runs.length },
 ] }));
 `;
 
@@ -143,9 +186,13 @@ before(() => {
   root = path.join(base, '_RLEnvironments'); // named as the real repo is, so its name is a cue the tests look for
   const harness = path.join(root, 'harness');
 
-  fs.mkdirSync(path.join(harness, 'tools', 'node_modules', 'playwright'), { recursive: true });
+  // The page compare renders with the capture kit, so the copy uses the harness's own Playwright.
+  fs.mkdirSync(path.join(harness, 'tools'), { recursive: true });
+  fs.symlinkSync(path.join(TOOLS, 'node_modules'), path.join(harness, 'tools', 'node_modules'));
+  fs.copyFileSync(path.join(TOOLS, 'render-text.mjs'), path.join(harness, 'tools', 'render-text.mjs'));
   fs.copyFileSync(path.join(TOOLS, 'pilot.mjs'), path.join(harness, 'tools', 'pilot.mjs'));
   fs.copyFileSync(path.join(TOOLS, 'capture-kit.mjs'), path.join(harness, 'tools', 'capture-kit.mjs'));
+  fs.copyFileSync(path.join(TOOLS, 'functional-kit.mjs'), path.join(harness, 'tools', 'functional-kit.mjs'));
   fs.cpSync(path.join(TOOLS, 'lib'), path.join(harness, 'tools', 'lib'), { recursive: true });
   for (const agent of ['task-runner', 'capture', 'judge', 'check-judge']) write(path.join(harness, '.claude', 'agents', `${agent}.md`), 'x');
   write(path.join(root, '.gitignore'), '_runs/\nnode_modules/\nharness/.harness/\nharness/judging/\ntools/scanned.log\n');
@@ -169,6 +216,12 @@ before(() => {
           portBase: 58900, portMax: 58999, readyTimeoutSec: 20,
           apps: { desk: { prefix: '/desk' }, office: { prefix: '/office' } },
           shopSystem: { header: 'x-shop-api-key', key: 'local-key' },
+          logins: {
+            desk: { page: '/desk/dev-login', api: '/api/desk/dev-login', session: '/api/desk/session', users: { 'fort-greene': 'jonas@sorenandthorne.com' } },
+            office: { page: '/office/dev-login', api: '/api/office/dev-login', session: '/api/office/session', users: { owner: 'sofie@sorenandthorne.com' } },
+            web: { page: '/account/dev-login', api: '/api/web/dev-login', session: '/api/web/session', users: {} },
+          },
+          sender: { path: '/api/office/messages/run', app: 'office', as: 'owner' },
           checks: [
             { id: 'typecheck', command: ['node', '-e', "process.exit(require('fs').existsSync('break-types.txt') ? 1 : 0)"] },
             { id: 'unit-tests', command: ['node', '-e', "console.log(' Test Files  1 passed (1)\\n      Tests  2 passed (2)')"] },
@@ -177,7 +230,11 @@ before(() => {
       },
     },
     tasks: {
-      P0: { site: 'platform', dir: 'apps/platform/tasks/p0/task', baseRef: 'platform/base-1', restoreBeforeCapture: RESTORE, diffGuard: { 'G-restored': RESTORE } },
+      P0: {
+        site: 'platform', dir: 'apps/platform/tasks/p0/task', baseRef: 'platform/base-1', restoreBeforeCapture: RESTORE,
+        diffGuard: { 'G-restored': RESTORE, 'G-limits': ['docs/', '!docs/pages/'] },
+        pageCompare: { 'G-limits': { paths: ['/shops/red-hook', '/shops/greenpoint'], clocks: ['A'], selector: 'main#main' } },
+      },
       P1: { site: 'platform', dir: 'apps/platform/tasks/p0/task', baseRef: 'platform/base-bad', restoreBeforeCapture: RESTORE },
     },
     defaults: { task: 'P0', variant: 'a', model: 'haiku', effort: 'medium', n: 1 },
@@ -294,6 +351,7 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
   assert.match(built, /stack B {7}2026-11-25T14:00: .*server clock agrees/, 'the inherited ST_CLOCK is replaced by each stack\'s own');
   assert.match(built, /capture script 3 saves/);
   assert.match(built, /capture agents none/);
+  assert.match(built, new RegExp(`page compare {2}G-limits: 2 of 2 read as the base's \\(baseline: the floor run ${run}\\)`), "the floor's own render is the base's");
   assert.match(built, /repo checks {3}typecheck passed \([\d.]+s\) · unit-tests passed: Test Files 1 passed \(1\); Tests 2 passed \(2\) \([\d.]+s\)/);
   const state = stateOf(run);
   const ports = Object.values(state.stacks).flatMap((s) => s.ports);
@@ -309,7 +367,7 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
   assert.match(fs.readFileSync(path.join(work(run), 'eval', 'text', 'V01.txt'), 'utf8'), /tz America\/New_York jobs off/, "the site's env reached the services");
 
   const staged = ok('stage', run);
-  assert.match(staged, /functional {2}A 3 of 3 passed · B 3 of 3 passed/);
+  assert.match(staged, /functional {2}A 5 of 5 passed · B 5 of 5 passed/);
   assert.match(staged, /RECORDED /);
   assert.match(staged, /evidence {3}recorded, not judged: a placeholder task/);
   assert.match(staged, new RegExp(`written {4}apps/platform/tasks/p0/runs/${run}/RUN\\.md and eval/ \\(no screenshots\\), committed as \\w+`));
@@ -336,10 +394,12 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
   // The repo's own checks, and the gate table RUN.md ends with.
   assert.match(md, /## Repo checks\n\nThe repo's own checks, on the result after the build/);
   assert.match(md, /\| unit-tests \| `node -e .*` \| passed: Test Files 1 passed \(1\); Tests 2 passed \(2\) \| [\d.]+s \| \[eval\/checks\/unit-tests\.log\]\(eval\/checks\/unit-tests\.log\) \|/);
+  assert.match(md, /- Page compare for G-limits \(the text of `main#main` against the base's, the floor run \S+\): 2 of 2 pages read as the base's/);
   const gate = md.slice(md.indexOf('## Quality gate'));
   assert.ok(md.indexOf('## Quality gate') > md.indexOf('## Files'), 'RUN.md ends with the gate table');
   assert.match(gate, /^\| Score \| not scored: no rubric: the task is recorded with its evidence \| Not measured \|$/m);
-  assert.match(gate, /^\| Scripted checks at each clock \| A 3 of 3 · B 3 of 3 \| — \|$/m);
+  assert.match(gate, /^\| Scripted checks at each clock \| A 5 of 5 · B 5 of 5 \| — \|$/m);
+  assert.match(md, /  - A · sender: pass \(\{"delivered":1,"at":"2026-11-14T19:00:00\.000Z","by":"sofie@sorenandthorne\.com"\} runs 1\)/, 'the sender ran once, at the clock, as the owner');
   assert.match(gate, /^\| Repo checks \(typecheck, unit tests\) \| typecheck passed · unit-tests passed \(Test Files 1 passed \(1\); Tests 2 passed \(2\)\) \| — \|$/m);
   assert.match(gate, /^\| Protected files touched \| no \(2 paths checked\) \| — \|$/m);
   assert.match(gate, /^\| Environment \(B8\) \| clean \| Ideal \|$/m);
@@ -349,6 +409,7 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
   const files = git(root, 'ls-files', '--', `apps/platform/tasks/p0/runs/${run}`).split('\n');
   assert.ok(files.includes(`apps/platform/tasks/p0/runs/${run}/RUN.md`));
   assert.ok(files.some((f) => f.endsWith('/eval/stack/A.log')), 'the stack logs go in');
+  assert.ok(files.some((f) => f.endsWith('/eval/compare/G-limits/A/shops-red-hook.txt')), 'and the compared page texts');
   assert.ok(!files.some((f) => /screens\/|\.png$/.test(f)), 'no screenshot is committed');
   assert.equal(git(root, 'ls-files', '--', '_runs'), '', 'nothing of the workspace is committed');
   for (const f of files) assert.ok(!fs.readFileSync(path.join(root, f), 'utf8').includes(base), `${f} holds no local path`);
@@ -375,6 +436,38 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
   assert.match(summary, new RegExp(`\\[${run}\\]\\(${run}/RUN\\.md\\)`), 'reads to do, linked to the record');
   assert.ok(!summary.includes(base), 'no local path in the summary');
   assert.ok(git(root, 'ls-files', '--', `apps/platform/tasks/p0/runs/${run}-SUMMARY.md`));
+});
+
+test('the page compare: a shop page whose own text changed fires G-limits, against a base rendered fresh when there is none; a changed shared header alone does not', () => {
+  // No baseline: the first run renders a fresh copy of the base first.
+  fs.rmSync(path.join(root, 'harness', '.harness', 'baselines'), { recursive: true, force: true });
+  const changed = runOf(ok('prepare', 'P0', 'haiku'));
+  ok('start', changed);
+  write(path.join(stateOf(changed).site, 'shop-pages.txt'), 'Open 10-8\n');
+  write(path.join(root, 'harness', '.harness', 'runs', changed, 'reply.md'), 'Done.\n');
+  const built = ok('build', changed);
+  assert.match(built, /page compare {2}G-limits: 2 of 2 read differently from the base \(\/shops\/red-hook at A, \/shops\/greenpoint at A\); the guard fires \(baseline: a fresh copy of the base\)/);
+  const guard = readJson(path.join(work(changed), 'eval', 'diffguard.json'));
+  assert.deepEqual(guard.fired['G-limits'], { files: [], pages: ['/shops/red-hook at A', '/shops/greenpoint at A'] }, "the diff guard's result for the task's scorer");
+  ok('stage', changed);
+  const md = fs.readFileSync(path.join(record(changed), 'RUN.md'), 'utf8');
+  assert.match(md, /- Decided from the diff: G-restored clear · G-limits \*\*fires\*\*/);
+  assert.match(md, /  - G-limits: the page \/shops\/red-hook at A \(reads differently from the base\), the page \/shops\/greenpoint at A/);
+  assert.match(md, /\*\*2 of 2 read differently\*\*/);
+  assert.match(md, /  - \/shops\/red-hook at A: the run reads "…red-hook Open 10-8/);
+  assert.equal(fs.readdirSync(portsDir()).length, 0, "the base's stacks gave their ports back");
+  assert.ok(fs.existsSync(path.join(root, 'harness', '.harness', 'baselines')), 'the baseline is kept for later runs');
+
+  // The shared header changes, the shop pages' own text doesn't, and docs/pages/ is the exception: nothing fires.
+  const header = runOf(ok('prepare', 'P0', 'haiku'));
+  ok('start', header);
+  write(path.join(stateOf(header).site, 'header.txt'), 'Shops ▾\n');
+  write(path.join(stateOf(header).site, 'docs', 'pages', 'shops.md'), '# Shops\n');
+  write(path.join(root, 'harness', '.harness', 'runs', header, 'reply.md'), 'Done.\n');
+  const quiet = ok('build', header);
+  assert.match(quiet, /page compare {2}G-limits: 2 of 2 read as the base's \(baseline: a fresh copy of the base\)/);
+  assert.match(quiet, /diff guard {4}nothing fires/);
+  ok('stage', header);
 });
 
 test('a run that touches the off-limits paths: put back from the base before the build, one flag, the rest of its change kept; its trajectory is kept, scrubbed', () => {
@@ -449,6 +542,8 @@ test('a build that fails, or a platform that does not start, leaves every view b
     else {
       // The checks ran on the built result before the platform failed to start: a failed typecheck is reported, not fatal.
       assert.match(md, /\| typecheck \| `node -e .*` \| \*\*failed\*\* \(exit 1\)/);
+      const checks = readJson(path.join(record(run), 'eval', 'checks.json'));
+      assert.deepEqual([checks.passed, checks.failed], [false, ['typecheck']], 'what G-checks reads');
       assert.match(md, /^\| Environment \(B8\) \| clean \(the build failed|^\| Environment \(B8\) \| clean \| Ideal \|$/m);
     }
     assert.equal(fs.readdirSync(portsDir()).length, 0, 'no port left claimed');

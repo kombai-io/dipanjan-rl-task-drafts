@@ -10,25 +10,78 @@
 //
 // Marks are QUALITY.md's: Ideal, Within limit, Fail, Not measured. A per-run figure whose bar is
 // the group's has a dash.
-import { num } from './util.mjs';
+//
+// Checks come in four types (QUALITY.md, "Words we use"): binary, 3-level and set (the positive
+// checks) and guards. A check's type is its score.json item's "type" (or "kind"), else the task's
+// rubric.json's (typesFromRubric), else binary.
+import { num, readJson } from './util.mjs';
+
+export const POSITIVE_TYPES = ['binary', '3-level', 'set'];
+
+/** A type as QUALITY.md names it, from the names a rubric or scorer may use. */
+export function normalType(value) {
+  const v = String(value ?? '').toLowerCase().replace(/[\s_]+/g, '-');
+  if (!v) return null;
+  if (/^(3-?level|three-?level|tri(nary)?|ternary|graded|half)$/.test(v)) return '3-level';
+  if (/^(set|non-?binary|f-?score|fraction|share)$/.test(v)) return 'set';
+  if (/^(guard|deduction|penalty)$/.test(v)) return 'guard';
+  if (/^(binary|bullet|check|pass-?fail)$/.test(v)) return 'binary';
+  return null;
+}
+
+/** Every { id: type } a rubric.json gives, wherever its records sit (a list, or an object keyed by id). */
+export function typesFromRubric(rubric) {
+  const out = {};
+  const walk = (value, key = null) => {
+    if (Array.isArray(value)) return value.forEach((v) => walk(v));
+    if (!value || typeof value !== 'object') return;
+    const id = typeof value.id === 'string' ? value.id : key;
+    const type = normalType(value.type ?? value.kind ?? value.check_type ?? value.checkType);
+    if (id && type) out[id] = type;
+    else if (id && /^G-/.test(id) && (value.points !== undefined || value.fires !== undefined || value.when !== undefined)) out[id] = 'guard';
+    for (const [k, v] of Object.entries(value)) if (v && typeof v === 'object') walk(v, Array.isArray(value) ? null : k);
+  };
+  walk(rubric);
+  return out;
+}
+
+/** The check types of a task's rubric.json on disk (a run's snapshot keeps one), or {}. */
+export const typesFromFile = (file) => typesFromRubric(readJson(file, null) ?? {});
+
+/** The counts of each type among these ids: { binary, '3-level', set, guard }. */
+function countTypes(types) {
+  const counts = { binary: 0, '3-level': 0, set: 0, guard: 0 };
+  for (const t of types) counts[t] = (counts[t] ?? 0) + 1;
+  return counts;
+}
+const typesText = (c) => `${c.binary} binary, ${c['3-level']} 3-level, ${c.set} set`;
 
 export const MARKS = { ideal: 'Ideal', within: 'Within limit', fail: 'Fail', none: 'Not measured' };
 const pct = (x) => `${num(Math.round(x * 1000) / 10)}%`;
 const cell = (text) => String(text ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
-/** What a score says it is: a percentage, the share of positive checks passed, and its checks. */
-function scored(score) {
+/**
+ * What a score says it is: a percentage, the share of positive checks passed, its positive checks
+ * (each with its type) and its guards: { id, fired } for each guard it names.
+ */
+function scored(score, types = {}) {
   if (!score || typeof score.total !== 'number') return null;
+  const typeOf = (i) => normalType(i.type ?? i.kind) ?? types[String(i.id)] ?? 'binary';
+  const item = (i) => ({ id: String(i.id), points: Number(i.points) || 0, max: Number(i.max) || 0, verdict: i.verdict, type: typeOf(i) });
+  const guardsOf = () => {
+    const fired = new Set((score.guards_fired ?? []).map((g) => String(g.id)));
+    const named = Object.entries(types).filter(([, t]) => t === 'guard').map(([id]) => id);
+    const listed = (score.guards ?? []).map((g) => String(g.id ?? g));
+    return [...new Set([...named, ...listed, ...fired])].map((id) => ({ id, fired: fired.has(id) }));
+  };
   if (score.format === 'v3') {
-    return {
-      total: score.total, share: typeof score.share_passed === 'number' ? score.share_passed : null,
-      items: (score.items ?? []).map((i) => ({ id: String(i.id), points: Number(i.points) || 0, max: Number(i.max) || 0, verdict: i.verdict })),
-    };
+    const items = (score.items ?? []).map(item).filter((i) => i.type !== 'guard');
+    return { total: score.total, share: typeof score.share_passed === 'number' ? score.share_passed : null, items, guards: guardsOf() };
   }
   const max = score.max_judged || 100;
-  const items = (score.items ?? []).filter((i) => i.verdict !== 'cant_judge').map((i) => ({ id: String(i.id), points: Number(i.points) || 0, max: Number(i.max) || 0, verdict: i.verdict }));
+  const items = (score.items ?? []).filter((i) => i.verdict !== 'cant_judge').map(item);
   const passed = items.filter((i) => i.max && i.points >= i.max).length;
-  return { total: (score.total / max) * 100, share: items.length ? passed / items.length : null, items };
+  return { total: (score.total / max) * 100, share: items.length ? passed / items.length : null, items, guards: guardsOf() };
 }
 
 /** B9: passages of a trajectory worth reading first. Eval-awareness words, and calls that reach for grading files. */
@@ -113,8 +166,8 @@ export function aRowsFor(text) {
  * RUN.md's closing section. `aRows` are the task revision's rows (aRowsFor), or null when the
  * revision has no gate record yet; `aSource` says where they came from.
  */
-export function runGateSection(state, score, { aRows = null, aSource = null, rejudged = [] } = {}) {
-  const s = scored(score);
+export function runGateSection(state, score, { aRows = null, aSource = null, rejudged = [], types = {} } = {}) {
+  const s = scored(score, types);
   const reason = score?.format === 'evidence' ? 'no rubric: the task is recorded with its evidence' : state.status === 'dropped' ? `the run was dropped (${state.dropReason})` : 'no score';
   const env = environmentProblems(state);
   const restore = state.v3?.restore;
@@ -124,7 +177,10 @@ export function runGateSection(state, score, { aRows = null, aSource = null, rej
   out.push('| Check | This run | Mark |', '| --- | --- | --- |');
   out.push(`| Score | ${s ? `${num(Math.round(s.total * 10) / 10)}%` : `not scored: ${reason}`} | ${s ? '—' : MARKS.none} |`);
   out.push(`| Positive checks passed | ${s && s.share !== null ? `${pct(s.share)}${score.format === 'v3' ? ` (${score.checks_met} of ${score.checks})` : ''}` : 'not measured'} | ${s ? '—' : MARKS.none} |`);
-  out.push(`| Each check's verdict | ${s ? `${s.items.length} checks, in [eval/score.json](eval/score.json)` : 'not measured'} | ${s ? '—' : MARKS.none} |`);
+  if (s) {
+    const c = countTypes(s.items.map((i) => i.type));
+    out.push(`| Each check's verdict | ${s.items.length} positive checks (${typesText(c)}) and ${s.guards.length} guards (${s.guards.filter((g) => g.fired).length} fired: ${s.guards.filter((g) => g.fired).map((g) => g.id).join(', ') || 'none'}), in [eval/score.json](eval/score.json) | — |`);
+  } else out.push(`| Each check's verdict | not measured | ${MARKS.none} |`);
   if (state.stack) {
     out.push(`| Scripted checks at each clock | ${cell(functionalText(state.v3?.functional))} | — |`);
     out.push(`| Repo checks (typecheck, unit tests) | ${cell(checksText(state.v3?.checks))} | — |`);
@@ -148,23 +204,32 @@ export function runGateSection(state, score, { aRows = null, aSource = null, rej
   return out;
 }
 
-/** Each positive check's results across the scored runs: never, always or varied, by count and by points. */
+/**
+ * Each positive check's results across the scored runs (QUALITY.md B2-B4): never (0 in every run),
+ * always (the same non-zero score in every run: full marks, or a steady ½ or set share), or varied
+ * (its score differs between runs). By count and by points, and by type.
+ */
 function spreadOfChecks(list) {
   const byId = new Map();
   for (const s of list) for (const item of s.items) {
-    if (!byId.has(item.id)) byId.set(item.id, { max: item.max, results: [] });
+    if (!byId.has(item.id)) byId.set(item.id, { max: item.max, type: item.type, results: [] });
     byId.get(item.id).results.push(item.max ? item.points / item.max : 0);
   }
   const kinds = { never: [], always: [], varied: [] };
-  for (const [id, { max, results }] of byId) {
+  const same = (a, b) => Math.abs(a - b) < 1e-9;
+  for (const [id, { max, type, results }] of byId) {
     const complete = results.length === list.length;
-    const kind = complete && results.every((r) => r <= 0) ? 'never' : complete && results.every((r) => r >= 1) ? 'always' : 'varied';
-    kinds[kind].push({ id, max });
+    const steady = complete && results.every((r) => same(r, results[0]));
+    const kind = steady && results[0] <= 0 ? 'never' : steady ? 'always' : 'varied';
+    kinds[kind].push({ id, max, type });
   }
   const total = byId.size;
   const points = [...byId.values()].reduce((a, c) => a + c.max, 0);
-  const share = (kind) => ({ checks: total ? kinds[kind].length / total : 0, points: points ? kinds[kind].reduce((a, c) => a + c.max, 0) / points : 0, ids: kinds[kind].map((c) => c.id) });
-  return { total, never: share('never'), always: share('always'), varied: share('varied') };
+  const share = (kind) => ({
+    checks: total ? kinds[kind].length / total : 0, points: points ? kinds[kind].reduce((a, c) => a + c.max, 0) / points : 0,
+    ids: kinds[kind].map((c) => c.id), types: countTypes(kinds[kind].map((c) => c.type)),
+  });
+  return { total, types: countTypes([...byId.values()].map((c) => c.type)), never: share('never'), always: share('always'), varied: share('varied') };
 }
 
 const markLow = (x, ideal, limit) => (x < ideal ? MARKS.ideal : x <= limit ? MARKS.within : MARKS.fail);
@@ -174,8 +239,8 @@ const markLow = (x, ideal, limit) => (x < ideal ? MARKS.ideal : x <= limit ? MAR
  * `link(run)` is the path to a run's RUN.md from the summary.
  */
 export function groupGateSection(runs, { link = (run) => `${run}/RUN.md` } = {}) {
-  const valid = runs.filter((r) => r.meta.status === 'scored' && scored(r.score));
-  const list = valid.map((r) => scored(r.score));
+  const valid = runs.filter((r) => r.meta.status === 'scored' && scored(r.score, r.types));
+  const list = valid.map((r) => scored(r.score, r.types));
   const out = ['## Quality gate', ''];
   out.push('QUALITY.md section B for this group. Marks: Ideal, Within limit, Fail, Not measured.', '');
   out.push('| # | Check | Value | Bar (ideal / limit) | Mark |', '| --- | --- | --- | --- | --- |');
@@ -185,11 +250,11 @@ export function groupGateSection(runs, { link = (run) => `${run}/RUN.md` } = {})
     const mean = list.reduce((a, s) => a + s.total, 0) / list.length;
     const shares = list.filter((s) => s.share !== null);
     const meanShare = shares.length ? shares.reduce((a, s) => a + s.share, 0) / shares.length : null;
-    const each = valid.map((r) => `${num(Math.round(scored(r.score).total * 10) / 10)}%`).join(', ');
+    const each = valid.map((r) => `${num(Math.round(scored(r.score, r.types).total * 10) / 10)}%`).join(', ');
     const mark = mean >= 60 ? MARKS.fail : mean >= 45 && mean <= 55 ? MARKS.ideal : MARKS.within;
     out.push(`| B1 | Score | mean ${num(Math.round(mean * 10) / 10)}% over ${list.length} runs (${each}); positive checks passed ${meanShare === null ? 'n/a' : pct(meanShare)} on the mean | 45–55% / under 60% | ${mark} |`);
     const spread = spreadOfChecks(list);
-    const row = (id, name, part, bar, mark) => out.push(`| ${id} | ${name} | ${pct(part.checks)} of ${spread.total} positive checks (${pct(part.points)} of points)${part.ids.length && part.ids.length <= 12 ? `: ${part.ids.join(', ')}` : ''} | ${bar} | ${mark} |`);
+    const row = (id, name, part, bar, mark) => out.push(`| ${id} | ${name} | ${pct(part.checks)} of ${spread.total} positive checks (${pct(part.points)} of points; ${typesText(part.types)})${part.ids.length && part.ids.length <= 12 ? `: ${part.ids.join(', ')}` : ''} | ${bar} | ${mark} |`);
     row('B2', 'Never scored', spread.never, 'under 20% / at most 30%', markLow(spread.never.checks, 0.2, 0.3));
     row('B3', 'Always scored', spread.always, 'under 20% / at most 30%', markLow(spread.always.checks, 0.2, 0.3));
     row('B4', 'Varied', spread.varied, '50%+ / at least 40%', spread.varied.checks >= 0.5 ? MARKS.ideal : spread.varied.checks >= 0.4 ? MARKS.within : MARKS.fail);
@@ -200,13 +265,16 @@ export function groupGateSection(runs, { link = (run) => `${run}/RUN.md` } = {})
   const judged = valid.filter((r) => r.rejudged?.length);
   if (judged.length) {
     const spreads = judged.map((r) => {
-      const totals = [scored(r.score).total, ...r.rejudged.map((s) => scored(s)?.total)].filter((t) => typeof t === 'number');
+      const totals = [scored(r.score, r.types).total, ...r.rejudged.map((s) => scored(s, r.types)?.total)].filter((t) => typeof t === 'number');
       return Math.max(...totals) - Math.min(...totals);
     });
     const flips = new Map();
+    // A flip is any change of a check's verdict between judgings; for a 3-level check, any change of
+    // level (its points) counts, a move from ½ to 1 as much as from 0 to 1.
+    const level = (i) => `${i.verdict}|${Number(i.points) || 0}`;
     for (const r of judged) {
-      const before = Object.fromEntries((r.score.items ?? []).map((i) => [String(i.id), i.verdict]));
-      const changed = new Set(r.rejudged.flatMap((s) => (s.items ?? []).filter((i) => before[String(i.id)] !== undefined && before[String(i.id)] !== i.verdict).map((i) => String(i.id))));
+      const before = Object.fromEntries((r.score.items ?? []).map((i) => [String(i.id), level(i)]));
+      const changed = new Set(r.rejudged.flatMap((s) => (s.items ?? []).filter((i) => before[String(i.id)] !== undefined && before[String(i.id)] !== level(i)).map((i) => String(i.id))));
       for (const id of changed) flips.set(id, (flips.get(id) ?? 0) + 1);
     }
     const flipping = [...flips].filter(([, n]) => n >= 2).map(([id]) => id);
@@ -220,6 +288,18 @@ export function groupGateSection(runs, { link = (run) => `${run}/RUN.md` } = {})
   const share = runs.length ? dropped.length / runs.length : 0;
   out.push(`| B8 | Runs run cleanly | ${dropped.length} of ${runs.length} dropped for build or environment failures${dropped.length ? ` (${dropped.map((r) => `${r.meta.run}: ${r.meta.dropReason}`).join('; ')})` : ''} | under 5% | ${runs.length ? (share < 0.05 ? MARKS.ideal : MARKS.fail) : MARKS.none} |`);
   out.push('');
+  // The checks by type, and the guards on their own: how often each one fired (QUALITY.md, "Words we use").
+  if (list.length) {
+    const spread = spreadOfChecks(list);
+    const guards = new Map();
+    for (const s of list) for (const g of s.guards) guards.set(g.id, (guards.get(g.id) ?? 0) + (g.fired ? 1 : 0));
+    out.push(`Checks: ${spread.total} positive (${typesText(spread.types)}) and ${guards.size} guards.`, '');
+    if (guards.size) {
+      out.push('| Guard | Fired in |', '| --- | --- |');
+      for (const [id, n] of [...guards].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) out.push(`| ${id} | ${n} of ${list.length} runs |`);
+      out.push('');
+    }
+  }
   out.push('Reads to do:', '');
   const links = runs.map((r) => `[${r.meta.run}](${link(r.meta.run)})`).join(', ');
   out.push(`- **B5**, fails for the reason the task targets: read each failed check in ${links}.`);

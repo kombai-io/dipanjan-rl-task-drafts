@@ -1,8 +1,8 @@
 // The scripted, functional layer's hook (plan.md §3): the task's own tests/functional/run.mjs,
 // from the run's snapshot, run once per capture clock against that clock's live stack, after the
-// capture. Step 11 writes the real checks (the cart's lines carry the right shop, a reservation
+// capture. The task writes the real checks (the cart's lines carry the right shop, a reservation
 // arrives in the shop system with the right lines, acting at one desk changes only that shop's
-// lines, an alert arrives with its shops, the message preview's two ready texts, page-level facts).
+// lines, an alert arrives with its shops, the message preview's ready texts, page-level facts).
 // The harness only runs them and keeps what they say.
 //
 // The script is called as
@@ -15,6 +15,8 @@
 //   ST_CLOCK_LETTER, ST_CLOCK_NOW, ST_CLOCK_TZ
 //   SHOP_SYSTEM_API_HEADER, SHOP_SYSTEM_API_KEY   to read the shop system directly
 //   CAPTURE_KIT, CAPTURE_KIT_MODULE, PLAYWRIGHT_FROM   to drive the apps in a browser with the kit
+//   FUNCTIONAL_KIT_MODULE    signed-in API sessions for the desk, account and office, and running
+//                            the platform's message sender once at the clock (tools/functional-kit.mjs)
 //
 // and writes { "checks": [{ "id": "…", "pass": true|false, "detail": "…" }] } to --out. Each id is
 // the task's own (a rubric item, later). A script that exits non-zero or writes nothing usable is
@@ -74,6 +76,7 @@ export async function runFunctional({ snapshot, evalDir, kitFile, stacks, timeZo
       ST_STACK: JSON.stringify(origins), ST_CLOCK_LETTER: letter, ST_CLOCK_NOW: now, ST_CLOCK_TZ: timeZone ?? '',
       SHOP_SYSTEM_API_HEADER: shopSystem.header ?? '', SHOP_SYSTEM_API_KEY: shopSystem.key ?? '',
       CAPTURE_KIT: kitFile, CAPTURE_KIT_MODULE: KIT, PLAYWRIGHT_FROM: path.join(ROOT, 'tools'),
+      FUNCTIONAL_KIT_MODULE: path.join(ROOT, 'tools', 'functional-kit.mjs'),
     };
     const out = await runOne({ script, kitFile, letter, outFile, env, timeoutSec });
     fs.writeFileSync(path.join(dir, `${letter}.log`), out.log);

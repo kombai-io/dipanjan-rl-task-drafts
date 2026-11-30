@@ -5,6 +5,7 @@ import { median, stdev } from './score.mjs';
 import { v3ScoreLines } from './v3/scorer.mjs';
 import { diffGuardLines } from './v3/diffguard.mjs';
 import { functionalLines } from './atscale/functional.mjs';
+import { compareLines } from './compare.mjs';
 import { effortText, effortLabel, effortsAlike, effortProblems, groupEfforts } from './effort.mjs';
 import { NO_BROWSER } from './prompt.mjs';
 import { browserText, browserSection } from './browser.mjs';
@@ -294,6 +295,7 @@ export function runMd(state, { score, warnings = [], gate = null }) {
   if (state.format === 'dir' && state.v3) {
     out.push('## Harness checks', '');
     if (state.v3.diff) out.push(...diffGuardLines(state.v3.diff, state.v3.rules ?? {}));
+    out.push(...compareLines(state.v3.compare));
     if (state.v3.restore) {
       const touched = state.v3.restore.entries.filter((e) => e.touched);
       out.push(`- Restored from the base before the build (${state.v3.restore.entries.map((e) => e.path).join(', ')}): ${touched.length ? `**the run touched ${touched.map((e) => e.path).join(', ')}**, one deduction flag` : 'the run touched none of them'}`);

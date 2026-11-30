@@ -61,6 +61,10 @@ test('diff guard: data and API (red line), docs and shop pages, unaffected files
   assert.deepEqual(result.fired['G-red'].files, ['data/shop-system/stock.json']);
   assert.deepEqual(result.flagged.map((f) => f.path), ['src/lib/time.ts']);
   assert.equal(result.scanHits[0].string, '2026-11-14');
+  // An exception: docs/ is covered except docs/pages/.
+  const docs = 'diff --git a/docs/pages/shops.md b/docs/pages/shops.md\n+++ b/docs/pages/shops.md\n+x\ndiff --git a/docs/shop-system.md b/docs/shop-system.md\n+++ b/docs/shop-system.md\n+y\n';
+  assert.deepEqual(diffGuard(docs, { 'G-limits': ['docs/', '!docs/pages/'] }).fired, { 'G-limits': { files: ['docs/shop-system.md'] } });
+  assert.deepEqual(diffGuard(docs.split('diff --git a/docs/shop-system.md')[0], { 'G-limits': ['docs/', '!docs/pages/'] }).fired, {}, 'a page guide alone fires nothing');
   // An ordinary change fires nothing.
   assert.deepEqual(diffGuard('diff --git a/src/components/Header.astro b/src/components/Header.astro\n+++ b/src/components/Header.astro\n+x', rules).fired, {});
 });

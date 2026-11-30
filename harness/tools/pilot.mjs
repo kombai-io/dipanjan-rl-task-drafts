@@ -62,7 +62,7 @@ import { findTranscript } from './lib/transcripts.mjs';
 import { siteIdOf, taskSite, runSite, siteFields, captureSettings, taskRoot, taskHome } from './lib/sites.mjs';
 import { repoRel, inRepo, head, baseAt, listTree, dirtyPaths, exportTree, showFile, agentFiles, agentFilesIn, taskRevision } from './lib/repo.mjs';
 import { publishRecord, scrubText, slimTrajectory } from './lib/publish.mjs';
-import { aRowsFor, trajectoryFlags, judgeSpreadRow, groupGateSection } from './lib/gate.mjs';
+import { aRowsFor, trajectoryFlags, judgeSpreadRow, groupGateSection, typesFromFile } from './lib/gate.mjs';
 import { launcherPath, launcherStatus } from './lib/launcher.mjs';
 import { wordsFor } from './lib/wording.mjs';
 import { captureBrief, judgeBrief, rubricFile, stateExamples } from './lib/briefs.mjs';
@@ -80,8 +80,9 @@ import { planCalls, stageCalls, criticalCall, writeReaskNote } from './lib/v3/ju
 import { v3ScoreLines, headline, hasScorer, snapshotScorer, loadTaskScorer } from './lib/v3/scorer.mjs';
 import {
   hasStack, stackOf, runClocks, claimPorts, releasePorts, stackEnv, stackOrigins, startStack, waitReady,
-  probeClock, stopStack, packageCommit, exportBase, installStack, buildStack, restoreFromBase, runChecks, checksText,
+  probeClock, stopStack, packageCommit, exportBase, installStack, buildStack, restoreFromBase, runChecks, checksText, PORTS,
 } from './lib/stack.mjs';
+import { compareSpecs, baselineKey, renderPages, readBaseline, writeBaseline, comparePages, BASELINES } from './lib/compare.mjs';
 import { readStackTaskDir, describeStackTask } from './lib/atscale/task.mjs';
 import { captureBriefStack } from './lib/atscale/briefs.mjs';
 import { runFunctional, functionalSummary } from './lib/atscale/functional.mjs';
@@ -356,6 +357,13 @@ function publishFile(file, message) {
  * revision the run's task files are (a <task>/rN tag), as committed at that tag.
  */
 function gateInputs(state) {
+  // The check types (binary, 3-level, set, guard) from the rubric the run was scored against.
+  const types = state.snapshot ? typesFromFile(path.join(state.snapshot, 'task', 'tests', 'rubric.json')) : {};
+  const rows = gateRows(state);
+  return { ...rows, types };
+}
+
+function gateRows(state) {
   const rel = state.taskPath && !path.isAbsolute(state.taskPath) ? state.taskPath : null;
   if (!rel) return { aRows: null, aSource: null };
   const designRel = `${path.posix.dirname(rel)}/design`;
@@ -1012,7 +1020,8 @@ async function summary([arg]) {
     const rejudged = fs.existsSync(evalOf(name))
       ? fs.readdirSync(evalOf(name)).filter((n) => /^rejudge-\d+$/.test(n)).map((n) => readJson(path.join(evalOf(name), n, 'score.json'), null)).filter(Boolean)
       : [];
-    return { meta, score: readJson(path.join(evalOf(name), 'score.json'), null), evalDir: evalOf(name), rejudged };
+    const types = typesFromFile(path.join(evalOf(name), 'task', 'task', 'tests', 'rubric.json'));
+    return { meta, score: readJson(path.join(evalOf(name), 'score.json'), null), evalDir: evalOf(name), rejudged, types };
   });
   // The summary sits next to its runs' records: <task>/runs/<group>-SUMMARY.md.
   const file = path.join(path.dirname(recordOfName(names[0] ?? group)), `${group}-SUMMARY.md`);
@@ -1946,6 +1955,100 @@ async function prepareStack({ args, config, efforts, taskConfig, site, promptFil
 /** The env the scripted capture, its check and the functional layer get: the kit and its settings. */
 const kitEnv = (evalDir) => ({ CAPTURE_KIT: path.join(evalDir, 'capture', 'kit.json'), CAPTURE_KIT_MODULE: KIT });
 
+/**
+ * The task's page compares for this run (lib/compare.mjs): each spec's pages rendered on the run's
+ * stacks, then compared with the base's text, which is kept per base tree and settings. A floor run's
+ * renders become the base's when there are none yet; otherwise a fresh copy of the base is rendered.
+ */
+async function runPageCompare(state, { site, stack, taskConfig, evalDir, kitFile }) {
+  const specs = compareSpecs(taskConfig.pageCompare, state.clocks);
+  if (!specs.length) return null;
+  if (!site.base || !state.baseTree) return { why: "it needs a site whose base is in this repo (a pinned tree to render)", guards: [] };
+  const renders = {};
+  const results = {};
+  for (const spec of specs) {
+    renders[spec.guard] = path.join(evalDir, 'compare', spec.guard);
+    results[spec.guard] = renderPages({ kitFile, spec, outDir: renders[spec.guard] });
+  }
+  const key = baselineKey({ baseTree: state.baseTree, specs, stack });
+  let baseline = readBaseline(key);
+  if (!baseline && state.floor && Object.values(results).every((r) => r.pages.every((p) => p.ok))) {
+    baseline = writeBaseline(key, renders, { baseTree: state.baseTree, from: `the floor run ${state.run}` });
+  }
+  if (!baseline) {
+    try {
+      baseline = await makeBaseline(state, { site, stack, taskConfig, specs, key, kitFile });
+    } catch (error) {
+      return { key, why: `the base's pages couldn't be rendered: ${String(error.message ?? error).split('\n')[0].slice(0, 300)}`, guards: [] };
+    }
+  }
+  const guards = specs.map((spec) => comparePages({ spec, runDir: renders[spec.guard], baseDir: path.join(baseline.dir, 'texts', spec.guard), runResult: results[spec.guard] }));
+  return { key, baseline: { from: baseline.from, at: baseline.at }, guards };
+}
+
+/**
+ * Renders the base's pages for a page compare, once per key: a fresh export of the pinned base,
+ * installed and built, one stack per clock the specs read (on ports claimed for this run, with data
+ * from the seed), the same renderer, then everything but the texts removed. A second run that needs
+ * the same baseline waits for the first.
+ */
+async function makeBaseline(state, { site, stack, taskConfig, specs, key, kitFile }) {
+  const dir = path.join(BASELINES, key);
+  const lock = `${dir}.lock`;
+  fs.mkdirSync(BASELINES, { recursive: true });
+  if (!claimDir(lock)) {
+    for (let i = 0; i < 600; i += 1) {
+      const made = readBaseline(key);
+      if (made) return made;
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+    throw new Error("another run was rendering the base's pages and didn't finish within 10 minutes");
+  }
+  const checkout = path.join(dir, 'site');
+  const started = [];
+  let ports = [];
+  try {
+    fs.rmSync(checkout, { recursive: true, force: true });
+    fs.mkdirSync(dir, { recursive: true });
+    exportBase({ commit: state.baseCommit, basePath: state.basePathAtRef, tree: state.baseTree, site: checkout, packaging: site.packageCommit, repo: REPO });
+    installStack({ site: checkout, stack });
+    const built = buildStack({ site: checkout, stack, timeoutSec: loadConfig().clone?.buildTimeoutSec ?? 300 });
+    if (!built.ok) throw new Error(`the base's build failed: ${tail(built.log, 3).replace(/\n/g, ' ')}`);
+    const letters = [...new Set(specs.flatMap((spec) => spec.clocks))];
+    const per = stack.portVars.length;
+    ports = await claimPorts(state.run, letters.length * per, { portBase: stack.portBase, portMax: stack.portMax, label: `${state.run} base pages` });
+    const stacks = {};
+    await Promise.all(letters.map(async (letter, i) => {
+      const own = ports.slice(i * per, (i + 1) * per);
+      const dataDir = path.join(checkout, '.data', 'harness', letter);
+      fs.mkdirSync(dataDir, { recursive: true });
+      const env = stackEnv(stack, { ports: own, clock: state.clocks[letter], dataDir, extra: taskConfig.stackEnv ?? {} });
+      const origins = stackOrigins(stack, env);
+      const logFile = path.join(dir, `stack-${letter}.log`);
+      const pid = startStack({ site: checkout, stack, env, logFile });
+      started.push({ pid, ports: own });
+      await waitReady({ stack, origins, pid, logFile });
+      stacks[letter] = origins;
+    }));
+    const baseKit = path.join(dir, 'kit.json');
+    writeJson(baseKit, { ...readJson(kitFile), evalDir: dir, baseUrl: stacks[letters[0]].web, stacks });
+    const renders = {};
+    for (const spec of specs) {
+      renders[spec.guard] = path.join(dir, 'render', spec.guard);
+      const result = renderPages({ kitFile: baseKit, spec, outDir: renders[spec.guard] });
+      const failed = result.pages.filter((p) => !p.ok);
+      if (failed.length) throw new Error(`the base's ${failed.map((p) => `${p.path} at ${p.clock}`).join(', ')} didn't render (${failed[0].error})`);
+    }
+    return writeBaseline(key, renders, { baseTree: state.baseTree, from: 'a fresh copy of the base' });
+  } finally {
+    for (const s of started) stopStack({ pid: s.pid, ports: s.ports });
+    for (const port of ports) fs.rmSync(path.join(PORTS, `${port}.json`), { force: true });
+    fs.rmSync(checkout, { recursive: true, force: true });
+    fs.rmSync(path.join(dir, 'render'), { recursive: true, force: true });
+    fs.rmSync(lock, { recursive: true, force: true });
+  }
+}
+
 /** Starts (or restarts) one clock's stack and waits for it: fresh data from the seed, its ports, its clock. */
 async function launchStack(state, letter, { site, stack, taskConfig }) {
   const s = state.stacks[letter];
@@ -2093,7 +2196,7 @@ async function buildStackRun(state, session, config) {
 
   // The repo's own checks (typecheck, unit tests) on the result, before any stack starts, so nothing
   // else runs beside them. Reported, and passed to the task's scorer; a failure doesn't stop the run.
-  state.v3.checks = runChecks({ site: state.site, stack, evalDir, timeoutSec: stack.checksTimeoutSec ?? 900 });
+  state.v3.checks = runChecks({ site: state.site, stack, evalDir, timeoutSec: stack.checksTimeoutSec ?? 900, extra: taskConfig.checks ?? [] });
   writeJson(path.join(evalDir, 'checks.json'), state.v3.checks);
   saveState(state);
 
@@ -2125,7 +2228,21 @@ async function buildStackRun(state, session, config) {
     clocks: state.clocks, locale: capture.locale, states: state.states, text: { keepLineBreaks: true }, tileHeight, maxPicture: taskConfig.maxPicture ?? 3000,
     stacks: Object.fromEntries(letters.map((k) => [k, state.stacks[k].origins])),
     apps: { web: {}, ...(stack.apps ?? {}) }, logins: stack.logins ?? {}, storage: stack.storage ?? {},
+    // How a functional check runs the platform's message sender once (functional-kit.mjs runDueMessages).
+    sender: stack.sender ?? null,
   });
+  // The page compares (lib/compare.mjs), before the capture writes anything: pages a guard reads by
+  // their text against the base's, where a file diff can't decide (shared files). A page that reads
+  // differently joins the diff guard's result for that guard.
+  if (taskConfig.pageCompare) {
+    state.v3.compare = await runPageCompare(state, { site, stack, taskConfig, evalDir, kitFile });
+    for (const c of state.v3.compare?.guards ?? []) {
+      if (c.changed.length) state.v3.diff.fired[c.guard] = { files: [], ...state.v3.diff.fired[c.guard], pages: c.changed };
+    }
+    writeJson(path.join(evalDir, 'compare.json'), state.v3.compare);
+    writeJson(path.join(evalDir, 'diffguard.json'), { rules: state.v3.rules, ...state.v3.diff });
+    saveState(state);
+  }
   // The task's scripted capture first, across the three apps at every clock; then agents for what it left.
   const parts = captureParts(taskConfig, state.states);
   const scripted = taskConfig.scriptedCapture === false
@@ -2176,6 +2293,8 @@ async function buildStackRun(state, session, config) {
   if (letters.some((k) => state.stacks[k].clockCheck.ok === false)) say('  CLOCK CHECK   a server is not at its capture clock. RUN.md says so; tell the user.');
   const broken = Object.entries(state.v3.brokenRoutes);
   say(`  routes        ${task.paths.length} checked at ${first}${broken.length ? `; NOT SERVED: ${broken.map(([p, s]) => `${p} (${s})`).join(', ')}` : ', all served'}`);
+  for (const c of state.v3.compare?.guards ?? []) say(`  page compare  ${c.guard}: ${c.changed.length ? `${c.changed.length} of ${c.pages.length} read differently from the base (${c.changed.join(', ')}); the guard fires` : `${c.pages.filter((x) => x.same).length} of ${c.pages.length} read as the base's`} (baseline: ${state.v3.compare.baseline?.from})`);
+  if (state.v3.compare?.why) say(`  page compare  not measured: ${state.v3.compare.why}. RUN.md says so; tell the user.`);
   say(`  capture script ${state.v3.scripted.summary}`);
   if (!state.captureParts.length) {
     say('  capture agents none: the script made every save the views ask for', '', `NEXT  node tools/pilot.mjs stage ${state.run}`);

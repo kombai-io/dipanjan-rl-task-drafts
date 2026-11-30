@@ -2,7 +2,7 @@
 // rejudgment rewrites, SUMMARY.md's group rows with their marks, and the trajectory's first-pass flags.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { runGateSection, judgeSpreadRow, groupGateSection, trajectoryFlags, aRowsFor } from '../lib/gate.mjs';
+import { runGateSection, judgeSpreadRow, groupGateSection, trajectoryFlags, aRowsFor, normalType, typesFromRubric } from '../lib/gate.mjs';
 
 /** A v3 score with these checks' points (each worth `max`). */
 const v3 = (total, points, { max = 2, share = null } = {}) => ({
@@ -56,8 +56,8 @@ test("B7's row: judged once is not measured; the spread against 5 points", () =>
   assert.match(judgeSpreadRow(v3(50, [2, 0]), [v3(58, [2, 0])]), /\| 8 points over 2 judgments \| Fail \|$/);
 });
 
-test("a group's rows: B1 against 45–55 and 60, B2–B4 over positive checks by count and points, B7's flips, B8's drops", () => {
-  // Five checks across three runs: K-1 always, K-2 never, K-3 to K-5 varied.
+test("a group's rows: B1 against 45–55 and 60, B2–B4 over positive checks by count, points and type, B7's flips, B8's drops", () => {
+  // Five checks across three runs: K-1 always (full), K-2 never, K-3 to K-5 varied.
   const runs = [
     scoredRun('r1', v3(50, [2, 0, 2, 0, 1]), [v3(52, [2, 0, 0, 0, 1])]),
     scoredRun('r2', v3(48, [2, 0, 0, 2, 1]), [v3(49, [2, 0, 2, 2, 1])]),
@@ -66,17 +66,60 @@ test("a group's rows: B1 against 45–55 and 60, B2–B4 over positive checks by
   ];
   const md = groupGateSection(runs).join('\n');
   assert.match(md, /^\| B1 \| Score \| mean 50\.7% over 3 runs \(50%, 48%, 54%\); .* \| 45–55% \/ under 60% \| Ideal \|$/m);
-  assert.match(md, /^\| B2 \| Never scored \| 20% of 5 positive checks \(20% of points\): K-2 \| under 20% \/ at most 30% \| Within limit \|$/m);
-  assert.match(md, /^\| B3 \| Always scored \| 20% of 5 positive checks \(20% of points\): K-1 \| under 20% \/ at most 30% \| Within limit \|$/m);
-  assert.match(md, /^\| B4 \| Varied \| 60% of 5 positive checks \(60% of points\): K-3, K-4, K-5 \| 50%\+ \/ at least 40% \| Ideal \|$/m);
-  // K-3 flipped in r1 (met → not met) and in r2 (not met → met): two runs, so it gets rewritten.
+  assert.match(md, /^\| B2 \| Never scored \| 20% of 5 positive checks \(20% of points; 1 binary, 0 3-level, 0 set\): K-2 \| under 20% \/ at most 30% \| Within limit \|$/m);
+  assert.match(md, /^\| B3 \| Always scored \| 20% of 5 positive checks \(20% of points; 1 binary, 0 3-level, 0 set\): K-1 \| under 20% \/ at most 30% \| Within limit \|$/m);
+  assert.match(md, /^\| B4 \| Varied \| 60% of 5 positive checks \(60% of points; 3 binary, 0 3-level, 0 set\): K-3, K-4, K-5 \| 50%\+ \/ at least 40% \| Ideal \|$/m);
+  // K-3 flipped in r1 (2 → 0) and in r2 (0 → 2): two runs, so it gets rewritten.
   assert.match(md, /^\| B7 \| The judge is consistent \| widest spread 2 points \(2 of 3 runs re-judged\); checks flipping in 2\+ runs: K-3 \| .* \| Fail \|$/m);
   assert.match(md, /^\| B8 \| Runs run cleanly \| 1 of 4 dropped for build or environment failures \(r4: capture failed twice\) \| under 5% \| Fail \|$/m);
+  assert.match(md, /^Checks: 5 positive \(5 binary, 0 3-level, 0 set\) and 0 guards\.$/m);
   assert.match(md, /- \*\*B5\*\*, .*\[r1\]\(r1\/RUN\.md\)/);
   assert.match(md, /- \*\*B9\*\*, trajectories/);
   const high = groupGateSection([scoredRun('a', v3(70, [2, 2])), scoredRun('b', v3(62, [2, 2]))]).join('\n');
   assert.match(high, /^\| B1 \| Score \| mean 66% .* \| Fail \|$/m);
   assert.match(high, /^\| B3 \| Always scored \| 100% .* \| Fail \|$/m);
+});
+
+test("the same non-zero score in every run is always scored, a steady ½ or set share included; any change is varied", () => {
+  // M-fid (3-level): ½ in every run. L-S (set): 0.75 in every run. H-fid (3-level): ½, ½, 1. P-1: 1, 1, 1.
+  const score = (fid, set, hfid) => ({
+    format: 'v3', total: 40, share_passed: 0.5, checks: 4, checks_met: 1,
+    items: [
+      { id: 'M-fid', type: '3-level', points: fid, max: 3, verdict: fid === 3 ? 'full' : 'half' },
+      { id: 'L-S', type: 'set', points: set, max: 2, verdict: 'share' },
+      { id: 'H-fid', type: '3-level', points: hfid, max: 3, verdict: hfid === 3 ? 'full' : 'half' },
+      { id: 'P-1', points: 2, max: 2, verdict: 'met' },
+    ],
+    guards_fired: [{ id: 'G-noise' }], gates: [],
+  });
+  const types = { 'G-noise': 'guard', 'G-limits': 'guard', 'G-checks': 'guard' };
+  const runs = [score(1.5, 1.5, 1.5), score(1.5, 1.5, 1.5), score(1.5, 1.5, 3)].map((sc, i) => ({ meta: { run: `r${i + 1}`, status: 'scored' }, score: sc, rejudged: [], types }));
+  const md = groupGateSection(runs).join('\n');
+  assert.match(md, /^\| B2 \| Never scored \| 0% of 4 positive checks/m);
+  assert.match(md, /^\| B3 \| Always scored \| 75% of 4 positive checks \(\d+(\.\d+)?% of points; 1 binary, 1 3-level, 1 set\): M-fid, L-S, P-1 \|/m);
+  assert.match(md, /^\| B4 \| Varied \| 25% of 4 positive checks \(\d+(\.\d+)?% of points; 0 binary, 1 3-level, 0 set\): H-fid \|/m);
+  assert.match(md, /^Checks: 4 positive \(1 binary, 2 3-level, 1 set\) and 3 guards\.$/m);
+  assert.match(md, /^\| G-noise \| 3 of 3 runs \|$/m);
+  assert.match(md, /^\| G-checks \| 0 of 3 runs \|$/m);
+  // The run's own table counts its checks by type, and its guards.
+  const runMd = runGateSection({ run: 'r1', status: 'scored', v3: {} }, score(1.5, 1.5, 1.5), { types }).join('\n');
+  assert.match(runMd, /^\| Each check's verdict \| 4 positive checks \(1 binary, 2 3-level, 1 set\) and 3 guards \(1 fired: G-noise\), in \[eval\/score\.json\]\(eval\/score\.json\) \| — \|$/m);
+});
+
+test("B7: for a 3-level check any change of level is a flip, ½ to 1 as much as 0 to 1", () => {
+  const fid = (points) => ({ format: 'v3', total: 50, share_passed: 0.5, checks: 1, checks_met: 0, items: [{ id: 'M-fid', type: '3-level', points, max: 3, verdict: 'judged' }], guards_fired: [], gates: [] });
+  const runs = [
+    { meta: { run: 'r1', status: 'scored' }, score: fid(1.5), rejudged: [fid(3)] },
+    { meta: { run: 'r2', status: 'scored' }, score: fid(0), rejudged: [fid(1.5)] },
+    { meta: { run: 'r3', status: 'scored' }, score: fid(3), rejudged: [fid(3)] },
+  ];
+  assert.match(groupGateSection(runs).join('\n'), /checks flipping in 2\+ runs: M-fid \| .* \| Fail \|$/m);
+});
+
+test("check types come from score.json, else the rubric, else binary; names are read as QUALITY.md's", () => {
+  assert.deepEqual(['binary', 'three-level', '3_level', 'Set', 'non-binary', 'guard', 'odd'].map(normalType), ['binary', '3-level', '3-level', 'set', 'set', 'guard', null]);
+  const rubric = { sections: [{ items: [{ id: '1.1', checks: [{ id: 'M-fid', type: '3-level' }, { id: 'M-closed', type: 'binary' }] }] }], sets: { 'L-S-A': { kind: 'set' } }, guards: [{ id: 'G-limits', points: -2 }] };
+  assert.deepEqual(typesFromRubric(rubric), { 'M-fid': '3-level', 'M-closed': 'binary', 'L-S-A': 'set', 'G-limits': 'guard' });
 });
 
 test("a placeholder group: B1–B4 and B7 not measured, B8 measured", () => {

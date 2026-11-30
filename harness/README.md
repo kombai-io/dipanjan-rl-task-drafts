@@ -141,13 +141,33 @@ The V3 platform isn't one preview server: it is a storefront, a Shop Desk and a 
 | --- | --- |
 | `prepare` | the preflight ([Isolation](#isolation)); the task folder from committed state; the base at `baseRef`, refused if it holds a CLAUDE.md, AGENTS.md or `.claude/`; every restore path checked in that base; the clocks from the site's `capture.clocks` (the task's `clocks`, else every clock its views name); the runs claimed in `_runs/` |
 | `start` | claims the run's working copy (`/tmp/code/<random id>/<checkoutName>`), exports the base into it and packages it as one commit, its tree checked; checks again for agent instruction files; `npm ci --offline`; for an oracle run, applies `task/solution/solution.patch` |
-| `build` | the diff guard; puts back `restoreBeforeCapture` from the base (folders whole, git-ignored files too) with **one flag** for whether the run touched any; installs again if the run changed dependencies; `npm run build`; **the repo's checks** (`stack.checks`: typecheck and unit tests, logs in `eval/checks/`), before any stack starts; then **one stack per clock**, side by side, each with its own ports (claimed in `.harness/ports/` from 59700), its own data folder, `ST_CLOCK` set and checked against the API; then the task's scripted capture, and capture agents for what it leaves |
+| `build` | the diff guard; puts back `restoreBeforeCapture` from the base (folders whole, git-ignored files too) with **one flag** for whether the run touched any; installs again if the run changed dependencies; `npm run build`; **the repo's checks** (`stack.checks`, plus a task's own `checks`: typecheck, lint, `check:i18n` and unit tests; logs in `eval/checks/`, and `passed` and `failed` in `checks.json` for G-checks), before any stack starts; then **one stack per clock**, side by side, each with its own ports (claimed in `.harness/ports/` from 59700), its own data folder, `ST_CLOCK` set and checked against the API; then the **page compares** (see below); then the task's scripted capture, and capture agents for what it leaves |
 | `stage` | merges the capture logs; the **functional layer** (`tests/functional/run.mjs`) once per clock on stacks started again from the seed; stops the stacks; then records the evidence (a task without a judge) or stages grouped judging |
 | `record` | for a judged task: the task's scorer checks each answer, re-asks where owed, and scores the saved calls, given the functional results, the restore flag and the repo checks |
 
 A build that fails, or a platform that doesn't start, makes every view broken (G1): a run whose own change did it is valid and scored 0; a floor run that hits it is an environment failure (B8).
 
 **The placeholder task** (`apps/soren-thorne-platform/tasks/placeholder/task/`) only tests the harness: a do-nothing prompt, four views (the storefront at every clock, a cart built with `?store=`, the desk at each shop, the office), and two example functional checks. `/pilot placeholder floor` runs it end to end: 22 saves across the three apps at clocks A–D, and the functional layer passing 2 of 2 at each clock.
+
+### Page compares
+
+A guard that a file diff can't decide, because its pages share files with pages the agent may change (the shop pages share `apps/web/src/features/public/Visit.tsx`), compares the pages' text with the base's instead ([tools/lib/compare.mjs](tools/lib/compare.mjs)):
+
+```json
+"pageCompare": { "G-limits": { "paths": ["/shops/red-hook", "/shops/fort-greene", "/shops/greenpoint"], "clocks": ["A", "B", "C", "D"], "selector": "main#main" } }
+```
+
+Right after the stacks start, before the capture writes anything, each page is rendered with the capture kit at each listed clock ([tools/render-text.mjs](tools/render-text.mjs): the browser clock frozen, `?now=` on the URL), and the visible text of `selector` is kept in `eval/compare/<guard>/<clock>/`. The default selector, `main`, leaves out the header and footer every page shares, so an agent's change to the menu doesn't count. Each text, with whitespace collapsed, is compared with the base's at the same clock. A page that reads differently, or no longer renders, fires the guard: it joins the diff guard's result (`diff.fired["G-limits"].pages`), which the task's scorer reads as it reads the guard's files. RUN.md shows where each changed page first differs.
+
+The base's texts are kept once per base tree and compare settings, in `.harness/baselines/<key>/`. A floor run's own renders seed them, since the floor is the base. A run that finds none first renders a fresh copy of the base, on its own stacks and ports, and keeps only the texts. A second run that needs the same baseline at the same time waits for the first.
+
+### Helpers for functional checks
+
+A task's `tests/functional/run.mjs` can import [tools/functional-kit.mjs](tools/functional-kit.mjs) from `FUNCTIONAL_KIT_MODULE`:
+
+- `signIn(app, who)`: a signed-in session on the platform's API for `'desk'`, `'office'` or `'account'`, as one of the site's sign-ins (`'fort-greene'`, `'owner'`) or an email. It returns `{ app, email, fetch(path, init), json(path, init) }`, which send the session's cookie to the API origin (a plain-object body goes as JSON). It throws when the API doesn't confirm the session.
+- `runDueMessages()`: runs the platform's message sender once, at the server's own clock, as the back office's "Run due messages" does (the site's `stack.sender`: `POST /api/office/messages/run`, signed in to the office as the owner). With `JOBS=off`, nothing else ever runs the sender, so a check can trigger it exactly once and then read the messaging sandbox. It runs every sender group that's due (reservation texts, reminders and back-in-stock alerts) through the same `sendDueMessages` the scheduled `back-in-stock` job calls, but not through the job handler itself. A run that rewired only that handler would not show in it.
+- `stack` and `clock`: this clock's origins, and `{ letter, now, timeZone }`.
 
 ## What a run leaves behind
 
@@ -184,7 +204,10 @@ apps/<app>/tasks/<task>/runs/
 QUALITY.md's "How runs report", built by [tools/lib/gate.mjs](tools/lib/gate.mjs):
 
 - **Every RUN.md** ends with "Quality gate": the score; the share of positive checks passed; where each check's verdict is; the scripted checks at each clock; the repo checks; whether protected files were touched; the judge spread (B7, rewritten after each rejudgment); the environment (B8); and the trajectory scan (B9: passages flagged by eval-awareness words or calls that reach for grading files, refused calls, restored paths touched). Then the task revision's A rows, copied from `design/gate_rN.md` as committed at the revision's `<task>/rN` tag. Rows that need a rubric say "Not measured" for the placeholder.
-- **Every group's SUMMARY.md** ends with B1–B4, B7 and B8, each with its value and a mark (Ideal, Within limit, Fail, Not measured) against the ideal and the limit, and B5, B6 and B9 as reads to do, linked to each run's record. B2–B4 count positive checks (binary and non-binary; guards aren't positive checks): never means 0 in every run, always full marks in every run, anything else varied.
+- **Every group's SUMMARY.md** ends with B1–B4, B7 and B8, each with its value and a mark (Ideal, Within limit, Fail, Not measured) against the ideal and the limit, and B5, B6 and B9 as reads to do, linked to each run's record. Then the checks counted by type, and how often each guard fired.
+- **Check types** are QUALITY.md's four: binary, 3-level and set (the positive checks) and guards. A check's type is its `score.json` item's `type` (or `kind`), else the one the task's `rubric.json` gives, else binary. Each table counts the types separately.
+- **B2–B4** count positive checks. Never means 0 in every run. Always means the same non-zero score in every run, full marks or a steady ½ or set share. Varied means the score differs between runs. Each figure is given by count, by points, and by type.
+- **B7** counts a flip whenever a check's verdict or points change between judgings, so for a 3-level check any change of level counts, a move from ½ to 1 as much as from 0 to 1.
 
 ## How it works
 
@@ -247,8 +270,8 @@ Everything adjustable is in [harness.json](harness.json):
 | `sites.<id>.checkoutName` | the name of the run's working copy (`soren-thorne`): the last part of the path the task-runner is told |
 | `sites.<id>.capture` | `now`, `timezone` and `locale` for the browser; `nowParam: true` adds `?now=` to every URL; `clocks`, the capture clocks by letter |
 | `sites.<id>.packageCommit` | the message, name and email of the one commit the agent's repo starts from |
-| `sites.<id>.stack` | how to install, build, start and check the platform: `install`, `build`, `start`, `checks`, `portVars`, `origins`, `ready`, `env`, `unsetEnv`, `dataEnv`, `clockEnv`, `clockProbe`, `portBase`, `portMax`, `readyTimeoutSec`, `checksTimeoutSec`, `apps`, `logins`, `storage`, `shopSystem` |
-| `tasks.<id>` | `site`, `dir`, `baseRef`; `restoreBeforeCapture`, `diffGuard`, `clocks`, `captureParts`, `promptClosing`; `judge` and `scorer` for a judged task; `placeholder` |
+| `sites.<id>.stack` | how to install, build, start and check the platform: `install`, `build`, `start`, `checks` (the repo's own: `{ id, command }`), `portVars`, `origins`, `ready`, `env`, `unsetEnv`, `dataEnv`, `clockEnv`, `clockProbe`, `portBase`, `portMax`, `readyTimeoutSec`, `checksTimeoutSec`, `apps`, `logins` (each app's dev sign-in page, API and session endpoint), `sender` (how a functional check runs the message sender), `storage`, `shopSystem` |
+| `tasks.<id>` | `site`, `dir`, `baseRef`; `restoreBeforeCapture`; `diffGuard` (a guard's paths; a folder ends in `/`, and an entry starting with `!` is an exception: `["docs/", "!docs/pages/"]`); `pageCompare`; `checks` (added to the site's); `clocks`, `captureParts`, `promptClosing`; `judge` and `scorer` for a judged task; `placeholder` |
 | `defaults` | task, model, effort and number of runs when not given |
 | `models`, `maxRuns` | the model aliases accepted, and the most runs in one group |
 | `captureModel`, `judgeModel`, `captureEffort`, `judgeEffort` | the harness's own agents |
@@ -291,12 +314,12 @@ Set `GUARD_LOG=<file>` before starting Claude Code to log every hook input the g
 cd tools && npm test
 ```
 
-- `stack-e2e.test.mjs` takes stack runs from `prepare` to their committed records in a throwaway repo laid out as this one (the harness in `harness/`, a stand-in platform as `apps/platform/base/` tagged before the app moved under `apps/`, its task, a stand-in public scan): a floor run (the working copy outside the repo, its path free of cues, and removed at the end; the base exported at its tag, packaged and checked; the repo checks; a stack per clock; capture and the functional layer; the record committed without screenshots and with no local path; the gate table; a summary beside the records), a run that touches the restored paths with a transcript (the prompt's added words and the dispatch free of cues; its trajectory kept, scrubbed), a failed build and a failed start, the committed-state check and `--dirty`, a base that ships agent instructions, an oracle run and a task without a solution, a record the scan blocks and `publish`, the preflight, and the launcher (model runs only from a session opened in it, floor runs from anywhere, a stale launcher stopping every plan).
+- `stack-e2e.test.mjs` takes stack runs from `prepare` to their committed records in a throwaway repo laid out as this one (the harness in `harness/`, a stand-in platform as `apps/platform/base/` tagged before the app moved under `apps/`, its task, a stand-in public scan): a floor run (the working copy outside the repo, its path free of cues, and removed at the end; the base exported at its tag, packaged and checked; the repo checks; the functional helpers: desk, account and office sign-ins and one run of the sender at each clock; the page compare seeded from the floor's own render; a stack per clock; capture and the functional layer; the record committed without screenshots and with no local path; the gate table; a summary beside the records), the page compare (a changed shop page fires G-limits against a base rendered fresh; a changed shared header and a `docs/pages/` guide don't), a run that touches the restored paths with a transcript (the prompt's added words and the dispatch free of cues; its trajectory kept, scrubbed), a failed build and a failed start, the committed-state check and `--dirty`, a base that ships agent instructions, an oracle run and a task without a solution, a record the scan blocks and `publish`, the preflight, and the launcher (model runs only from a session opened in it, floor runs from anywhere, a stale launcher stopping every plan).
 - `checkout.test.mjs`: the working copy's root and path name nothing of the run, and a run's end removes only its own checkout.
 - `launcher.test.mjs`: the launcher's path and its scratchpad's name hold none of the cue words; it is the harness's agents, commands and settings with the repo's guard by absolute path, and a `pilot.mjs` that runs the harness's; a stale launcher is reported; folders that can't be one are refused.
 - `stack.test.mjs`: the V3 site's harness.json entry and the placeholder task, the clocks, each stack's env, port claims, the restore, the packaged commit, the functional hook and the capture brief. `stack-kit.test.mjs` runs the capture kit in Chromium on three origins.
 - `guard.test.mjs` pipes sample hook inputs through the guard: what each agent may and may not touch, the hand-back, two sessions at once, two sites, and the harness inside the repo (the base, the tasks, the base notes, other runs' workspaces and working copies, and machine-wide searches refused; the base's own names allowed).
-- `gate.test.mjs`: RUN.md's gate table, the B7 row, SUMMARY.md's B rows and marks, and the trajectory's flags.
+- `gate.test.mjs`: RUN.md's gate table, the B7 row, SUMMARY.md's B rows and marks, check types (a steady ½ or set share is always scored; any change of a 3-level check's level is a flip; guards counted on their own), and the trajectory's flags.
 - `pilot.test.mjs` takes task-file runs from `prepare` to `record`, `rejudge` and `summary` in a throwaway project, playing the dispatcher and the agents: dispatches, efforts, prompts, browser use, refused calls, records and summaries. `effort`, `transcripts`, `browser`, `refusals`, `parsers`, `briefs`, `sites`, `kit`, `scripted`, `v3` and `concurrency` cover the pieces underneath.
 
 ## Layout
@@ -314,9 +337,12 @@ tools/
   pilot.mjs               the steps of a run
   launcher.mjs            makes the launcher (lib/launcher.mjs)
   capture-kit.mjs         Playwright with the run's settings, for the capture script and agents
+  functional-kit.mjs      for a task's functional checks: signed-in API sessions, one run of the message sender
+  render-text.mjs         renders pages for a page compare, with the capture kit
   lib/repo.mjs            the repo: pinned bases, committed task folders, agent instruction files
   lib/publish.mjs         records: copy, scrub, scan, commit; the trajectory
   lib/gate.mjs            the quality-gate tables
+  lib/compare.mjs         page compares: a page's text against the base's
   lib/stack.mjs           stack sites: ports, stacks per clock, the restore, the base export, the repo checks
   lib/atscale/            stack tasks: the folder, the capture brief, the functional layer's hook
   lib/v3/                 folder-format judging: the diff guard, scripted capture, judge calls, the scorer's adapter

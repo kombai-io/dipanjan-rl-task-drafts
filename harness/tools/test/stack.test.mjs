@@ -60,6 +60,10 @@ test("harness.json's V3 site: the base and the placeholder in this repo, the fou
   assert.equal(stack.logins.desk.page, '/desk/dev-login');
   assert.equal(stack.storage.cart, 'st-pickup-cart');
   for (const name of ['DATABASE_URL', 'ST_CLOCK', 'ST_DB_DIR']) assert.ok(stack.unsetEnv.includes(name), `${name} isn't inherited`);
+  // The repo's own checks the README lists, as G-checks reads them, and the message sender a functional check can run.
+  assert.deepEqual(stack.checks.map((c) => [c.id, c.command.join(' ')]), [['typecheck', 'npm run typecheck'], ['lint', 'npm run lint'], ['check-i18n', 'npm run check:i18n'], ['unit-tests', 'npm test']]);
+  assert.deepEqual(stack.sender, { path: '/api/office/messages/run', app: 'office', as: 'owner' });
+  for (const app of ['desk', 'office', 'web']) assert.ok(stack.logins[app].api && stack.logins[app].session, `${app}: a sign-in API and a session endpoint`);
 });
 
 test('the placeholder task: marked as one, restores the six paths with one flag, all four clocks', () => {
