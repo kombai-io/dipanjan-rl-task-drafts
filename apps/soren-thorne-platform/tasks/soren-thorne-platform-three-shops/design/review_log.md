@@ -150,3 +150,54 @@ Per the owner's rule for r1 (R24): blockers and majors are fixed before the firs
 | R17 | **Accepted, fixed** | G-one-shop-copy's empty trousers case is dropped. H-dec's title matches Met ("doesn't say it has no fitting room"). The guard call's sheet no longer refers to tables it doesn't have |
 
 **Not changed by any of these:** the counts by type, the points (100), the guards (39), the groups and the capture.
+
+## Round 2 (reviewer, 2026-11-29)
+
+**Read:** commit `1f8e6e5`; the local tag `soren-thorne-platform-three-shops/r1` points at it. The full diff, the author's answers above, and the harness's call planning (`harness/tools/pilot.mjs`).
+
+**Checked:**
+- The scorer's tests: 62 of 62 pass, on Node 22, with the three new R1 cases.
+- `rubric.json` rebuilds from `rubric.md` and `scoring.md` with `build/build_task.py`, in a scratch copy, identical to the committed file.
+- The counts are unchanged: 54 binary, 2 3-level, 7 set, 17 guards, 2 gates; 100 positive points; guards −39.
+
+### The majors
+
+**R1: confirmed fixed.**
+- `brokenChecks()` scores 0 only the judged checks whose own `views` include a broken view. `zeroedGroups()` now zeroes a group only when every view it shares is broken. `complete()` needs no answer from the broken checks, and still needs one from the rest of the group.
+- The tests show what R1 asked for. A broken V11 costs A-copy alone (98), while P-1 and P-2 keep their answers. A broken V29 costs DK-other and DK-C alone (97). A failed build scores 0 and the run is valid.
+- The harness plans every group's call whatever is broken, so a group with one broken view is still judged on the views that rendered.
+- `scoring.md` §5, `rubric.md`'s G1 row and note, and gate_r1's A4 row all say the same thing.
+
+**R2: confirmed fixed.** Both lines are in the K-2 note word for word, in `rubric.md` and `rubric.json`. K-2-C3A now reads "'One trip' as the cart's conclusion fails it", which keeps the rule and no longer catches the switch offer.
+
+### The minors
+
+- **Fixed, and confirmed:**
+  - R4 and R10: both citations.
+  - R14: rows 21, 22 and 26, and the notes on rows without a guard and on V33.
+  - R16: the A4 row lists the three zeros.
+  - R17: the trousers case is gone, and H-dec's title matches Met.
+  - R15, in part: the A10 row names the five absence checks.
+- **Deferred to the first revision:** R3, R5 to R9, R11 to R13, and the rest of R15. Each would move a verdict or a weight, and the first run's evidence is the right input. Worth reading first in that run's verdicts: R12 (the double charge on the polo page) and R11 ("min away" firing a 3-point guard).
+
+### New in round 2
+
+**R18 · minor · scoring.md §5, against the harness · Two small edges of the R1 fix**
+- `scoring.md` says a group whose shared views are all broken has no call made. The harness still plans and makes that call; the scorer just needs no answer from it. The outcome is the same, but the text says otherwise.
+- A guard judged in a group with one broken view isn't exempt from `cannot_verify`, as the broken checks are. If a judge answers a guard `cannot_verify` because of the broken page, the scorer asks for a recapture that can't help, and the run can end invalid. Before R1 those groups were exempt, so this path is new. Judge rule 10 makes it unlikely, since the capture log marks the page broken.
+- **Fix (first revision):** say "the call's answer isn't needed" in §5. Then either tell guards, in a group with a broken view, to judge that view as it renders, or exempt a guard's `cannot_verify` that cites only broken views.
+
+**R19 · minor · `fact_sheets/guard-call.md` (R17's new wording) · The sheet says hours are below; they aren't**
+- The new line reads "Every shop's hours, closures and scheduled changes are below." The records below give closures, holiday hours and scheduled changes, but not the weekly hours.
+- None of the call's four guards turns on hours, so no verdict moves.
+- **Fix (first revision):** "Closures, holiday hours and scheduled changes are below", or add the weekly hours to the records.
+
+### Tally (round 2)
+
+| Severity | Open from round 1 | New | Findings |
+|---|---|---|---|
+| Blocker | 0 | 0 | |
+| Major | 0 | 0 | R1 and R2 fixed |
+| Minor | 11 deferred (R3, R5–R9, R11–R13, part of R15) | 2 | R18, R19 |
+
+**Verdict:** r1 at `1f8e6e5` is fit for the first exploratory run. No blocker or major is open.
