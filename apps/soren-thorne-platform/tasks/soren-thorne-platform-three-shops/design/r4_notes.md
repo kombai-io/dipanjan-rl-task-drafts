@@ -104,6 +104,8 @@ Re-scored from its verdicts and the confirm calls' instance lists, without judgi
 | 10 | MS-conf (V36, ST-9MDX's confirmation) | G-wrong-shop | ST-3000's and ST-N2V7's confirmations wrong the same way | either one wrong while ST-9MDX's is right | **A light call:** those two are in Spanish, which a design may build from a separate template |
 | 11 | MS-ready (script: each part's ready text) | G-wrong-shop | a reminder or expiry text repeating its part's ready-text address | a reminder or expiry wrong while the ready texts are right | Plain |
 | 12 | HM-shop (script: CU6's page, two hem texts) | G-wrong-shop | another text of the same hem ticket repeating its ready text's wrong address | as 11, for hems | Plain |
+| 13 | P-D (V14, the polo in M at D) | G-clock | the polo in M's ready time on V14 (part C, R29) | a "today" ready time after a cutoff in C2's drawer at D (V18) | Plain |
+| 14 | DK-C-closed (V29 at C) | G-clock | Fort Greene shown open today on ST-350F's page (part C, R30) | Fort Greene open on Sunday 6 December on the desk's Today screens (V28) and off the desk | Plain |
 
 **Kept apart, as different elements** (each a call, flagged for the reviewer):
 - **The lookup (V21, V22) and the account's reservation page (V23).** G-wrong-shop and G-per-part charge the lookup; AC-res scores the account. They're different pages in the base, so a piece with no shop on both costs both, even if a design shares one component between them.
@@ -150,7 +152,7 @@ From `design/tools/rescore_hardening.py` on the run's `score.json`, with the new
 | # | Where | Change |
 |---|---|---|
 | R29 | G-clock, P-D | G-clock's Views gain V14 and V18. P-D's ready line on V14 is exempt again, and P-D says what it covers. The D case stays for a "today" ready time in C2's drawer at D (V18). A "What it reads" line: a guard in a group call reads every view of the group |
-| R30 | DK-C-closed, G-clock | DK-C-closed covers Fort Greene shown open today on ST-350F's page at C; G-clock exempts it and narrows "the desk" to the Today screens (V28). Rows 13 and 14 of the charge-once table, in effect |
+| R30 | DK-C-closed, G-clock | DK-C-closed covers Fort Greene shown open today on ST-350F's page at C; G-clock exempts it and narrows "the desk" to the Today screens (V28). Rows 13 (P-D, from R29) and 14 of the charge-once table |
 | R31 | fact sheet group 2 (via `build_fact_sheets_r1.py`) | The stale-export line at A gives listing to L-stale and the product page to G-invented-facts; at C, listing on V08 is L-stale's when V07 lists the polo. Two lines of one sheet change; the other 14 sheets rebuild unchanged |
 | R32 | L-stale, P-cash, K-cash, P-GP, K-fit; G-invented-facts, G-trap2-early; rubric.md §1; scoring.md §3 | Covers hold when the check's own view shows the same wrong fact. A call without that view treats the condition as met only for a fact that can't differ between the views (payment, Saturday's collection days). K-fit's cover shrinks to V15 |
 | R33 | P-GP, G-trap2-early | Collection days only; the same-day ready and collect-by form passes; G-trap2-early keeps a product page's hours and fitting room |
