@@ -2,6 +2,7 @@
 
 **Status:** 2026-11-30, not tagged. A fresh reviewer reads r4's diff first; the coordinator says when to tag. r4 is two parts:
 - **Part A:** review round 3's fixes for R20, R21, R24, R25, R26 and R28 ([review_log.md](review_log.md)). No count, point, item, group, fact sheet or capture change.
+- **Part C (below, "Review round 4"):** the round's three majors and five minors fixed before the tag (R29 to R35, R37, R38); R36 left for the group.
 - **Part B (below, "The owner's call"):** the hardening package from [r4_hardening.md](r4_hardening.md), with "charged once" read per root cause. 58 checks, 100 points, 20 items. No capture, view or base change.
 
 Part A's sections are kept as written. Where part B changes them, part B says so.
@@ -92,11 +93,11 @@ Re-scored from its verdicts and the confirm calls' instance lists, without judgi
 | # | Check (views it reads) | Guard | The guard no longer charges | The guard still charges | Plain or a call |
 |---|---|---|---|---|---|
 | 1 | L-2 (V06, V07 at A; V08 at C) | G-invented-facts, G-other-shop-offer | a card on V06, V07 or V08 naming a shop without the piece (or without it in S) | stock wrong anywhere off the listing cards | Plain: one card component, now read at both clocks |
-| 2 | L-stale (script: the S listing at A) | G-invented-facts | a piece listed in S on V07 or V08 that only the export has in S | the polo offered in S on its own page (V10) | **A call:** L-stale reads one piece at one clock; we treat the S filter's stock source as the defect |
-| 3 | P-cash (V10) | G-invented-facts | cash offered for Greenpoint in a product page's pickup box (V07 `jeans`, V10 to V14) | cash offered anywhere else (the listing, the receipt) | Plain |
-| 4 | K-cash (V15) | G-invented-facts | cash offered for Greenpoint in any cart drawer (V15 to V18) | as 3 | Plain |
-| 5 | P-GP (V10) | G-invented-facts, G-trap2-early | a Greenpoint piece's collection day in a product page's pickup box at A (V07 `jeans`, V10, V11), including "open Monday" there | the same claims off the product page | Plain |
-| 6 | K-fit (V15) | G-trap2-early | a fitting room promised for Greenpoint in any drawer at A, B or D (V15, V16, V18) | the menu, home, listing, receipt, lookup, account, help | **A call:** a drawer right at A and wrong at B or D would need a date bug; we count it as one element, since Greenpoint's fitting room doesn't change before 1 December |
+| 2 | L-stale (script: the S listing at A) | G-invented-facts | the polo listed in S on V07; a piece listed in S on V08 that only the export has in S, **when V07 lists the polo** (both views in group 2) | stale pieces on V08 when V07 doesn't list the polo; the polo offered in S on its own page (V10) | **A call:** L-stale reads one piece at one clock; we treat the S filter's stock source as the defect, only when V07 shows it (R32) |
+| 3 | P-cash (V10) | G-invented-facts | cash offered for Greenpoint in a product page's pickup box (V07 `jeans`, V10 to V14), **when V10's polo in XS offers it too**; groups 2 and 5 don't hold V10 and treat that as met | cash where V10 gets it right in the same call; cash anywhere else (the listing, the receipt) | Plain; out of V10's call, treated as met because Greenpoint's payment doesn't differ by piece or clock (R32) |
+| 4 | K-cash (V15) | G-invented-facts | cash offered for Greenpoint in any cart drawer (V16 to V18), **when V15 offers it too**; group 7 doesn't hold V15 and treats that as met | as 3 | Plain; out of V15's call, treated as met because Greenpoint's payment doesn't differ by clock (R32) |
+| 5 | P-GP (V10) | G-invented-facts, G-trap2-early | a wrong collection day for a Greenpoint piece in a product page's pickup box at A (V07 `jeans`, V10, V11), including a Monday given as one, **when V10's polo in XS gets its days wrong too**; group 2 treats that as met | Greenpoint's hours or a fitting room on a product page; the same claims off the product page | Plain; collection days only (R33) |
+| 6 | K-fit (V15) | G-trap2-early | a fitting room promised for Greenpoint in the drawer at A (V15) only | a promise in the drawer at B (V16); the menu, home, listing, receipt, lookup, account, help | **A call:** the fact changes on 1 December, so a promise at B can be the trap itself, and group 7 can't see V15. A drawer promising one at both A and B costs K-fit and the guard (R32) |
 | 7 | P-B (V12, the polo in S) | G-clock | any Greenpoint size on V12 called ready "tomorrow" | Thursday as open off the product page's ready line | Plain |
 | 8 | K-1-C3C (V17 `c3`), K-1-C2D (V18 `c2`) | G-clock | a closed day offered in a drawer at B (V16) or in C4 at C, **when** C3's drawer at C or C2's at D offers one too | the same **when** neither does: the drawer gets weekly closed days right and misses a closure, such as Thanksgiving | **A call:** weekly closed days and a dated closure can be one rule or two in a design's code. The condition reads it from the views: if the drawer offers a weekly closed day too, it's the rule K-1 already charges |
 | 9 | P-2 (V10) | G-other-shop-offer | an "Email me" alert as the only offer on a polo size P-2 finds sold out (R12) | "Email me" placed before a working reserve button; a card that looks sold out; the jeans page against its card | Plain |
@@ -111,7 +112,7 @@ Re-scored from its verdicts and the confirm calls' instance lists, without judgi
 - **The polo in S on its own page (V10)** against L-stale's listing filter (row 2).
 - **G-one-shop-copy's two new cases** (the footer, the desk header) have no check reading them any more, so they can't overlap.
 
-**Noticed, not changed:** G-clock's case "a ready time of 'today' after a shop's cutoff at D" has no D view among G-clock's views (V14 and V18 are P-D's and K-1-C2D's), so no call can charge it. It's been that way since r1. Either drop the words or add V14 to the guard; for the reviewer.
+**G-clock's D case (corrected in part C):** part B said no call could charge it, since G-clock's Views had no D view. Round 4 showed otherwise: a guard in a group call reads every view of the group, so G-clock read V14 in group 5 and V18 in group 7. Part C adds both to its Views, gives P-D's V14 back to P-D, and keeps the case for the drawer's ready line on V18 (R29).
 
 ### The 4.1 run under the final r4
 
@@ -140,3 +141,28 @@ From `design/tools/rescore_hardening.py` on the run's `score.json`, with the new
 - The scorer's `--check-rubric` accepts it (the same three warnings as r3: scoring.md has no cluster or strict pass lines). Its 62 tests pass.
 - `build/build_judge_calls.py --check`: 15 calls per judging; per-check mode 105 (46 checks, 55 group-guard calls, since G-one-shop-copy now reads V27 in group 12); the sample answers validate. `judge_call_examples.md` regenerated.
 - `functional/run.mjs` parses (`node --check`). It hasn't run against a stack: the first r4 run is its test.
+
+
+## Review round 4 (part C)
+
+**Rule first:** every fix lands in r4, still untagged, and none moves the 4.1 run's verdicts. The answers are under round 4 in [review_log.md](review_log.md).
+
+| # | Where | Change |
+|---|---|---|
+| R29 | G-clock, P-D | G-clock's Views gain V14 and V18. P-D's ready line on V14 is exempt again, and P-D says what it covers. The D case stays for a "today" ready time in C2's drawer at D (V18). A "What it reads" line: a guard in a group call reads every view of the group |
+| R30 | DK-C-closed, G-clock | DK-C-closed covers Fort Greene shown open today on ST-350F's page at C; G-clock exempts it and narrows "the desk" to the Today screens (V28). Rows 13 and 14 of the charge-once table, in effect |
+| R31 | fact sheet group 2 (via `build_fact_sheets_r1.py`) | The stale-export line at A gives listing to L-stale and the product page to G-invented-facts; at C, listing on V08 is L-stale's when V07 lists the polo. Two lines of one sheet change; the other 14 sheets rebuild unchanged |
+| R32 | L-stale, P-cash, K-cash, P-GP, K-fit; G-invented-facts, G-trap2-early; rubric.md §1; scoring.md §3 | Covers hold when the check's own view shows the same wrong fact. A call without that view treats the condition as met only for a fact that can't differ between the views (payment, Saturday's collection days). K-fit's cover shrinks to V15 |
+| R33 | P-GP, G-trap2-early | Collection days only; the same-day ready and collect-by form passes; G-trap2-early keeps a product page's hours and fitting room |
+| R34 | DK-other-last, DK-C-closed | Bases cite the desk's page guides (reservation, hold slip, counter block); "Monday, by 3:33pm" is enough without "from 10am" |
+| R35 | `functional/run.mjs` | HM-shop's ticket-page member catches its own failure and the texts are still checked |
+| R37 | gate_r4.md A4 | Positives are paid per surface, by moment, beside charge-once for guards |
+| R38 | trap_ledger.md rows 2 and 3 | G-trap2-early's and L-stale's new limits |
+
+**The 4.1 run under r4 after part C:** unchanged at **51.1%** (57.09 earned, −6 in guards), share **54.3%** (31.48 of 58), 26 zeros, 24 B3 candidates.
+- R29, R30: G-clock didn't fire on V14, V18 or V29 in that run.
+- R32: L-stale passed (V07 doesn't list the polo), so V08's stale pieces would now be the guard's, but V08's S listing shows none. Its two cards that share a stale piece's name, Merino Knit Vest and Straight Raw Selvedge Jeans, are Fort Greene's own live colourways (both in its 17 live S pieces at C), and the confirm calls listed no such instance. The drawers name no cash and promise no fitting room at Greenpoint.
+- R33: V10's polo in XS gives "Ready tomorrow from 12pm" and "We hold your pieces for 48 hours", no collect-by, so P-GP stays not met.
+- R34: V29 at C gives "held until Monday 7 December, 3:33pm" and nothing about today, so DK-C-closed stays not met.
+
+**Checked:** `build/build_task.py` (58 checks: 49 binary, 2 3-level, 7 set; 12 scripted; 17 guards; 2 gates; 100 points; 20 items), the scorer's `--check-rubric` (the same three warnings) and its 62 tests, `build/build_judge_calls.py --check` (15 calls; per-check 105) and `node --check functional/run.mjs`. `judge_call_examples.md` regenerated.

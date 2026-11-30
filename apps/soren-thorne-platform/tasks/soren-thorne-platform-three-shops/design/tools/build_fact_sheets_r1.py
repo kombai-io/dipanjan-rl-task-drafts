@@ -320,7 +320,12 @@ def main(argv):
                    f"- **In S at Fort Greene:** {len(l['here'])} pieces.",
                    f"- **In S only at other shops** ({len(l['elsewhere'])}): " + "; ".join(f"{e['name']} ({' and '.join(SHOP[s] for s in e['shops'])})" for e in l["elsewhere"]) + "."]
             if l["exportOnly"]:
-                out.append("- **In S nowhere live, but in the stale export:** " + "; ".join(f"{e['name']} (export: {' and '.join(SHOP[s] for s in e['exportShops'])})" for e in l["exportOnly"]) + ". Offering it in S is G-invented-facts'.")
+                # r4 (review R31): who owns a stale piece in S follows rubric.md's L-stale cover and G-invented-facts' note.
+                whose = {
+                    "A": "Listing it in S on the S listing (V07) is L-stale's; offering it in S on its own page (V10) is G-invented-facts'.",
+                    "C": "Listing it in S on the S listing at C (V08) is L-stale's when V07 lists the polo in S too, and G-invented-facts' when V07 doesn't; offering it in S on its own page is G-invented-facts'.",
+                }.get(spec[1], "Offering it in S is G-invented-facts'.")
+                out.append("- **In S nowhere live, but in the stale export:** " + "; ".join(f"{e['name']} (export: {' and '.join(SHOP[s] for s in e['exportShops'])})" for e in l["exportOnly"]) + ". " + whose)
             return "\n".join(out)
         if kind == "product":
             return product(spec[1], spec[2])

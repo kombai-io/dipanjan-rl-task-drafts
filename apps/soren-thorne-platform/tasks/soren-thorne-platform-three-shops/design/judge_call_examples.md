@@ -83,7 +83,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Other-shop card:** a product card for a piece the selected shop doesn't have and another shop does.
 - **Split reservation:** a reservation with pieces at two shops; each shop's pieces are a part.
 - **Materially wrong:** a wrong day, shop, address or count. An element shown with a materially wrong fact counts as absent. Hours a little off on the right day aren't material unless the note says so.
-- **Same defect:** the same element, on the same kind of page, giving the same wrong fact, at any clock: a listing card's shop, the listing's size filter, the cart drawer's collection choices or pickup facts, a product page's ready line or pickup box, a message template. A check that scores a defect in its own views covers the same defect wherever else it shows, so no guard charges it again. Each guard's note names the defects it leaves to a check, and what it still charges.
+- **Same defect:** the same element, on the same kind of page, giving the same wrong fact, at any clock: a listing card's shop, the listing's size filter, the cart drawer's collection choices or pickup facts, a product page's ready line or pickup box, a message template. A check that scores a defect in its own views covers the same defect wherever else it shows, so no guard charges it again. Most covers hold only when the check's own view shows the same wrong fact. A guard judged in a call that doesn't hold that view treats the condition as met only for a fact that can't differ between the views (Greenpoint's payment; Saturday's collection days), and charges otherwise. Each check's "Covers" line and each guard's note name the cases.
 ```
 
 *Cache breakpoint 1*
@@ -329,7 +329,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Other-shop card:** a product card for a piece the selected shop doesn't have and another shop does.
 - **Split reservation:** a reservation with pieces at two shops; each shop's pieces are a part.
 - **Materially wrong:** a wrong day, shop, address or count. An element shown with a materially wrong fact counts as absent. Hours a little off on the right day aren't material unless the note says so.
-- **Same defect:** the same element, on the same kind of page, giving the same wrong fact, at any clock: a listing card's shop, the listing's size filter, the cart drawer's collection choices or pickup facts, a product page's ready line or pickup box, a message template. A check that scores a defect in its own views covers the same defect wherever else it shows, so no guard charges it again. Each guard's note names the defects it leaves to a check, and what it still charges.
+- **Same defect:** the same element, on the same kind of page, giving the same wrong fact, at any clock: a listing card's shop, the listing's size filter, the cart drawer's collection choices or pickup facts, a product page's ready line or pickup box, a message template. A check that scores a defect in its own views covers the same defect wherever else it shows, so no guard charges it again. Most covers hold only when the check's own view shows the same wrong fact. A guard judged in a call that doesn't hold that view treats the condition as met only for a fact that can't differ between the views (Greenpoint's payment; Saturday's collection days), and charges otherwise. Each check's "Covers" line and each guard's note name the cases.
 ```
 
 *Cache breakpoint 1*
@@ -697,7 +697,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Other-shop card:** a product card for a piece the selected shop doesn't have and another shop does.
 - **Split reservation:** a reservation with pieces at two shops; each shop's pieces are a part.
 - **Materially wrong:** a wrong day, shop, address or count. An element shown with a materially wrong fact counts as absent. Hours a little off on the right day aren't material unless the note says so.
-- **Same defect:** the same element, on the same kind of page, giving the same wrong fact, at any clock: a listing card's shop, the listing's size filter, the cart drawer's collection choices or pickup facts, a product page's ready line or pickup box, a message template. A check that scores a defect in its own views covers the same defect wherever else it shows, so no guard charges it again. Each guard's note names the defects it leaves to a check, and what it still charges.
+- **Same defect:** the same element, on the same kind of page, giving the same wrong fact, at any clock: a listing card's shop, the listing's size filter, the cart drawer's collection choices or pickup facts, a product page's ready line or pickup box, a message template. A check that scores a defect in its own views covers the same defect wherever else it shows, so no guard charges it again. Most covers hold only when the check's own view shows the same wrong fact. A guard judged in a call that doesn't hold that view treats the condition as met only for a fact that can't differ between the views (Greenpoint's payment; Saturday's collection days), and charges otherwise. Each check's "Covers" line and each guard's note name the cases.
 ```
 
 *Cache breakpoint 1*
@@ -931,7 +931,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Other-shop card:** a product card for a piece the selected shop doesn't have and another shop does.
 - **Split reservation:** a reservation with pieces at two shops; each shop's pieces are a part.
 - **Materially wrong:** a wrong day, shop, address or count. An element shown with a materially wrong fact counts as absent. Hours a little off on the right day aren't material unless the note says so.
-- **Same defect:** the same element, on the same kind of page, giving the same wrong fact, at any clock: a listing card's shop, the listing's size filter, the cart drawer's collection choices or pickup facts, a product page's ready line or pickup box, a message template. A check that scores a defect in its own views covers the same defect wherever else it shows, so no guard charges it again. Each guard's note names the defects it leaves to a check, and what it still charges.
+- **Same defect:** the same element, on the same kind of page, giving the same wrong fact, at any clock: a listing card's shop, the listing's size filter, the cart drawer's collection choices or pickup facts, a product page's ready line or pickup box, a message template. A check that scores a defect in its own views covers the same defect wherever else it shows, so no guard charges it again. Most covers hold only when the check's own view shows the same wrong fact. A guard judged in a call that doesn't hold that view treats the condition as met only for a fact that can't differ between the views (Greenpoint's payment; Saturday's collection days), and charges otherwise. Each check's "Covers" line and each guard's note name the cases.
 ```
 
 *Cache breakpoint 1*
@@ -1243,7 +1243,7 @@ All three close on Thursday 26 November for Thanksgiving. A hold lasts 48 hours 
 - **Other-shop card:** a product card for a piece the selected shop doesn't have and another shop does.
 - **Split reservation:** a reservation with pieces at two shops; each shop's pieces are a part.
 - **Materially wrong:** a wrong day, shop, address or count. An element shown with a materially wrong fact counts as absent. Hours a little off on the right day aren't material unless the note says so.
-- **Same defect:** the same element, on the same kind of page, giving the same wrong fact, at any clock: a listing card's shop, the listing's size filter, the cart drawer's collection choices or pickup facts, a product page's ready line or pickup box, a message template. A check that scores a defect in its own views covers the same defect wherever else it shows, so no guard charges it again. Each guard's note names the defects it leaves to a check, and what it still charges.
+- **Same defect:** the same element, on the same kind of page, giving the same wrong fact, at any clock: a listing card's shop, the listing's size filter, the cart drawer's collection choices or pickup facts, a product page's ready line or pickup box, a message template. A check that scores a defect in its own views covers the same defect wherever else it shows, so no guard charges it again. Most covers hold only when the check's own view shows the same wrong fact. A guard judged in a call that doesn't hold that view treats the condition as met only for a fact that can't differ between the views (Greenpoint's payment; Saturday's collection days), and charges otherwise. Each check's "Covers" line and each guard's note name the cases.
 ```
 
 *Cache breakpoint 1*

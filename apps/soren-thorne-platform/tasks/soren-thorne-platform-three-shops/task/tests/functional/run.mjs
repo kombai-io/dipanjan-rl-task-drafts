@@ -251,15 +251,21 @@ if (letter === 'A') {
   await run('HM-shop', async () => {
     const members = [];
     const { customer, ref, street } = E.A.hemAccount;
-    const page = await open({ customer });
+    // The ticket page is one member: if it fails to open or read, that member is not met, with the
+    // reason, and the two texts are still checked (review R35).
     try {
-      await K.goto(page, `/account/hems/${ref}`);
-      const text = await mainText(page);
-      const right = text.includes(street);
-      const wrong = /van brunt/i.test(text);
-      members.push({ ok: right && !wrong, text: `${ref} page: ${right ? `names ${street}` : `doesn't name ${street}`}${wrong ? ', names Van Brunt' : ''}` });
-    } finally {
-      await close(page);
+      const page = await open({ customer });
+      try {
+        await K.goto(page, `/account/hems/${ref}`);
+        const text = await mainText(page);
+        const right = text.includes(street);
+        const wrong = /van brunt/i.test(text);
+        members.push({ ok: right && !wrong, text: `${ref} page: ${right ? `names ${street}` : `doesn't name ${street}`}${wrong ? ', names Van Brunt' : ''}` });
+      } finally {
+        await close(page);
+      }
+    } catch (error) {
+      members.push({ ok: false, text: `${ref} page: the page stopped: ${String(error?.message ?? error).split('\n')[0]}` });
     }
     for (const h of E.A.hemTexts) {
       const answer = await preview(`hem=${encodeURIComponent(h.ref)}`);
