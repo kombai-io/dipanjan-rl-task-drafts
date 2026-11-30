@@ -148,10 +148,17 @@ function newViewState() {
   return { logs: new Map(), saved: new Map(), missed: new Map(), broken: null, errors: [] };
 }
 
+/** Failures that leave the stacks changed for every view and agent after them: the run exits 3. */
+const FATAL = [];
+
 function contextFor(view, job, state) {
   const lines = [];
   state.logs.set(job, lines);
   return {
+    fatal: (message) => {
+      state.errors.push(`${job}: ${message}`);
+      FATAL.push(`${view}: ${message}`);
+    },
     log: (line, { first = false } = {}) => (first ? lines.unshift(line) : lines.push(line)),
     saved: (detail, files, used = detail) => state.saved.set(detail, { files, used }),
     miss: (detail, reason) => {
@@ -388,6 +395,9 @@ async function main() {
   console.log(`${mode === 'check' ? 'checked' : 'done'} in ${seconds}s: ${summary.counts.saved} saves made, ${summary.counts.todo} ${mode === 'check' ? 'missing' : 'left for the agent'}; views complete ${summary.counts.complete} of ${summary.counts.views}`);
   if (summary.agentViews.length) console.log(`views with saves ${mode === 'check' ? 'missing' : 'left'}: ${summary.agentViews.join(', ')}`);
   console.log(`see ${path.join('capture', 'script', mode === 'check' ? 'check.md' : 'missing.md')}`);
+  if (FATAL.length) {
+    throw Object.assign(new Error(`CAPTURE FAILED: the script changed a stack and couldn't put it back, so later views and agents at that clock would read the wrong stock:\n${FATAL.map((f) => `  ${f}`).join('\n')}`), { exit: 3 });
+  }
 }
 
 main().then(() => process.exit(0)).catch(async (error) => {

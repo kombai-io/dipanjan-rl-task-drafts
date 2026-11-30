@@ -425,34 +425,81 @@ function instantOf(local, zone = 'America/New_York') {
 }
 
 /**
- * Cancels the capture's own test reservations (TEST_NAME) at this clock, through the shop system's
- * API, so the pieces they held are back in stock for every view and agent after it. The key is the
- * shop system's development key (SHOP_SYSTEM_API_KEY, else the base's default). Returns the refs.
+ * The shop system behind this clock's stack, read at the clock's instant: every page at the clock
+ * reads it at exactly that instant (the kit holds `?now=`; the server's clock is fixed), so anything
+ * the script writes must be dated at that instant too, or the pages never see it. The key is the shop
+ * system's development key (SHOP_SYSTEM_API_KEY, else the base's default).
  */
-async function cancelTestReservations(page, clock) {
+function shopSystemAt(page, clock) {
   const origin = K.originOf(page, 'sandbox');
   const headers = { 'x-shop-api-key': process.env.SHOP_SYSTEM_API_KEY || 'soren-thorne-local-shop-system', 'content-type': 'application/json' };
-  const at = instantOf(K.kit.clocks?.[clock] ?? K.clockOf(page));
-  const asOf = new Date(at.getTime() + 60_000).toISOString();
-  const refs = [];
-  let cursor = null;
-  for (let i = 0; i < 40; i += 1) {
-    const url = new URL('/reservations', origin);
-    url.searchParams.set('status', 'open');
-    url.searchParams.set('asOf', asOf);
-    url.searchParams.set('limit', '125');
-    if (cursor) url.searchParams.set('cursor', cursor);
-    const r = await fetch(url, { headers });
-    if (!r.ok) throw new Error(`listing reservations: HTTP ${r.status}`);
-    const body = await r.json();
-    const rows = Array.isArray(body) ? body : body.rows ?? body.data ?? [];
-    for (const row of rows) if (row.name === TEST_NAME) refs.push(row.ref);
-    cursor = Array.isArray(body) ? null : body.next ?? null;
-    if (!cursor) break;
+  const at = instantOf(K.kit.clocks?.[clock] ?? K.kit.clock.now).toISOString();
+  const call = async (where, { params = {}, body } = {}) => {
+    const url = new URL(where, origin);
+    for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+    const r = await fetch(url, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers });
+    if (!r.ok) throw new Error(`${body ? 'POST' : 'GET'} ${url.pathname}: HTTP ${r.status}`);
+    return r.json();
+  };
+  const open = async () => {
+    const rows = [];
+    let cursor = null;
+    for (let i = 0; i < 40; i += 1) {
+      const body = await call('/reservations', { params: { status: 'open', asOf: at, limit: '125', ...(cursor ? { cursor } : {}) } });
+      rows.push(...(Array.isArray(body) ? body : body.rows ?? []));
+      cursor = Array.isArray(body) ? null : body.next ?? null;
+      if (!cursor) break;
+    }
+    return rows;
+  };
+  const stock = async () => (await call('/stock', { params: { asOf: at } })).stock ?? {};
+  const cancel = (ref) => call(`/reservations/${encodeURIComponent(ref)}/cancel`, { body: { at } });
+  return { at, open, stock, cancel };
+}
+
+/** What the shop system holds at the clock, before the script reserves anything. */
+async function shopSystemBefore(page, clock) {
+  const sys = shopSystemAt(page, clock);
+  const [rows, stock] = await Promise.all([sys.open(), sys.stock()]);
+  return { sys, refs: new Set(rows.map((r) => r.ref)), stock };
+}
+
+/** Every count that differs between two stock reads: "slug shop size: before → after". */
+function stockChanges(before, after) {
+  const out = [];
+  const keys = (o) => Object.keys(o ?? {});
+  for (const slug of new Set([...keys(before), ...keys(after)])) {
+    for (const shop of new Set([...keys(before[slug]), ...keys(after[slug])])) {
+      for (const size of new Set([...keys(before[slug]?.[shop]), ...keys(after[slug]?.[shop])])) {
+        const a = before[slug]?.[shop]?.[size] ?? 0;
+        const b = after[slug]?.[shop]?.[size] ?? 0;
+        if (a !== b) out.push(`${slug} ${shop} ${size}: ${a} → ${b}`);
+      }
+    }
   }
-  for (const ref of refs) {
-    const r = await fetch(new URL(`/reservations/${encodeURIComponent(ref)}/cancel`, origin), { method: 'POST', headers, body: JSON.stringify({ at: asOf }) });
-    if (!r.ok) throw new Error(`cancelling ${ref}: HTTP ${r.status}`);
+  return out;
+}
+
+/**
+ * Undoes what the reserve click wrote: cancels, at the clock's instant, every reservation open at
+ * the clock that wasn't open before the click (and any left under the test name), then reads the
+ * shop system again. Throws unless none of them is still open and every stock count at the clock is
+ * what it was before the click. Returns the refs cancelled.
+ */
+async function undoReservation(before) {
+  const { sys } = before;
+  const made = (await sys.open()).filter((r) => !before.refs.has(r.ref) || r.name === TEST_NAME);
+  for (const row of made) await sys.cancel(row.ref);
+  const refs = made.map((r) => r.ref);
+  const [rows, stock] = await Promise.all([sys.open(), sys.stock()]);
+  const still = rows.filter((r) => refs.includes(r.ref) || !before.refs.has(r.ref)).map((r) => r.ref);
+  const changed = stockChanges(before.stock, stock);
+  if (still.length || changed.length) {
+    throw new Error([
+      refs.length ? `cancelled ${refs.join(', ')} at ${sys.at}` : 'found no new reservation to cancel',
+      still.length ? `still open at the clock: ${still.join(', ')}` : '',
+      changed.length ? `stock at the clock differs from before the click: ${changed.slice(0, 6).join('; ')}${changed.length > 6 ? ` (+${changed.length - 6} more)` : ''}` : '',
+    ].filter(Boolean).join('; '));
   }
   return refs;
 }
@@ -462,6 +509,7 @@ async function reserveView(ctx, { view, clock }) {
   if (!built) return;
   const { page, drawer } = built;
   let clicked = false;
+  let before = null;
   try {
     ctx.log(`Started from an empty cart at clock ${clock} (cart C3, nothing switched).`, { first: true });
     const form = await reserveForm(drawer);
@@ -473,8 +521,13 @@ async function reserveView(ctx, { view, clock }) {
     const errorsBefore = log.errors.length;
     const failedBefore = log.failed.length;
     const startPath = new URL(page.url()).pathname;
+    // What the shop system holds before the click, so the reservation can be undone and checked.
+    // Without it the script doesn't reserve: a write it can't undo would change every later cart.
+    before = await shopSystemBefore(page, clock).catch((error) => {
+      throw new Error(`couldn't read the shop system before reserving, so the script didn't reserve (${String(error.message ?? error).slice(0, 120)})`);
+    });
+    clicked = true; // set before the click: undoing when nothing was made only re-reads the shop system
     await form.button.click({ timeout: 4000 });
-    clicked = true;
     ctx.log(`Entered a test name and a 555-01xx mobile number, left the rest as the drawer set it, and clicked "${label}".`);
     const outcome = await waitFor(async () => {
       if (new URL(page.url()).pathname !== startPath) return 'page';
@@ -498,15 +551,18 @@ async function reserveView(ctx, { view, clock }) {
       ctx.log(`No confirmation appeared within 8 seconds of the click; saved the drawer after the click.${errors.length || failed.length ? ` The browser reported: ${[...failed, ...errors].map((e) => `"${e}"`).join('; ')}.` : ' The browser reported no error.'}`);
     }
   } finally {
-    // Whatever was saved, a reservation the click made is cancelled, so its pieces are back in stock.
+    // Whatever was saved, a reservation the click made is cancelled at the clock's instant and the
+    // shop system read again; if it isn't back as it was, the whole capture fails (run.mjs exits 3).
     if (clicked) {
       try {
-        const refs = await cancelTestReservations(page, clock);
+        const refs = await undoReservation(before);
         ctx.log(refs.length
-          ? `Cancelled the test reservation (${refs.join(', ')}) in the shop system, so its pieces are back in stock for the views and agents after it.`
-          : 'No test reservation was open in the shop system to cancel.');
+          ? `Cancelled the test reservation (${refs.join(', ')}) in the shop system at the clock's time; read again, nothing it held is still open and every stock count at clock ${clock} is as before the click.`
+          : `No reservation was open at clock ${clock} after the click, and every stock count is as before it.`);
       } catch (error) {
-        ctx.log(`Couldn't cancel the test reservation (${String(error.message ?? error).slice(0, 120)}): its pieces stay held at this clock.`);
+        const message = `the test reservation at clock ${clock} wasn't undone: ${String(error.message ?? error).slice(0, 400)}`;
+        ctx.log(`Couldn't put the shop system back: ${message}.`);
+        ctx.fatal(message);
       }
     }
     await close(page);

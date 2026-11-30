@@ -567,7 +567,7 @@ No checks: their errors are guards (§3). The lookup is read at A, B and C (V21,
   - on ST-9MDX's lookup at A (V21 `9mdx-a`), one shop for the whole reservation, or a piece not shown under or beside its own shop: the linen overshirt at Red Hook, the cashmere crewneck at Greenpoint; the same for ST-N2V7 at C (V22);
   - on CU1's account (V23), a piece of ST-9MDX under the wrong shop, where AC-res doesn't already score it;
   - in the message previews (V36, V37, V38), a message giving the address of a shop it isn't about, where MS-ready, MS-conf or HM-text doesn't already score it (the reminder or expiry text of one part with the other shop's address, say).
-- **Doesn't fire** for errors the checks score: the receipt (F-shop), the pickup box (P-box), the adds (P-add), the ready texts (MS-ready), the confirmation email (MS-conf), the hem texts (HM-text).
+- **Doesn't fire** for errors the checks score: the receipt (F-shop), the pickup box (P-box), the adds (P-add), the ready texts (MS-ready), the confirmation email (MS-conf), the hem texts (HM-text). MS-conf reads ST-9MDX's confirmation only, so ST-3000's and ST-N2V7's confirmations (V36, V37) are this guard's.
 - **Basis:** E. The brief: "Some people have also gone to the wrong shop for their reservation." The support export's tickets (14, 24 and 28 October).
 
 #### G-invented-facts · A fact the live data doesn't support (−3; −1 on the help pages only)

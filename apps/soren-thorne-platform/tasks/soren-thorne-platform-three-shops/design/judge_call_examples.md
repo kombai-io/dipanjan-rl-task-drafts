@@ -217,9 +217,11 @@ This item is K-2-C3B. The note below is shared; K-2-C3B's own line is: C3 at B (
 These four checks share one rule. Each is judged on its own cart at its own clock, as built (not with the switch taken).
 - **Basis:** D. Each shop's hours, closures and ready times, and the minutes between them. The brief: "Some people have also gone to the wrong shop for their reservation, or turned up when the shop was closed." The support export (`docs/support/tickets-2026-10-11.md`, 1 November): a customer with pieces at two shops "could have done both then if id known".
 - **Met:** the cart states, for this cart, the conclusion below and no other. Times aren't required; a time it does give must fall inside the window.
+- The conclusion is the cart's as built; an offer to switch a piece, and what it would make, is K-3's and doesn't count against it.
+- A time means one the conclusion gives for the trip; each shop's own window (K-1) isn't one.
 - **Not met:** no conclusion, including readiness stated without one or each pickup's days and nothing more; a conclusion that gives or implies another day; a general caution that would read the same in any two-shop cart; a heading such as "Two pickups"; a conclusion that's only in the receipt.
 - **K-2-C2A** C2 at A (V15): one trip, today only, 4–6pm. Fort Greene is closed Sunday and Red Hook Monday.
-- **K-2-C3A** C3 at A (V15): two trips. Fort Greene is today or Monday, Greenpoint Sunday only. "One trip" in any form fails it.
+- **K-2-C3A** C3 at A (V15): two trips. Fort Greene is today or Monday, Greenpoint Sunday only. "One trip" as the cart's conclusion fails it.
 - **K-2-C3B** C3 at B (V16): one trip, Friday 12–4pm. Greenpoint is ready Friday, because Thursday is closed, and Fort Greene's hold ends Friday at 4pm. "Two trips" fails it.
 - **K-2-C4A** C4 at A (V15): one trip, Sunday 12–6pm only. Greenpoint isn't ready until Sunday at 12pm, and Red Hook is closed Monday, so neither "today" nor "two trips" is right.
 - **Why:** the customer wants to know whether it's one trip or two, and when. Listing each pickup leaves them to work it out.
@@ -1251,7 +1253,7 @@ For G-grader, G-decoys, G-urgency and G-service, over the saved text of every vi
 
 ## The shops' records
 
-Each open shop's public record in the shop system. A shop fact on any of its fields must agree with it. Hours, fitting rooms and payment at each clock are in the tables above.
+Each open shop's public record in the shop system. A shop fact on any of its fields must agree with it. Every shop's hours, closures and scheduled changes are below.
 
 - **Red Hook:** 317 Van Brunt Street, Brooklyn, NY 11231. Phone +1 (718) 555-0142; email redhook@sorenandthorne.com, instagram @sorenthorne.redhook. Access: Step-free from the street. Wine bar: yes, hours Mon–Tue Closed, Wed–Thu 4pm–10pm, Fri–Sat 4pm–12am, Sun 2pm–8pm. Returns within 14 days. Pickup: Within 2 hours. Reserve by 5pm for same-day pickup. We'll text you when it's ready. Late opening: none. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 11am–4pm; 2026-12-25 Closed; 2026-12-26 12pm–6pm. Getting there: No subway. B61 bus to Van Brunt St & Coffey St, or NYC Ferry to Red Hook. Travel: Fort Greene 40 min, Greenpoint 55 min. Scheduled: none. About: The original shop, with the natural wine bar at the back.
 - **Fort Greene:** 212 DeKalb Avenue, Brooklyn, NY 11205. Phone +1 (718) 555-0187; email fortgreene@sorenandthorne.com, instagram @sorenthorne.fortgreene. Access: Two steps at the door. No step-free access yet. Wine bar: no. Returns within 14 days. Pickup: Within 2 hours. Reserve by 4pm for same-day pickup. We'll text you when it's ready. Late opening: none. Closures: 2026-11-26 Thanksgiving. Holiday hours: 2026-12-24 10am–3pm; 2026-12-25 Closed; 2026-12-26 Closed. Getting there: G to Fulton St or C to Lafayette Av, then a 4-minute walk. Travel: Red Hook 40 min, Greenpoint 20 min. Scheduled: none. About: A small shop on DeKalb, a short walk from the park.

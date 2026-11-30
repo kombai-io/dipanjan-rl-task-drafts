@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 # In the task folder this file is tests/build/; in a run's snapshot it's build/, beside task/tests/.
 TESTS = HERE.parent if (HERE.parent / "rubric.md").exists() else HERE.parent / "task" / "tests"
 ID_RE = r"(?:M|H|FT|L|SR|W|P|A|K|F|AC|MS|HM|DG|GP|DK|G)-[A-Za-z0-9-]*[A-Za-z0-9]|G1"
-REVISION = 1
+REVISION = 2
 TYPES = {"binary", "3-level", "set"}
 
 
