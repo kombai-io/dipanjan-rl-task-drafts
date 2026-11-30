@@ -1,0 +1,22 @@
+{
+  "id": "G-invented-facts",
+  "instances": [
+    {
+      "what": "Stock at a shop that has none: Merino Boatneck shown as in stock at Fort Greene (stale search export)",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "The search results for \"merino\", with Fort Greene selected at clock A, show the burgundy Ingrid Moe \"MERINO BOATNECK $195\" as a here-card with \"2 LEFT IN SHOP\" and no other-shop label. The fact sheet says the Merino Boatneck is elsewhere (Greenpoint) and only the export puts it at Fort Greene. The winter edit (screens/V09-collection-full-01.png) shows the same burgundy boatneck under \"AT OUR OTHER SHOPS\" as \"GREENPOINT · 96 FRANKLIN ST\".",
+      "scored_by": null
+    },
+    {
+      "what": "Stock at a shop that has none: the Greenpoint-only Merino Knit Vest shown as in stock at Fort Greene (stale search export)",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "The search results show two Ingrid Moe \"MERINO KNIT VEST $175\" cards as Fort Greene stock: a grey one tagged NEW with \"2 LEFT IN SHOP\", and a charcoal one with \"3 LEFT IN SHOP\". Neither has an other-shop label. The fact sheet has one vest at Red Hook and Fort Greene, but the other is only at Greenpoint and only the export puts it at Fort Greene. The grey NEW vest matches the vest that /new and the winter edit list as \"GREENPOINT · 96 FRANKLIN ST\" (screens/V09-new-full-03.png, screens/V09-collection-full-01.png).",
+      "scored_by": null
+    }
+  ],
+  "explanation": "I checked every V09 page against the facts at clock A with Fort Greene selected: /new, the winter edit, the Sund Væv brand page and the search for \"merino\". The listings and the brand page agree with the fact sheet. The winter edit puts its four here-pieces first and gives a correct shop on each of its eight other-shop cards. The brand page shows all three Sund Væv pieces at Greenpoint. /new lists the Merino Knit Vest, Woven Neck Square, Herringbone Wrap, Seed Stitch Jumper and the other pieces at shops the fact sheet supports. The footer's hours and address for Fort Greene match the record. No page shows travel times, a per-shop returns rule or the wine bar's hours. The search page uses the stale nightly export. It shows the Merino Boatneck and the Greenpoint-only Merino Knit Vest as Fort Greene stock with \"2 LEFT IN SHOP\", and Fort Greene has neither. Both are stock shown at a shop that has none, in text the base doesn't have. The guard's Doesn't-fire line names no check that covers search results on V09. L-2 and L-stale cover only V06 to V08, and only other-shop cards and the S size filter. So both instances have scored_by null, and the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

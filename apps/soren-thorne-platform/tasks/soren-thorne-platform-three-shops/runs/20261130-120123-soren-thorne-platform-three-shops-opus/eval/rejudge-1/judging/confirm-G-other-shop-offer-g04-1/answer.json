@@ -1,0 +1,15 @@
+{
+  "id": "G-other-shop-offer",
+  "instances": [
+    {
+      "what": "Polo XS at A (V10): an 'Email me' alert placed before the working reserve button for Greenpoint",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-open.png",
+      "evidence": "With XS chosen, the buy box reads top to bottom: 'XS isn't at Fort Greene, Brooklyn right now.', then 'COLLECT FROM ANOTHER SHOP', the Greenpoint option (selected, '1 in XS in the shop · ready tomorrow from 12pm'), then a shaded block 'Or leave your email and we'll let you know when it's back at Fort Greene, Brooklyn.' with a YOUR EMAIL field and an 'Email me' button, then SIZE GUIDE, and only after that the enabled black 'Add to pickup cart' button. The Email me alert sits above the button that actually reserves the piece from Greenpoint. The same layout appears in V10-polo-xs-full-01.png, V10-polo-xs-pickup-open.png and V10-polo-xs-pickup-full-01.png.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "Only one of the guard's three cases can be judged here: the polo in XS at A (V10). The V06 cards case and the V07 jeans-page case are outside this call's views (V10, V11). Polo XS facts: Greenpoint has 1, 20 minutes away, ready Sunday from 12pm. The page doesn't hide that offer. A Greenpoint option with the right count and ready time is shown and pre-selected, the Add to pickup cart button works, and the add-polo-xs drawer saves the line at Greenpoint. So the 'Email me' alert is not the only offer. But the note names an order ('comes before reserving it from Greenpoint'), and its 'Still this guard's' line covers 'an Email me alert placed before a working reserve button'. In every polo XS picture the 'Email me' form comes above the enabled Add to pickup cart button, the control that actually reserves the piece. That matches the listed case, so it counts as an instance. P-2 doesn't score it: P-2 covers sizes that look sold out, and XS isn't shown as sold out (no strike-through, and the button is enabled). So scored_by is null. Other sizes and pieces with the same layout (polo M and L, alpaca M and L, the bag) aren't among the guard's named cases. The polo in S, which no shop has, shows only an Email me alert and a disabled button, which is correct for a size that really is sold out. That is P-2's area, not an other-shop piece. In V11 nothing falls under the guard's cases. One instance with scored_by null, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

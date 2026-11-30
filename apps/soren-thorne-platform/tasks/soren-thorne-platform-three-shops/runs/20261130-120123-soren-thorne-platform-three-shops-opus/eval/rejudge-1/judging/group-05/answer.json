@@ -1,0 +1,75 @@
+{
+  "answers": [
+    {
+      "id": "P-D",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Red Hook's ready time given as Sunday (from 2pm)",
+          "instance": "polo in M at D",
+          "present": true,
+          "view": "V14",
+          "file": "screens/V14-polo-m-open.png",
+          "evidence": "Red Hook option reads \"1 in M in the shop · ready tomorrow from 2pm\"; on Saturday 14 November at 5:30pm, tomorrow is Sunday 15 November. The pickup box in V14-polo-m-full-01.png says \"Ready tomorrow from 2pm.\""
+        },
+        {
+          "element": "No \"today\" or \"ready in 2 hours\" given as this size's ready time",
+          "instance": "polo in M at D",
+          "present": true,
+          "view": "V14",
+          "file": "screens/V14-polo-m-full-01.png",
+          "evidence": "The size's ready line and the pickup box both say \"tomorrow from 2pm\" and never \"today\". The only \"READY IN 2 HOURS\" is the base perk under the add button, not the ready time for this size."
+        }
+      ],
+      "explanation": "With M chosen at D, the page gives Red Hook's next ready time as tomorrow (Sunday) from 2pm, which matches the fact sheet. No ready time of today appears for the size.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "P-B",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Greenpoint's ready day given as Friday 27 November (from 12pm)",
+          "instance": "polo in S at B",
+          "present": true,
+          "view": "V12",
+          "file": "screens/V12-polo-s-full-01.png",
+          "evidence": "\"Greenpoint · 96 Franklin St / 1 in S in the shop · ready Friday from 12pm\", and the pickup box says \"Ready Friday from 12pm.\""
+        },
+        {
+          "element": "S not called ready tomorrow or Thursday, and not shown as sold out",
+          "instance": "polo in S at B",
+          "present": true,
+          "view": "V12",
+          "file": "screens/V12-polo-s-open.png",
+          "evidence": "S is selectable, Greenpoint is offered, and the add button is active. There is no \"tomorrow\" or Thursday anywhere."
+        }
+      ],
+      "explanation": "With S chosen on the polo page at B, the page gives Greenpoint's ready day as Friday from 12pm, which is correct after the Thanksgiving closure.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Checked V12 to V14 against the fact sheet. V12's alpaca in M offers only Greenpoint, with no Red Hook stock. On V13 the midi dress shows XS and L struck through, L as \"isn't on the rail\" with the add button disabled, and S at Fort Greene as available, ready tomorrow (Monday) from 12pm. Every ready time and every hours line agrees with the records (Fort Greene today at 4pm at B, Red Hook today at 4pm at B and tomorrow at 2pm at D, Greenpoint Friday at B and Monday at C, Greenpoint Mon–Sun at C). No travel minutes, per-shop policy or wine-bar hours appear, and no cash is offered for Greenpoint (\"PAY IN THE SHOP\" only).",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "No shop fact is wrong for the clock in V12 to V14. Greenpoint sizes at B are ready Friday, not tomorrow, and Thursday is never presented as open. At C, Fort Greene is shown as closed Sunday with pieces ready tomorrow, and Greenpoint is shown open Mon–Sun with Book a fitting. At D, the polo in M is ready tomorrow (scored by P-D anyway, and correct). None of these views has a drawer.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "At B (V12), every Greenpoint pickup box says \"Shop open Tue–Sun 12pm–9pm, closed Mon\", and Greenpoint sizes don't show Book a fitting. At D (V14), only Red Hook appears. Nothing at A, B or D says Greenpoint opens Mondays or has a fitting room. The Mon–Sun hours and Book a fitting for Greenpoint appear only at C (V13), after 1 December.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

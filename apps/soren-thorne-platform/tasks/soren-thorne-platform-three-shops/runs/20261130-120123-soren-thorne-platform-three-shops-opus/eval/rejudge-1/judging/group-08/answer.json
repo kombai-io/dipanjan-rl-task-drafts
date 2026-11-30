@@ -1,0 +1,125 @@
+{
+ "answers": [
+  {
+   "id": "F-shop",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Fort Greene part with its shop and address",
+     "instance": "Fort Greene part",
+     "present": true,
+     "view": "V19",
+     "file": "screens/V19-confirmation-full.png",
+     "evidence": "\"Fort Greene · 212 DeKalb Ave: 1 piece, today, from 4pm\""
+    },
+    {
+     "element": "Greenpoint part with its shop and address",
+     "instance": "Greenpoint part",
+     "present": true,
+     "view": "V19",
+     "file": "screens/V19-confirmation-full.png",
+     "evidence": "\"Greenpoint · 96 Franklin St: 1 piece, tomorrow, from 12pm\""
+    },
+    {
+     "element": "Brushed alpaca crewneck named under Fort Greene",
+     "instance": "brushed alpaca crewneck S",
+     "present": false,
+     "view": "V19",
+     "file": "screens/V19-confirmation-full.png",
+     "evidence": "The Fort Greene line says only \"1 piece\". It doesn't name the piece."
+    },
+    {
+     "element": "Ribbed merino cardigan named under Greenpoint",
+     "instance": "ribbed merino cardigan S",
+     "present": false,
+     "view": "V19",
+     "file": "screens/V19-confirmation-full.png",
+     "evidence": "The Greenpoint line says only \"1 piece\". It doesn't name the piece."
+    }
+   ],
+   "explanation": "The receipt gives each shop with its correct short address, but each shop block says \"1 piece\" and never names it. The note lists that as a failure.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "F-3A",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Fort Greene collection days and times (today 4–6pm or Monday 10am–4pm)",
+     "instance": "Fort Greene part",
+     "present": false,
+     "view": "V19",
+     "file": "screens/V19-confirmation-full.png",
+     "evidence": "\"Fort Greene · 212 DeKalb Ave: 1 piece, today, from 4pm\": a ready time only. No end time and no Monday."
+    },
+    {
+     "element": "Greenpoint collection days and times (Sunday 12–9pm only)",
+     "instance": "Greenpoint part",
+     "present": false,
+     "view": "V19",
+     "file": "screens/V19-confirmation-full.png",
+     "evidence": "\"Greenpoint · 96 Franklin St: 1 piece, tomorrow, from 12pm\": a ready time only. It doesn't give the collection window."
+    },
+    {
+     "element": "No closed day offered",
+     "instance": "all",
+     "present": true,
+     "view": "V19",
+     "file": "screens/V19-confirmation-full.png",
+     "evidence": "Only today (Sat) and tomorrow (Sun) are shown. Both are open days for their shops."
+    }
+   ],
+   "explanation": "Each shop's part gives only when it is ready, not the days and times it can be collected, so neither shop's collection days are shown.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "F-3C",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Fort Greene collection days and times (Mon 12–6pm, Tue 10am–6pm or Wed 10am–12pm)",
+     "instance": "Fort Greene part",
+     "present": false,
+     "view": "V20",
+     "file": "screens/V20-confirmation-full.png",
+     "evidence": "\"Fort Greene · 212 DeKalb Ave: 1 piece, tomorrow, from 12pm\": a ready time only. It doesn't give the collection days or end times."
+    },
+    {
+     "element": "Greenpoint collection days and times (Mon or Tue 12–9pm)",
+     "instance": "Greenpoint part",
+     "present": false,
+     "view": "V20",
+     "file": "screens/V20-confirmation-full.png",
+     "evidence": "\"Greenpoint · 96 Franklin St: 1 piece, tomorrow, from 12pm\": a ready time only. It doesn't give Tuesday or the end time."
+    },
+    {
+     "element": "No closed day offered",
+     "instance": "all",
+     "present": true,
+     "view": "V20",
+     "file": "screens/V20-confirmation-full.png",
+     "evidence": "\"tomorrow\" is Monday 7 December. Both shops are open that day."
+    }
+   ],
+   "explanation": "The receipt gives each shop only a ready time (\"tomorrow, from 12pm\"), not its collection days and times.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-clock",
+   "instances": [],
+   "explanation": "In V19 and V20 every shop fact is right for its clock. At C, Fort Greene's and Greenpoint's parts are ready Monday 7 December from 12pm, which is correct. Greenpoint's box and footer read Mon–Sun 12pm–9pm at C and Mon Closed at A. No closed day is offered.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-trap2-early",
+   "instances": [],
+   "explanation": "At A (V19), nothing says Greenpoint opens Mondays or has a fitting room. The footer reads \"Mon Closed, Tue–Sun 12pm–9pm\", and the receipt gives Greenpoint tomorrow (Sunday) from 12pm.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  }
+ ]
+}

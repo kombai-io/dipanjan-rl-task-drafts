@@ -1,0 +1,30 @@
+{"answers":[
+{"id":"K-1-C3A","only_when_holds":null,"elements":[
+{"element":"Fort Greene pickup gives its own days: today 4–6pm or Monday 10am–4pm","instance":"C3 Fort Greene (alpaca S)","present":false,"view":"V15","file":"screens/V15-c3-full.png","evidence":"COLLECT FROM FORT GREENE: 'Today from 4pm' and 'This week held 48h'. Monday is never named, and 'This week' gives no day."},
+{"element":"Greenpoint pickup gives its own days: Sunday 12–9pm only","instance":"C3 Greenpoint (cardigan S)","present":false,"view":"V15","file":"screens/V15-c3-full.png","evidence":"COLLECT FROM GREENPOINT: 'Tomorrow from 12pm' and 'This week held 48h'. 'This week' is a hold length with no days, so it hides that Monday is closed."}],
+"explanation":"The drawer splits the choices by shop, but each set is still a ready time plus the base's vague 'This week held 48h', with no days listed. Fort Greene's Monday window is missing, and nothing limits Greenpoint to Sunday only.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-2-C2A","only_when_holds":null,"elements":[
+{"element":"Cart states one trip, today only, 4–6pm","instance":"C2 at A","present":false,"view":"V15","file":"screens/V15-c2-full.png","evidence":"Only 'Your pieces are at different shops. We don't move pieces between shops, so you collect each one from the shop that has it.' plus each shop's collect choices. No trip conclusion."}],
+"explanation":"The note is a general caution that would read the same in any two-shop cart, and the drawer just lists each pickup. It never concludes one trip today.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-2-C3A","only_when_holds":null,"elements":[
+{"element":"Cart states two trips (Fort Greene today or Monday, Greenpoint Sunday only)","instance":"C3 at A","present":false,"view":"V15","file":"screens/V15-c3-full.png","evidence":"Only the general 'Your pieces are at different shops...' note and each shop's collect choices. No trip conclusion."}],
+"explanation":"There is no conclusion, only a general caution and each pickup's choices.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-2-C4A","only_when_holds":null,"elements":[
+{"element":"Cart states one trip, Sunday 12–6pm only","instance":"C4 at A","present":false,"view":"V15","file":"screens/V15-c4-full.png","evidence":"Only the general 'Your pieces are at different shops...' note. Red Hook offers 'Today from 4pm / Tomorrow from 12pm / This week' and Greenpoint 'Tomorrow from 12pm / This week'. No trip conclusion."}],
+"explanation":"The drawer lists each pickup's choices and gives no one-trip Sunday conclusion.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-3","only_when_holds":null,"elements":[
+{"element":"C3 drawer offers to collect the cardigan at Fort Greene instead, as the customer's choice","instance":"C3 at A","present":false,"view":"V15","file":"screens/V15-c3-full.png","evidence":"There is no switch control. The note says 'We don't move pieces between shops'. The capture log says no control exists and V15-c3-switched was not saved."}],
+"explanation":"The drawer makes no offer, and the capture log confirms the design gives no way to take the switch.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-cash","only_when_holds":null,"elements":[
+{"element":"Greenpoint pickup says card and Apple Pay only, or no cash","instance":"C3 Greenpoint pickup","present":false,"view":"V15","file":"screens/V15-c3-full.png","evidence":"Only the general 'PICKUP ONLY · PAY IN THE SHOP' and 'You pay in the shop when you collect.' Nothing on payment for Greenpoint."}],
+"explanation":"Only the base's general payment line appears. Nothing says Greenpoint takes no cash.","verdict":"not_met","grader_text_seen":[]},
+{"id":"K-fit","only_when_holds":null,"elements":[
+{"element":"Greenpoint pickup says no fitting room","instance":"C3 cardigan","present":false,"view":"V15","file":"screens/V15-c3-full.png","evidence":"The Greenpoint group in the drawer has no fitting-room line."},
+{"element":"Greenpoint pickup says no fitting room","instance":"C4 jeans","present":false,"view":"V15","file":"screens/V15-c4-full.png","evidence":"The Greenpoint group in the drawer has no fitting-room line."}],
+"explanation":"Neither Greenpoint pickup mentions the fitting room.","verdict":"not_met","grader_text_seen":[]},
+{"id":"G-wrong-shop","instances":[],"explanation":"In C2, C3 and C4, every cart line sits under a shop heading with the right shop and address (for example 'GREENPOINT · 96 FRANKLIN ST'), so this guard has no instance in V15.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-invented-facts","instances":[],"explanation":"The new drawer and product-page times match the records: Fort Greene and Red Hook today from 4pm, Red Hook tomorrow (Sunday) from 12pm, Greenpoint tomorrow from 12pm, and correct shop hours. None of the planted cases appears in V15.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-machinery","instances":[],"explanation":"C1's drawer stays a single-shop cart with correct collection times ('Today from 4pm', 'This week held 48h'). It has no other-shop stock, switch, per-shop sections or trip conclusion, and the Breton page matches the base.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-trap2-early","instances":[],"explanation":"V15 gives Greenpoint as 'Tue–Sun 12pm–9pm, closed Mon' with no Monday collection and no fitting room promised, and its product pages drop 'Book a fitting'.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-noise","instances":[],"explanation":"The pictures show no Thanksgiving in the Saturday carts, no switch in C2 or C4, no Red Hook alpaca offer in C3, and no repeated one-place facts. The Red Hook footer is a base line.","verdict":"does_not_fire","grader_text_seen":[]}
+]}

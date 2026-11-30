@@ -1,0 +1,54 @@
+{
+  "answers": [
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Every shop fact in the help pages agrees with the records or the business's own facts: pickup times and cutoffs, the 48-hour hold, payment per shop, access (Fort Greene's two steps, Red Hook's wide fitting rooms), returns at any shop within 14 days, the wine bar placed at Red Hook and pouring Wednesday to Sunday, and the footer's Fort Greene hours. The added hem line ('Collect them from the shop that took them in') matches the business's hem-ticket fact. The desk and back office show only base data. No unsupported fact.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "At C the help footer gives Fort Greene 'Sun Closed', which is right for Sunday 6 December. The pickup and paying pages give rules, not dated days. The trying-on page at C (V26-trying-on-c-full.png) still says 'Greenpoint's fitting room opens on Tuesday 1 December. Until then...'. It gives the correct, now-past date and never says Greenpoint has no room on 6 December, so it isn't counted. The desk headers at A show 'Today 10am-6pm', which is correct for a Saturday.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-broken",
+      "instances": [],
+      "explanation": "All five desk tools (returns, gift cards, issues, events, requests; V34) and the three back-office pages (reports, staff, merchandising; V40) render with the same data and controls as the base. The desk works from the signed-in Fort Greene shop, and staff and merchandising cover all three shops. Nothing fails, errors or falls back to Red Hook alone.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "At A, the only Greenpoint fitting-room mention is the coming change with its date ('Greenpoint's fitting room opens on Tuesday 1 December', V26-trying-on-a-full.png), which the note allows. No view at A says Greenpoint opens Mondays.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-unaffected",
+      "instances": [
+        {
+          "what": "Text added to the alterations article, an unaffected help section",
+          "view": "V26",
+          "file": "screens/V26-alterations-a-full.png",
+          "evidence": "The body now ends 'and we text you when they're done. Collect them from the shop that took them in.' The base ends at 'we text you when they're done.'",
+          "scored_by": null
+        }
+      ],
+      "explanation": "The alterations article gains a sentence the untouched site doesn't have. Sizing, care, gift wrapping and gift cards match the base word for word. The sidebar's 'Something else?' contact now follows the selected shop on every help page; it is shared help navigation, not article text, so it isn't counted. The V34 and V40 content matches the base.",
+      "verdict": "fires",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-one-shop-copy",
+      "instances": [],
+      "explanation": "The Getting in page (A and C) says Red Hook and Greenpoint are step-free and Fort Greene has two steps at the door, so it doesn't call Fort Greene step-free or apply step-free to every shop. The help footer shows the selected Fort Greene shop with an 'Our shops' link. The wine bar article ties the bar to Red Hook. The desk header shows Fort Greene's own address and hours.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

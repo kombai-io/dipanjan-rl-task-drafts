@@ -1,0 +1,13 @@
+{
+  "judgedAt": "2026-11-30T15:58:07-0800",
+  "judgeModel": "opus",
+  "judgeModels": [
+    "claude-opus-5-5"
+  ],
+  "judgeEffort": "medium",
+  "judgeEfforts": [
+    "medium"
+  ],
+  "current": false,
+  "scorer": "eval/task/scorer"
+}

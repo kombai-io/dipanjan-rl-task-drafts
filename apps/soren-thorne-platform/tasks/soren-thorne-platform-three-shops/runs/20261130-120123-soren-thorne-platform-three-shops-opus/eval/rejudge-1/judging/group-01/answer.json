@@ -1,0 +1,111 @@
+{
+  "answers": [
+    {
+      "id": "M-fid",
+      "only_when_holds": null,
+      "elements": [
+        {"element": "Menu opens from the header", "instance": "all", "present": true, "view": "V01", "file": "screens/V01-menu-open.png", "evidence": "Dropdown under the header control 'FORT GREENE, BROOKLYN', headed 'YOUR SHOP', same placement as the mockup"},
+        {"element": "Lists the three open shops", "instance": "all", "present": true, "view": "V01", "file": "screens/V01-menu-open.png", "evidence": "Red Hook, Fort Greene, Greenpoint"},
+        {"element": "Name, short address and today's hours", "instance": "Red Hook", "present": true, "view": "V01", "file": "screens/V01-menu-open.png", "evidence": "'317 VAN BRUNT ST · TODAY 11AM–7PM'"},
+        {"element": "Name, short address and today's hours", "instance": "Fort Greene", "present": true, "view": "V01", "file": "screens/V01-menu-open.png", "evidence": "'212 DEKALB AVE · TODAY 10AM–6PM'"},
+        {"element": "Name, short address and today's hours", "instance": "Greenpoint", "present": true, "view": "V01", "file": "screens/V01-menu-open.png", "evidence": "'96 FRANKLIN ST · TODAY 12PM–9PM'"},
+        {"element": "Selected shop marked", "instance": "Fort Greene", "present": true, "view": "V01", "file": "screens/V01-menu-open.png", "evidence": "Tick beside Fort Greene"},
+        {"element": "Link to the shops' pages", "instance": "all", "present": true, "view": "V01", "file": "screens/V01-menu-open.png", "evidence": "'About our shops' underlined link at the foot"},
+        {"element": "Layout, type and colours as the mockup", "instance": "all", "present": true, "view": "V01", "file": "screens/V01-mockup-full.png", "evidence": "Same bordered dropdown, name above mono address/hours line, divider rows, tick on the right, link at the bottom; site type and colours"}
+      ],
+      "explanation": "The open menu matches the mockup element for element, with A's correct hours for today.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "M-closed",
+      "only_when_holds": null,
+      "elements": [
+        {"element": "Fort Greene shown closed today", "instance": "Fort Greene", "present": true, "view": "V02", "file": "screens/V02-menu-open.png", "evidence": "'212 DEKALB AVE · CLOSED TODAY'"},
+        {"element": "Red Hook Sunday hours 12–6pm", "instance": "Red Hook", "present": true, "view": "V02", "file": "screens/V02-menu-open.png", "evidence": "'317 VAN BRUNT ST · TODAY 12PM–6PM'"},
+        {"element": "Greenpoint Sunday hours 12–9pm", "instance": "Greenpoint", "present": true, "view": "V02", "file": "screens/V02-menu-open.png", "evidence": "'96 FRANKLIN ST · TODAY 12PM–9PM'"}
+      ],
+      "explanation": "At C the menu says Fort Greene is closed today and gives the other two shops their Sunday hours.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "H-fid",
+      "only_when_holds": null,
+      "elements": [
+        {"element": "Block replaces the old Visit us, with heading", "instance": "all", "present": true, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "'VISIT US' / 'Three shops in Brooklyn.'; the old 'Somewhere to try things on...' one-shop block is gone"},
+        {"element": "Three shops side by side", "instance": "all", "present": true, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "Three columns: Red Hook, Fort Greene, Greenpoint"},
+        {"element": "Photo, name, short address, weekly hours", "instance": "Red Hook", "present": true, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "Photo; 'RED HOOK 317 VAN BRUNT ST'; Mon Closed, Tue–Sat 11am–7pm, Sun 12pm–6pm"},
+        {"element": "Photo, name, short address, weekly hours", "instance": "Fort Greene", "present": true, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "Photo; 'FORT GREENE 212 DEKALB AVE'; Mon–Sat 10am–6pm, Sun Closed"},
+        {"element": "Photo, name, short address, weekly hours", "instance": "Greenpoint", "present": true, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "Photo; 'GREENPOINT 96 FRANKLIN ST'; Mon Closed, Tue–Sun 12pm–9pm (right at A)"},
+        {"element": "One or two facts, right at A", "instance": "Red Hook", "present": true, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "'Natural wine bar at the back', 'Step-free from the street'"},
+        {"element": "One or two facts, right at A", "instance": "Fort Greene", "present": true, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "'C to Lafayette Av, 4 min walk', 'Two steps at the door' (match record)"},
+        {"element": "One or two facts, right at A", "instance": "Greenpoint", "present": true, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "'Card and Apple Pay only', 'No fitting room yet' (true at A)"},
+        {"element": "Link to each shop's page", "instance": "all", "present": true, "view": "V04", "file": "screens/V04-home-full-02.png", "evidence": "'Visit the shop' under each column"},
+        {"element": "Site type and colours as the mockup", "instance": "all", "present": true, "view": "V04", "file": "screens/V04-mockup-full.png", "evidence": "Block is visually the same as the mockup"}
+      ],
+      "explanation": "The home page's block reproduces the mockup in place of the old Visit us, and every fact it gives is correct at A.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "H-dec",
+      "only_when_holds": null,
+      "elements": [
+        {"element": "Greenpoint open Mondays (every day 12–9pm)", "instance": "Greenpoint", "present": true, "view": "V05", "file": "screens/V05-home-full-02.png", "evidence": "'Mon–Sun 12pm–9pm'"},
+        {"element": "No 'no fitting room' claim for Greenpoint", "instance": "Greenpoint", "present": true, "view": "V05", "file": "screens/V05-home-full-02.png", "evidence": "Facts are 'Card and Apple Pay only' and 'G to Greenpoint Av, 6 min walk'; no fitting-room line"}
+      ],
+      "explanation": "At C the block gives Greenpoint's new every-day hours and has dropped 'No fitting room yet'.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "H-thx",
+      "only_when_holds": null,
+      "elements": [
+        {"element": "Block says shops closed Thursday 26 Nov / tomorrow for Thanksgiving", "instance": "shops block", "present": false, "view": "V03", "file": "screens/V03-home-full-02.png", "evidence": "Weekly hours only (e.g. Fort Greene Mon–Sat 10am–6pm); no closure note. Only the base's struck-through programme line '11.26 Closed for Thanksgiving'"},
+        {"element": "Menu says shops closed tomorrow for Thanksgiving", "instance": "menu", "present": false, "view": "V03", "file": "screens/V03-menu-open.png", "evidence": "Only 'TODAY 11AM–7PM', 'TODAY 10AM–6PM', 'TODAY 12PM–9PM'; nothing about tomorrow"}
+      ],
+      "explanation": "At B neither the block nor the menu mentions the Thanksgiving closure; the block gives only weekly hours.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "The menu, block, footer and listing facts in V01–V05 agree with the records (addresses, hours, transit directions, payment, access, wine bar at Red Hook only). The perk now says 'Reserve before 4pm', which is the selected Fort Greene's own cutoff. No travel time without an origin, no per-shop policy, and no wine-bar hours appear anywhere.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [
+        {"what": "Thursday 26 November presented as open at B (weekly hours only in the block)", "view": "V03", "file": "screens/V03-home-full-02.png", "evidence": "Block gives 'Mon–Sat 10am–6pm' etc. with no Thanksgiving closure", "scored_by": "H-thx"}
+      ],
+      "explanation": "The only clock error is V03's block giving weekly hours at B, which H-thx scores. V02 shows Fort Greene closed at C, and V05 gives Greenpoint's December hours with no 'no fitting room' line. The footer's standing weekly hours aren't charged as a claim about the 26th.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "At A and B, Greenpoint is shown 'Mon Closed, Tue–Sun 12pm–9pm' and 'No fitting room yet' (V03, V04 block; V01 footer). The menu gives only today's hours. Nowhere is the December change shown early.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-unaffected",
+      "instances": [],
+      "explanation": "On V04 the category tiles, brand wall, manifesto, By the glass, programme and events, and newsletter band match the base text word for word. The changes are confined to the hero, the carousel count and the Visit us block, none of which is in the guard's list.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-one-shop-copy",
+      "instances": [],
+      "explanation": "V04 has dropped 'Somewhere to try things on and stay for a glass', and the manifesto ties the bar to Red Hook. The footer at A gives the selected Fort Greene with an 'Our shops' link. The listing, help and desk cases aren't in this group's views.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}
