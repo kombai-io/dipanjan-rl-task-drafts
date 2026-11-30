@@ -2,7 +2,7 @@
 
 The retail platform of a three-shop womenswear boutique in Brooklyn: a storefront with customer accounts, a staff Shop Desk, a back office, a server, a mock of the shop system, and a messaging sandbox. Pickup only: customers reserve online and collect in a shop.
 
-**Read the root rules first:** [STRUCTURE.md](../STRUCTURE.md), [WORKFLOW.md](../WORKFLOW.md), [QUALITY.md](../QUALITY.md) and [PUBLISHING.md](../PUBLISHING.md). This repo is public, so nothing here names partners or real people.
+**Read the root rules first:** [STRUCTURE.md](../../STRUCTURE.md), [WORKFLOW.md](../../WORKFLOW.md), [QUALITY.md](../../QUALITY.md) and [PUBLISHING.md](../../PUBLISHING.md). This repo is public, so nothing here names partners or real people.
 
 ## The base
 
@@ -16,7 +16,7 @@ The retail platform of a three-shop womenswear boutique in Brooklyn: a storefron
 Run from a scratch export, never inside `base/`:
 
 ```bash
-git archive HEAD:soren-thorne-platform/base | tar -x -C <scratch-folder>
+git archive HEAD:apps/soren-thorne-platform/base | tar -x -C <scratch-folder>
 cd <scratch-folder> && npm ci && npm run dev
 ```
 

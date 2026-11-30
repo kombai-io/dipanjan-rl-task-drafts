@@ -4,7 +4,7 @@
 
 | Stage | Work | Done when (gate) | Hands on |
 |---|---|---|---|
-| **1. Base** | Build the app, freeze it, copy the tree into `<app>/base/`, tag `<app>/base-N` | A fresh export installs, builds, typechecks, lints and passes its tests; QUALITY.md A6 and A8 pass | The tagged base |
+| **1. Base** | Build the app, freeze it, copy the tree into `apps/<app>/base/`, tag `<app>/base-N` | A fresh export installs, builds, typechecks, lints and passes its tests; QUALITY.md A6 and A8 pass | The tagged base |
 | **2. Design** | The update plan, then the brief, facts, capture, scripted checks, rubric, judge prompt and scorer; the reference solution | QUALITY.md section A passes on a tagged revision `<task>/rN` | `task/` at `rN` |
 | **3. Pilot** | A first run with the floor and the oracle; then groups of 3–5 runs; revisions from the evidence | Sections A and B pass on one revision, and the owner freezes it | The frozen revision |
 | **4. Harbor** | Build the package, validate it, calibrate on Harbor, collect evaluations with trajectories | Section C passes | `harbor/` and its evaluations |
@@ -20,9 +20,9 @@ Each role is a Claude Code session ("thread"). The coordinator starts the others
 |---|---|---|
 | **Coordinator** | wherever the plan lives | The plan and its status, the rules, setup and copies, the pull request |
 | **Builder** | a separate folder, when it must not see task design | The base, before it's copied in |
-| **Author** | `<app>/` | `task/` (except `solution/`) and `design/` |
-| **Reference builder** | `<app>/` | `task/solution/`, built in a scratch export of the base |
-| **Reviewer** | `<app>/` | Its review log in `design/` only |
+| **Author** | `apps/<app>/` | `task/` (except `solution/`) and `design/` |
+| **Reference builder** | `apps/<app>/` | `task/solution/`, built in a scratch export of the base |
+| **Reviewer** | `apps/<app>/` | Its review log in `design/` only |
 | **Runner** | `harness/` | Run records under `runs/`, through the harness |
 | **Harness maintainer** | `harness/` | `harness/` |
 | **Packager** | the repo root | `tools/`, `harbor/` |
@@ -56,7 +56,7 @@ A finding still disputed after two rounds goes to the owner with both positions.
 
 ## Building a base
 
-- **With a blind builder** (one that must never see task design): it works in its own folder from a spec, with no access to this repo. When it's frozen, only the tree is copied into `<app>/base/`. The spec, notes and reports go to `base-notes/`.
+- **With a blind builder** (one that must never see task design): it works in its own folder from a spec, with no access to this repo. When it's frozen, only the tree is copied into `apps/<app>/base/`. The spec, notes and reports go to `base-notes/`.
 - **With Claude editing directly:** the steps in "How changes land" apply. The editing thread knows the task, so the reviewer reads every diff for cues (QUALITY.md A6).
 - **History doesn't ship.** Packages give the agent one commit, so the base's own history is never the record. The tree is.
 
