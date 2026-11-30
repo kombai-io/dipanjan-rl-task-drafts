@@ -6,7 +6,8 @@
 // tokens), and commits that folder alone. A copy the scan blocks is left uncommitted, and publish
 // stops and says so.
 //
-//   scrubText(text, { runDir })   the local paths in a text, rewritten
+//   scrubText(text, { runDir })   the local paths and this machine's user name in a text, rewritten
+//   localUsers()   this machine's user names, read at run time
 //   publishRecord({ runDir, recordDir, message })   copy, scrub, scan, commit
 //   slimTrajectory(transcriptFile)   a task-runner's transcript, as the trajectory a record keeps
 import fs from 'node:fs';
@@ -30,12 +31,30 @@ const forms = (p) => {
 };
 
 /**
+ * This machine's user names, read when they're needed: the login name, and the home folder's own
+ * name when that differs. Read at run time and never stored, since this repo is public.
+ */
+export function localUsers() {
+  const names = new Set();
+  try {
+    names.add(os.userInfo().username);
+  } catch {
+    // no account entry for this process (some containers)
+  }
+  names.add(path.basename(os.homedir()));
+  return [...names].filter((name) => name && name !== 'user');
+}
+
+/**
  * The local paths in a text, rewritten: the run's checkout (its working copy) becomes `<checkout>`, the
  * run's workspace `_runs/<run>`, anything else in
  * the repo its repo-relative path, the home folder `~`, temporary and scratch folders `<tmp>`, and
- * any other user's home `~`. What's left can't name this machine's folders or its user.
+ * any other user's home `~`. Then this machine's user name becomes `user` wherever it stands as a
+ * whole word (the owner column of `ls -l`) and inside a `-Users-<name>-` folder slug (Claude Code's
+ * project folders). What's left can't name this machine's folders or its user. `users` replaces the
+ * names read from this machine (the tests pass made-up ones).
  */
-export function scrubText(text, { runDir = null, checkout = null } = {}) {
+export function scrubText(text, { runDir = null, checkout = null, users = localUsers() } = {}) {
   const pairs = [];
   if (checkout) for (const f of forms(checkout)) pairs.push([f, '<checkout>']);
   if (runDir) for (const f of forms(runDir)) pairs.push([f, path.relative(REPO, path.resolve(runDir)) || '.']);
@@ -44,10 +63,18 @@ export function scrubText(text, { runDir = null, checkout = null } = {}) {
   pairs.sort((a, b) => b[0].length - a[0].length);
   let out = text;
   for (const [from, to] of pairs) out = out.replace(new RegExp(`${escape(from)}(?![\\w-])`, 'g'), to);
-  return out
+  out = out
     .replace(/(?:\/private)?\/(?:tmp|var\/folders)\/[^\s"'`<>)\]\\]*/g, '<tmp>')
     .replace(/\/private\/var\/[^\s"'`<>)\]\\]*/g, '<tmp>')
     .replace(/\/(?:Users|home)\/[^/\s"'`<>\\]+/g, '~');
+  for (const name of [...users].sort((a, b) => b.length - a.length)) {
+    if (!name) continue;
+    const n = escape(name);
+    out = out
+      .replace(new RegExp(`-(Users|home)-${n}(?!\\w)`, 'g'), '-$1-user')
+      .replace(new RegExp(`(?<![\\w-])${n}(?![\\w-])`, 'g'), 'user');
+  }
+  return out;
 }
 
 const isText = (buffer) => !buffer.subarray(0, 8000).includes(0);
