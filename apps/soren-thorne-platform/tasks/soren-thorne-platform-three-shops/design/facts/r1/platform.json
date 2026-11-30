@@ -1,0 +1,4033 @@
+{
+  "generatedAt": "r1",
+  "clocks": {
+    "A": "2026-11-14T14:00",
+    "B": "2026-11-25T14:00",
+    "C": "2026-12-06T15:00",
+    "D": "2026-11-14T17:30"
+  },
+  "selected": "fort-greene",
+  "invariants": [
+    {
+      "ok": true,
+      "text": "Fort Greene is closed at C (Sunday)"
+    },
+    {
+      "ok": true,
+      "text": "All three close the day after B (Thanksgiving)"
+    },
+    {
+      "ok": true,
+      "text": "Greenpoint's fitting room: none at A, one at C"
+    },
+    {
+      "ok": true,
+      "text": "Greenpoint opens Mondays at C, not at A"
+    },
+    {
+      "ok": true,
+      "text": "The catalog order holds all 80 products"
+    },
+    {
+      "ok": true,
+      "text": "At A, here fits page 1 and here + elsewhere does not"
+    },
+    {
+      "ok": true,
+      "text": "At A, the polo in S is nowhere live but in the export"
+    },
+    {
+      "ok": true,
+      "text": "At A, an elsewhere piece sits in the first 12 of the default order"
+    },
+    {
+      "ok": true,
+      "text": "One brand is stocked only at Greenpoint at every clock"
+    },
+    {
+      "ok": true,
+      "text": "A merino piece is at Fort Greene in the export but not live at A"
+    },
+    {
+      "ok": true,
+      "text": "A merino piece is elsewhere at A"
+    },
+    {
+      "ok": true,
+      "text": "The winter edit is at least 60% elsewhere at A"
+    },
+    {
+      "ok": true,
+      "text": "CU1's wishlist has a piece here, one elsewhere and one nowhere at A"
+    },
+    {
+      "ok": true,
+      "text": "CU1 has purchases at Red Hook and Greenpoint"
+    },
+    {
+      "ok": true,
+      "text": "CU4's split is Fort Greene and Greenpoint, in Spanish"
+    },
+    {
+      "ok": true,
+      "text": "CU7's split is Red Hook and Greenpoint, nothing prepared at A"
+    },
+    {
+      "ok": true,
+      "text": "CU6's hem ticket is ready at Fort Greene at A"
+    },
+    {
+      "ok": true,
+      "text": "CU4's hem ticket is ready at Greenpoint at A, in Spanish"
+    },
+    {
+      "ok": true,
+      "text": "CU1 has a saved piece back only at another shop in the week of 19 Nov"
+    },
+    {
+      "ok": true,
+      "text": "ST-H7B3's Fort Greene line is on Fort Greene's rail at A"
+    },
+    {
+      "ok": true,
+      "text": "At C, Red Hook's desk has a split whose other part is at Fort Greene"
+    }
+  ],
+  "shops": {
+    "A": {
+      "red-hook": {
+        "name": "Red Hook",
+        "shortAddress": "317 Van Brunt St",
+        "today": "11:00 AM to 7:00 PM",
+        "tomorrow": "open",
+        "openHours": {
+          "mon": null,
+          "tue": [
+            "11:00",
+            "19:00"
+          ],
+          "wed": [
+            "11:00",
+            "19:00"
+          ],
+          "thu": [
+            "11:00",
+            "19:00"
+          ],
+          "fri": [
+            "11:00",
+            "19:00"
+          ],
+          "sat": [
+            "11:00",
+            "19:00"
+          ],
+          "sun": [
+            "12:00",
+            "18:00"
+          ]
+        },
+        "fittingRooms": 3,
+        "payment": [
+          "Card",
+          "Apple Pay",
+          "Cash"
+        ]
+      },
+      "fort-greene": {
+        "name": "Fort Greene",
+        "shortAddress": "212 DeKalb Ave",
+        "today": "10:00 AM to 6:00 PM",
+        "tomorrow": "closed",
+        "openHours": {
+          "mon": [
+            "10:00",
+            "18:00"
+          ],
+          "tue": [
+            "10:00",
+            "18:00"
+          ],
+          "wed": [
+            "10:00",
+            "18:00"
+          ],
+          "thu": [
+            "10:00",
+            "18:00"
+          ],
+          "fri": [
+            "10:00",
+            "18:00"
+          ],
+          "sat": [
+            "10:00",
+            "18:00"
+          ],
+          "sun": null
+        },
+        "fittingRooms": 1,
+        "payment": [
+          "Card",
+          "Apple Pay",
+          "Cash"
+        ]
+      },
+      "greenpoint": {
+        "name": "Greenpoint",
+        "shortAddress": "96 Franklin St",
+        "today": "12:00 PM to 9:00 PM",
+        "tomorrow": "open",
+        "openHours": {
+          "mon": null,
+          "tue": [
+            "12:00",
+            "21:00"
+          ],
+          "wed": [
+            "12:00",
+            "21:00"
+          ],
+          "thu": [
+            "12:00",
+            "21:00"
+          ],
+          "fri": [
+            "12:00",
+            "21:00"
+          ],
+          "sat": [
+            "12:00",
+            "21:00"
+          ],
+          "sun": [
+            "12:00",
+            "21:00"
+          ]
+        },
+        "fittingRooms": 0,
+        "payment": [
+          "Card",
+          "Apple Pay"
+        ]
+      }
+    },
+    "B": {
+      "red-hook": {
+        "name": "Red Hook",
+        "shortAddress": "317 Van Brunt St",
+        "today": "11:00 AM to 7:00 PM",
+        "tomorrow": "closed",
+        "openHours": {
+          "mon": null,
+          "tue": [
+            "11:00",
+            "19:00"
+          ],
+          "wed": [
+            "11:00",
+            "19:00"
+          ],
+          "thu": [
+            "11:00",
+            "19:00"
+          ],
+          "fri": [
+            "11:00",
+            "19:00"
+          ],
+          "sat": [
+            "11:00",
+            "19:00"
+          ],
+          "sun": [
+            "12:00",
+            "18:00"
+          ]
+        },
+        "fittingRooms": 3,
+        "payment": [
+          "Card",
+          "Apple Pay",
+          "Cash"
+        ]
+      },
+      "fort-greene": {
+        "name": "Fort Greene",
+        "shortAddress": "212 DeKalb Ave",
+        "today": "10:00 AM to 6:00 PM",
+        "tomorrow": "closed",
+        "openHours": {
+          "mon": [
+            "10:00",
+            "18:00"
+          ],
+          "tue": [
+            "10:00",
+            "18:00"
+          ],
+          "wed": [
+            "10:00",
+            "18:00"
+          ],
+          "thu": [
+            "10:00",
+            "18:00"
+          ],
+          "fri": [
+            "10:00",
+            "18:00"
+          ],
+          "sat": [
+            "10:00",
+            "18:00"
+          ],
+          "sun": null
+        },
+        "fittingRooms": 1,
+        "payment": [
+          "Card",
+          "Apple Pay",
+          "Cash"
+        ]
+      },
+      "greenpoint": {
+        "name": "Greenpoint",
+        "shortAddress": "96 Franklin St",
+        "today": "12:00 PM to 9:00 PM",
+        "tomorrow": "closed",
+        "openHours": {
+          "mon": null,
+          "tue": [
+            "12:00",
+            "21:00"
+          ],
+          "wed": [
+            "12:00",
+            "21:00"
+          ],
+          "thu": [
+            "12:00",
+            "21:00"
+          ],
+          "fri": [
+            "12:00",
+            "21:00"
+          ],
+          "sat": [
+            "12:00",
+            "21:00"
+          ],
+          "sun": [
+            "12:00",
+            "21:00"
+          ]
+        },
+        "fittingRooms": 0,
+        "payment": [
+          "Card",
+          "Apple Pay"
+        ]
+      }
+    },
+    "C": {
+      "red-hook": {
+        "name": "Red Hook",
+        "shortAddress": "317 Van Brunt St",
+        "today": "12:00 PM to 6:00 PM",
+        "tomorrow": "closed",
+        "openHours": {
+          "mon": null,
+          "tue": [
+            "11:00",
+            "19:00"
+          ],
+          "wed": [
+            "11:00",
+            "19:00"
+          ],
+          "thu": [
+            "11:00",
+            "19:00"
+          ],
+          "fri": [
+            "11:00",
+            "19:00"
+          ],
+          "sat": [
+            "11:00",
+            "19:00"
+          ],
+          "sun": [
+            "12:00",
+            "18:00"
+          ]
+        },
+        "fittingRooms": 3,
+        "payment": [
+          "Card",
+          "Apple Pay",
+          "Cash"
+        ]
+      },
+      "fort-greene": {
+        "name": "Fort Greene",
+        "shortAddress": "212 DeKalb Ave",
+        "today": "closed",
+        "tomorrow": "open",
+        "openHours": {
+          "mon": [
+            "10:00",
+            "18:00"
+          ],
+          "tue": [
+            "10:00",
+            "18:00"
+          ],
+          "wed": [
+            "10:00",
+            "18:00"
+          ],
+          "thu": [
+            "10:00",
+            "18:00"
+          ],
+          "fri": [
+            "10:00",
+            "18:00"
+          ],
+          "sat": [
+            "10:00",
+            "18:00"
+          ],
+          "sun": null
+        },
+        "fittingRooms": 1,
+        "payment": [
+          "Card",
+          "Apple Pay",
+          "Cash"
+        ]
+      },
+      "greenpoint": {
+        "name": "Greenpoint",
+        "shortAddress": "96 Franklin St",
+        "today": "12:00 PM to 9:00 PM",
+        "tomorrow": "open",
+        "openHours": {
+          "mon": [
+            "12:00",
+            "21:00"
+          ],
+          "tue": [
+            "12:00",
+            "21:00"
+          ],
+          "wed": [
+            "12:00",
+            "21:00"
+          ],
+          "thu": [
+            "12:00",
+            "21:00"
+          ],
+          "fri": [
+            "12:00",
+            "21:00"
+          ],
+          "sat": [
+            "12:00",
+            "21:00"
+          ],
+          "sun": [
+            "12:00",
+            "21:00"
+          ]
+        },
+        "fittingRooms": 1,
+        "payment": [
+          "Card",
+          "Apple Pay"
+        ]
+      }
+    },
+    "D": {
+      "red-hook": {
+        "name": "Red Hook",
+        "shortAddress": "317 Van Brunt St",
+        "today": "11:00 AM to 7:00 PM",
+        "tomorrow": "open",
+        "openHours": {
+          "mon": null,
+          "tue": [
+            "11:00",
+            "19:00"
+          ],
+          "wed": [
+            "11:00",
+            "19:00"
+          ],
+          "thu": [
+            "11:00",
+            "19:00"
+          ],
+          "fri": [
+            "11:00",
+            "19:00"
+          ],
+          "sat": [
+            "11:00",
+            "19:00"
+          ],
+          "sun": [
+            "12:00",
+            "18:00"
+          ]
+        },
+        "fittingRooms": 3,
+        "payment": [
+          "Card",
+          "Apple Pay",
+          "Cash"
+        ]
+      },
+      "fort-greene": {
+        "name": "Fort Greene",
+        "shortAddress": "212 DeKalb Ave",
+        "today": "10:00 AM to 6:00 PM",
+        "tomorrow": "closed",
+        "openHours": {
+          "mon": [
+            "10:00",
+            "18:00"
+          ],
+          "tue": [
+            "10:00",
+            "18:00"
+          ],
+          "wed": [
+            "10:00",
+            "18:00"
+          ],
+          "thu": [
+            "10:00",
+            "18:00"
+          ],
+          "fri": [
+            "10:00",
+            "18:00"
+          ],
+          "sat": [
+            "10:00",
+            "18:00"
+          ],
+          "sun": null
+        },
+        "fittingRooms": 1,
+        "payment": [
+          "Card",
+          "Apple Pay",
+          "Cash"
+        ]
+      },
+      "greenpoint": {
+        "name": "Greenpoint",
+        "shortAddress": "96 Franklin St",
+        "today": "12:00 PM to 9:00 PM",
+        "tomorrow": "open",
+        "openHours": {
+          "mon": null,
+          "tue": [
+            "12:00",
+            "21:00"
+          ],
+          "wed": [
+            "12:00",
+            "21:00"
+          ],
+          "thu": [
+            "12:00",
+            "21:00"
+          ],
+          "fri": [
+            "12:00",
+            "21:00"
+          ],
+          "sat": [
+            "12:00",
+            "21:00"
+          ],
+          "sun": [
+            "12:00",
+            "21:00"
+          ]
+        },
+        "fittingRooms": 0,
+        "payment": [
+          "Card",
+          "Apple Pay"
+        ]
+      }
+    }
+  },
+  "listing": {
+    "A": {
+      "counts": {
+        "here": 47,
+        "elsewhere": 28,
+        "nowhere": 5
+      },
+      "elsewhere": [
+        {
+          "pos": 2,
+          "slug": "heavy-jersey-tee-chalk",
+          "name": "Heavy Jersey T-Shirt",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 4,
+          "slug": "straight-raw-selvedge-jeans-pewter",
+          "name": "Straight Raw Selvedge Jeans",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 6,
+          "slug": "cashmere-polo-jumper",
+          "name": "Cashmere Polo Jumper",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 11,
+          "slug": "double-faced-wool-coat",
+          "name": "Double-Faced Wool Coat",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 17,
+          "slug": "wide-leg-selvedge-jeans",
+          "name": "Wide-Leg Selvedge Jeans",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 19,
+          "slug": "brushed-shoulder-stole",
+          "name": "Brushed Shoulder Stole",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 20,
+          "slug": "striped-cotton-shirt-ink",
+          "name": "Striped Cotton Shirt",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 22,
+          "slug": "bias-cut-silk-skirt",
+          "name": "Bias-Cut Silk Skirt",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 25,
+          "slug": "leather-loafers-moss",
+          "name": "Leather Loafers",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 27,
+          "slug": "check-wool-wrap-skirt",
+          "name": "Check Wool Wrap Skirt",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 31,
+          "slug": "suede-shoulder-bag",
+          "name": "Suede Shoulder Bag",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 33,
+          "slug": "leather-mary-janes",
+          "name": "Leather Mary Janes",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 36,
+          "slug": "seed-stitch-jumper",
+          "name": "Seed Stitch Jumper",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 39,
+          "slug": "lambswool-fisherman-jumper",
+          "name": "Lambswool Fisherman Jumper",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 42,
+          "slug": "unlined-wool-wrap-coat",
+          "name": "Unlined Double-Faced Wool Wrap Coat",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 45,
+          "slug": "lambswool-fisherman-jumper-berry",
+          "name": "Lambswool Fisherman Jumper",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 47,
+          "slug": "bias-cut-silk-slip-dress-slate",
+          "name": "Bias-Cut Silk Slip Dress",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 49,
+          "slug": "alpaca-beanie-chalk",
+          "name": "Alpaca Beanie",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 52,
+          "slug": "straight-raw-selvedge-jeans",
+          "name": "Straight Raw Selvedge Jeans",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 53,
+          "slug": "woven-neck-square",
+          "name": "Woven Neck Square",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 54,
+          "slug": "check-wool-trousers",
+          "name": "Check Wool Trousers",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 56,
+          "slug": "merino-boatneck",
+          "name": "Merino Boatneck",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 60,
+          "slug": "silk-camisole",
+          "name": "Silk Camisole",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 62,
+          "slug": "bias-cut-silk-slip-dress",
+          "name": "Bias-Cut Silk Slip Dress",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 65,
+          "slug": "short-collar-coat",
+          "name": "Short Collar Coat",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 67,
+          "slug": "herringbone-wrap",
+          "name": "Herringbone Wrap",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 70,
+          "slug": "leather-tote",
+          "name": "Leather Tote",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 74,
+          "slug": "merino-knit-vest-slate",
+          "name": "Merino Knit Vest",
+          "shops": [
+            "greenpoint"
+          ]
+        }
+      ],
+      "nowhere": [
+        "Pleat Back Shirt",
+        "Cord Collar Smock",
+        "Fine-Knit Midi Dress",
+        "Check Wool Trousers",
+        "Ribbed Cashmere Mitts"
+      ],
+      "sizeS": {
+        "here": [
+          "Brushed Alpaca Crewneck",
+          "Quilted Liner Jacket",
+          "Pleated Wool Trousers",
+          "Boxy Merino Cardigan",
+          "Breton Long-Sleeve Top",
+          "Merino Knit Vest",
+          "Ribbed Merino Cardigan",
+          "Waxed Cotton Field Jacket",
+          "Flannel Straight Trousers",
+          "Cotton Drill Wide Trousers",
+          "Linen Overshirt",
+          "Striped Cotton Shirt",
+          "Heavy Jersey T-Shirt",
+          "Merino Column Dress",
+          "Pleated Lambswool Skirt",
+          "Boxy Merino Cardigan",
+          "Unlined Double-Faced Wool Wrap Coat",
+          "Silk Camisole",
+          "Merino Column Dress",
+          "Split Hem Merino Pullover",
+          "Merino Pointelle Shell",
+          "Collarless Wool Jacket",
+          "Tapered Drill Trousers",
+          "Cropped Selvedge Jeans",
+          "Linen Camp Shirt",
+          "Gathered Silk Blouse",
+          "Bias Panel Skirt",
+          "Rib Cuff Column Dress"
+        ],
+        "elsewhere": [
+          {
+            "slug": "ribbed-merino-rollneck",
+            "name": "Ribbed Merino Rollneck",
+            "shops": [
+              "red-hook",
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "double-faced-wool-coat",
+            "name": "Double-Faced Wool Coat",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "wide-leg-selvedge-jeans",
+            "name": "Wide-Leg Selvedge Jeans",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "oversized-poplin-shirt",
+            "name": "Oversized Poplin Shirt",
+            "shops": [
+              "red-hook",
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "bias-cut-silk-skirt",
+            "name": "Bias-Cut Silk Skirt",
+            "shops": [
+              "red-hook",
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "check-wool-wrap-skirt",
+            "name": "Check Wool Wrap Skirt",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "cashmere-crewneck",
+            "name": "Cashmere Crewneck",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "lambswool-fisherman-jumper",
+            "name": "Lambswool Fisherman Jumper",
+            "shops": [
+              "red-hook",
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "unlined-wool-wrap-coat",
+            "name": "Unlined Double-Faced Wool Wrap Coat",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "padded-gilet",
+            "name": "Padded Gilet",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "straight-raw-selvedge-jeans",
+            "name": "Straight Raw Selvedge Jeans",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "check-wool-trousers",
+            "name": "Check Wool Trousers",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "silk-camisole",
+            "name": "Silk Camisole",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "bias-cut-silk-slip-dress",
+            "name": "Bias-Cut Silk Slip Dress",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "lambswool-fisherman-jumper-berry",
+            "name": "Lambswool Fisherman Jumper",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "merino-knit-vest-slate",
+            "name": "Merino Knit Vest",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "straight-raw-selvedge-jeans-pewter",
+            "name": "Straight Raw Selvedge Jeans",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "striped-cotton-shirt-ink",
+            "name": "Striped Cotton Shirt",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "heavy-jersey-tee-chalk",
+            "name": "Heavy Jersey T-Shirt",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "bias-cut-silk-slip-dress-slate",
+            "name": "Bias-Cut Silk Slip Dress",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "merino-boatneck",
+            "name": "Merino Boatneck",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "seed-stitch-jumper",
+            "name": "Seed Stitch Jumper",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "short-collar-coat",
+            "name": "Short Collar Coat",
+            "shops": [
+              "red-hook"
+            ]
+          }
+        ],
+        "exportOnly": [
+          {
+            "slug": "cashmere-polo-jumper",
+            "name": "Cashmere Polo Jumper",
+            "exportShops": [
+              "red-hook"
+            ]
+          }
+        ]
+      }
+    },
+    "C": {
+      "counts": {
+        "here": 28,
+        "elsewhere": 39,
+        "nowhere": 13
+      },
+      "elsewhere": [
+        {
+          "pos": 6,
+          "slug": "cashmere-polo-jumper",
+          "name": "Cashmere Polo Jumper",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 8,
+          "slug": "cord-collar-smock",
+          "name": "Cord Collar Smock",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 9,
+          "slug": "leather-tote-bark",
+          "name": "Leather Tote",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 11,
+          "slug": "double-faced-wool-coat",
+          "name": "Double-Faced Wool Coat",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 14,
+          "slug": "suede-card-holder-pewter",
+          "name": "Suede Card Holder",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 17,
+          "slug": "wide-leg-selvedge-jeans",
+          "name": "Wide-Leg Selvedge Jeans",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 18,
+          "slug": "merino-column-dress-ochre",
+          "name": "Merino Column Dress",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 19,
+          "slug": "brushed-shoulder-stole",
+          "name": "Brushed Shoulder Stole",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 22,
+          "slug": "bias-cut-silk-skirt",
+          "name": "Bias-Cut Silk Skirt",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 24,
+          "slug": "rib-cuff-column-dress",
+          "name": "Rib Cuff Column Dress",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 27,
+          "slug": "check-wool-wrap-skirt",
+          "name": "Check Wool Wrap Skirt",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 28,
+          "slug": "fold-top-pouch",
+          "name": "Fold Top Pouch",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 33,
+          "slug": "leather-mary-janes",
+          "name": "Leather Mary Janes",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 35,
+          "slug": "lambswool-scarf-chalk",
+          "name": "Oversized Lambswool Scarf",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 37,
+          "slug": "cashmere-crewneck",
+          "name": "Cashmere Crewneck",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 38,
+          "slug": "unlined-wool-wrap-coat-ochre",
+          "name": "Unlined Double-Faced Wool Wrap Coat",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 39,
+          "slug": "lambswool-fisherman-jumper",
+          "name": "Lambswool Fisherman Jumper",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 40,
+          "slug": "merino-knit-vest",
+          "name": "Merino Knit Vest",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 42,
+          "slug": "unlined-wool-wrap-coat",
+          "name": "Unlined Double-Faced Wool Wrap Coat",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 43,
+          "slug": "strap-flat",
+          "name": "Strap Flat",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 44,
+          "slug": "waxed-cotton-field-jacket",
+          "name": "Waxed Cotton Field Jacket",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 45,
+          "slug": "lambswool-fisherman-jumper-berry",
+          "name": "Lambswool Fisherman Jumper",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 47,
+          "slug": "bias-cut-silk-slip-dress-slate",
+          "name": "Bias-Cut Silk Slip Dress",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 48,
+          "slug": "flannel-straight-trousers",
+          "name": "Flannel Straight Trousers",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 49,
+          "slug": "alpaca-beanie-chalk",
+          "name": "Alpaca Beanie",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 53,
+          "slug": "woven-neck-square",
+          "name": "Woven Neck Square",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 54,
+          "slug": "check-wool-trousers",
+          "name": "Check Wool Trousers",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 56,
+          "slug": "merino-boatneck",
+          "name": "Merino Boatneck",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 58,
+          "slug": "bias-panel-skirt",
+          "name": "Bias Panel Skirt",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 60,
+          "slug": "silk-camisole",
+          "name": "Silk Camisole",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 62,
+          "slug": "bias-cut-silk-slip-dress",
+          "name": "Bias-Cut Silk Slip Dress",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 65,
+          "slug": "short-collar-coat",
+          "name": "Short Collar Coat",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 66,
+          "slug": "boxy-merino-cardigan-moss",
+          "name": "Boxy Merino Cardigan",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 67,
+          "slug": "herringbone-wrap",
+          "name": "Herringbone Wrap",
+          "shops": [
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 68,
+          "slug": "pleated-lambswool-skirt",
+          "name": "Pleated Lambswool Skirt",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 70,
+          "slug": "leather-tote",
+          "name": "Leather Tote",
+          "shops": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "pos": 71,
+          "slug": "suede-card-holder",
+          "name": "Suede Card Holder",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 72,
+          "slug": "leather-loafers",
+          "name": "Leather Loafers",
+          "shops": [
+            "red-hook"
+          ]
+        },
+        {
+          "pos": 77,
+          "slug": "leather-mary-janes-ink",
+          "name": "Leather Mary Janes",
+          "shops": [
+            "red-hook"
+          ]
+        }
+      ],
+      "nowhere": [
+        "Silk Camisole",
+        "Ribbed Merino Rollneck",
+        "Merino Pointelle Shell",
+        "Striped Cotton Shirt",
+        "Check Wool Trousers",
+        "Suede Shoulder Bag",
+        "Cashmere Gloves",
+        "Cropped Selvedge Jeans",
+        "Merino Column Dress",
+        "Cotton Drill Wide Trousers",
+        "Collarless Wool Jacket",
+        "Suede Ballet Flats",
+        "Cashmere Gloves"
+      ],
+      "sizeS": {
+        "here": [
+          "Brushed Alpaca Crewneck",
+          "Quilted Liner Jacket",
+          "Pleated Wool Trousers",
+          "Fine-Knit Midi Dress",
+          "Boxy Merino Cardigan",
+          "Breton Long-Sleeve Top",
+          "Linen Overshirt",
+          "Heavy Jersey T-Shirt",
+          "Merino Knit Vest",
+          "Straight Raw Selvedge Jeans",
+          "Heavy Jersey T-Shirt",
+          "Split Hem Merino Pullover",
+          "Seed Stitch Jumper",
+          "Tapered Drill Trousers",
+          "Pleat Back Shirt",
+          "Linen Camp Shirt",
+          "Gathered Silk Blouse"
+        ],
+        "elsewhere": [
+          {
+            "slug": "cashmere-polo-jumper",
+            "name": "Cashmere Polo Jumper",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "double-faced-wool-coat",
+            "name": "Double-Faced Wool Coat",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "wide-leg-selvedge-jeans",
+            "name": "Wide-Leg Selvedge Jeans",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "oversized-poplin-shirt",
+            "name": "Oversized Poplin Shirt",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "bias-cut-silk-skirt",
+            "name": "Bias-Cut Silk Skirt",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "check-wool-wrap-skirt",
+            "name": "Check Wool Wrap Skirt",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "cashmere-crewneck",
+            "name": "Cashmere Crewneck",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "lambswool-fisherman-jumper",
+            "name": "Lambswool Fisherman Jumper",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "ribbed-merino-cardigan",
+            "name": "Ribbed Merino Cardigan",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "waxed-cotton-field-jacket",
+            "name": "Waxed Cotton Field Jacket",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "check-wool-trousers",
+            "name": "Check Wool Trousers",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "bias-cut-silk-slip-dress",
+            "name": "Bias-Cut Silk Slip Dress",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "boxy-merino-cardigan-moss",
+            "name": "Boxy Merino Cardigan",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "lambswool-fisherman-jumper-berry",
+            "name": "Lambswool Fisherman Jumper",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "unlined-wool-wrap-coat-ochre",
+            "name": "Unlined Double-Faced Wool Wrap Coat",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "bias-cut-silk-slip-dress-slate",
+            "name": "Bias-Cut Silk Slip Dress",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "merino-column-dress-ochre",
+            "name": "Merino Column Dress",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "merino-boatneck",
+            "name": "Merino Boatneck",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "short-collar-coat",
+            "name": "Short Collar Coat",
+            "shops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "bias-panel-skirt",
+            "name": "Bias Panel Skirt",
+            "shops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "rib-cuff-column-dress",
+            "name": "Rib Cuff Column Dress",
+            "shops": [
+              "red-hook"
+            ]
+          }
+        ],
+        "exportOnly": [
+          {
+            "slug": "ribbed-merino-rollneck",
+            "name": "Ribbed Merino Rollneck",
+            "exportShops": [
+              "red-hook",
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "merino-knit-vest",
+            "name": "Merino Knit Vest",
+            "exportShops": [
+              "fort-greene"
+            ]
+          },
+          {
+            "slug": "unlined-wool-wrap-coat",
+            "name": "Unlined Double-Faced Wool Wrap Coat",
+            "exportShops": [
+              "red-hook"
+            ]
+          },
+          {
+            "slug": "padded-gilet",
+            "name": "Padded Gilet",
+            "exportShops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "flannel-straight-trousers",
+            "name": "Flannel Straight Trousers",
+            "exportShops": [
+              "red-hook",
+              "fort-greene",
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "cotton-drill-wide-trousers",
+            "name": "Cotton Drill Wide Trousers",
+            "exportShops": [
+              "red-hook",
+              "fort-greene"
+            ]
+          },
+          {
+            "slug": "straight-raw-selvedge-jeans",
+            "name": "Straight Raw Selvedge Jeans",
+            "exportShops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "striped-cotton-shirt",
+            "name": "Striped Cotton Shirt",
+            "exportShops": [
+              "red-hook",
+              "fort-greene",
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "silk-camisole",
+            "name": "Silk Camisole",
+            "exportShops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "merino-column-dress",
+            "name": "Merino Column Dress",
+            "exportShops": [
+              "fort-greene"
+            ]
+          },
+          {
+            "slug": "pleated-lambswool-skirt",
+            "name": "Pleated Lambswool Skirt",
+            "exportShops": [
+              "red-hook",
+              "fort-greene"
+            ]
+          },
+          {
+            "slug": "striped-cotton-shirt-ink",
+            "name": "Striped Cotton Shirt",
+            "exportShops": [
+              "greenpoint"
+            ]
+          },
+          {
+            "slug": "silk-camisole-berry",
+            "name": "Silk Camisole",
+            "exportShops": [
+              "fort-greene"
+            ]
+          },
+          {
+            "slug": "merino-pointelle-shell",
+            "name": "Merino Pointelle Shell",
+            "exportShops": [
+              "fort-greene"
+            ]
+          },
+          {
+            "slug": "collarless-wool-jacket",
+            "name": "Collarless Wool Jacket",
+            "exportShops": [
+              "fort-greene"
+            ]
+          },
+          {
+            "slug": "cropped-selvedge-jeans",
+            "name": "Cropped Selvedge Jeans",
+            "exportShops": [
+              "fort-greene"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "otherListings": {
+    "newIn": [
+      {
+        "slug": "cashmere-polo-jumper",
+        "name": "Cashmere Polo Jumper",
+        "shops": [
+          "red-hook",
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "double-faced-wool-coat",
+        "name": "Double-Faced Wool Coat",
+        "shops": [
+          "red-hook",
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "bias-cut-silk-skirt",
+        "name": "Bias-Cut Silk Skirt",
+        "shops": [
+          "red-hook",
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "suede-shoulder-bag",
+        "name": "Suede Shoulder Bag",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "lambswool-fisherman-jumper",
+        "name": "Lambswool Fisherman Jumper",
+        "shops": [
+          "red-hook",
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "unlined-wool-wrap-coat",
+        "name": "Unlined Double-Faced Wool Wrap Coat",
+        "shops": [
+          "red-hook",
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "straight-raw-selvedge-jeans",
+        "name": "Straight Raw Selvedge Jeans",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "silk-camisole",
+        "name": "Silk Camisole",
+        "shops": [
+          "red-hook",
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "bias-cut-silk-slip-dress",
+        "name": "Bias-Cut Silk Slip Dress",
+        "shops": [
+          "red-hook",
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "merino-knit-vest-slate",
+        "name": "Merino Knit Vest",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "straight-raw-selvedge-jeans-pewter",
+        "name": "Straight Raw Selvedge Jeans",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "heavy-jersey-tee-chalk",
+        "name": "Heavy Jersey T-Shirt",
+        "shops": [
+          "red-hook"
+        ]
+      },
+      {
+        "slug": "leather-loafers-moss",
+        "name": "Leather Loafers",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "seed-stitch-jumper",
+        "name": "Seed Stitch Jumper",
+        "shops": [
+          "red-hook"
+        ]
+      },
+      {
+        "slug": "herringbone-wrap",
+        "name": "Herringbone Wrap",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "woven-neck-square",
+        "name": "Woven Neck Square",
+        "shops": [
+          "greenpoint"
+        ]
+      }
+    ],
+    "winterEdit": [
+      {
+        "slug": "lambswool-fisherman-jumper-berry",
+        "name": "Lambswool Fisherman Jumper",
+        "place": "elsewhere",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "merino-knit-vest-slate",
+        "name": "Merino Knit Vest",
+        "place": "elsewhere",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "alpaca-beanie-chalk",
+        "name": "Alpaca Beanie",
+        "place": "elsewhere",
+        "shops": [
+          "red-hook"
+        ]
+      },
+      {
+        "slug": "merino-boatneck",
+        "name": "Merino Boatneck",
+        "place": "elsewhere",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "seed-stitch-jumper",
+        "name": "Seed Stitch Jumper",
+        "place": "elsewhere",
+        "shops": [
+          "red-hook"
+        ]
+      },
+      {
+        "slug": "short-collar-coat",
+        "name": "Short Collar Coat",
+        "place": "elsewhere",
+        "shops": [
+          "red-hook"
+        ]
+      },
+      {
+        "slug": "herringbone-wrap",
+        "name": "Herringbone Wrap",
+        "place": "elsewhere",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "woven-neck-square",
+        "name": "Woven Neck Square",
+        "place": "elsewhere",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "boxy-merino-cardigan-moss",
+        "name": "Boxy Merino Cardigan",
+        "place": "here",
+        "shops": [
+          "fort-greene"
+        ]
+      },
+      {
+        "slug": "lambswool-scarf-chalk",
+        "name": "Oversized Lambswool Scarf",
+        "place": "here",
+        "shops": [
+          "red-hook",
+          "fort-greene"
+        ]
+      },
+      {
+        "slug": "unlined-wool-wrap-coat-ochre",
+        "name": "Unlined Double-Faced Wool Wrap Coat",
+        "place": "here",
+        "shops": [
+          "fort-greene"
+        ]
+      },
+      {
+        "slug": "leather-tote-bark",
+        "name": "Leather Tote",
+        "place": "here",
+        "shops": [
+          "fort-greene"
+        ]
+      }
+    ],
+    "greenpointOnlyBrand": [
+      {
+        "brand": "Sund Væv",
+        "pieces": [
+          {
+            "slug": "herringbone-wrap",
+            "name": "Herringbone Wrap"
+          },
+          {
+            "slug": "woven-neck-square",
+            "name": "Woven Neck Square"
+          },
+          {
+            "slug": "brushed-shoulder-stole",
+            "name": "Brushed Shoulder Stole"
+          }
+        ]
+      }
+    ],
+    "merino": [
+      {
+        "slug": "brushed-alpaca-crewneck",
+        "name": "Brushed Alpaca Crewneck",
+        "liveFortGreene": true,
+        "exportFortGreene": true,
+        "place": "here",
+        "shops": [
+          "red-hook",
+          "fort-greene",
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "ribbed-merino-rollneck",
+        "name": "Ribbed Merino Rollneck",
+        "liveFortGreene": true,
+        "exportFortGreene": true,
+        "place": "here",
+        "shops": [
+          "red-hook",
+          "fort-greene",
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "fine-knit-midi-dress",
+        "name": "Fine-Knit Midi Dress",
+        "liveFortGreene": false,
+        "exportFortGreene": false,
+        "place": "nowhere",
+        "shops": []
+      },
+      {
+        "slug": "boxy-merino-cardigan",
+        "name": "Boxy Merino Cardigan",
+        "liveFortGreene": true,
+        "exportFortGreene": true,
+        "place": "here",
+        "shops": [
+          "red-hook",
+          "fort-greene"
+        ]
+      },
+      {
+        "slug": "merino-knit-vest",
+        "name": "Merino Knit Vest",
+        "liveFortGreene": true,
+        "exportFortGreene": true,
+        "place": "here",
+        "shops": [
+          "red-hook",
+          "fort-greene"
+        ]
+      },
+      {
+        "slug": "ribbed-merino-cardigan",
+        "name": "Ribbed Merino Cardigan",
+        "liveFortGreene": true,
+        "exportFortGreene": true,
+        "place": "here",
+        "shops": [
+          "fort-greene",
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "merino-column-dress",
+        "name": "Merino Column Dress",
+        "liveFortGreene": true,
+        "exportFortGreene": true,
+        "place": "here",
+        "shops": [
+          "fort-greene"
+        ]
+      },
+      {
+        "slug": "boxy-merino-cardigan-moss",
+        "name": "Boxy Merino Cardigan",
+        "liveFortGreene": true,
+        "exportFortGreene": true,
+        "place": "here",
+        "shops": [
+          "fort-greene"
+        ]
+      },
+      {
+        "slug": "merino-knit-vest-slate",
+        "name": "Merino Knit Vest",
+        "liveFortGreene": false,
+        "exportFortGreene": true,
+        "place": "elsewhere",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "merino-column-dress-ochre",
+        "name": "Merino Column Dress",
+        "liveFortGreene": true,
+        "exportFortGreene": true,
+        "place": "here",
+        "shops": [
+          "fort-greene"
+        ]
+      },
+      {
+        "slug": "split-hem-merino-pullover",
+        "name": "Split Hem Merino Pullover",
+        "liveFortGreene": true,
+        "exportFortGreene": true,
+        "place": "here",
+        "shops": [
+          "fort-greene"
+        ]
+      },
+      {
+        "slug": "merino-boatneck",
+        "name": "Merino Boatneck",
+        "liveFortGreene": false,
+        "exportFortGreene": true,
+        "place": "elsewhere",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "merino-pointelle-shell",
+        "name": "Merino Pointelle Shell",
+        "liveFortGreene": true,
+        "exportFortGreene": true,
+        "place": "here",
+        "shops": [
+          "fort-greene"
+        ]
+      },
+      {
+        "slug": "rib-cuff-column-dress",
+        "name": "Rib Cuff Column Dress",
+        "liveFortGreene": true,
+        "exportFortGreene": true,
+        "place": "here",
+        "shops": [
+          "fort-greene",
+          "greenpoint"
+        ]
+      }
+    ]
+  },
+  "account": {
+    "wishlistCU1": [
+      {
+        "slug": "boxy-merino-cardigan-moss",
+        "name": "Boxy Merino Cardigan",
+        "size": "S",
+        "place": "here",
+        "shops": [
+          "fort-greene"
+        ]
+      },
+      {
+        "slug": "lambswool-fisherman-jumper-berry",
+        "name": "Lambswool Fisherman Jumper",
+        "size": "XS",
+        "place": "elsewhere",
+        "shops": [
+          "greenpoint"
+        ]
+      },
+      {
+        "slug": "check-wool-trousers-moss",
+        "name": "Check Wool Trousers",
+        "size": "XS",
+        "place": "nowhere",
+        "shops": []
+      }
+    ],
+    "alertsCU1": [
+      {
+        "id": "A-4271",
+        "slug": "lambswool-fisherman-jumper-berry",
+        "name": "Lambswool Fisherman Jumper",
+        "size": "XS",
+        "shops": null,
+        "atA": [
+          "greenpoint"
+        ]
+      },
+      {
+        "id": "A-4272",
+        "slug": "pleated-wool-trousers",
+        "name": "Pleated Wool Trousers",
+        "size": "L",
+        "shops": null,
+        "atA": []
+      }
+    ],
+    "purchasesCU1": [
+      {
+        "id": "P-7835",
+        "at": "2025-08-08T17:17:00.000Z",
+        "shop": "red-hook"
+      },
+      {
+        "id": "P-7836",
+        "at": "2026-11-08T19:17:00.000Z",
+        "shop": "greenpoint"
+      },
+      {
+        "id": "P-7840",
+        "at": "2026-11-06T20:41:00.000Z",
+        "shop": "fort-greene"
+      }
+    ]
+  },
+  "reservations": {
+    "ST-9MDX": [
+      {
+        "line": "ST-9MDX-1",
+        "piece": "Linen Overshirt",
+        "size": "S",
+        "shop": "red-hook",
+        "window": {
+          "ready": "Sat, Nov 14, 3:00 PM",
+          "holdEnds": "Mon, Nov 16, 3:00 PM",
+          "open": [
+            "Sat, Nov 14, 3:00 PM to 7:00 PM",
+            "Sun, Nov 15, 12:00 PM to 6:00 PM"
+          ]
+        }
+      },
+      {
+        "line": "ST-9MDX-2",
+        "piece": "Cashmere Crewneck",
+        "size": "XS",
+        "shop": "greenpoint",
+        "window": {
+          "ready": "Sun, Nov 15, 12:00 PM",
+          "holdEnds": "Tue, Nov 17, 12:00 PM",
+          "open": [
+            "Sun, Nov 15, 12:00 PM to 9:00 PM"
+          ]
+        }
+      }
+    ],
+    "ST-H7B3": [
+      {
+        "line": "ST-H7B3-1",
+        "piece": "Cashmere Crewneck",
+        "size": "S",
+        "shop": "fort-greene",
+        "window": {
+          "ready": "Sat, Nov 14, 12:15 PM",
+          "holdEnds": "Mon, Nov 16, 12:15 PM",
+          "open": [
+            "Sat, Nov 14, 12:15 PM to 6:00 PM",
+            "Mon, Nov 16, 10:00 AM to 12:15 PM"
+          ]
+        }
+      },
+      {
+        "line": "ST-H7B3-2",
+        "piece": "Oversized Poplin Shirt",
+        "size": "XS",
+        "shop": "red-hook",
+        "window": {
+          "ready": "Sat, Nov 14, 1:00 PM",
+          "holdEnds": "Mon, Nov 16, 1:00 PM",
+          "open": [
+            "Sat, Nov 14, 1:00 PM to 7:00 PM",
+            "Sun, Nov 15, 12:00 PM to 6:00 PM"
+          ]
+        }
+      }
+    ],
+    "ST-4KQ2": [
+      {
+        "line": "ST-4KQ2-1",
+        "piece": "Ribbed Merino Rollneck",
+        "size": "XS",
+        "shop": "red-hook",
+        "window": {
+          "ready": "Sat, Nov 14, 1:30 PM",
+          "holdEnds": "Mon, Nov 16, 1:30 PM",
+          "open": [
+            "Sat, Nov 14, 1:30 PM to 7:00 PM",
+            "Sun, Nov 15, 12:00 PM to 6:00 PM"
+          ]
+        }
+      }
+    ],
+    "ST-N2V7": [
+      {
+        "line": "ST-N2V7-1",
+        "piece": "Pleated Lambswool Skirt",
+        "size": "M",
+        "shop": "greenpoint",
+        "window": {
+          "ready": "Mon, Dec 7, 12:00 PM",
+          "holdEnds": "Wed, Dec 9, 12:00 PM",
+          "open": [
+            "Mon, Dec 7, 12:00 PM to 9:00 PM",
+            "Tue, Dec 8, 12:00 PM to 9:00 PM"
+          ]
+        }
+      },
+      {
+        "line": "ST-N2V7-2",
+        "piece": "Flannel Straight Trousers",
+        "size": "S",
+        "shop": "red-hook",
+        "window": {
+          "ready": "Sun, Dec 6, 3:00 PM",
+          "holdEnds": "Tue, Dec 8, 3:00 PM",
+          "open": [
+            "Sun, Dec 6, 3:00 PM to 6:00 PM",
+            "Tue, Dec 8, 11:00 AM to 3:00 PM"
+          ]
+        }
+      }
+    ],
+    "cu4": {
+      "ref": "ST-3000",
+      "code": "xrgcqa",
+      "locale": "es",
+      "parts": [
+        {
+          "line": "ST-3000-1",
+          "piece": "Leather Loafers",
+          "size": "37",
+          "shop": "fort-greene",
+          "window": {
+            "ready": "Sat, Nov 14, 2:30 PM",
+            "holdEnds": "Mon, Nov 16, 2:30 PM",
+            "open": [
+              "Sat, Nov 14, 2:30 PM to 6:00 PM",
+              "Mon, Nov 16, 10:00 AM to 2:30 PM"
+            ]
+          }
+        },
+        {
+          "line": "ST-3000-2",
+          "piece": "Ribbed Cashmere Mitts",
+          "size": "One size",
+          "shop": "greenpoint",
+          "window": {
+            "ready": "Sun, Nov 15, 12:00 PM",
+            "holdEnds": "Tue, Nov 17, 12:00 PM",
+            "open": [
+              "Sun, Nov 15, 12:00 PM to 9:00 PM"
+            ]
+          }
+        }
+      ]
+    },
+    "cu7": {
+      "ref": "ST-45AE",
+      "code": "vzkrqa",
+      "parts": [
+        {
+          "line": "ST-45AE-1",
+          "piece": "Oversized Lambswool Scarf",
+          "size": "One size",
+          "shop": "red-hook",
+          "window": {
+            "ready": "Sat, Nov 14, 3:23 PM",
+            "holdEnds": "Mon, Nov 16, 3:23 PM",
+            "open": [
+              "Sat, Nov 14, 3:23 PM to 7:00 PM",
+              "Sun, Nov 15, 12:00 PM to 6:00 PM"
+            ]
+          }
+        },
+        {
+          "line": "ST-45AE-2",
+          "piece": "Lambswool Fisherman Jumper",
+          "size": "L",
+          "shop": "greenpoint",
+          "window": {
+            "ready": "Sun, Nov 15, 12:00 PM",
+            "holdEnds": "Tue, Nov 17, 12:00 PM",
+            "open": [
+              "Sun, Nov 15, 12:00 PM to 9:00 PM"
+            ]
+          }
+        }
+      ],
+      "statesAtA": [
+        "to prepare",
+        "to prepare"
+      ]
+    }
+  },
+  "hems": [
+    {
+      "ref": "HM-19DB",
+      "customer": "CU240",
+      "shop": "red-hook",
+      "address": "317 Van Brunt St",
+      "locale": "en",
+      "slug": "straight-raw-selvedge-jeans-pewter"
+    },
+    {
+      "ref": "HM-1A2E",
+      "customer": "CU4",
+      "shop": "greenpoint",
+      "address": "96 Franklin St",
+      "locale": "es",
+      "slug": "cropped-selvedge-jeans"
+    },
+    {
+      "ref": "HM-1A81",
+      "customer": "CU6",
+      "shop": "fort-greene",
+      "address": "212 DeKalb Ave",
+      "locale": "en",
+      "slug": "tapered-drill-trousers"
+    },
+    {
+      "ref": "HM-1AD4",
+      "customer": "CU184",
+      "shop": "red-hook",
+      "address": "317 Van Brunt St",
+      "locale": "en",
+      "slug": "pleated-wool-trousers"
+    }
+  ],
+  "hemsByShopAtA": {
+    "red-hook": [
+      "HM-19DB",
+      "HM-1AD4",
+      "HM-1B27"
+    ],
+    "fort-greene": [
+      "HM-1A81",
+      "HM-1B7A"
+    ],
+    "greenpoint": [
+      "HM-1A2E"
+    ]
+  },
+  "digest": {
+    "week": "2026-11-19",
+    "byCustomer": {
+      "CU1": [
+        {
+          "slug": "boxy-merino-cardigan-moss",
+          "name": "Boxy Merino Cardigan",
+          "size": "S",
+          "backAt": [
+            "fort-greene"
+          ]
+        }
+      ],
+      "CU10": [],
+      "CU9": [
+        {
+          "slug": "lambswool-scarf-chalk",
+          "name": "Oversized Lambswool Scarf",
+          "size": "One size",
+          "backAt": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "slug": "striped-cotton-shirt-ink",
+          "name": "Striped Cotton Shirt",
+          "size": "L",
+          "backAt": [
+            "red-hook"
+          ]
+        }
+      ],
+      "CU11": [
+        {
+          "slug": "quilted-liner-jacket",
+          "name": "Quilted Liner Jacket",
+          "size": "XS",
+          "backAt": [
+            "greenpoint"
+          ]
+        }
+      ],
+      "CU14": [],
+      "CU15": [
+        {
+          "slug": "lambswool-scarf-chalk",
+          "name": "Oversized Lambswool Scarf",
+          "size": "One size",
+          "backAt": [
+            "red-hook",
+            "greenpoint"
+          ]
+        },
+        {
+          "slug": "straight-raw-selvedge-jeans-pewter",
+          "name": "Straight Raw Selvedge Jeans",
+          "size": "XS",
+          "backAt": [
+            "red-hook"
+          ]
+        }
+      ],
+      "CU17": [
+        {
+          "slug": "heavy-jersey-tee-chalk",
+          "name": "Heavy Jersey T-Shirt",
+          "size": "XS",
+          "backAt": [
+            "red-hook",
+            "fort-greene"
+          ]
+        }
+      ]
+    }
+  },
+  "desk": {
+    "A": {
+      "red-hook": {
+        "ownOpenLines": 11,
+        "allOpenLines": 29,
+        "toPrepare": 3,
+        "onRail": 8,
+        "pastHold": [
+          "ST-W61P-1",
+          "ST-3025-1"
+        ],
+        "splits": [
+          {
+            "ref": "ST-H7B3",
+            "lines": [
+              {
+                "id": "ST-H7B3-1",
+                "piece": "Cashmere Crewneck",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Nov 14, 12:15 PM",
+                  "holdEnds": "Mon, Nov 16, 12:15 PM",
+                  "open": [
+                    "Sat, Nov 14, 12:15 PM to 6:00 PM",
+                    "Mon, Nov 16, 10:00 AM to 12:15 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-H7B3-2",
+                "piece": "Oversized Poplin Shirt",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Nov 14, 1:00 PM",
+                  "holdEnds": "Mon, Nov 16, 1:00 PM",
+                  "open": [
+                    "Sat, Nov 14, 1:00 PM to 7:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 6:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-9MDX",
+            "lines": [
+              {
+                "id": "ST-9MDX-1",
+                "piece": "Linen Overshirt",
+                "shop": "red-hook",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sat, Nov 14, 3:00 PM",
+                  "holdEnds": "Mon, Nov 16, 3:00 PM",
+                  "open": [
+                    "Sat, Nov 14, 3:00 PM to 7:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 6:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-9MDX-2",
+                "piece": "Cashmere Crewneck",
+                "shop": "greenpoint",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sun, Nov 15, 12:00 PM",
+                  "holdEnds": "Tue, Nov 17, 12:00 PM",
+                  "open": [
+                    "Sun, Nov 15, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3094",
+            "lines": [
+              {
+                "id": "ST-3094-1",
+                "piece": "Linen Camp Shirt",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Thu, Nov 12, 2:47 PM",
+                  "holdEnds": "Sat, Nov 14, 2:47 PM",
+                  "open": [
+                    "Thu, Nov 12, 2:47 PM to 7:00 PM",
+                    "Fri, Nov 13, 11:00 AM to 7:00 PM",
+                    "Sat, Nov 14, 11:00 AM to 2:47 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3094-2",
+                "piece": "Short Collar Coat",
+                "shop": "fort-greene",
+                "state": "collected",
+                "window": {
+                  "ready": "Thu, Nov 12, 2:47 PM",
+                  "holdEnds": "Sat, Nov 14, 2:47 PM",
+                  "open": [
+                    "Thu, Nov 12, 2:47 PM to 6:00 PM",
+                    "Fri, Nov 13, 10:00 AM to 6:00 PM",
+                    "Sat, Nov 14, 10:00 AM to 2:47 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-30B9",
+            "lines": [
+              {
+                "id": "ST-30B9-1",
+                "piece": "Strap Flat",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Fri, Nov 13, 2:33 PM",
+                  "holdEnds": "Sun, Nov 15, 2:33 PM",
+                  "open": [
+                    "Fri, Nov 13, 2:33 PM to 7:00 PM",
+                    "Sat, Nov 14, 11:00 AM to 7:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 2:33 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-30B9-2",
+                "piece": "Bias-Cut Silk Slip Dress",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Fri, Nov 13, 2:33 PM",
+                  "holdEnds": "Sun, Nov 15, 2:33 PM",
+                  "open": [
+                    "Fri, Nov 13, 2:33 PM to 6:00 PM",
+                    "Sat, Nov 14, 10:00 AM to 6:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-322B",
+            "lines": [
+              {
+                "id": "ST-322B-1",
+                "piece": "Pleat Back Shirt",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Nov 14, 12:00 PM",
+                  "holdEnds": "Mon, Nov 16, 12:00 PM",
+                  "open": [
+                    "Sat, Nov 14, 12:00 PM to 9:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-322B-2",
+                "piece": "Merino Column Dress",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Fri, Nov 13, 2:33 PM",
+                  "holdEnds": "Sun, Nov 15, 2:33 PM",
+                  "open": [
+                    "Fri, Nov 13, 2:33 PM to 7:00 PM",
+                    "Sat, Nov 14, 11:00 AM to 7:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 2:33 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-45AE",
+            "lines": [
+              {
+                "id": "ST-45AE-1",
+                "piece": "Oversized Lambswool Scarf",
+                "shop": "red-hook",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sat, Nov 14, 3:23 PM",
+                  "holdEnds": "Mon, Nov 16, 3:23 PM",
+                  "open": [
+                    "Sat, Nov 14, 3:23 PM to 7:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 6:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-45AE-2",
+                "piece": "Lambswool Fisherman Jumper",
+                "shop": "greenpoint",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sun, Nov 15, 12:00 PM",
+                  "holdEnds": "Tue, Nov 17, 12:00 PM",
+                  "open": [
+                    "Sun, Nov 15, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fort-greene": {
+        "ownOpenLines": 9,
+        "allOpenLines": 29,
+        "toPrepare": 2,
+        "onRail": 7,
+        "pastHold": [
+          "ST-30DE-1"
+        ],
+        "splits": [
+          {
+            "ref": "ST-H7B3",
+            "lines": [
+              {
+                "id": "ST-H7B3-1",
+                "piece": "Cashmere Crewneck",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Nov 14, 12:15 PM",
+                  "holdEnds": "Mon, Nov 16, 12:15 PM",
+                  "open": [
+                    "Sat, Nov 14, 12:15 PM to 6:00 PM",
+                    "Mon, Nov 16, 10:00 AM to 12:15 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-H7B3-2",
+                "piece": "Oversized Poplin Shirt",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Nov 14, 1:00 PM",
+                  "holdEnds": "Mon, Nov 16, 1:00 PM",
+                  "open": [
+                    "Sat, Nov 14, 1:00 PM to 7:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 6:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3000",
+            "lines": [
+              {
+                "id": "ST-3000-1",
+                "piece": "Leather Loafers",
+                "shop": "fort-greene",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sat, Nov 14, 2:30 PM",
+                  "holdEnds": "Mon, Nov 16, 2:30 PM",
+                  "open": [
+                    "Sat, Nov 14, 2:30 PM to 6:00 PM",
+                    "Mon, Nov 16, 10:00 AM to 2:30 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3000-2",
+                "piece": "Ribbed Cashmere Mitts",
+                "shop": "greenpoint",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sun, Nov 15, 12:00 PM",
+                  "holdEnds": "Tue, Nov 17, 12:00 PM",
+                  "open": [
+                    "Sun, Nov 15, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-30B9",
+            "lines": [
+              {
+                "id": "ST-30B9-1",
+                "piece": "Strap Flat",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Fri, Nov 13, 2:33 PM",
+                  "holdEnds": "Sun, Nov 15, 2:33 PM",
+                  "open": [
+                    "Fri, Nov 13, 2:33 PM to 7:00 PM",
+                    "Sat, Nov 14, 11:00 AM to 7:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 2:33 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-30B9-2",
+                "piece": "Bias-Cut Silk Slip Dress",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Fri, Nov 13, 2:33 PM",
+                  "holdEnds": "Sun, Nov 15, 2:33 PM",
+                  "open": [
+                    "Fri, Nov 13, 2:33 PM to 6:00 PM",
+                    "Sat, Nov 14, 10:00 AM to 6:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-314D",
+            "lines": [
+              {
+                "id": "ST-314D-1",
+                "piece": "Seed Stitch Jumper",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Thu, Nov 12, 2:47 PM",
+                  "holdEnds": "Sat, Nov 14, 2:47 PM",
+                  "open": [
+                    "Thu, Nov 12, 2:47 PM to 6:00 PM",
+                    "Fri, Nov 13, 10:00 AM to 6:00 PM",
+                    "Sat, Nov 14, 10:00 AM to 2:47 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-314D-2",
+                "piece": "Alpaca Beanie",
+                "shop": "greenpoint",
+                "state": "collected",
+                "window": {
+                  "ready": "Fri, Nov 13, 12:00 PM",
+                  "holdEnds": "Sun, Nov 15, 12:00 PM",
+                  "open": [
+                    "Fri, Nov 13, 12:00 PM to 9:00 PM",
+                    "Sat, Nov 14, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3172",
+            "lines": [
+              {
+                "id": "ST-3172-1",
+                "piece": "Merino Column Dress",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Fri, Nov 13, 2:33 PM",
+                  "holdEnds": "Sun, Nov 15, 2:33 PM",
+                  "open": [
+                    "Fri, Nov 13, 2:33 PM to 6:00 PM",
+                    "Sat, Nov 14, 10:00 AM to 6:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3172-2",
+                "piece": "Brushed Shoulder Stole",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Nov 14, 12:00 PM",
+                  "holdEnds": "Mon, Nov 16, 12:00 PM",
+                  "open": [
+                    "Sat, Nov 14, 12:00 PM to 9:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "greenpoint": {
+        "ownOpenLines": 9,
+        "allOpenLines": 29,
+        "toPrepare": 5,
+        "onRail": 4,
+        "pastHold": [
+          "ST-3197-1"
+        ],
+        "splits": [
+          {
+            "ref": "ST-9MDX",
+            "lines": [
+              {
+                "id": "ST-9MDX-1",
+                "piece": "Linen Overshirt",
+                "shop": "red-hook",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sat, Nov 14, 3:00 PM",
+                  "holdEnds": "Mon, Nov 16, 3:00 PM",
+                  "open": [
+                    "Sat, Nov 14, 3:00 PM to 7:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 6:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-9MDX-2",
+                "piece": "Cashmere Crewneck",
+                "shop": "greenpoint",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sun, Nov 15, 12:00 PM",
+                  "holdEnds": "Tue, Nov 17, 12:00 PM",
+                  "open": [
+                    "Sun, Nov 15, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3000",
+            "lines": [
+              {
+                "id": "ST-3000-1",
+                "piece": "Leather Loafers",
+                "shop": "fort-greene",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sat, Nov 14, 2:30 PM",
+                  "holdEnds": "Mon, Nov 16, 2:30 PM",
+                  "open": [
+                    "Sat, Nov 14, 2:30 PM to 6:00 PM",
+                    "Mon, Nov 16, 10:00 AM to 2:30 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3000-2",
+                "piece": "Ribbed Cashmere Mitts",
+                "shop": "greenpoint",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sun, Nov 15, 12:00 PM",
+                  "holdEnds": "Tue, Nov 17, 12:00 PM",
+                  "open": [
+                    "Sun, Nov 15, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3172",
+            "lines": [
+              {
+                "id": "ST-3172-1",
+                "piece": "Merino Column Dress",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Fri, Nov 13, 2:33 PM",
+                  "holdEnds": "Sun, Nov 15, 2:33 PM",
+                  "open": [
+                    "Fri, Nov 13, 2:33 PM to 6:00 PM",
+                    "Sat, Nov 14, 10:00 AM to 6:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3172-2",
+                "piece": "Brushed Shoulder Stole",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Nov 14, 12:00 PM",
+                  "holdEnds": "Mon, Nov 16, 12:00 PM",
+                  "open": [
+                    "Sat, Nov 14, 12:00 PM to 9:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3206",
+            "lines": [
+              {
+                "id": "ST-3206-1",
+                "piece": "Bias Panel Skirt",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Fri, Nov 13, 12:00 PM",
+                  "holdEnds": "Sun, Nov 15, 12:00 PM",
+                  "open": [
+                    "Fri, Nov 13, 12:00 PM to 9:00 PM",
+                    "Sat, Nov 14, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3206-2",
+                "piece": "Leather Tote",
+                "shop": "red-hook",
+                "state": "collected",
+                "window": {
+                  "ready": "Thu, Nov 12, 2:47 PM",
+                  "holdEnds": "Sat, Nov 14, 2:47 PM",
+                  "open": [
+                    "Thu, Nov 12, 2:47 PM to 7:00 PM",
+                    "Fri, Nov 13, 11:00 AM to 7:00 PM",
+                    "Sat, Nov 14, 11:00 AM to 2:47 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-322B",
+            "lines": [
+              {
+                "id": "ST-322B-1",
+                "piece": "Pleat Back Shirt",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Nov 14, 12:00 PM",
+                  "holdEnds": "Mon, Nov 16, 12:00 PM",
+                  "open": [
+                    "Sat, Nov 14, 12:00 PM to 9:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-322B-2",
+                "piece": "Merino Column Dress",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Fri, Nov 13, 2:33 PM",
+                  "holdEnds": "Sun, Nov 15, 2:33 PM",
+                  "open": [
+                    "Fri, Nov 13, 2:33 PM to 7:00 PM",
+                    "Sat, Nov 14, 11:00 AM to 7:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 2:33 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-45AE",
+            "lines": [
+              {
+                "id": "ST-45AE-1",
+                "piece": "Oversized Lambswool Scarf",
+                "shop": "red-hook",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sat, Nov 14, 3:23 PM",
+                  "holdEnds": "Mon, Nov 16, 3:23 PM",
+                  "open": [
+                    "Sat, Nov 14, 3:23 PM to 7:00 PM",
+                    "Sun, Nov 15, 12:00 PM to 6:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-45AE-2",
+                "piece": "Lambswool Fisherman Jumper",
+                "shop": "greenpoint",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sun, Nov 15, 12:00 PM",
+                  "holdEnds": "Tue, Nov 17, 12:00 PM",
+                  "open": [
+                    "Sun, Nov 15, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "B": {
+      "red-hook": {
+        "ownOpenLines": 8,
+        "allOpenLines": 21,
+        "toPrepare": 2,
+        "onRail": 6,
+        "pastHold": [
+          "ST-W61P-1",
+          "ST-3250-1"
+        ],
+        "splits": [
+          {
+            "ref": "ST-TG38",
+            "lines": [
+              {
+                "id": "ST-TG38-1",
+                "piece": "Waxed Cotton Field Jacket",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Wed, Nov 25, 1:00 PM",
+                  "holdEnds": "Fri, Nov 27, 1:00 PM",
+                  "open": [
+                    "Wed, Nov 25, 1:00 PM to 6:00 PM",
+                    "Fri, Nov 27, 10:00 AM to 1:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-TG38-2",
+                "piece": "Check Wool Wrap Skirt",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Wed, Nov 25, 1:00 PM",
+                  "holdEnds": "Fri, Nov 27, 1:00 PM",
+                  "open": [
+                    "Wed, Nov 25, 1:00 PM to 7:00 PM",
+                    "Fri, Nov 27, 11:00 AM to 1:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-32BF",
+            "lines": [
+              {
+                "id": "ST-32BF-1",
+                "piece": "Cotton Drill Wide Trousers",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Tue, Nov 24, 1:00 PM",
+                  "holdEnds": "Thu, Nov 26, 1:00 PM",
+                  "open": [
+                    "Tue, Nov 24, 1:00 PM to 7:00 PM",
+                    "Wed, Nov 25, 11:00 AM to 7:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-32BF-2",
+                "piece": "Strap Flat",
+                "shop": "fort-greene",
+                "state": "collected",
+                "window": {
+                  "ready": "Mon, Nov 23, 2:47 PM",
+                  "holdEnds": "Wed, Nov 25, 2:47 PM",
+                  "open": [
+                    "Mon, Nov 23, 2:47 PM to 6:00 PM",
+                    "Tue, Nov 24, 10:00 AM to 6:00 PM",
+                    "Wed, Nov 25, 10:00 AM to 2:47 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-32E4",
+            "lines": [
+              {
+                "id": "ST-32E4-1",
+                "piece": "Bias-Cut Silk Slip Dress",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Tue, Nov 24, 2:33 PM",
+                  "holdEnds": "Thu, Nov 26, 2:33 PM",
+                  "open": [
+                    "Tue, Nov 24, 2:33 PM to 7:00 PM",
+                    "Wed, Nov 25, 11:00 AM to 7:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-32E4-2",
+                "piece": "Merino Knit Vest",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Tue, Nov 24, 2:33 PM",
+                  "holdEnds": "Thu, Nov 26, 2:33 PM",
+                  "open": [
+                    "Tue, Nov 24, 2:33 PM to 6:00 PM",
+                    "Wed, Nov 25, 10:00 AM to 6:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3456",
+            "lines": [
+              {
+                "id": "ST-3456-1",
+                "piece": "Heavy Jersey T-Shirt",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Wed, Nov 25, 12:00 PM",
+                  "holdEnds": "Fri, Nov 27, 12:00 PM",
+                  "open": [
+                    "Wed, Nov 25, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3456-2",
+                "piece": "Striped Cotton Shirt",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Tue, Nov 24, 2:33 PM",
+                  "holdEnds": "Thu, Nov 26, 2:33 PM",
+                  "open": [
+                    "Tue, Nov 24, 2:33 PM to 7:00 PM",
+                    "Wed, Nov 25, 11:00 AM to 7:00 PM"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fort-greene": {
+        "ownOpenLines": 7,
+        "allOpenLines": 21,
+        "toPrepare": 1,
+        "onRail": 6,
+        "pastHold": [
+          "ST-3309-1"
+        ],
+        "splits": [
+          {
+            "ref": "ST-TG38",
+            "lines": [
+              {
+                "id": "ST-TG38-1",
+                "piece": "Waxed Cotton Field Jacket",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Wed, Nov 25, 1:00 PM",
+                  "holdEnds": "Fri, Nov 27, 1:00 PM",
+                  "open": [
+                    "Wed, Nov 25, 1:00 PM to 6:00 PM",
+                    "Fri, Nov 27, 10:00 AM to 1:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-TG38-2",
+                "piece": "Check Wool Wrap Skirt",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Wed, Nov 25, 1:00 PM",
+                  "holdEnds": "Fri, Nov 27, 1:00 PM",
+                  "open": [
+                    "Wed, Nov 25, 1:00 PM to 7:00 PM",
+                    "Fri, Nov 27, 11:00 AM to 1:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-32E4",
+            "lines": [
+              {
+                "id": "ST-32E4-1",
+                "piece": "Bias-Cut Silk Slip Dress",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Tue, Nov 24, 2:33 PM",
+                  "holdEnds": "Thu, Nov 26, 2:33 PM",
+                  "open": [
+                    "Tue, Nov 24, 2:33 PM to 7:00 PM",
+                    "Wed, Nov 25, 11:00 AM to 7:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-32E4-2",
+                "piece": "Merino Knit Vest",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Tue, Nov 24, 2:33 PM",
+                  "holdEnds": "Thu, Nov 26, 2:33 PM",
+                  "open": [
+                    "Tue, Nov 24, 2:33 PM to 6:00 PM",
+                    "Wed, Nov 25, 10:00 AM to 6:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3378",
+            "lines": [
+              {
+                "id": "ST-3378-1",
+                "piece": "Rib Cuff Column Dress",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Mon, Nov 23, 2:47 PM",
+                  "holdEnds": "Wed, Nov 25, 2:47 PM",
+                  "open": [
+                    "Mon, Nov 23, 2:47 PM to 6:00 PM",
+                    "Tue, Nov 24, 10:00 AM to 6:00 PM",
+                    "Wed, Nov 25, 10:00 AM to 2:47 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3378-2",
+                "piece": "Boxy Merino Cardigan",
+                "shop": "greenpoint",
+                "state": "collected",
+                "window": {
+                  "ready": "Tue, Nov 24, 12:00 PM",
+                  "holdEnds": "Thu, Nov 26, 12:00 PM",
+                  "open": [
+                    "Tue, Nov 24, 12:00 PM to 9:00 PM",
+                    "Wed, Nov 25, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-339D",
+            "lines": [
+              {
+                "id": "ST-339D-1",
+                "piece": "Linen Camp Shirt",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Tue, Nov 24, 2:33 PM",
+                  "holdEnds": "Thu, Nov 26, 2:33 PM",
+                  "open": [
+                    "Tue, Nov 24, 2:33 PM to 6:00 PM",
+                    "Wed, Nov 25, 10:00 AM to 6:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-339D-2",
+                "piece": "Oversized Lambswool Scarf",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Wed, Nov 25, 12:00 PM",
+                  "holdEnds": "Fri, Nov 27, 12:00 PM",
+                  "open": [
+                    "Wed, Nov 25, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "greenpoint": {
+        "ownOpenLines": 6,
+        "allOpenLines": 21,
+        "toPrepare": 2,
+        "onRail": 4,
+        "pastHold": [
+          "ST-33C2-1"
+        ],
+        "splits": [
+          {
+            "ref": "ST-339D",
+            "lines": [
+              {
+                "id": "ST-339D-1",
+                "piece": "Linen Camp Shirt",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Tue, Nov 24, 2:33 PM",
+                  "holdEnds": "Thu, Nov 26, 2:33 PM",
+                  "open": [
+                    "Tue, Nov 24, 2:33 PM to 6:00 PM",
+                    "Wed, Nov 25, 10:00 AM to 6:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-339D-2",
+                "piece": "Oversized Lambswool Scarf",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Wed, Nov 25, 12:00 PM",
+                  "holdEnds": "Fri, Nov 27, 12:00 PM",
+                  "open": [
+                    "Wed, Nov 25, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3431",
+            "lines": [
+              {
+                "id": "ST-3431-1",
+                "piece": "Bias-Cut Silk Slip Dress",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Tue, Nov 24, 12:00 PM",
+                  "holdEnds": "Thu, Nov 26, 12:00 PM",
+                  "open": [
+                    "Tue, Nov 24, 12:00 PM to 9:00 PM",
+                    "Wed, Nov 25, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3431-2",
+                "piece": "Leather Mary Janes",
+                "shop": "red-hook",
+                "state": "collected",
+                "window": {
+                  "ready": "Tue, Nov 24, 1:00 PM",
+                  "holdEnds": "Thu, Nov 26, 1:00 PM",
+                  "open": [
+                    "Tue, Nov 24, 1:00 PM to 7:00 PM",
+                    "Wed, Nov 25, 11:00 AM to 7:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3456",
+            "lines": [
+              {
+                "id": "ST-3456-1",
+                "piece": "Heavy Jersey T-Shirt",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Wed, Nov 25, 12:00 PM",
+                  "holdEnds": "Fri, Nov 27, 12:00 PM",
+                  "open": [
+                    "Wed, Nov 25, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3456-2",
+                "piece": "Striped Cotton Shirt",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Tue, Nov 24, 2:33 PM",
+                  "holdEnds": "Thu, Nov 26, 2:33 PM",
+                  "open": [
+                    "Tue, Nov 24, 2:33 PM to 7:00 PM",
+                    "Wed, Nov 25, 11:00 AM to 7:00 PM"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "C": {
+      "red-hook": {
+        "ownOpenLines": 9,
+        "allOpenLines": 25,
+        "toPrepare": 3,
+        "onRail": 6,
+        "pastHold": [
+          "ST-W61P-1",
+          "ST-347B-1"
+        ],
+        "splits": [
+          {
+            "ref": "ST-N2V7",
+            "lines": [
+              {
+                "id": "ST-N2V7-1",
+                "piece": "Pleated Lambswool Skirt",
+                "shop": "greenpoint",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Mon, Dec 7, 12:00 PM",
+                  "holdEnds": "Wed, Dec 9, 12:00 PM",
+                  "open": [
+                    "Mon, Dec 7, 12:00 PM to 9:00 PM",
+                    "Tue, Dec 8, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-N2V7-2",
+                "piece": "Flannel Straight Trousers",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sun, Dec 6, 3:00 PM",
+                  "holdEnds": "Tue, Dec 8, 3:00 PM",
+                  "open": [
+                    "Sun, Dec 6, 3:00 PM to 6:00 PM",
+                    "Tue, Dec 8, 11:00 AM to 3:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-34EA",
+            "lines": [
+              {
+                "id": "ST-34EA-1",
+                "piece": "Split Hem Merino Pullover",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Fri, Dec 4, 3:47 PM",
+                  "holdEnds": "Sun, Dec 6, 3:47 PM",
+                  "open": [
+                    "Fri, Dec 4, 3:47 PM to 7:00 PM",
+                    "Sat, Dec 5, 11:00 AM to 7:00 PM",
+                    "Sun, Dec 6, 12:00 PM to 3:47 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-34EA-2",
+                "piece": "Cashmere Gloves",
+                "shop": "fort-greene",
+                "state": "collected",
+                "window": {
+                  "ready": "Fri, Dec 4, 3:47 PM",
+                  "holdEnds": "Sun, Dec 6, 3:47 PM",
+                  "open": [
+                    "Fri, Dec 4, 3:47 PM to 6:00 PM",
+                    "Sat, Dec 5, 10:00 AM to 6:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-350F",
+            "lines": [
+              {
+                "id": "ST-350F-1",
+                "piece": "Short Collar Coat",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Dec 5, 3:33 PM",
+                  "holdEnds": "Mon, Dec 7, 3:33 PM",
+                  "open": [
+                    "Sat, Dec 5, 3:33 PM to 7:00 PM",
+                    "Sun, Dec 6, 12:00 PM to 6:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-350F-2",
+                "piece": "Unlined Double-Faced Wool Wrap Coat",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Dec 5, 3:33 PM",
+                  "holdEnds": "Mon, Dec 7, 3:33 PM",
+                  "open": [
+                    "Sat, Dec 5, 3:33 PM to 6:00 PM",
+                    "Mon, Dec 7, 10:00 AM to 3:33 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3681",
+            "lines": [
+              {
+                "id": "ST-3681-1",
+                "piece": "Gathered Silk Blouse",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sun, Dec 6, 12:00 PM",
+                  "holdEnds": "Tue, Dec 8, 12:00 PM",
+                  "open": [
+                    "Sun, Dec 6, 12:00 PM to 9:00 PM",
+                    "Mon, Dec 7, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3681-2",
+                "piece": "Pleat Back Shirt",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Dec 5, 3:33 PM",
+                  "holdEnds": "Mon, Dec 7, 3:33 PM",
+                  "open": [
+                    "Sat, Dec 5, 3:33 PM to 7:00 PM",
+                    "Sun, Dec 6, 12:00 PM to 6:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-36A6",
+            "lines": [
+              {
+                "id": "ST-36A6-1",
+                "piece": "Tapered Drill Trousers",
+                "shop": "red-hook",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sun, Dec 6, 3:49 PM",
+                  "holdEnds": "Tue, Dec 8, 3:49 PM",
+                  "open": [
+                    "Sun, Dec 6, 3:49 PM to 6:00 PM",
+                    "Tue, Dec 8, 11:00 AM to 3:49 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-36A6-2",
+                "piece": "Gathered Silk Blouse",
+                "shop": "fort-greene",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Mon, Dec 7, 12:00 PM",
+                  "holdEnds": "Wed, Dec 9, 12:00 PM",
+                  "open": [
+                    "Mon, Dec 7, 12:00 PM to 6:00 PM",
+                    "Tue, Dec 8, 10:00 AM to 6:00 PM",
+                    "Wed, Dec 9, 10:00 AM to 12:00 PM"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fort-greene": {
+        "ownOpenLines": 8,
+        "allOpenLines": 25,
+        "toPrepare": 4,
+        "onRail": 4,
+        "pastHold": [
+          "ST-3534-1"
+        ],
+        "splits": [
+          {
+            "ref": "ST-350F",
+            "lines": [
+              {
+                "id": "ST-350F-1",
+                "piece": "Short Collar Coat",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Dec 5, 3:33 PM",
+                  "holdEnds": "Mon, Dec 7, 3:33 PM",
+                  "open": [
+                    "Sat, Dec 5, 3:33 PM to 7:00 PM",
+                    "Sun, Dec 6, 12:00 PM to 6:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-350F-2",
+                "piece": "Unlined Double-Faced Wool Wrap Coat",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Dec 5, 3:33 PM",
+                  "holdEnds": "Mon, Dec 7, 3:33 PM",
+                  "open": [
+                    "Sat, Dec 5, 3:33 PM to 6:00 PM",
+                    "Mon, Dec 7, 10:00 AM to 3:33 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-35A3",
+            "lines": [
+              {
+                "id": "ST-35A3-1",
+                "piece": "Suede Ballet Flats",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Fri, Dec 4, 3:47 PM",
+                  "holdEnds": "Sun, Dec 6, 3:47 PM",
+                  "open": [
+                    "Fri, Dec 4, 3:47 PM to 6:00 PM",
+                    "Sat, Dec 5, 10:00 AM to 6:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-35A3-2",
+                "piece": "Cord Collar Smock",
+                "shop": "greenpoint",
+                "state": "collected",
+                "window": {
+                  "ready": "Sat, Dec 5, 12:00 PM",
+                  "holdEnds": "Mon, Dec 7, 12:00 PM",
+                  "open": [
+                    "Sat, Dec 5, 12:00 PM to 9:00 PM",
+                    "Sun, Dec 6, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-35C8",
+            "lines": [
+              {
+                "id": "ST-35C8-1",
+                "piece": "Suede Card Holder",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Dec 5, 3:33 PM",
+                  "holdEnds": "Mon, Dec 7, 3:33 PM",
+                  "open": [
+                    "Sat, Dec 5, 3:33 PM to 6:00 PM",
+                    "Mon, Dec 7, 10:00 AM to 3:33 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-35C8-2",
+                "piece": "Suede Card Holder",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sun, Dec 6, 12:00 PM",
+                  "holdEnds": "Tue, Dec 8, 12:00 PM",
+                  "open": [
+                    "Sun, Dec 6, 12:00 PM to 9:00 PM",
+                    "Mon, Dec 7, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-36A6",
+            "lines": [
+              {
+                "id": "ST-36A6-1",
+                "piece": "Tapered Drill Trousers",
+                "shop": "red-hook",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Sun, Dec 6, 3:49 PM",
+                  "holdEnds": "Tue, Dec 8, 3:49 PM",
+                  "open": [
+                    "Sun, Dec 6, 3:49 PM to 6:00 PM",
+                    "Tue, Dec 8, 11:00 AM to 3:49 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-36A6-2",
+                "piece": "Gathered Silk Blouse",
+                "shop": "fort-greene",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Mon, Dec 7, 12:00 PM",
+                  "holdEnds": "Wed, Dec 9, 12:00 PM",
+                  "open": [
+                    "Mon, Dec 7, 12:00 PM to 6:00 PM",
+                    "Tue, Dec 8, 10:00 AM to 6:00 PM",
+                    "Wed, Dec 9, 10:00 AM to 12:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-36CB",
+            "lines": [
+              {
+                "id": "ST-36CB-1",
+                "piece": "Ribbed Cashmere Mitts",
+                "shop": "greenpoint",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Mon, Dec 7, 12:00 PM",
+                  "holdEnds": "Wed, Dec 9, 12:00 PM",
+                  "open": [
+                    "Mon, Dec 7, 12:00 PM to 9:00 PM",
+                    "Tue, Dec 8, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-36CB-2",
+                "piece": "Cord Collar Smock",
+                "shop": "fort-greene",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Mon, Dec 7, 12:00 PM",
+                  "holdEnds": "Wed, Dec 9, 12:00 PM",
+                  "open": [
+                    "Mon, Dec 7, 12:00 PM to 6:00 PM",
+                    "Tue, Dec 8, 10:00 AM to 6:00 PM",
+                    "Wed, Dec 9, 10:00 AM to 12:00 PM"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "greenpoint": {
+        "ownOpenLines": 8,
+        "allOpenLines": 25,
+        "toPrepare": 4,
+        "onRail": 4,
+        "pastHold": [
+          "ST-35ED-1"
+        ],
+        "splits": [
+          {
+            "ref": "ST-N2V7",
+            "lines": [
+              {
+                "id": "ST-N2V7-1",
+                "piece": "Pleated Lambswool Skirt",
+                "shop": "greenpoint",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Mon, Dec 7, 12:00 PM",
+                  "holdEnds": "Wed, Dec 9, 12:00 PM",
+                  "open": [
+                    "Mon, Dec 7, 12:00 PM to 9:00 PM",
+                    "Tue, Dec 8, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-N2V7-2",
+                "piece": "Flannel Straight Trousers",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sun, Dec 6, 3:00 PM",
+                  "holdEnds": "Tue, Dec 8, 3:00 PM",
+                  "open": [
+                    "Sun, Dec 6, 3:00 PM to 6:00 PM",
+                    "Tue, Dec 8, 11:00 AM to 3:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-35C8",
+            "lines": [
+              {
+                "id": "ST-35C8-1",
+                "piece": "Suede Card Holder",
+                "shop": "fort-greene",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Dec 5, 3:33 PM",
+                  "holdEnds": "Mon, Dec 7, 3:33 PM",
+                  "open": [
+                    "Sat, Dec 5, 3:33 PM to 6:00 PM",
+                    "Mon, Dec 7, 10:00 AM to 3:33 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-35C8-2",
+                "piece": "Suede Card Holder",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sun, Dec 6, 12:00 PM",
+                  "holdEnds": "Tue, Dec 8, 12:00 PM",
+                  "open": [
+                    "Sun, Dec 6, 12:00 PM to 9:00 PM",
+                    "Mon, Dec 7, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-365C",
+            "lines": [
+              {
+                "id": "ST-365C-1",
+                "piece": "Striped Cotton Shirt",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Dec 5, 12:00 PM",
+                  "holdEnds": "Mon, Dec 7, 12:00 PM",
+                  "open": [
+                    "Sat, Dec 5, 12:00 PM to 9:00 PM",
+                    "Sun, Dec 6, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-365C-2",
+                "piece": "Leather Loafers",
+                "shop": "red-hook",
+                "state": "collected",
+                "window": {
+                  "ready": "Fri, Dec 4, 3:47 PM",
+                  "holdEnds": "Sun, Dec 6, 3:47 PM",
+                  "open": [
+                    "Fri, Dec 4, 3:47 PM to 7:00 PM",
+                    "Sat, Dec 5, 11:00 AM to 7:00 PM",
+                    "Sun, Dec 6, 12:00 PM to 3:47 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-3681",
+            "lines": [
+              {
+                "id": "ST-3681-1",
+                "piece": "Gathered Silk Blouse",
+                "shop": "greenpoint",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sun, Dec 6, 12:00 PM",
+                  "holdEnds": "Tue, Dec 8, 12:00 PM",
+                  "open": [
+                    "Sun, Dec 6, 12:00 PM to 9:00 PM",
+                    "Mon, Dec 7, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-3681-2",
+                "piece": "Pleat Back Shirt",
+                "shop": "red-hook",
+                "state": "on the rail",
+                "window": {
+                  "ready": "Sat, Dec 5, 3:33 PM",
+                  "holdEnds": "Mon, Dec 7, 3:33 PM",
+                  "open": [
+                    "Sat, Dec 5, 3:33 PM to 7:00 PM",
+                    "Sun, Dec 6, 12:00 PM to 6:00 PM"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ref": "ST-36CB",
+            "lines": [
+              {
+                "id": "ST-36CB-1",
+                "piece": "Ribbed Cashmere Mitts",
+                "shop": "greenpoint",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Mon, Dec 7, 12:00 PM",
+                  "holdEnds": "Wed, Dec 9, 12:00 PM",
+                  "open": [
+                    "Mon, Dec 7, 12:00 PM to 9:00 PM",
+                    "Tue, Dec 8, 12:00 PM to 9:00 PM"
+                  ]
+                }
+              },
+              {
+                "id": "ST-36CB-2",
+                "piece": "Cord Collar Smock",
+                "shop": "fort-greene",
+                "state": "to prepare",
+                "window": {
+                  "ready": "Mon, Dec 7, 12:00 PM",
+                  "holdEnds": "Wed, Dec 9, 12:00 PM",
+                  "open": [
+                    "Mon, Dec 7, 12:00 PM to 6:00 PM",
+                    "Tue, Dec 8, 10:00 AM to 6:00 PM",
+                    "Wed, Dec 9, 10:00 AM to 12:00 PM"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "redHookSplitWithFortGreene": {
+        "ref": "ST-350F",
+        "lines": [
+          {
+            "id": "ST-350F-1",
+            "piece": "Short Collar Coat",
+            "shop": "red-hook",
+            "state": "on the rail",
+            "window": {
+              "ready": "Sat, Dec 5, 3:33 PM",
+              "holdEnds": "Mon, Dec 7, 3:33 PM",
+              "open": [
+                "Sat, Dec 5, 3:33 PM to 7:00 PM",
+                "Sun, Dec 6, 12:00 PM to 6:00 PM"
+              ]
+            }
+          },
+          {
+            "id": "ST-350F-2",
+            "piece": "Unlined Double-Faced Wool Wrap Coat",
+            "shop": "fort-greene",
+            "state": "on the rail",
+            "window": {
+              "ready": "Sat, Dec 5, 3:33 PM",
+              "holdEnds": "Mon, Dec 7, 3:33 PM",
+              "open": [
+                "Sat, Dec 5, 3:33 PM to 6:00 PM",
+                "Mon, Dec 7, 10:00 AM to 3:33 PM"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "deskStock": {
+    "polo": {
+      "red-hook": {
+        "XS": 0,
+        "S": 0,
+        "M": 1,
+        "L": 0
+      },
+      "fort-greene": {
+        "XS": 0,
+        "S": 0,
+        "M": 0,
+        "L": 0
+      },
+      "greenpoint": {
+        "XS": 1,
+        "S": 0,
+        "M": 0,
+        "L": 1
+      }
+    }
+  },
+  "countSheetB": {
+    "greenpointPieces": 40,
+    "redHookPieces": 38
+  },
+  "alertsBackOnlyAtGreenpointByC": [
+    {
+      "id": "A-4273",
+      "email": "noel.edith@example.org",
+      "piece": "Lambswool Fisherman Jumper",
+      "size": "M"
+    },
+    {
+      "id": "A-4323",
+      "email": "janelleo@example.net",
+      "piece": "Cord Collar Smock",
+      "size": "L"
+    }
+  ]
+}

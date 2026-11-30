@@ -1,0 +1,43 @@
+{
+  "shops": [
+    "red-hook",
+    "fort-greene",
+    "greenpoint"
+  ],
+  "selected": "fort-greene",
+  "customers": {
+    "CU1": "maeve.lindgren@example.net",
+    "CU3": "clara.mendes@example.com",
+    "CU4": "lucia.vega@example.net",
+    "CU6": "samira.haddad@example.com",
+    "CU7": "elin.park@example.org"
+  },
+  "lookups": {
+    "ST-9MDX": "tz6bn4",
+    "ST-4KQ2": "hy3k9p",
+    "ST-N2V7": "k5h2sv",
+    "ST-H7B3": "qvm8d2"
+  },
+  "previews": {
+    "ST-9MDX": "tz6bn4",
+    "ST-4KQ2": "hy3k9p",
+    "ST-N2V7": "k5h2sv",
+    "ST-3000": "xrgcqa"
+  },
+  "cu7Split": "ST-45AE",
+  "hems": {
+    "fortGreene": "HM-1A81",
+    "greenpoint": "HM-1A2E",
+    "redHook": "HM-19DB"
+  },
+  "digest": {
+    "customer": "CU1",
+    "week": "2026-11-19",
+    "control": "CU9"
+  },
+  "collection": "winter-edit",
+  "greenpointBrand": "Sund Væv",
+  "greenpointBrandSlug": "sund-vaev",
+  "search": "merino",
+  "splitAtCRedHook": "ST-350F"
+}

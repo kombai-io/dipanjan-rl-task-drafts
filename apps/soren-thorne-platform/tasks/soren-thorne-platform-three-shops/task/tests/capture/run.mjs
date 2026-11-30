@@ -2,12 +2,13 @@
 // The scripted capture for this task: every view in ../capture.md that a script can reach the same
 // way on any design, and a list of what's left for a capture agent.
 //
-//   node run.mjs --base-url http://127.0.0.1:4321 --out <folder>     capture, then check
-//   node run.mjs --out <folder> --check                              check only (after an agent)
+//   node run.mjs --base-url <clock A's storefront> --kit <kit.json> --out <folder>   capture, then check
+//   node run.mjs --out <folder> --check                                             check only (after an agent)
 //   options: --views V07,V11  only these views · --jobs 6  pages at once · --fresh  delete the
 //            selected views' earlier files first
 //
-// Needs Node 20+ and Playwright with Chromium (`npm i playwright && npx playwright install chromium`).
+// It drives the harness's capture kit (CAPTURE_KIT_MODULE, with CAPTURE_KIT or --kit naming its
+// kit.json): every clock's stack and the sign-ins. Needs Node 22 and Playwright with Chromium.
 // Writes <folder>/screens/*.png and <folder>/text/<view>.txt, and in <folder>/capture/script/:
 //   result.json  every expected save: made, left for the agent (and why), or moot (page broken)
 //   missing.md   the same, for people: the views and saves still missing
@@ -17,13 +18,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
-import { configure, done, readSections, writeSections } from './kit.mjs';
-import { EXPECTED, VIEW_IDS, JOBS } from './views.mjs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { EXPECTED, VIEW_IDS, JOBS, useKit } from './views.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-// capture.md as these scripts were written for it (rubric revision 8). A different capture.md gets a warning.
-const WRITTEN_FOR = '14c73de8238777b0';
+// capture.md as these scripts were written for it (r1). A different capture.md gets a warning.
+const WRITTEN_FOR = 'f5394c8dd58b0e76';
+let kitDone = async () => {};
 const JOB_TIMEOUT_MS = 180_000;
 
 // ------------------------------------------------------------------ arguments and task files
@@ -38,6 +39,7 @@ function parseArgs(argv) {
     };
     if (a === '--base-url') args.baseUrl = value();
     else if (a === '--out') args.out = value();
+    else if (a === '--kit') args.kit = value();
     else if (a === '--views') args.views = value().split(',').map((v) => v.trim().toUpperCase()).filter(Boolean);
     else if (a === '--jobs') args.jobs = Math.max(1, Number(value()) || 1);
     else if (a === '--check') args.check = true;
@@ -50,15 +52,36 @@ function parseArgs(argv) {
 
 function taskFiles() {
   const captureMd = fs.readFileSync(path.join(HERE, '..', 'capture.md'), 'utf8');
-  const rubric = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'rubric.json'), 'utf8'));
-  const clocks = Object.fromEntries(Object.entries(rubric.clocks ?? {}).map(([k, v]) => [k, v.now]));
   const views = {};
   for (const line of captureMd.split('\n')) {
     const cells = line.split('|').map((c) => c.trim());
     if (cells.length >= 5 && /^V\d+$/.test(cells[1] ?? '')) views[cells[1]] = { clocks: cells[2] };
   }
   const sha = crypto.createHash('sha256').update(captureMd).digest('hex').slice(0, 16);
-  return { clocks, views, sha };
+  return { views, sha };
+}
+
+// ------------------------------------------------------------------ text sections (the kit's format)
+
+function readSections(file) {
+  const sections = new Map();
+  if (!fs.existsSync(file)) return sections;
+  let key = null;
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    const match = /^===== (\S+) · .* =====$/.exec(line);
+    if (match) {
+      key = match[1];
+      sections.set(key, [line]);
+    } else if (key) {
+      sections.get(key).push(line);
+    }
+  }
+  return sections;
+}
+
+function writeSections(file, sections) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, [...sections.values()].map((lines) => lines.join('\n').trimEnd()).join('\n\n') + '\n');
 }
 
 // ------------------------------------------------------------------ what's on disk
@@ -140,8 +163,12 @@ function contextFor(view, job, state) {
   };
 }
 
-async function capture({ baseUrl, outDir, clocks, views, jobs, fresh }) {
-  configure({ baseUrl, outDir, clocks });
+async function capture({ baseUrl, outDir, views, jobs, fresh, kit }) {
+  if (kit) process.env.CAPTURE_KIT ??= path.resolve(kit);
+  if (!process.env.CAPTURE_KIT_MODULE) throw Object.assign(new Error('CAPTURE_KIT_MODULE (the harness capture kit) is not set'), { exit: 2 });
+  const harnessKit = await import(pathToFileURL(process.env.CAPTURE_KIT_MODULE).href);
+  useKit(harnessKit);
+  kitDone = harnessKit.done;
   try {
     const response = await fetch(`${baseUrl.replace(/\/$/, '')}/`);
     if (!response.ok && response.status >= 500) throw new Error(`the home page returned ${response.status}`);
@@ -184,7 +211,7 @@ async function capture({ baseUrl, outDir, clocks, views, jobs, fresh }) {
       process.stdout.write(`  ${job.padEnd(12)} ${timings[job]}s${state.errors.some((e) => e.startsWith(`${job}:`)) ? '  (stopped: see result.json)' : ''}\n`);
     }
   }), jobs);
-  await done();
+  await kitDone();
   // Text sections in the order of the views' saves, whatever order the parallel jobs finished in.
   for (const view of views) {
     const file = path.join(outDir, 'text', `${view}.txt`);
@@ -307,11 +334,11 @@ function writeOutputs({ outDir, result, states, baseUrl, seconds, sha, timings, 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help || !args.out || (!args.check && !args.baseUrl)) {
-    console.log('usage: node run.mjs --base-url <url> --out <folder> [--views V07,V11] [--jobs 6] [--fresh]\n       node run.mjs --out <folder> --check');
+    console.log('usage: node run.mjs --base-url <url> --kit <kit.json> --out <folder> [--views V07,V11] [--jobs 6] [--fresh]\n       node run.mjs --out <folder> --check');
     process.exit(args.help ? 0 : 2);
   }
   const outDir = path.resolve(args.out);
-  const { clocks, views: known, sha } = taskFiles();
+  const { views: known, sha } = taskFiles();
   const listed = Object.keys(known);
   const views = (args.views ?? listed).filter((v) => {
     if (listed.includes(v)) return true;
@@ -325,7 +352,7 @@ async function main() {
   let timings = null;
   if (!args.check) {
     console.log(`capturing ${views.length} views from ${args.baseUrl} into ${outDir} (${args.jobs} at once)`);
-    ({ states, timings } = await capture({ baseUrl: args.baseUrl, outDir, clocks, views, jobs: args.jobs, fresh: args.fresh }));
+    ({ states, timings } = await capture({ baseUrl: args.baseUrl, outDir, views, jobs: args.jobs, fresh: args.fresh, kit: args.kit }));
   }
   const seconds = Math.round((Date.now() - started) / 100) / 10;
   let viewsJson = null;
@@ -342,8 +369,8 @@ async function main() {
   console.log(`see ${path.join('capture', 'script', mode === 'check' ? 'check.md' : 'missing.md')}`);
 }
 
-main().catch(async (error) => {
-  await done().catch(() => {});
+main().then(() => process.exit(0)).catch(async (error) => {
+  await kitDone().catch(() => {});
   console.error(error?.message ?? error);
   process.exit(error?.exit ?? 1);
 });

@@ -1,0 +1,53 @@
+# Capture and facts for r1 (step 3.4)
+
+**Status:** built 2026-11-29, in the reduced scope the owner set: the 40 views and their scripts, and only the facts r1's checks need. The wider invariants wait.
+
+## What's built
+
+| File | What |
+|---|---|
+| [task/tests/capture.md](../task/tests/capture.md) | The 40 views, V01-V40, their clocks, steps and saves; setup, sign-ins, file names |
+| [task/tests/capture/](../task/tests/capture/) | `run.mjs` (the harness interface, adapted from Task 1 v3's), `views.mjs` (rewritten for the platform), `find.mjs` (Task 1 v3's, unchanged), `scenario.json` (generated). Task 1 v3's own `kit.mjs` is gone: the harness kit does its work |
+| [facts/r1/generate.mjs](facts/r1/generate.mjs) | The platform facts: the shop system's live state at each clock plus the seed, with `pickupWindow` imported from the base. Writes `platform.json`, `platform.md` and the capture's `scenario.json` |
+| [facts/r1/platform.md](facts/r1/platform.md) | The facts, readable; 21 of 21 invariants pass |
+| [harness_entry_r1.json](harness_entry_r1.json) | The task's `harness.json` entry, for the harness thread to add. `judge` and `scorer` come with 3.6 |
+
+**Carried facts stay in [facts/facts.json](facts/facts.json):** carts C1-C4 and their windows, the polo, the alpaca, the midi dress, the trousers, the bag, the Breton, the jeans, the three carried reservations and their messages. Step 9 showed base-1 leaves all of them unchanged (138 of 138 units, 122 of 122 invariants).
+
+## The views against the plan
+
+The harness reads only `V` plus a number, so the plan's W, D and O views are numbered through:
+
+| Plan §5 | Here |
+|---|---|
+| W01-W05 (menu, home) | V01-V05 |
+| W06-W09 (listings) | V06-V09 |
+| W10-W14 (product pages, the adds) | V10-V14 |
+| W15-W20 (carts, receipt) | V15-V20 |
+| W21-W22 (lookup) | V21-V22 |
+| W23-W26 (accounts, help) | V23-V26 |
+| D01-D09 (desk) | V27-V35 |
+| O01-O05 (office) | V36-V40 |
+
+**Read points, by check:** M-* V01-V03; H-* V03-V05; FT-1 V04; L-1, L-2 V06; L-S-A, L-stale V07; L-S-C V08; L-reach, SR-stale V09 (and V04's rail); W-1, A-acct, AC-res, AC-purch V23; P-* and P-add V10, V12, V14; A-copy V11; K-* V15-V18; F-* V19-V20; AC-next, AC-change-shop V24; HM-acct V25; DK-* V27-V35; HM-desk V35; MS-*, GP-msg V36-V37; HM-text V38; DG-* V39. Guards read across them; G-broken's office part reads V40 and its desk part V34.
+
+**Not captured for r1:** the three multi-step flows (AC-change-rm, DK-deliv, A-send). The judge reads AC-change-shop from V24 and DK-count from V33; the three are "Not measured" in r1.
+
+## The floor dry run
+
+On a scratch export of base-1, with the scripts run directly against the kit:
+- **132 of 153 saves** made in 72 seconds, 6 at once. Every save left is one the untouched base should leave: no shop menu (V01-V03), no add for another shop's size (V10's four adds), the jeans missing from the S listing (V07), and the "if offered" steps.
+- **The text reads right:** Fort Greene's desk shows Red Hook's header; the previews give one ready text at Red Hook's address; CU4's account is in Spanish; the receipt is the base's one sentence.
+- **Sessions need per-clock stacks.** The dry run served all four clocks from one stack at clock A, and the desk and office pages at B and C came back as the sign-in page: a session is checked at the request's time, and the kit's session check carries none, so it fell back to the server's clock. On a second stack at C, V28, V29 and V37 signed in and rendered. The harness runs a stack per clock with the server's clock set, so it doesn't arise there.
+
+## For the harness entry
+
+- `scriptedCaptureTimeoutSec: 900`: 66 jobs; the dry run took 72 seconds, and a design with more to load takes longer.
+- `pageCompare` for G-limits: the three shop pages at A and C, `main#main`, which the base's shop pages use.
+- `diffGuard` G-limits: `docs/` with `!docs/pages/` and `!docs/releases/` (decision 3 and the owner's OK on releases).
+
+## Open
+
+- **A full dry run through `/pilot`** comes with the floor run before 4.1.
+- **Capture agents:** the brief they get is the harness's; `captureParts` groups the views by surface.
+- **Fact sheets** for the judge groups are 3.6's, from `platform.json` and the carried `facts.json`.

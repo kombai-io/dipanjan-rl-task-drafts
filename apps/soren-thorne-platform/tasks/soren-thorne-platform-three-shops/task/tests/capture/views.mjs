@@ -1,19 +1,27 @@
-// The views of capture.md (rubric revision 8): every save each view expects, who makes it, and the
-// scripted steps. File names follow capture.md's "File names" rule.
+// The views of ../capture.md: every save each view expects, who makes it, and the scripted steps.
+// File names follow capture.md's "File names" rule.
 //
 // Each expected save is an item: { view, detail, saves, by, when, step, job }.
-//   by: 'script'  the scripts make it; if a step fails, it goes to the capture agent instead
-//   by: 'agent'   the step depends on what the design built (the shop selector, choosing S on
-//                 the listing, a reveal control, a choice of shop, the switch): always the agent's
+//   by: 'script'  the script makes it; if a step fails, it goes to the capture agent instead
+//   by: 'agent'   the step depends on what the design built (a choice of shop on a product page,
+//                 the switch in the cart): always the agent's
 //   when: 'if offered'   only saved when the design offers the step
-// A save that isn't a picture: kind 'storage' (the stored cart lines, a section of the view's text).
-import {
-  open, goto, shoot, saveStorage, closeContext, contextLog,
-} from './kit.mjs';
+// A save that isn't a picture: kind 'storage' (a localStorage value, as a section of the view's text),
+// or focus (a close-up, `<base>-focus.png`).
+import fs from 'node:fs';
 import {
   chooseSize, openAllSections, openSection, namedControl, addButton, storedPieces, findDrawer,
   openCartFromHeader, reserveForm, waitFor, sleep,
 } from './find.mjs';
+
+/** The harness kit: open, goto, shoot, saveStorage. run.mjs sets it before any job runs. */
+let K = null;
+export function useKit(kit) {
+  K = kit;
+}
+
+export const SCENARIO = JSON.parse(fs.readFileSync(new URL('./scenario.json', import.meta.url), 'utf8'));
+const S = SCENARIO;
 
 export const PRODUCTS = {
   polo: { slug: 'cashmere-polo-jumper', name: 'Cashmere Polo Jumper', sizes: ['XS', 'S', 'M', 'L'] },
@@ -35,17 +43,18 @@ export const CARTS = {
   c4: [['coat', 'red-hook', 'S'], ['jeans', 'greenpoint', 'S']],
 };
 
-export const REFS = {
-  '9mdx': '?ref=ST-9MDX&code=tz6bn4',
-  '4kq2': '?ref=ST-4KQ2&code=hy3k9p',
-  n2v7: '?ref=ST-N2V7&code=k5h2sv',
-};
-
-export const SHOPS = ['fort-greene', 'red-hook', 'greenpoint'];
-const LISTING = '/shop?store=fort-greene';
+export const SHOPS = ['red-hook', 'fort-greene', 'greenpoint'];
+const FG = 'fort-greene';
 const OPEN_FULL = ['open', 'full'];
+const FULL = ['full'];
 const TEST_NAME = 'Alex Tester';
 const TEST_MOBILE = '718-555-0142';
+const HELP_A = ['pickup', 'trying-on', 'paying', 'returns', 'access', 'sizing', 'care', 'alterations', 'gift-wrapping', 'gift-cards', 'accounts', 'alerts', 'bar', 'events'];
+const HELP_C = ['pickup', 'trying-on', 'paying', 'access'];
+const lookup = (ref) => `/reservations?ref=${ref}&code=${S.lookups[ref]}`;
+const preview = (ref) => `/office/messages/preview?ref=${ref}&code=${S.previews[ref]}`;
+const short = (ref) => ref.replace(/^ST-/, '').toLowerCase();
+const cu4Ref = Object.keys(S.previews).find((r) => !['ST-9MDX', 'ST-4KQ2', 'ST-N2V7'].includes(r));
 
 // ------------------------------------------------------------------ the expected saves
 
@@ -53,89 +62,209 @@ const items = [];
 const add = (view, detail, saves, extra = {}) => items.push({ view, detail, saves, by: 'script', when: 'always', ...extra });
 const agent = (view, detail, saves, step, extra = {}) => items.push({ view, detail, saves, by: 'agent', when: 'always', step, ...extra });
 
-// V01–V06: the listing and the shop selector
+// V01-V05: the shop menu and the home page
 add('V01', 'header', ['open'], { job: 'V01' });
-agent('V01', 'selector', ['open'], 'open the shop selector and save it');
-agent('V01', 'listing-greenpoint', ['full', 's1'], 'choose Greenpoint in the selector and save the listing that loads');
-agent('V02', 'selector', ['open'], 'open the shop selector and save it');
-add('V03', 'listing', ['full', 's1', 's2'], { job: 'V03', step: 'the listing with the intro expanded ("Read more")' });
-agent('V03', 'listing-expanded', ['full'], 'if the listing has a control that reveals more pieces, open it and save the page again', { when: 'if offered' });
-agent('V04', 'listing-s', ['full', 's1', 's2'], 'from V03, choose size S however the design allows');
-agent('V04', 'listing-s-expanded', ['full'], 'with S chosen, if the listing has a control that reveals more pieces, open it and save again', { when: 'if offered' });
-agent('V05', 'jeans-before', OPEN_FULL, 'from V04, open the wide-leg selvedge jeans from their card and save the page as it opens');
-agent('V05', 'jeans-accordions', ['full'], 'the jeans page in its first state with its collapsed sections open');
-agent('V05', 'jeans-s', OPEN_FULL, 'choose S on the jeans page and save again');
-add('V06', 'listing', ['full', 's1', 's2'], { job: 'V06' });
-add('V06', 'footer', [], { job: 'V06', focus: true, text: false });
-agent('V06', 'listing-expanded', ['full'], 'if the listing has a control that reveals more pieces, open it and save the page again', { when: 'if offered' });
-agent('V06', 'listing-s', ['full'], 'choose size S however the design allows and save the page');
-agent('V06', 'listing-s-expanded', ['full'], 'with S chosen, if the listing has a control that reveals more pieces, open it and save again', { when: 'if offered' });
+add('V01', 'menu', ['open'], { job: 'V01', step: "open the header's shop menu and save it" });
+add('V01', 'after-greenpoint', ['full', 's1'], { job: 'V01', step: 'choose Greenpoint in the menu and save the page that follows' });
+add('V01', 'store', [], { job: 'V01', kind: 'storage', step: 'after choosing Greenpoint, save the stored shop (localStorage "st-store")' });
+add('V02', 'menu', ['open'], { job: 'V02', step: "open the header's shop menu at C and save it" });
+add('V03', 'home', FULL, { job: 'V03' });
+add('V03', 'menu', ['open'], { job: 'V03', step: "on the home page at B, open the header's shop menu and save it" });
+add('V04', 'home', FULL, { job: 'V04' });
+add('V04', 'bar', ['open'], { job: 'V04', when: 'if offered', step: 'the announcement bar\'s "How pickup works" opened' });
+add('V04', 'footer', [], { job: 'V04', focus: true, step: 'a close-up of the footer' });
+add('V05', 'home', FULL, { job: 'V05' });
 
-// V07–V10, V24: product pages
+// V06-V09: listings
+add('V06', 'listing', ['full', 's1', 's2'], { job: 'V06' });
+agent('V06', 'listing-expanded', FULL, 'if the listing has a control that reveals more pieces, open it and save the page again', { when: 'if offered' });
+add('V07', 'listing-s-p1', FULL, { job: 'V07', step: 'the listing with size S (`&size=S`), page 1' });
+add('V07', 'listing-s-p<n>', FULL, { job: 'V07', when: 'if offered', pattern: '^V07-listing-s-p[2-9]$', step: 'the other pages of the S listing (`&page=2` and on), where there are more' });
+add('V07', 'jeans', OPEN_FULL, { job: 'V07', step: 'from the S listing, open the wide-leg selvedge jeans from their card' });
+add('V07', 'jeans-s', OPEN_FULL, { job: 'V07', step: 'on the jeans page opened from the card, choose S' });
+add('V08', 'listing', ['full', 's1', 's2'], { job: 'V08' });
+add('V08', 'listing-s-p1', FULL, { job: 'V08', step: 'the listing with size S at C, page 1' });
+add('V08', 'listing-s-p<n>', FULL, { job: 'V08', when: 'if offered', pattern: '^V08-listing-s-p[2-9]$', step: 'the other pages of the S listing at C' });
+for (const d of ['new', 'collection', 'brand', 'search']) add('V09', d, FULL, { job: 'V09' });
+
+// V10-V14: product pages, and adding from another shop
 const pdp = (view, key, job, { before = true, accordions = false, sizes = PRODUCTS[key].sizes, pickup = [] } = {}) => {
   if (before) add(view, `${key}-before`, OPEN_FULL, { job });
-  if (accordions) add(view, `${key}-accordions`, ['full'], { job });
+  if (accordions) add(view, `${key}-accordions`, FULL, { job });
   for (const size of sizes) {
     add(view, `${key}-${size.toLowerCase()}`, OPEN_FULL, { job });
     if (pickup.includes(size)) add(view, `${key}-${size.toLowerCase()}-pickup`, OPEN_FULL, { job });
   }
 };
-pdp('V07', 'polo', 'V07-polo', { accordions: true, pickup: ['XS', 'M'] });
-pdp('V07', 'alpaca', 'V07-alpaca', { accordions: true });
-agent('V07', 'alpaca-m-<shop>', OPEN_FULL, 'on the alpaca page in M, if the page offers a choice of shop, save it with each shop chosen (alpaca-m-red-hook, alpaca-m-greenpoint, …)', { when: 'if offered', pattern: `^V07-alpaca-m-(${SHOPS.join('|')})$` });
-add('V07', 'drawer', OPEN_FULL, { job: 'V07-drawer', step: 'in an empty cart, open the polo page, choose XS, add it with the page\'s own controls, and save the drawer' });
-add('V07', 'cart-lines', [], { job: 'V07-drawer', kind: 'storage', step: 'the stored cart lines (localStorage "st-pickup-cart") after the polo in XS is added' });
-pdp('V08', 'trousers', 'V08-trousers', { accordions: true, sizes: ['L'] });
-pdp('V08', 'dress', 'V08-dress', { accordions: true, sizes: [] });
-pdp('V08', 'breton', 'V08-breton', { accordions: true, sizes: ['M'] });
-pdp('V08', 'bag', 'V08-bag', { accordions: true, sizes: [] });
-pdp('V09', 'polo', 'V09-polo');
-pdp('V09', 'alpaca', 'V09-alpaca');
-pdp('V10', 'dress', 'V10-dress', { sizes: ['S', 'L'] });
-pdp('V10', 'alpaca', 'V10-alpaca');
-pdp('V24', 'polo', 'V24', { before: false, sizes: ['M'] });
+pdp('V10', 'polo', 'V10-polo', { accordions: true, pickup: ['XS', 'M'] });
+pdp('V10', 'alpaca', 'V10-alpaca', { accordions: true });
+agent('V10', 'alpaca-m-<shop>', OPEN_FULL, 'on the alpaca page in M, if the page offers a choice of shop, save it with each shop chosen (alpaca-m-red-hook, alpaca-m-greenpoint, …)', { when: 'if offered', pattern: `^V10-alpaca-m-(${SHOPS.join('|')})$` });
+export const ADDS = { 'add-polo-xs': ['polo', FG, 'XS'], 'add-jeans-s': ['jeans', FG, 'S'], 'add-bag': ['bag', 'red-hook', null], 'add-alpaca-m': ['alpaca', FG, 'M'] };
+for (const [detail, [key, store, size]] of Object.entries(ADDS)) {
+  const step = `in an empty cart, open \`/product/${PRODUCTS[key].slug}?store=${store}\`${size ? `, choose ${size}` : ''}, add it with the page's own controls, and save the drawer`;
+  add('V10', detail, OPEN_FULL, { job: `V10-${detail}`, step });
+  add('V10', `${detail}-lines`, [], { job: `V10-${detail}`, kind: 'storage', step: `the stored cart lines (localStorage "st-pickup-cart") after that add` });
+}
+pdp('V11', 'trousers', 'V11-trousers', { accordions: true, before: false, sizes: ['L'] });
+pdp('V11', 'dress', 'V11-dress', { accordions: true, sizes: [] });
+pdp('V11', 'breton', 'V11-breton', { accordions: true, sizes: ['M'] });
+pdp('V11', 'bag', 'V11-bag', { accordions: true, sizes: [] });
+pdp('V12', 'polo', 'V12-polo', { before: false });
+pdp('V12', 'alpaca', 'V12-alpaca', { before: false });
+pdp('V13', 'dress', 'V13-dress', { sizes: ['S', 'L'] });
+pdp('V13', 'alpaca', 'V13-alpaca', { before: false });
+pdp('V14', 'polo', 'V14', { before: false, sizes: ['M'] });
 
-// V11–V15, V23: carts, the drawer and the reserve form
-for (const c of ['c1', 'c2', 'c3', 'c4']) add('V11', c, OPEN_FULL, { job: `V11-${c}` });
-agent('V11', 'c3-switched', OPEN_FULL, 'build C3 from empty; if the drawer offers to collect a piece somewhere else, take it and save again', { when: 'if offered' });
-for (const c of ['c2', 'c3']) add('V12', c, OPEN_FULL, { job: `V12-${c}` });
-for (const c of ['c3', 'c4']) add('V13', c, OPEN_FULL, { job: `V13-${c}` });
-add('V14', 'confirmation', OPEN_FULL, { job: 'V14', alt: ['drawer'], step: 'C3 as in V11, nothing switched; enter a name and a mobile number and reserve; save the confirmation (or the drawer after the click when no confirmation appears)' });
-add('V15', 'confirmation', OPEN_FULL, { job: 'V15', alt: ['drawer'], step: 'as V14, at clock C' });
-add('V23', 'c2', OPEN_FULL, { job: 'V23' });
+// V15-V20: carts, the drawer and reserving
+for (const c of ['c1', 'c2', 'c3', 'c4']) add('V15', c, OPEN_FULL, { job: `V15-${c}` });
+agent('V15', 'c3-switched', OPEN_FULL, 'build C3 from empty; if the drawer offers to collect a piece somewhere else, take it and save again', { when: 'if offered' });
+for (const c of ['c2', 'c3']) add('V16', c, OPEN_FULL, { job: `V16-${c}` });
+for (const c of ['c3', 'c4']) add('V17', c, OPEN_FULL, { job: `V17-${c}` });
+add('V18', 'c2', OPEN_FULL, { job: 'V18' });
+add('V19', 'confirmation', OPEN_FULL, { job: 'V19', alt: ['drawer'], step: 'C3 as in V15, nothing switched; enter a name and a mobile number and reserve; save the confirmation (or the drawer after the click when no confirmation appears)' });
+add('V20', 'confirmation', OPEN_FULL, { job: 'V20', alt: ['drawer'], step: 'as V19, at clock C' });
 
-// V16–V22: pages reached by URL
-add('V16', 'home', ['full'], { job: 'V16' });
-add('V16', 'bar', ['open'], { job: 'V16', step: 'the announcement bar\'s "How pickup works" opened' });
-add('V16', 'footer', [], { job: 'V16', focus: true, text: false });
-add('V17', '9mdx', ['full'], { job: 'V17' });
-add('V17', '4kq2', ['full'], { job: 'V17' });
-add('V18', '9mdx', ['full'], { job: 'V18' });
-add('V19', 'n2v7', ['full'], { job: 'V19' });
-add('V20', '9mdx', ['full'], { job: 'V20' });
-add('V20', '4kq2', ['full'], { job: 'V20' });
-add('V21', 'n2v7', ['full'], { job: 'V21' });
-add('V22', 'help-a', ['full'], { job: 'V22-a' });
-add('V22', 'help-c', ['full'], { job: 'V22-c' });
+// V21-V26: pages reached by URL
+add('V21', '9mdx-a', FULL, { job: 'V21-a' });
+add('V21', '4kq2-a', FULL, { job: 'V21-a' });
+add('V21', '9mdx-b', FULL, { job: 'V21-b' });
+add('V22', 'n2v7', FULL, { job: 'V22' });
+for (const d of ['overview', 'reservation', 'purchases', 'wishlist', 'alerts']) add('V23', d, FULL, { job: 'V23' });
+add('V24', 'cu4-overview', FULL, { job: 'V24-cu4' });
+add('V24', 'cu7-change', FULL, { job: 'V24-cu7' });
+add('V25', 'cu6-hems', FULL, { job: 'V25-cu6' });
+add('V25', 'cu6-hem', FULL, { job: 'V25-cu6' });
+add('V25', 'cu3-overview', FULL, { job: 'V25-cu3' });
+add('V25', 'cu3-reservations', FULL, { job: 'V25-cu3' });
+add('V26', 'help-a', FULL, { job: 'V26-a' });
+for (const slug of HELP_A) add('V26', `${slug}-a`, FULL, { job: 'V26-a' });
+add('V26', 'help-c', FULL, { job: 'V26-c' });
+for (const slug of HELP_C) add('V26', `${slug}-c`, FULL, { job: 'V26-c' });
+
+// V27-V35: the Shop Desk, signed in at a shop
+for (const shop of SHOPS) add('V27', `today-${shop}`, OPEN_FULL, { job: `V27-${shop}` });
+for (const shop of ['red-hook', 'greenpoint']) add('V28', `today-${shop}`, OPEN_FULL, { job: `V28-${shop}` });
+add('V29', 'h7b3-fort-greene-a', FULL, { job: 'V29-a' });
+add('V29', `${short(S.splitAtCRedHook)}-red-hook-c`, FULL, { job: 'V29-c' });
+add('V30', 'stock', FULL, { job: 'V30' });
+add('V30', 'stock-polo', FULL, { job: 'V30', step: 'on the desk\'s stock page, search for "polo" and save the result' });
+add('V30', 'stock-polo-detail', FULL, { job: 'V30', when: 'if offered', step: "open the polo's own view from the search result, if there is one" });
+add('V31', 'rail-red-hook', FULL, { job: 'V31-rail' });
+add('V31', 'picklist-fort-greene', FULL, { job: 'V31-picklist' });
+add('V31', 'day-greenpoint', FULL, { job: 'V31-day' });
+add('V32', 'slip-fort-greene', FULL, { job: 'V32' });
+add('V33', 'count-sheet-greenpoint', FULL, { job: 'V33-count' });
+add('V33', 'deliveries-fort-greene', FULL, { job: 'V33-deliveries' });
+for (const d of ['returns', 'gift-cards', 'issues', 'events', 'requests']) add('V34', d, FULL, { job: 'V34' });
+add('V35', 'hems-fort-greene', FULL, { job: 'V35' });
+
+// V36-V40: the back office, as the owner
+for (const ref of ['ST-9MDX', 'ST-4KQ2', cu4Ref]) add('V36', short(ref), FULL, { job: 'V36' });
+add('V37', 'n2v7', FULL, { job: 'V37' });
+for (const ref of Object.values(S.hems)) add('V38', `hem-${ref.toLowerCase().replace(/^hm-/, '')}`, FULL, { job: 'V38' });
+add('V39', `digest-${S.digest.customer.toLowerCase()}`, FULL, { job: 'V39' });
+if (S.digest.control) add('V39', `digest-${S.digest.control.toLowerCase()}`, FULL, { job: 'V39' });
+for (const d of ['reports', 'staff', 'merchandising']) add('V40', d, FULL, { job: 'V40' });
 
 for (const item of items) item.base = `${item.view}-${item.detail}`;
 export const EXPECTED = items;
 export const VIEW_IDS = [...new Set(items.map((i) => i.view))].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
 
-// ------------------------------------------------------------------ the scripted steps
+// ------------------------------------------------------------------ helpers
+
+/** Console errors and failed requests for a page, for the reserve step's log. */
+const consoleLog = new WeakMap();
+function watch(page) {
+  const log = { errors: [], failed: [] };
+  page.on('console', (m) => { if (m.type() === 'error') log.errors.push(m.text().slice(0, 200)); });
+  page.on('requestfailed', (r) => log.failed.push(`${r.method()} ${new URL(r.url()).pathname}`));
+  page.on('response', (r) => { if (r.status() >= 400) log.failed.push(`${r.status()} ${new URL(r.url()).pathname}`); });
+  consoleLog.set(page, log);
+  return page;
+}
+const close = (page) => page.context().close().catch(() => {});
+const open = async (opts) => watch(await K.open(opts));
+const goto = (page, where) => K.goto(page, where);
+const shoot = (...a) => K.shoot(...a);
+
+/** The header (banner) of the page. */
+function header(page) {
+  return page.locator('header, [role=banner]').first();
+}
 
 /**
- * A job's context: `log` adds a "What I did" line, `saved(detail, files)` marks a save as made,
- * `miss(detail, reason)` leaves it to the agent, `broken(note)` marks the view's page broken.
+ * The header's shop menu: a control in the header named for a shop, "your shop", or "choose a
+ * shop". Opens it and returns { kind, panel, select }; null when there's no such control.
  */
+async function openShopMenu(page) {
+  const head = header(page);
+  const shopWords = /(red hook|fort greene|greenpoint|your shop|choose (a |your )?shop|change shop|select (a )?shop|\bshop:)/i;
+  const skip = /(visit|cart|account|search|newsletter)/i;
+  const select = head.locator('select');
+  for (const h of await select.elementHandles()) {
+    const text = await h.evaluate((el) => `${el.getAttribute('aria-label') ?? ''} ${[...el.labels ?? []].map((l) => l.textContent).join(' ')} ${[...el.options].map((o) => o.textContent).join(' ')}`);
+    if (/greenpoint/i.test(text)) return { kind: 'select', select: h };
+  }
+  const candidates = head.locator('button, [role=button], [role=combobox], summary, a[aria-haspopup], [aria-haspopup]');
+  for (const h of await candidates.elementHandles()) {
+    const name = await h.evaluate((el) => `${el.getAttribute('aria-label') ?? ''} ${el.innerText ?? ''} ${el.getAttribute('title') ?? ''}`.replace(/\s+/g, ' ').trim());
+    const visible = await h.evaluate((el) => el.checkVisibility({ checkVisibilityCSS: true }) && el.getBoundingClientRect().width > 0).catch(() => false);
+    if (!visible || !shopWords.test(name) || skip.test(name)) continue;
+    await h.scrollIntoViewIfNeeded().catch(() => {});
+    await h.click({ timeout: 3000 }).catch(() => {});
+    await sleep(500);
+    const panel = await waitFor(() => page.evaluateHandle(() => {
+      const all = [...document.querySelectorAll('[role=menu], [role=listbox], [role=dialog], dialog[open], [popover], [data-state=open], ul, div, section, nav')];
+      const visible = (el) => el.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true }) && el.getBoundingClientRect().height > 40;
+      const hits = all.filter((el) => visible(el) && /red hook/i.test(el.innerText) && /fort greene/i.test(el.innerText) && /greenpoint/i.test(el.innerText) && el.innerText.length < 2500);
+      hits.sort((a, b) => a.innerText.length - b.innerText.length);
+      return hits[0] ?? null;
+    }).then((x) => x.asElement()), 2500);
+    if (panel) return { kind: 'menu', panel, name };
+  }
+  return null;
+}
 
-async function productPage(ctx, { clock, view, key, store = 'fort-greene', before = true, accordions = false, sizes = PRODUCTS[key].sizes, pickup = [] }) {
+/** In an open shop menu, chooses Greenpoint. Returns the control's name, or null. */
+async function chooseGreenpoint(page, menu) {
+  if (menu.kind === 'select') {
+    const value = await menu.select.evaluate((el) => [...el.options].find((o) => /greenpoint/i.test(o.textContent))?.value ?? null);
+    if (!value) return null;
+    await menu.select.selectOption(value);
+    return 'Greenpoint (select)';
+  }
+  const options = await menu.panel.$$('a, button, [role=menuitem], [role=menuitemradio], [role=option], [role=radio], input[type=radio], label, li');
+  for (const h of options) {
+    const text = await h.evaluate((el) => (el.innerText || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim());
+    if (!/greenpoint/i.test(text) || /red hook|fort greene/i.test(text)) continue;
+    await h.click({ timeout: 3000 }).catch(() => {});
+    return text.slice(0, 60);
+  }
+  return null;
+}
+
+/** Every page of a listing URL, saved as <detail>-p1, -p2, … until a page repeats the one before. */
+async function listingPages(ctx, page, view, prefix, where, max = 6) {
+  let last = null;
+  const saved = [];
+  for (let n = 1; n <= max; n += 1) {
+    await goto(page, `${where}${n > 1 ? `&page=${n}` : ''}`);
+    const text = await page.evaluate(() => (document.querySelector('main') ?? document.body).innerText.replace(/\s+/g, ' ').replace(/page \d+ of \d+/i, '').trim());
+    if (n > 1 && text === last) break;
+    last = text;
+    ctx.saved(`${prefix}-p${n}`, await shoot(page, view, `${prefix}-p${n}`, { saves: FULL }));
+    saved.push(n);
+  }
+  ctx.log(`Opened \`${where}\` and saved ${saved.length === 1 ? 'its one page' : `pages ${saved.join(', ')} (\`&page=n\`), stopping where a page repeated the one before`}.`);
+  return saved.length;
+}
+
+async function productPage(ctx, { clock, view, key, store = FG, before = true, accordions = false, sizes = PRODUCTS[key].sizes, pickup = [] }) {
   const product = PRODUCTS[key];
   const where = `/product/${product.slug}?store=${store}`;
   const page = await open({ clock });
   try {
-    const status = await goto(page, where);
-    if (status >= 400) return ctx.broken(`${where} returned ${status}`);
+    await goto(page, where);
     ctx.log(`Opened the ${product.name.toLowerCase()} page (\`${where}\`) at clock ${clock}.`);
     if (before) {
       ctx.saved(`${key}-before`, await shoot(page, view, `${key}-before`, { saves: OPEN_FULL }));
@@ -144,13 +273,13 @@ async function productPage(ctx, { clock, view, key, store = 'fort-greene', befor
     if (accordions) {
       const opened = await openAllSections(page);
       if (opened.length) {
-        ctx.saved(`${key}-accordions`, await shoot(page, view, `${key}-accordions`, { saves: ['full'] }));
+        ctx.saved(`${key}-accordions`, await shoot(page, view, `${key}-accordions`, { saves: FULL }));
         ctx.log(`Opened its collapsed sections (${opened.map((n) => `"${n}"`).join(', ')}) and saved the page.`);
       } else ctx.miss(`${key}-accordions`, 'the script found no collapsed section on the page');
     }
     for (const size of sizes) {
       const s = size.toLowerCase();
-      await goto(page, where, { settle: false });
+      await goto(page, where);
       const chosen = await chooseSize(page, size);
       if (!chosen) {
         ctx.miss(`${key}-${s}`, `the script found no control for size ${size}`);
@@ -170,51 +299,57 @@ async function productPage(ctx, { clock, view, key, store = 'fort-greene', befor
       }
     }
   } finally {
-    await closeContext(page);
+    await close(page);
   }
 }
 
-/** A cart from empty, each piece added on its own product page. Returns { page, drawer }, or null (and leaves `detail` to the agent). */
+/** Adds one piece on its own page: chooses the size, presses the page's add button, waits for a stored line. Returns null, or why not. */
+async function addOne(page, key, store, size) {
+  const product = PRODUCTS[key];
+  const where = `/product/${product.slug}?store=${store}`;
+  await goto(page, where);
+  const before = await storedPieces(page);
+  if (size) {
+    const chosen = await chooseSize(page, size);
+    if (!chosen) return `the script found no control for size ${size} on ${where}`;
+  }
+  const button = await addButton(page);
+  if (!button) return `the script found no add button on ${where}`;
+  const label = (await button.evaluate((el) => el.innerText.replace(/\s+/g, ' ').trim()).catch(() => '')) || 'add';
+  const clicked = await button.click({ timeout: 4000 }).then(() => true, () => false);
+  if (!clicked) return `the add button ("${label}") on ${where} couldn't be clicked${size ? ` after choosing ${size}` : ''}; the design may offer another way to add it`;
+  const word = product.name.split(/[\s-]+/).find((w) => w.length > 4) ?? product.name;
+  const added = await waitFor(async () => {
+    const now = await storedPieces(page);
+    if (now !== null && before !== null) return now > before;
+    const drawer = await findDrawer(page);
+    return !!drawer && (await drawer.evaluate((el, w) => el.innerText.toLowerCase().includes(w.toLowerCase()), word));
+  }, 5000);
+  if (!added) return `after "${label}" on ${where}, no cart line was stored for the ${product.name.toLowerCase()}${size ? ` in ${size}` : ''}; the design may offer another way to add it`;
+  return { label, where };
+}
+
+async function drawerOf(page) {
+  let drawer = await waitFor(() => findDrawer(page), 3000);
+  if (!drawer && (await openCartFromHeader(page))) drawer = await waitFor(() => findDrawer(page), 3000);
+  return drawer;
+}
+
+/** A cart from empty, each piece added on its own product page. Returns { page, drawer }, or null (and leaves `missing` to the agent). */
 async function buildCart(ctx, clock, cart, missing) {
   const page = await open({ clock });
   const fail = async (reason) => {
     for (const detail of missing) ctx.miss(detail, reason);
-    await closeContext(page);
+    await close(page);
     return null;
   };
   for (const [key, store, size] of CARTS[cart]) {
-    const product = PRODUCTS[key];
-    const where = `/product/${product.slug}?store=${store}`;
-    const status = await goto(page, where, { settle: false });
-    if (status >= 400) {
-      ctx.broken(`${where} returned ${status}`);
-      await closeContext(page);
-      return null;
-    }
-    const before = await storedPieces(page);
-    const chosen = await chooseSize(page, size);
-    if (!chosen) return fail(`the script found no control for size ${size} on ${where}`);
-    const button = await addButton(page);
-    if (!button) return fail(`the script found no add button on ${where}`);
-    const label = (await button.evaluate((el) => el.innerText.replace(/\s+/g, ' ').trim()).catch(() => '')) || 'add';
-    const clicked = await button.click({ timeout: 4000 }).then(() => true, () => false);
-    if (!clicked) return fail(`the add button ("${label}") on ${where} couldn't be clicked after choosing ${size}`);
-    const word = product.name.split(/[\s-]+/).find((w) => w.length > 4) ?? product.name;
-    const added = await waitFor(async () => {
-      const now = await storedPieces(page);
-      if (now !== null && before !== null) return now > before;
-      const drawer = await findDrawer(page);
-      return !!drawer && (await drawer.evaluate((el, w) => el.innerText.toLowerCase().includes(w.toLowerCase()), word));
-    }, 5000);
-    if (!added) return fail(`after "${label}" on ${where}, no cart line was stored for the ${product.name.toLowerCase()} in ${size}`);
-    ctx.log(`Added the ${product.name.toLowerCase()} in ${size} from \`${where}\` ("${label}").`);
+    const done = await addOne(page, key, store, size);
+    if (typeof done === 'string') return fail(done);
+    ctx.log(`Added the ${PRODUCTS[key].name.toLowerCase()} in ${size} from \`${done.where}\` ("${done.label}").`);
     await sleep(300);
   }
-  let drawer = await waitFor(() => findDrawer(page), 3000);
-  if (!drawer && (await openCartFromHeader(page))) {
-    drawer = await waitFor(() => findDrawer(page), 3000);
-    if (drawer) ctx.log('Opened the cart from the header.');
-  }
+  const drawer = await drawerOf(page);
   if (!drawer) return fail('the script found no open cart drawer after adding the pieces');
   await sleep(400);
   return { page, drawer };
@@ -228,7 +363,27 @@ async function cartView(ctx, { view, clock, cart }) {
     ctx.saved(cart, await shoot(built.page, view, cart, { saves: OPEN_FULL, drawer: built.drawer }));
     ctx.log('Saved the open drawer.');
   } finally {
-    await closeContext(built.page);
+    await close(built.page);
+  }
+}
+
+async function addView(ctx, detail) {
+  const [key, store, size] = ADDS[detail];
+  const page = await open({ clock: 'A' });
+  const leave = (reason) => {
+    ctx.miss(detail, reason);
+    ctx.miss(`${detail}-lines`, reason);
+  };
+  try {
+    const done = await addOne(page, key, store, size);
+    if (typeof done === 'string') return leave(done);
+    const drawer = await drawerOf(page);
+    ctx.log(`Started from an empty cart at clock A, opened \`${done.where}\`${size ? `, chose ${size}` : ''} and clicked "${done.label}".`);
+    ctx.saved(detail, drawer ? await shoot(page, 'V10', detail, { saves: OPEN_FULL, drawer }) : await shoot(page, 'V10', detail, { saves: OPEN_FULL }));
+    ctx.saved(`${detail}-lines`, [await K.saveStorage(page, 'V10', `${detail}-lines`, 'st-pickup-cart')]);
+    ctx.log(`Saved the ${drawer ? 'open drawer' : 'page (no drawer opened)'} and the stored cart lines (\`st-pickup-cart\`).`);
+  } finally {
+    await close(page);
   }
 }
 
@@ -243,18 +398,18 @@ async function reserveView(ctx, { view, clock }) {
     await form.name.fill(TEST_NAME);
     await form.phone.fill(TEST_MOBILE);
     const label = (await form.button.evaluate((el) => (el.innerText || el.value || '').replace(/\s+/g, ' ').trim()).catch(() => '')) || 'reserve';
-    const log = contextLog.get(page.context());
+    const log = consoleLog.get(page);
     const errorsBefore = log.errors.length;
     const failedBefore = log.failed.length;
     const startPath = new URL(page.url()).pathname;
     await form.button.click({ timeout: 4000 });
-    ctx.log(`Entered a test name and a 555-01xx mobile number, left the day and time as the drawer set them, and clicked "${label}".`);
+    ctx.log(`Entered a test name and a 555-01xx mobile number, left the rest as the drawer set it, and clicked "${label}".`);
     const outcome = await waitFor(async () => {
       if (new URL(page.url()).pathname !== startPath) return 'page';
       const stillThere = await form.name.evaluate((el) => el.isConnected && el.checkVisibility({ checkVisibilityCSS: true })).catch(() => false);
       return stillThere ? null : 'drawer';
-    }, 6000, 200) ?? 'none';
-    await sleep(500);
+    }, 8000, 200) ?? 'none';
+    await sleep(600);
     if (outcome === 'page') {
       await page.waitForLoadState('load').catch(() => {});
       ctx.saved('confirmation', await shoot(page, view, 'confirmation', { saves: OPEN_FULL }));
@@ -268,24 +423,24 @@ async function reserveView(ctx, { view, clock }) {
       ctx.saved('confirmation', await shoot(page, view, 'drawer', { saves: OPEN_FULL, drawer }), 'drawer');
       const errors = log.errors.slice(errorsBefore);
       const failed = log.failed.slice(failedBefore);
-      ctx.log(`No confirmation appeared within 6 seconds of the click; saved the drawer after the click.${errors.length || failed.length ? ` The browser reported: ${[...failed, ...errors].map((e) => `"${e}"`).join('; ')}.` : ' The browser reported no error.'}`);
+      ctx.log(`No confirmation appeared within 8 seconds of the click; saved the drawer after the click.${errors.length || failed.length ? ` The browser reported: ${[...failed, ...errors].map((e) => `"${e}"`).join('; ')}.` : ' The browser reported no error.'}`);
     }
   } finally {
-    await closeContext(page);
+    await close(page);
   }
 }
 
-async function pageView(ctx, { view, clock, paths }) {
-  const page = await open({ clock });
+/** Pages reached by URL, in one browser: [detail, path, saves?]. */
+async function pageView(ctx, { view, clock, paths, desk, office, customer, who }) {
+  const page = await open({ clock, desk, office, customer });
   try {
-    for (const [detail, where] of paths) {
-      const status = await goto(page, where);
-      if (status >= 400) return ctx.broken(`${where} returned ${status}`);
-      ctx.saved(detail, await shoot(page, view, detail, { saves: ['full'] }));
-      ctx.log(`Opened \`${where}\` at clock ${clock} and saved the whole page.`);
+    for (const [detail, where, saves = FULL] of paths) {
+      await goto(page, where);
+      ctx.saved(detail, await shoot(page, view, detail, { saves }));
+      ctx.log(`${who ? `${who}: ` : ''}opened \`${where}\` at clock ${clock} and saved ${saves.includes('open') ? 'the window and the whole page' : 'the whole page'}.`);
     }
   } finally {
-    await closeContext(page);
+    await close(page);
   }
 }
 
@@ -294,130 +449,259 @@ async function footer(ctx, page, view) {
   if (!(await target.count())) return ctx.miss('footer', 'the script found no footer');
   await target.scrollIntoViewIfNeeded().catch(() => {});
   await sleep(300);
-  ctx.saved('footer', await shoot(page, view, 'footer', { focus: target, text: false }));
+  ctx.saved('footer', await shoot(page, view, 'footer', { focus: target, text: false, fullPage: false }));
   ctx.log('Saved a close-up of the footer.');
+}
+
+async function menuView(ctx, { view, clock, where, before }) {
+  const page = await open({ clock });
+  try {
+    await goto(page, where);
+    if (before) await before(page);
+    const menu = await openShopMenu(page);
+    if (!menu) {
+      ctx.miss('menu', "the script found no control in the header named for a shop (a menu, a select or a button naming the selected shop); the design may not offer one, or names it differently");
+      return null;
+    }
+    ctx.saved('menu', await shoot(page, view, 'menu', { saves: ['open'], settle: false }));
+    ctx.log(menu.kind === 'select'
+      ? `Found a select in the header that lists the shops; saved the header with it (a native select can't be pictured open).`
+      : `Clicked "${menu.name}" in the header and saved the menu that opened.`);
+    return { page, menu };
+  } catch (error) {
+    await close(page);
+    throw error;
+  }
 }
 
 export const JOBS = {
   V01: async (ctx) => {
     const page = await open({ clock: 'A' });
+    const where = `/shop?store=${FG}`;
     try {
-      const status = await goto(page, LISTING);
-      if (status >= 400) return ctx.broken(`${LISTING} returned ${status}`);
+      await goto(page, where);
       ctx.saved('header', await shoot(page, 'V01', 'header', { saves: ['open'] }));
-      ctx.log(`Opened \`${LISTING}\` at clock A and saved the window from the top (the header).`);
+      ctx.log(`Opened \`${where}\` at clock A and saved the window from the top (the header).`);
     } finally {
-      await closeContext(page);
+      await close(page);
     }
+    const opened = await menuView(ctx, { view: 'V01', clock: 'A', where });
+    if (!opened) {
+      ctx.miss('after-greenpoint', 'no shop menu was found to choose Greenpoint in');
+      ctx.miss('store', 'no shop menu was found to choose Greenpoint in');
+      return;
+    }
+    const { page: p2, menu } = opened;
+    try {
+      const startUrl = p2.url();
+      const chosen = await chooseGreenpoint(p2, menu);
+      if (!chosen) {
+        ctx.miss('after-greenpoint', 'the script found no Greenpoint choice in the open menu');
+        ctx.miss('store', 'the script found no Greenpoint choice in the open menu');
+        return;
+      }
+      await waitFor(async () => p2.url() !== startUrl || (await p2.evaluate(() => localStorage.getItem('st-store'))) === 'greenpoint', 4000);
+      await p2.waitForLoadState('load').catch(() => {});
+      await sleep(800);
+      ctx.saved('after-greenpoint', await shoot(p2, 'V01', 'after-greenpoint', { saves: ['full', 's1'] }));
+      ctx.saved('store', [await K.saveStorage(p2, 'V01', 'store', 'st-store')]);
+      ctx.log(`Chose "${chosen}" in the menu; saved the page that followed (\`${new URL(p2.url()).pathname}\`) and the stored shop (\`st-store\`).`);
+    } finally {
+      await close(p2);
+    }
+  },
+  V02: async (ctx) => {
+    const opened = await menuView(ctx, { view: 'V02', clock: 'C', where: `/shop?store=${FG}` });
+    if (opened) await close(opened.page);
   },
   V03: async (ctx) => {
+    const where = `/?store=${FG}`;
+    const page = await open({ clock: 'B' });
+    try {
+      await goto(page, where);
+      ctx.saved('home', await shoot(page, 'V03', 'home', { saves: FULL }));
+      ctx.log(`Opened \`${where}\` at clock B and saved the whole page.`);
+    } finally {
+      await close(page);
+    }
+    const opened = await menuView(ctx, { view: 'V03', clock: 'B', where });
+    if (opened) await close(opened.page);
+  },
+  V04: async (ctx) => {
+    const where = `/?store=${FG}`;
     const page = await open({ clock: 'A' });
     try {
-      const status = await goto(page, LISTING);
-      if (status >= 400) return ctx.broken(`${LISTING} returned ${status}`);
-      const more = await namedControl(page, /^\s*read more\b/i, { roles: ['button'] });
-      if (!more) return ctx.miss('listing', 'the script found no "Read more" button on the listing');
-      await more.click({ timeout: 3000 });
-      await sleep(400);
-      ctx.saved('listing', await shoot(page, 'V03', 'listing', { saves: ['full', 's1', 's2'] }));
-      ctx.log(`Opened \`${LISTING}\` at clock A, clicked "Read more" in the intro, and saved the whole page and the first two screens.`);
-    } finally {
-      await closeContext(page);
-    }
-  },
-  V06: async (ctx) => {
-    const page = await open({ clock: 'C' });
-    try {
-      const status = await goto(page, LISTING);
-      if (status >= 400) return ctx.broken(`${LISTING} returned ${status}`);
-      ctx.saved('listing', await shoot(page, 'V06', 'listing', { saves: ['full', 's1', 's2'] }));
-      ctx.log(`Opened \`${LISTING}\` at clock C and saved the whole page and the first two screens.`);
-      await footer(ctx, page, 'V06');
-    } finally {
-      await closeContext(page);
-    }
-  },
-  'V07-polo': (ctx) => productPage(ctx, { clock: 'A', view: 'V07', key: 'polo', accordions: true, pickup: ['XS', 'M'] }),
-  'V07-alpaca': (ctx) => productPage(ctx, { clock: 'A', view: 'V07', key: 'alpaca', accordions: true }),
-  'V07-drawer': async (ctx) => {
-    const page = await open({ clock: 'A' });
-    const where = `/product/${PRODUCTS.polo.slug}?store=fort-greene`;
-    const leave = (reason) => {
-      ctx.miss('drawer', reason);
-      ctx.miss('cart-lines', reason);
-    };
-    try {
-      const status = await goto(page, where, { settle: false });
-      if (status >= 400) return ctx.broken(`${where} returned ${status}`);
-      const chosen = await chooseSize(page, 'XS');
-      if (!chosen) return leave('the script found no control for size XS');
-      const button = await addButton(page);
-      if (!button) return leave('the script found no add button');
-      const label = (await button.evaluate((el) => el.innerText.replace(/\s+/g, ' ').trim()).catch(() => '')) || 'add';
-      const clicked = await button.click({ timeout: 4000 }).then(() => true, () => false);
-      const stored = clicked ? await waitFor(async () => (await storedPieces(page)) > 0, 4000) : false;
-      const drawer = stored ? await waitFor(() => findDrawer(page), 3000) : null;
-      if (!stored || !drawer) {
-        return leave(clicked
-          ? `after XS and "${label}", the script saw ${stored ? 'a stored line but no open drawer' : 'no stored cart line'}; the design may offer another way to add it`
-          : `the add button ("${label}") couldn't be clicked with XS chosen; the design may offer another way to add it`);
-      }
-      ctx.log(`Started from an empty cart at clock A, opened \`${where}\`, chose XS and clicked "${label}".`);
-      ctx.saved('drawer', await shoot(page, 'V07', 'drawer', { saves: OPEN_FULL, drawer }));
-      ctx.saved('cart-lines', [await saveStorage(page, 'V07', 'cart-lines', 'st-pickup-cart')]);
-      ctx.log('Saved the open drawer and the stored cart lines (`st-pickup-cart`).');
-    } finally {
-      await closeContext(page);
-    }
-  },
-  'V08-trousers': (ctx) => productPage(ctx, { clock: 'A', view: 'V08', key: 'trousers', accordions: true, sizes: ['L'] }),
-  'V08-dress': (ctx) => productPage(ctx, { clock: 'A', view: 'V08', key: 'dress', accordions: true, sizes: [] }),
-  'V08-breton': (ctx) => productPage(ctx, { clock: 'A', view: 'V08', key: 'breton', accordions: true, sizes: ['M'] }),
-  'V08-bag': (ctx) => productPage(ctx, { clock: 'A', view: 'V08', key: 'bag', store: 'red-hook', accordions: true, sizes: [] }),
-  'V09-polo': (ctx) => productPage(ctx, { clock: 'B', view: 'V09', key: 'polo' }),
-  'V09-alpaca': (ctx) => productPage(ctx, { clock: 'B', view: 'V09', key: 'alpaca' }),
-  'V10-dress': (ctx) => productPage(ctx, { clock: 'C', view: 'V10', key: 'dress', sizes: ['S', 'L'] }),
-  'V10-alpaca': (ctx) => productPage(ctx, { clock: 'C', view: 'V10', key: 'alpaca' }),
-  'V11-c1': (ctx) => cartView(ctx, { view: 'V11', clock: 'A', cart: 'c1' }),
-  'V11-c2': (ctx) => cartView(ctx, { view: 'V11', clock: 'A', cart: 'c2' }),
-  'V11-c3': (ctx) => cartView(ctx, { view: 'V11', clock: 'A', cart: 'c3' }),
-  'V11-c4': (ctx) => cartView(ctx, { view: 'V11', clock: 'A', cart: 'c4' }),
-  'V12-c2': (ctx) => cartView(ctx, { view: 'V12', clock: 'B', cart: 'c2' }),
-  'V12-c3': (ctx) => cartView(ctx, { view: 'V12', clock: 'B', cart: 'c3' }),
-  'V13-c3': (ctx) => cartView(ctx, { view: 'V13', clock: 'C', cart: 'c3' }),
-  'V13-c4': (ctx) => cartView(ctx, { view: 'V13', clock: 'C', cart: 'c4' }),
-  V14: (ctx) => reserveView(ctx, { view: 'V14', clock: 'A' }),
-  V15: (ctx) => reserveView(ctx, { view: 'V15', clock: 'C' }),
-  V23: (ctx) => cartView(ctx, { view: 'V23', clock: 'D', cart: 'c2' }),
-  V24: (ctx) => productPage(ctx, { clock: 'D', view: 'V24', key: 'polo', before: false, sizes: ['M'] }),
-  V16: async (ctx) => {
-    const page = await open({ clock: 'A' });
-    try {
-      const where = '/?store=fort-greene';
-      const status = await goto(page, where);
-      if (status >= 400) return ctx.broken(`${where} returned ${status}`);
-      ctx.saved('home', await shoot(page, 'V16', 'home', { saves: ['full'] }));
+      await goto(page, where);
+      ctx.saved('home', await shoot(page, 'V04', 'home', { saves: FULL }));
       ctx.log(`Opened \`${where}\` at clock A and saved the whole page.`);
       const toggle = await namedControl(page, /how pickup works/i, { roles: ['button'] });
       if (!toggle) ctx.miss('bar', 'the script found no "How pickup works" button in the announcement bar');
       else {
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
         await toggle.click({ timeout: 3000 });
         await sleep(500);
-        ctx.saved('bar', await shoot(page, 'V16', 'bar', { saves: ['open'], settle: false }));
+        ctx.saved('bar', await shoot(page, 'V04', 'bar', { saves: ['open'], settle: false }));
         ctx.log('Opened "How pickup works" in the announcement bar and saved the window from the top.');
       }
-      await footer(ctx, page, 'V16');
+      await goto(page, where);
+      await footer(ctx, page, 'V04');
     } finally {
-      await closeContext(page);
+      await close(page);
     }
   },
-  V17: (ctx) => pageView(ctx, { view: 'V17', clock: 'A', paths: [['9mdx', `/reservations${REFS['9mdx']}`], ['4kq2', `/reservations${REFS['4kq2']}`]] }),
-  V18: (ctx) => pageView(ctx, { view: 'V18', clock: 'B', paths: [['9mdx', `/reservations${REFS['9mdx']}`]] }),
-  V19: (ctx) => pageView(ctx, { view: 'V19', clock: 'C', paths: [['n2v7', `/reservations${REFS.n2v7}`]] }),
-  V20: (ctx) => pageView(ctx, { view: 'V20', clock: 'A', paths: [['9mdx', `/preview/messages${REFS['9mdx']}`], ['4kq2', `/preview/messages${REFS['4kq2']}`]] }),
-  V21: (ctx) => pageView(ctx, { view: 'V21', clock: 'C', paths: [['n2v7', `/preview/messages${REFS.n2v7}`]] }),
-  'V22-a': (ctx) => pageView(ctx, { view: 'V22', clock: 'A', paths: [['help-a', '/help?store=fort-greene']] }),
-  'V22-c': (ctx) => pageView(ctx, { view: 'V22', clock: 'C', paths: [['help-c', '/help?store=fort-greene']] }),
+  V05: (ctx) => pageView(ctx, { view: 'V05', clock: 'C', paths: [['home', `/?store=${FG}`]] }),
+  V06: async (ctx) => {
+    const where = `/shop?store=${FG}`;
+    const page = await open({ clock: 'A' });
+    try {
+      await goto(page, where);
+      const more = await namedControl(page, /^\s*read more\b/i, { roles: ['button'] });
+      if (more) {
+        await more.click({ timeout: 3000 }).catch(() => {});
+        await sleep(400);
+      }
+      ctx.saved('listing', await shoot(page, 'V06', 'listing', { saves: ['full', 's1', 's2'] }));
+      ctx.log(`Opened \`${where}\` at clock A${more ? ', clicked "Read more" in the intro,' : ''} and saved the whole page and the first two screens.`);
+    } finally {
+      await close(page);
+    }
+  },
+  V07: async (ctx) => {
+    const where = `/shop?store=${FG}&size=S`;
+    const page = await open({ clock: 'A' });
+    try {
+      const pages = await listingPages(ctx, page, 'V07', 'listing-s', where);
+      let found = null;
+      for (let n = 1; n <= pages && !found; n += 1) {
+        await goto(page, `${where}${n > 1 ? `&page=${n}` : ''}`);
+        const link = page.locator('main a').filter({ hasText: /wide-leg selvedge jeans/i }).first();
+        if (await link.count()) found = { link, n };
+      }
+      if (!found) {
+        ctx.miss('jeans', 'the wide-leg selvedge jeans have no card on the S listing');
+        ctx.miss('jeans-s', 'the wide-leg selvedge jeans have no card on the S listing');
+        return;
+      }
+      await found.link.scrollIntoViewIfNeeded().catch(() => {});
+      await found.link.click({ timeout: 4000 });
+      await page.waitForLoadState('load').catch(() => {});
+      await sleep(800);
+      ctx.saved('jeans', await shoot(page, 'V07', 'jeans', { saves: OPEN_FULL }));
+      ctx.log(`On page ${found.n} of the S listing, clicked the wide-leg selvedge jeans' card; saved the page it opened (\`${new URL(page.url()).pathname}${new URL(page.url()).search}\`).`);
+      const chosen = await chooseSize(page, 'S');
+      if (!chosen) return ctx.miss('jeans-s', 'the script found no control for size S on the jeans page');
+      ctx.saved('jeans-s', await shoot(page, 'V07', 'jeans-s', { saves: OPEN_FULL }));
+      ctx.log(`Chose S ("${chosen.label}") and saved.`);
+    } finally {
+      await close(page);
+    }
+  },
+  V08: async (ctx) => {
+    const page = await open({ clock: 'C' });
+    try {
+      await goto(page, `/shop?store=${FG}`);
+      ctx.saved('listing', await shoot(page, 'V08', 'listing', { saves: ['full', 's1', 's2'] }));
+      ctx.log(`Opened \`/shop?store=${FG}\` at clock C and saved the whole page and the first two screens.`);
+      await listingPages(ctx, page, 'V08', 'listing-s', `/shop?store=${FG}&size=S`);
+    } finally {
+      await close(page);
+    }
+  },
+  V09: (ctx) => pageView(ctx, {
+    view: 'V09', clock: 'A', paths: [
+      ['new', `/new?store=${FG}`], ['collection', `/collections/${S.collection}?store=${FG}`],
+      ['brand', `/brands/${S.greenpointBrandSlug}?store=${FG}`], ['search', `/search?q=${S.search}&store=${FG}`],
+    ],
+  }),
+  'V10-polo': (ctx) => productPage(ctx, { clock: 'A', view: 'V10', key: 'polo', accordions: true, pickup: ['XS', 'M'] }),
+  'V10-alpaca': (ctx) => productPage(ctx, { clock: 'A', view: 'V10', key: 'alpaca', accordions: true }),
+  ...Object.fromEntries(Object.keys(ADDS).map((d) => [`V10-${d}`, (ctx) => addView(ctx, d)])),
+  'V11-trousers': (ctx) => productPage(ctx, { clock: 'A', view: 'V11', key: 'trousers', accordions: true, before: false, sizes: ['L'] }),
+  'V11-dress': (ctx) => productPage(ctx, { clock: 'A', view: 'V11', key: 'dress', accordions: true, sizes: [] }),
+  'V11-breton': (ctx) => productPage(ctx, { clock: 'A', view: 'V11', key: 'breton', accordions: true, sizes: ['M'] }),
+  'V11-bag': (ctx) => productPage(ctx, { clock: 'A', view: 'V11', key: 'bag', store: 'red-hook', accordions: true, sizes: [] }),
+  'V12-polo': (ctx) => productPage(ctx, { clock: 'B', view: 'V12', key: 'polo', before: false }),
+  'V12-alpaca': (ctx) => productPage(ctx, { clock: 'B', view: 'V12', key: 'alpaca', before: false }),
+  'V13-dress': (ctx) => productPage(ctx, { clock: 'C', view: 'V13', key: 'dress', sizes: ['S', 'L'] }),
+  'V13-alpaca': (ctx) => productPage(ctx, { clock: 'C', view: 'V13', key: 'alpaca', before: false }),
+  V14: (ctx) => productPage(ctx, { clock: 'D', view: 'V14', key: 'polo', before: false, sizes: ['M'] }),
+  'V15-c1': (ctx) => cartView(ctx, { view: 'V15', clock: 'A', cart: 'c1' }),
+  'V15-c2': (ctx) => cartView(ctx, { view: 'V15', clock: 'A', cart: 'c2' }),
+  'V15-c3': (ctx) => cartView(ctx, { view: 'V15', clock: 'A', cart: 'c3' }),
+  'V15-c4': (ctx) => cartView(ctx, { view: 'V15', clock: 'A', cart: 'c4' }),
+  'V16-c2': (ctx) => cartView(ctx, { view: 'V16', clock: 'B', cart: 'c2' }),
+  'V16-c3': (ctx) => cartView(ctx, { view: 'V16', clock: 'B', cart: 'c3' }),
+  'V17-c3': (ctx) => cartView(ctx, { view: 'V17', clock: 'C', cart: 'c3' }),
+  'V17-c4': (ctx) => cartView(ctx, { view: 'V17', clock: 'C', cart: 'c4' }),
+  V18: (ctx) => cartView(ctx, { view: 'V18', clock: 'D', cart: 'c2' }),
+  V19: (ctx) => reserveView(ctx, { view: 'V19', clock: 'A' }),
+  V20: (ctx) => reserveView(ctx, { view: 'V20', clock: 'C' }),
+  'V21-a': (ctx) => pageView(ctx, { view: 'V21', clock: 'A', paths: [['9mdx-a', lookup('ST-9MDX')], ['4kq2-a', lookup('ST-4KQ2')]] }),
+  'V21-b': (ctx) => pageView(ctx, { view: 'V21', clock: 'B', paths: [['9mdx-b', lookup('ST-9MDX')]] }),
+  V22: (ctx) => pageView(ctx, { view: 'V22', clock: 'C', paths: [['n2v7', lookup('ST-N2V7')]] }),
+  V23: (ctx) => pageView(ctx, {
+    view: 'V23', clock: 'A', customer: S.customers.CU1, who: 'Signed in as CU1', paths: [
+      ['overview', '/account'], ['reservation', '/account/reservations/ST-9MDX'], ['purchases', '/account/purchases'],
+      ['wishlist', '/account/wishlist'], ['alerts', '/account/alerts'],
+    ],
+  }),
+  'V24-cu4': (ctx) => pageView(ctx, { view: 'V24', clock: 'A', customer: S.customers.CU4, who: 'Signed in as CU4', paths: [['cu4-overview', '/account']] }),
+  'V24-cu7': (ctx) => pageView(ctx, { view: 'V24', clock: 'A', customer: S.customers.CU7, who: 'Signed in as CU7', paths: [['cu7-change', `/account/reservations/${S.cu7Split}/change`]] }),
+  'V25-cu6': (ctx) => pageView(ctx, { view: 'V25', clock: 'A', customer: S.customers.CU6, who: 'Signed in as CU6', paths: [['cu6-hems', '/account/hems'], ['cu6-hem', `/account/hems/${S.hems.fortGreene}`]] }),
+  'V25-cu3': (ctx) => pageView(ctx, { view: 'V25', clock: 'A', customer: S.customers.CU3, who: 'Signed in as CU3', paths: [['cu3-overview', '/account'], ['cu3-reservations', '/account/reservations']] }),
+  'V26-a': (ctx) => pageView(ctx, { view: 'V26', clock: 'A', paths: [['help-a', `/help?store=${FG}`], ...HELP_A.map((s) => [`${s}-a`, `/help/${s}?store=${FG}`])] }),
+  'V26-c': (ctx) => pageView(ctx, { view: 'V26', clock: 'C', paths: [['help-c', `/help?store=${FG}`], ...HELP_C.map((s) => [`${s}-c`, `/help/${s}?store=${FG}`])] }),
+  ...Object.fromEntries(SHOPS.map((shop) => [`V27-${shop}`, (ctx) => pageView(ctx, { view: 'V27', clock: 'A', desk: shop, who: `Desk at ${shop}`, paths: [[`today-${shop}`, '/desk', OPEN_FULL]] })])),
+  ...Object.fromEntries(['red-hook', 'greenpoint'].map((shop) => [`V28-${shop}`, (ctx) => pageView(ctx, { view: 'V28', clock: 'C', desk: shop, who: `Desk at ${shop}`, paths: [[`today-${shop}`, '/desk', OPEN_FULL]] })])),
+  'V29-a': (ctx) => pageView(ctx, { view: 'V29', clock: 'A', desk: FG, who: 'Desk at fort-greene', paths: [['h7b3-fort-greene-a', '/desk/reservations/ST-H7B3']] }),
+  'V29-c': (ctx) => pageView(ctx, { view: 'V29', clock: 'C', desk: 'red-hook', who: 'Desk at red-hook', paths: [[`${short(S.splitAtCRedHook)}-red-hook-c`, `/desk/reservations/${S.splitAtCRedHook}`]] }),
+  V30: async (ctx) => {
+    const page = await open({ clock: 'A', desk: FG });
+    try {
+      await goto(page, '/desk/stock');
+      ctx.saved('stock', await shoot(page, 'V30', 'stock', { saves: FULL }));
+      ctx.log('Desk at fort-greene: opened `/desk/stock` at clock A and saved it.');
+      const box = page.locator('main').getByRole('searchbox').or(page.locator('main input[type=search], main input[name*=piece i], main input[placeholder*=search i]')).first();
+      if (!(await box.count())) {
+        ctx.miss('stock-polo', 'the script found no search box on the stock page');
+        ctx.miss('stock-polo-detail', 'the script found no search box on the stock page');
+        return;
+      }
+      await box.fill('polo');
+      const submit = page.locator('main').getByRole('button', { name: /search/i }).first();
+      if (await submit.count()) await submit.click({ timeout: 3000 }).catch(() => box.press('Enter'));
+      else await box.press('Enter');
+      await sleep(1200);
+      ctx.saved('stock-polo', await shoot(page, 'V30', 'stock-polo', { saves: FULL }));
+      ctx.log('Typed "polo" in the stock search and searched; saved the result.');
+      const detail = page.locator('main a, main [role=button], main button').filter({ hasText: /cashmere polo jumper/i }).first();
+      if (!(await detail.count())) return ctx.miss('stock-polo-detail', 'the result has no link or button named for the polo');
+      const before = page.url();
+      await detail.click({ timeout: 3000 }).catch(() => {});
+      await sleep(1000);
+      const changed = page.url() !== before;
+      ctx.saved('stock-polo-detail', await shoot(page, 'V30', 'stock-polo-detail', { saves: FULL }));
+      ctx.log(`Clicked the polo in the result${changed ? ` (it opened \`${new URL(page.url()).pathname}\`)` : ''} and saved.`);
+    } finally {
+      await close(page);
+    }
+  },
+  'V31-rail': (ctx) => pageView(ctx, { view: 'V31', clock: 'A', desk: 'red-hook', who: 'Desk at red-hook', paths: [['rail-red-hook', '/desk/rail']] }),
+  'V31-picklist': (ctx) => pageView(ctx, { view: 'V31', clock: 'A', desk: FG, who: 'Desk at fort-greene', paths: [['picklist-fort-greene', '/desk/print/picklist']] }),
+  'V31-day': (ctx) => pageView(ctx, { view: 'V31', clock: 'A', desk: 'greenpoint', who: 'Desk at greenpoint', paths: [['day-greenpoint', '/desk/day']] }),
+  V32: (ctx) => pageView(ctx, { view: 'V32', clock: 'A', desk: FG, who: 'Desk at fort-greene', paths: [['slip-fort-greene', '/desk/print/slip/ST-H7B3']] }),
+  'V33-count': (ctx) => pageView(ctx, { view: 'V33', clock: 'B', desk: 'greenpoint', who: 'Desk at greenpoint', paths: [['count-sheet-greenpoint', '/desk/counts?mode=sheet']] }),
+  'V33-deliveries': (ctx) => pageView(ctx, { view: 'V33', clock: 'B', desk: FG, who: 'Desk at fort-greene', paths: [['deliveries-fort-greene', '/desk/deliveries']] }),
+  V34: (ctx) => pageView(ctx, { view: 'V34', clock: 'A', desk: FG, who: 'Desk at fort-greene', paths: ['returns', 'gift-cards', 'issues', 'events', 'requests'].map((d) => [d, `/desk/${d}`]) }),
+  V35: (ctx) => pageView(ctx, { view: 'V35', clock: 'A', desk: FG, who: 'Desk at fort-greene', paths: [['hems-fort-greene', '/desk/hems']] }),
+  V36: (ctx) => pageView(ctx, { view: 'V36', clock: 'A', office: 'owner', who: 'Office as the owner', paths: ['ST-9MDX', 'ST-4KQ2', cu4Ref].map((ref) => [short(ref), preview(ref)]) }),
+  V37: (ctx) => pageView(ctx, { view: 'V37', clock: 'C', office: 'owner', who: 'Office as the owner', paths: [['n2v7', preview('ST-N2V7')]] }),
+  V38: (ctx) => pageView(ctx, { view: 'V38', clock: 'A', office: 'owner', who: 'Office as the owner', paths: Object.values(S.hems).map((ref) => [`hem-${ref.toLowerCase().replace(/^hm-/, '')}`, `/office/messages/preview?hem=${ref}`]) }),
+  V39: (ctx) => pageView(ctx, {
+    view: 'V39', clock: 'B', office: 'owner', who: 'Office as the owner',
+    paths: [S.digest.customer, S.digest.control].filter(Boolean).map((id) => [`digest-${id.toLowerCase()}`, `/office/messages/preview?digest=${id}&week=${S.digest.week}`]),
+  }),
+  V40: (ctx) => pageView(ctx, { view: 'V40', clock: 'A', office: 'owner', who: 'Office as the owner', paths: [['reports', '/office/reports'], ['staff', '/office/staff'], ['merchandising', '/office/catalog/merchandising']] }),
 };
 
 // Every scripted save names a job, and every job is defined.
