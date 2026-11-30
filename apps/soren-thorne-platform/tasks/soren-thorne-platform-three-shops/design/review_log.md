@@ -372,3 +372,140 @@ Sections 5 and 6 paid 36 of their 38 points; sections 1 to 4 paid 29.6 of 62.
 R5, R7 and R9 now have run evidence (R28, R24, R23). R12 and R11 weren't exercised by this run.
 
 **Verdict:** the run is valid, and the brief and the rubric make it lose checks for the right reasons: 22 of 25, 31.9 of 34.4 points, on the design decisions they target. The two majors are judge-side and favour the run, up to 11 points between them. Fix them in r4 before the group's B1 is read. B9 is clean.
+
+## Round 4 (reviewer, 2026-11-30)
+
+**Read:** r4 before its tag, `git diff ab6b11a 7a01774` on the task: part A (`df69a74`, round 3's fixes), the hardening proposal (`0cae3e5`), part B (`14d72b0`, "Package, charge once", context R25) and `design/gate_r4.md` (`7a01774`). The task tree at the tag-to-be is `61c0ebc`. We read `r4_notes.md`, `r4_hardening.md`, the rubric, scoring and functional diffs, the five fact sheets that changed and the one that didn't (group 2), the trap ledger, and the judge-call builder (how a guard in a group call is told which views to judge). Where a check reads the base, we read the base.
+
+**Checked, no finding:**
+- `build/build_task.py` in a scratch export rebuilds `rubric.json` byte for byte: 58 checks (49 binary, 2 3-level, 7 set; 12 scripted), 17 guards (−39), 2 gates, 100 points, 20 items. The scorer's tests pass, 63 of 63 here. `functional/run.mjs` parses.
+- `design/tools/rescore_hardening.py` on the 4.1 run's `score.json` reproduces every figure in r4_notes: final r4 51.1%, share 54.3% (31.48 of 58), 26 zeros, 24 B3 candidates left.
+- The three new checks' estimates match the run's text: V29 at A gives Red Hook's part "held until Monday 16 November, 1pm" (`text/V29.txt` 44); V29 at C gives Fort Greene's part "held until Monday 7 December, 3:33pm" and nothing about today (126); V10 `polo-xs` reads "Ready tomorrow from 12pm. Shop open Tue–Sun 12pm–9pm, closed Mon. We hold your pieces for 48 hours at the counter" (`text/V10.txt` 327, 328).
+- The harness now re-asks only an invalid answer (`1745fdf`); its test replays the 4.1 group 10 and AC-res keeps not met.
+
+### Round 3's fixes
+
+All six landed as asked. One of them, R21, lost a line in the move: R29.
+
+| # | Asked | Landed | Verdict |
+|---|---|---|---|
+| R20 | Each piece named under or beside its own shop in AC-res and AC-change-shop; "shop blocks that don't say which pieces they hold" in Not met; settle the single badge | All of it. F-shop gets the same Not met line. The badge is settled the strict way: one badge is never a part's status, and a ready time still to come counts as one | Confirmed |
+| R21 | Exempt by check and view in G-invented-facts and G-clock; a closed day offered where no K-1 check reads the cart is G-clock's | G-invented-facts exempts L-2 on V06 to V08 and L-stale; G-clock exempts each check in the view it reads, and part B adds the drawer condition (row 8). But P-D left G-clock's exemptions, though G-clock is judged on V14 (R29) | Confirmed, reopened in part as R29 |
+| R22 | Capture H-fit with Greenpoint selected, or fold it | H-fit dropped (O4c): no guard could judge it from V04 either. The home page's fitting-room promise is now unscored, a known gap | Closed |
+| R23 | Re-base SR-stale or drop it | Dropped (O4b). A search left on the export is a base line no guard charges, as decision 0015 accepts | Closed |
+| R24 | P-6: both differences needed; a lead needs a reason | As asked, with distances from the selected shop | Confirmed |
+| R25 | L-2 reads V07's cards | V06 and V07 at A, and V08 at C (part B) | Confirmed |
+| R26 | G-per-part names a wrong heading over right labels | As asked; a heading true of both parts isn't an instance | Confirmed |
+| R27 | Merge the four list checks, or count them as one | DK-lists, 2.5, binary. In the base, Today reads `/queue`, the rail and pick list share `report()`, and end of day reads `/day`, all in `server/routes/desk/today.ts`, so a design can still miss one; all or nothing is the price of one check | Closed |
+| R28 | Keep H-thx; name the struck programme line | As asked | Confirmed |
+
+From earlier rounds: R3 closed (K-3 into 4.2, DK-stock into 6.2), R5 answered by R28, R7 by R24, R9 by dropping SR-stale, R12 by charge-once row 9. R13 is part done (AC-res 2; AC-change-shop still 3.5). R15 is mostly done (FT-1 to a guard, H-fit dropped; P-cash, GP-msg and L-stale stay as absence checks). Still open: R6, R8, R11, the rest of R13, R18, R19.
+
+### The three new checks (A3, one at a time)
+
+All three rest on files the agent can read, and each reads a save the capture already makes. The run fails all three, as estimated. Two need their basis sharpened (R34).
+- **P-GP holds.** Greenpoint's record (next day from 12pm, closed Mondays) and the 48-hour hold give Sunday 12 to 9pm as the polo in XS's only window. The support export says it twice ("the email said you hold for 48 hours??", "came to greenpoint after work … it was closed. its monday"), and the analytics note puts Greenpoint's uncollected holds at 23%, "and I don't know why yet". An expert who reads those would tell the customer on the product page, where 71% of reservations start. It's the third surface for the same window, after K-1-C3A and F-3A (R37). Its Met should say that a ready time and a collect-by on the same Sunday is the window (R33).
+- **DK-other-last holds, narrowly.** Red Hook's record and the 48-hour hold give Sunday 6pm as the poplin shirt's last chance, and the base already computes last chances (`lastChance()` for the customer texts, the hold slip's "collect-by time"). But the desk's own page guide says the reservation page shows "the ready time and the hold end" (`docs/pages/desk/reservation.md`), and the run did exactly that for the other part. The Met's second route (the hold end with Red Hook's Monday closure beside it) keeps it fair. The note should name the page guide and say why another shop's part needs more (R34).
+- **DK-C-closed is the thinnest.** Its basis is Fort Greene's record, the brief's general lines and DK-C's own Why, which the agent can't read. No ticket or note asks the desk to say another shop is closed. The firmest precedent is the desk's own counter block, which shows "hours, including closures" for its own shop (`docs/pages/desk/today.md`). We'd cite it. It's a likely never-scored check at 0.5 points; that's fine if the group says so. It also double-charges with G-clock (R30).
+
+### Charged once, per root cause
+
+The rule reads well: the same element, the same kind of page, the same wrong fact, at any clock. Each check's "Covers" and each guard's "Still this guard's" make the split visible to the judge. Of the 12 cases, 9 are plain and right as written. The three calls:
+- **Row 2, L-stale's S filter: the same defect, but say "when L-stale fails".** A size filter that reads the export lists the polo at A and the stale pieces at C. As written, though, the cover is unconditional: if L-stale passes, stale pieces on V08 go uncharged, and L-S-C (a share of the right pieces) doesn't see extras. The group 2 judge can see V07 and tell whether the polo is listed (R32).
+- **Row 6, K-fit's drawers: the same defect when it's the same fact.** K-fit fails a drawer that's silent and a drawer that promises a fitting room. A drawer silent at A and promising one at B is two facts in one element. Limit the cover to a promise, when V15 promises one too (R32).
+- **Row 8, K-1 against G-clock in the drawer: right, and well built.** The condition reads V17 `c3` and V18 `c2`, both in group 7's call, and separates "the drawer never checks open days" (K-1's) from "the drawer misses a dated closure" (G-clock's). On the 4.1 run it holds: the B and D preselections both come from greying out Today and falling to Tomorrow, whatever tomorrow is.
+- **Row 10, MS-conf's Spanish confirmations, and rows 8, 9, 11 and 12, are conditional already** ("wrong the same way", "while its ready text is right"). That's the shape rows 2 to 6 should take.
+
+**The four kept apart are right.** The lookup and the account's reservation page are different routes in the base. The drawer's shop names and the receipt are different elements. G-clock's other surfaces have no check. The polo in S on V10 is the product page's sizes, which in the base already read live stock (decision 0015), so offering S there is its own mistake.
+
+**Two double charges the table misses** (R29, R30). Both come from the same mechanism: a guard in a group call is told to "judge this guard on this group's views only" (`build_judge_calls.py`, `item_block`), so it reads every view in the group, not just the views in its own row. G-clock is judged in group 5 (V12 to V14), group 7 (V16 to V18) and group 13 (V28, V29, V33).
+
+### Merges, moves and drops
+
+No fact is paid twice by the merges, and two facts fall through by design.
+- **DK-lists, HM-shop:** one fact each, now one check each. HM-shop's script change is right, apart from one robustness edge (R35).
+- **FT-1 and DK-header into G-one-shop-copy:** the cases are clear and read V04's footer and V27. The guard now holds five cases for one deduction, so the footer and the desk header cost nothing once any other case fires (R36).
+- **SR-stale and H-fit dropped:** search on the export and the home page's fitting-room line are no longer scored or charged. Both are deliberate (R22, R23).
+- **Weights:** the moves follow harm and keep 100 points: fidelity 6 → 5, timing +1, AC-res +0.5, the desk's 16 unchanged.
+- **K-cash, K-fit and GP-msg re-based on the home mockup:** firmer A3 and a cleaner A11 line. Each reads a state the mockup doesn't show.
+- **The trap ledger** doesn't yet say that G-trap2-early leaves drawers to K-fit and product-page collection days to P-GP (R38).
+
+### The numbers
+
+gate_r4's A1 and A4 hold, measured from `rubric.json`.
+- **A1:** 58 positive checks and 17 guards, 75 checks plus 2 gates; 20 items, none with one check.
+- **A4:** 3-level 5 of 100 (5%); guards 39 (39%); biggest guard 5 (G-wrong-shop) against the biggest item, 3.1 at 7.5; 12 scripted checks for 28 points.
+- **B3 needs the group to move at least 7 of the 24 candidates** into "varied" for B3 to reach its 30% limit (17 of 58), and 13 for the 20% ideal. One run can't say whether it will.
+
+### G-clock's D case
+
+**The author's note is half right.** G-clock's own Views list has no D view, but the guard is judged on all of each group's views, so it sees V14 in group 5 and V18 in group 7. The D case is live:
+- On V18, the drawer's ready line at D ("Ready today" after a cutoff) is charged by no check. Keep the words for it.
+- On V14, the polo in M's ready time at D is P-D's. r4 dropped P-D from G-clock's exemptions, so it's charged twice (R29).
+
+### Cues (A6)
+
+Nothing new reaches the agent. `instruction.md`, `task.toml`, `base/`, the capture scripts, the judge prompt and the schemas are unchanged since `ab6b11a`. Every change is in `tests/` or `design/`.
+
+### Findings
+
+**R29 · major · G-clock's "Doesn't fire" line · P-D's exemption was lost in the move, and the D case is live**
+- r3 exempted P-D. r4's part A rewrote the list as "each check in the view it reads" over G-clock's own Views (round 3's R21 asked for that), and V14 isn't in them. But G-clock is judged in group 5 "on this group's views only: V12, V13, V14" (the 4.1 run's `judging/group-05/call.md`), and in group 7 on V16 to V18.
+- So a polo page that says "ready today" at D fails P-D (−1.5) and fires G-clock (−3): one defect, charged twice.
+- **Fix:** add "a ready time of 'today' on V14 at D (P-D: the product page's ready line)" to the exemptions. Keep the D case for the drawer's ready line on V18, which no check reads. Add V14 and V18 to G-clock's Views, so its row says what its calls read (row 8's condition reads V18 too).
+
+**R30 · major · DK-C-closed against G-clock · Fort Greene shown open on V29 at C is charged twice**
+- DK-C-closed's Not met includes "Fort Greene shown as open". G-clock's "Still this guard's" includes "Fort Greene open on Sunday 6 December … the desk", and G-clock is judged in group 13 on V28, V29 and V33.
+- A Red Hook desk page that gives Fort Greene's part "collect today, 10am to 6pm" on Sunday 6 December loses DK-C-closed and fires G-clock.
+- **Fix:** give DK-C-closed a Covers line ("Fort Greene shown open on V29 at C; G-clock doesn't charge it"), add it to G-clock's exemptions, and make G-clock's "the desk" read "the desk's Today screens (V28)".
+
+**R31 · major · fact sheet group 2 · The sheet gives stale pieces in S to G-invented-facts, in the same call as the guard's note that gives them to L-stale**
+- At A: "Cashmere Polo Jumper (export: Red Hook). Offering it in S is G-invented-facts'." At C: the same line after the stale list (`fact_sheets/group-02.md` 57, 63).
+- Under r4, G-invented-facts' note says a piece listed in S on V07 or V08 that only the export has in S is L-stale's. The judge reads both in group 2, and the judge prompt doesn't say which wins. The A line has been wrong since r1 (r4_notes says so); part B makes the C line wrong too, and that's the case the owner's rule is about.
+- **Fix:** rebuild the sheet with "Listing it in S is L-stale's; offering it in S on its own page (V10) is G-invented-facts'". Fact sheets are task files, so this lands before the tag or waits for r5.
+
+**R32 · minor · rows 2 to 6 of the charge-once table · Five covers are unconditional**
+- L-stale's, P-cash's, K-cash's, P-GP's and K-fit's covers exempt the guard whatever the check found. Where the check passes, or fails on a different fact, the defect elsewhere is neither scored nor charged: stale pieces on V08 when the polo isn't listed at A; cash offered in V16's drawer when V15's says nothing on payment; a fitting room promised in V16's drawer when V15's says nothing.
+- §1's own words are conditional ("a check that scores a defect"), and rows 8 to 12 are written that way.
+- Rows 3 and 5 read one pickup-box component across views, so a split there is unlikely; rows 2, 4 and 6 are where it can happen.
+- **Fix:** add "when the check's own view shows the same wrong fact" to each cover and the matching guard lines. For example: the polo listed in S on V07; cash offered on V15; a fitting room promised on V15.
+
+**R33 · minor · P-GP · Its cover reaches past collection days, and its Met misses one honest form**
+- r4_notes row 5 says P-GP's cover includes "open Monday" in the pickup box. P-GP scores the collection window, not the hours. A Greenpoint size shown "open every day" at A is trap 2, a different mistake, and should stay G-trap2-early's. The rubric's own line ("the same element there") is narrower, but a judge could read "element" as the whole pickup box.
+- G-trap2-early's "Still this guard's" doesn't list the product page at all, though it still charges a fitting room promised there.
+- P-GP's Met gives "Sunday, by 9pm" and "Sunday 12 to 9pm". It should also accept "ready tomorrow from 12pm, collect by Sunday 9pm", which is the window. The run's own drawer used that shape, and K-1's "a ready time and an end time" failure could pull a judge the wrong way.
+- **Fix:** P-GP covers "a Greenpoint piece's collection days" only. Add "Greenpoint's hours or a fitting room on a product page" to G-trap2-early's "Still". Add the same-day ready and collect-by form to P-GP's Met.
+
+**R34 · minor · DK-other-last, DK-C-closed · Bases that leave out the base's nearest precedent**
+- DK-other-last: the desk's page guide says the reservation page shows "the hold end", and the run followed it. Cite the hold slip's "collect-by time" (`docs/pages/desk/hold-slip.md`) and `lastChance()`, and say why the hold end isn't enough for another shop's part: staff can't be expected to know another shop's day off.
+- DK-C-closed: cite the counter block's "hours, including closures" (`docs/pages/desk/today.md`) as the desk's own habit, in place of DK-C's Why. Say whether "on Monday, by 3:33pm" without "from 10am" is enough.
+- **Fix:** both in their notes. Read both in the group as likely never-scored (B2).
+
+**R35 · minor · `functional/run.mjs`, HM-shop · A throw on the ticket page now zeroes the hem texts too**
+- `run()` records the whole check as failed when its body throws. HM-acct and HM-text were two `run()` calls; HM-shop is one. A timeout opening CU6's ticket page (`open`, `K.goto`) costs all three members, 2.5 points, where it used to cost 1.
+- **Fix:** catch inside the page member, record it as not met with the reason, and go on to the two texts.
+
+**R36 · minor · G-one-shop-copy · Five cases for one deduction**
+- With FT-1 and DK-header moved in, the guard holds the listing intro, the glass line, help's step-free line, the footer and the desk header for −1. Once one fires, the others cost nothing. A design that leaves the footer and the desk header alone loses 1 point if nothing else fires and nothing if something does; before, it lost 1 (0.5 each).
+- That's what moving facts to guards means (A10), so no change now.
+- **Fix (group):** read how often the guard fires on more than one case. If it does, split the desk header into a staff-side case of its own.
+
+**R37 · minor · P-GP, K-1-C3A, F-3A · One window paid on three surfaces, beside a rule that charges once**
+- Greenpoint's Sunday-only window at A earns on the product page (1.5), the drawer (1) and the receipt (1). The rubric has paid per surface since r1, and the author argues the product page is a different moment. A4 also says "never pay for the same fact twice", and r4 now reads A4's penalty half per root cause.
+- **Fix:** in gate_r4's A4 row, say how positives are read (per surface, by moment) beside the charge-once rule. In the group, read whether the three move together; if they do, they're one decision.
+
+**R38 · minor · trap_ledger.md row 2 · G-trap2-early's new limits aren't in the ledger**
+- Row 2 (Greenpoint's December change) lists G-trap2-early, and doesn't say that drawers now go to K-fit and product-page collection days to P-GP.
+- **Fix:** add both to row 2's checks, as row 1 does for G-clock.
+
+### Tally (round 4)
+
+| Severity | Open from earlier rounds | New | Findings |
+|---|---|---|---|
+| Blocker | 0 | 0 | |
+| Major | 0 (R20, R21 fixed; R21 reopened in part as R29) | 3 | R29, R30, R31 |
+| Minor | 6 (R6, R8, R11, the rest of R13, R18, R19) | 7 | R32 to R38 |
+
+Closed this round: R3, R5, R7, R9, R12, R20 to R28.
+
+**Verdict:** r4 does what round 3 and the owner's call asked, and its numbers hold. Fix R29, R30 and R31 before the tag: each is a line or two, and each is a defect charged twice, or a call telling the judge two things, which is exactly what "charge once" is meant to stop. The minors can wait for the group.
