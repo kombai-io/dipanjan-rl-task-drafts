@@ -15,6 +15,20 @@ export const REPO = (() => {
 })();
 /** A path from harness.json: absolute as it is, or relative to the repo. */
 export const repoPath = (value) => (typeof value === 'string' ? path.resolve(REPO, value) : value);
+/**
+ * A path's spellings, longest first: as given, and on macOS its other one, since /tmp and /var are
+ * links into /private. A tool that resolves the link writes /private/tmp/…, so a swap of the path
+ * for a placeholder has to take that whole, or it leaves `/private<site>`.
+ */
+export function pathSpellings(p) {
+  const out = new Set([p]);
+  const linked = /^\/private(\/(?:tmp|var)(?:\/|$).*)$/.exec(p);
+  if (linked) out.add(linked[1]);
+  else if (/^\/(?:tmp|var)(?:\/|$)/.test(p)) out.add(`/private${p}`);
+  return [...out].sort((a, b) => b.length - a.length);
+}
+/** A text with every spelling of a path swapped for a placeholder. */
+export const swapPath = (text, p, to) => pathSpellings(p).reduce((out, form) => out.split(form).join(to), text);
 // Run workspaces (each run's eval/, screenshots included, and RUN.md) live in the repo's ignored
 // _runs/. A run's record, without screenshots, is copied to its task's runs/ folder and committed
 // there (lib/publish.mjs): <app>/tasks/<task>/runs/<run>/ for a task in this repo, else the

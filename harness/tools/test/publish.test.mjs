@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import os from 'node:os';
 import path from 'node:path';
 import { scrubText, localUsers } from '../lib/publish.mjs';
+import { pathSpellings } from '../lib/util.mjs';
 
 const NAME = 'quillonmarr';
 // An absolute path from its parts, so the public scan doesn't read this file as holding a local path.
@@ -67,4 +68,36 @@ test("by default, this machine's own names, read at run time", () => {
     assert.match(out, /^drwxr-xr-x@ 25 user {2}wheel 800 Nov 30 07:30 \.$/m);
     assert.match(out, /-Users-user--code-workspace\//);
   }
+});
+
+test("a repo path with a home folder in it is left as it is; only an absolute /Users/… or /home/… is a home", () => {
+  for (const kept of [
+    'apps/web/src/features/home/HomePage.tsx',
+    'diff --git a/apps/web/src/features/home/Hero.tsx b/apps/web/src/features/home/Hero.tsx',
+    "import { Hero } from '../features/home/Hero';",
+    "import('./features/home/Hero').then((module) => module.Hero)",
+    '<checkout>/apps/web/src/features/home/Hero.tsx',
+    '~/home/notes.md',
+    'my.home/x and my-home/x',
+    ['app', 'Users', 'x.ts'].join('/'),
+  ]) {
+    assert.equal(scrubText(kept, { users: [] }), kept, kept);
+  }
+  assert.equal(scrubText(`a /Users/${NAME}/x, "/home/${NAME}/y" (/Users/${NAME}/z) =/home/${NAME}`, { users: [] }), 'a ~/x, "~/y" (~/z) =~');
+  assert.equal(scrubText(`/Users/${NAME}/x`, { users: [] }), '~/x', 'at the start of the text');
+  assert.equal(scrubText(`file:///Users/${NAME}/x`, { users: [] }), 'file://~/x');
+});
+
+test("the checkout's /private spelling is rewritten whole, even once the checkout is gone", () => {
+  const checkout = abs('tmp', 'code', '0a1b2c3d', 'soren-thorne'); // never made, as a removed checkout
+  const linked = `/private${checkout}`;
+  assert.equal(scrubText(`cd ${linked} && ls ${checkout}/src`, { checkout, users: [] }), 'cd <checkout> && ls <checkout>/src');
+  assert.equal(scrubText(`start the command with \`cd ${linked}\`.`, { checkout, users: [] }), 'start the command with `cd <checkout>`.');
+  // Given the /private spelling, the short one goes too.
+  assert.equal(scrubText(`cd ${checkout} && cd ${linked}`, { checkout: linked, users: [] }), 'cd <checkout> && cd <checkout>');
+  // A text already written with the short spelling swapped out (RUN.md's refused calls, before the fix).
+  assert.equal(scrubText('start the command with `cd /private<site>`, then /private<checkout>/src', { users: [] }), 'start the command with `cd <site>`, then <checkout>/src');
+  assert.deepEqual(pathSpellings(checkout), [linked, checkout]);
+  assert.deepEqual(pathSpellings(linked), [linked, checkout]);
+  assert.deepEqual(pathSpellings(abs('work', 'x')), [abs('work', 'x')], 'a path outside /tmp and /var has one spelling');
 });

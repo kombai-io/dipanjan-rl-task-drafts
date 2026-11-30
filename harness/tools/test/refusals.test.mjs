@@ -89,3 +89,16 @@ test('a long list is cut in RUN.md, never in run.json', () => {
   assert.doesNotMatch(section, /^21\. /m);
   assert.match(section, /^And 5 more\.$/m);
 });
+
+test("the site's /private spelling, as the guard writes it on macOS, is shown whole as <site>", () => {
+  const site = '/tmp/code/3f9a2c1d/soren-thorne';
+  const linked = `/private${site}`;
+  const record = refusalsOf([
+    { name: 'Bash', input: { command: `cd ${linked} && ls` }, text: `${GUARD}Not permitted in this environment. Shell commands have to run inside the repo: start the command with \`cd ${linked}\`.\n`, decision: HOOK },
+    { name: 'Write', input: { file_path: `${site}/a.ts`, content: 'x' }, text: `${GUARD.replace('Bash', 'Write')}Not permitted in this environment. Files you read or write have to be inside the repo: ${linked}\n`, decision: HOOK },
+  ]);
+  const section = refusalsSection(record, { site, fence }).join('\n');
+  assert.match(section, /^1\. Bash, by the guard: Not permitted in this environment\. Shell commands have to run inside the repo: start the command with `cd <site>`\.\n {3}cd <site> && ls$/m);
+  assert.match(section, /^2\. Write, by the guard: Not permitted in this environment\. Files you read or write have to be inside the repo: <site>\n {3}<site>\/a\.ts$/m);
+  assert.ok(!section.includes('/private'), 'no /private left in front of <site>');
+});

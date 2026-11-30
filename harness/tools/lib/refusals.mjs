@@ -15,6 +15,7 @@
 //
 // lib/transcripts.mjs collects them (readTranscript().refusals); this file
 // turns them into the run's record and the lines RUN.md shows.
+import { swapPath } from './util.mjs';
 
 const HOOK = /^PreToolUse:\S+ hook error: \[([\s\S]*?)\]: ([\s\S]*)$/;
 const SHOWN = 20; // refusals listed in RUN.md; run.json has all of them
@@ -87,7 +88,7 @@ export function refusalsProblem(refusals) {
 /** A command or path on one line, short enough to scan, with the site's path as <site>. */
 function oneLine(text, site, width = 200) {
   let out = String(text ?? '');
-  if (site) out = out.split(site).join('<site>');
+  if (site) out = swapPath(out, site, '<site>');
   out = out.replace(/\s*\n\s*/g, ' ⏎ ').replace(/[ \t]+/g, ' ').trim();
   return out.length > width ? `${out.slice(0, width)} …` : out;
 }

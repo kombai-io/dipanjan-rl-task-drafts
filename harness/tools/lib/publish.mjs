@@ -13,17 +13,19 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { REPO, ROOT, Stop, sh, listFiles } from './util.mjs';
+import { REPO, ROOT, Stop, sh, listFiles, pathSpellings } from './util.mjs';
 import { commitPaths } from './commit.mjs';
 
 /** Screenshots and other pictures never go in a record (they stay in _runs/). */
 export const LOCAL_ONLY = /(^|\/)screens\/|\.(png|jpe?g|webp|gif|avif|bmp|tiff?)$/i;
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// A path's forms: resolved, its real path while it's on disk, and macOS's other spelling of each
+// (/tmp/… and /private/tmp/…), which still holds once the path is gone (a removed checkout).
 const forms = (p) => {
-  const out = new Set([path.resolve(p)]);
+  const out = new Set(pathSpellings(path.resolve(p)));
   try {
-    out.add(fs.realpathSync(p));
+    for (const f of pathSpellings(fs.realpathSync(p))) out.add(f);
   } catch {
     // not on disk (any more)
   }
@@ -49,7 +51,9 @@ export function localUsers() {
  * The local paths in a text, rewritten: the run's checkout (its working copy) becomes `<checkout>`, the
  * run's workspace `_runs/<run>`, anything else in
  * the repo its repo-relative path, the home folder `~`, temporary and scratch folders `<tmp>`, and
- * any other user's home `~`. Then this machine's user name becomes `user` wherever it stands as a
+ * any other user's home `~` where `/Users/…` or `/home/…` starts an absolute path (a repo's
+ * `features/home/…` is left as it is). A path under /tmp or /var is matched in both its spellings,
+ * with and without /private. Then this machine's user name becomes `user` wherever it stands as a
  * whole word (the owner column of `ls -l`) and inside a `-Users-<name>-` folder slug (Claude Code's
  * project folders). What's left can't name this machine's folders or its user. `users` replaces the
  * names read from this machine (the tests pass made-up ones).
@@ -64,9 +68,12 @@ export function scrubText(text, { runDir = null, checkout = null, users = localU
   let out = text;
   for (const [from, to] of pairs) out = out.replace(new RegExp(`${escape(from)}(?![\\w-])`, 'g'), to);
   out = out
+    // A record written before its writer knew the /private spelling (RUN.md's refused calls) can
+    // read `/private<site>`; publish copies RUN.md as it is, so the placeholder is made whole here.
+    .replace(/\/private(?=<(?:site|checkout)>)/g, '')
     .replace(/(?:\/private)?\/(?:tmp|var\/folders)\/[^\s"'`<>)\]\\]*/g, '<tmp>')
     .replace(/\/private\/var\/[^\s"'`<>)\]\\]*/g, '<tmp>')
-    .replace(/\/(?:Users|home)\/[^/\s"'`<>\\]+/g, '~');
+    .replace(/(?<![\w.~-])\/(?:Users|home)\/[^/\s"'`<>\\]+/g, '~');
   for (const name of [...users].sort((a, b) => b.length - a.length)) {
     if (!name) continue;
     const n = escape(name);

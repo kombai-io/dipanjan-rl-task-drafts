@@ -30,6 +30,7 @@
 // This reads command text with patterns, not a shell. It is a record for a
 // person to check against the excerpts it keeps, and the counts are a floor.
 import path from 'node:path';
+import { swapPath } from './util.mjs';
 
 const BROWSERS = String.raw`Google\\? Chrome(?: for Testing)?|Chromium|chromium(?:-browser)?|google-chrome(?:-stable|-beta)?|chrome(?:-headless-shell)?|[Ff]irefox|Safari|msedge|Microsoft\\? Edge|Brave\\? Browser`;
 
@@ -133,7 +134,7 @@ function excerpt(text, at, site) {
   if (inSite !== -1 && inSite + site.length > from) from = inSite; // nor the tail of the site's path
   if (from <= 12) from = 0; // nor all but the first word
   let cut = text.slice(from, from + 280);
-  if (site) cut = cut.split(site).join('<site>');
+  if (site) cut = swapPath(cut, site, '<site>');
   cut = cut.replace(/\s*\n\s*/g, ' ⏎ ').replace(/[ \t]+/g, ' ').trim();
   return `${from > 0 ? '… ' : ''}${cut}${from + 280 < text.length ? ' …' : ''}`;
 }
@@ -181,7 +182,7 @@ function classify(call, scripts, site) {
     const name = path.basename(call.input.file_path);
     if (!hit || !SCRIPT_FILE.test(name)) return null;
     if (!refused) scripts.add(name);
-    const where = site ? call.input.file_path.split(site).join('<site>') : call.input.file_path;
+    const where = site ? swapPath(call.input.file_path, site, '<site>') : call.input.file_path;
     return { kind: refused ? 'refused' : 'script', signal: hit.label, text: `${where}: ${excerpt(content, hit.at, site)}` };
   }
   return null;
