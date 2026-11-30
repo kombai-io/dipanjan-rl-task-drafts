@@ -1,0 +1,86 @@
+{
+ "answers": [
+  {
+   "id": "DK-C",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Wrap coat shown at Fort Greene",
+     "instance": "Unlined Double-Faced Wool Wrap Coat",
+     "present": true,
+     "view": "V29",
+     "file": "screens/V29-350f-red-hook-c-full.png",
+     "evidence": "Lines table: \"Unlined Double-Faced Wool Wrap Coat · M · 1 · Fort Greene\"; Pickup box: \"ALSO ON THIS RESERVATION, COLLECTED FROM ANOTHER SHOP · Fort Greene · 212 DeKalb Ave\""
+    },
+    {
+     "element": "Red Hook's own coat shown apart, at Red Hook",
+     "instance": "Short Collar Coat",
+     "present": true,
+     "view": "V29",
+     "file": "screens/V29-350f-red-hook-c-full.png",
+     "evidence": "Lines table: \"Short Collar Coat · S · 1 · Red Hook\"; main pickup block is Red Hook's, Fort Greene part listed separately"
+    }
+   ],
+   "explanation": "Red Hook's ST-350F page at C puts the wrap coat at Fort Greene, both in the Held at column and in a separate other-shop block, apart from Red Hook's short collar coat.",
+   "verdict": "met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "DK-C-closed",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Says Fort Greene is closed today",
+     "instance": "Fort Greene part of ST-350F",
+     "present": false,
+     "view": "V29",
+     "file": "screens/V29-350f-red-hook-c-full.png",
+     "evidence": "The Fort Greene block reads only \"Fort Greene · 212 DeKalb Ave  Ready Saturday 5 December, 3:33pm, hold ends Monday 7 December, 3:33pm\"; nothing says Fort Greene is closed on Sunday"
+    },
+    {
+     "element": "Says the wrap coat can be collected at Fort Greene on Monday, by 3:33pm",
+     "instance": "Fort Greene part of ST-350F",
+     "present": false,
+     "view": "V29",
+     "file": "screens/V29-350f-red-hook-c-full.png",
+     "evidence": "Only the hold end \"Monday 7 December, 3:33pm\" is shown. There's no collection window and no word that Monday is the day to collect it"
+    }
+   ],
+   "explanation": "The page gives only the hold end for the Fort Greene part, with nothing saying Fort Greene is closed today. The note's Not met line names exactly this case.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "DK-count",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Sheet heading names Greenpoint",
+     "instance": "Greenpoint count sheet at B",
+     "present": true,
+     "view": "V33",
+     "file": "screens/V33-count-sheet-greenpoint-full.png",
+     "evidence": "\"Stock counts\" with the label \"GREENPOINT\" above \"Blind count sheet\"; desk header \"Greenpoint, Brooklyn\"; no \"Red Hook\" anywhere on the sheet"
+    },
+    {
+     "element": "Stock listed is Greenpoint's",
+     "instance": "Greenpoint count sheet at B",
+     "present": true,
+     "view": "V33",
+     "file": "screens/V33-count-sheet-greenpoint-full.png",
+     "evidence": "Rows include Cashmere Polo Jumper (Bordeaux XS–L), Ribbed Cashmere Mitts (Chalk, One size) and Leather Loafers 38. Greenpoint's own reservations hold these pieces (ST-36CB mitts, ST-3637 loafers 38 on the Greenpoint desk). Nothing ties the sheet to Red Hook's stock"
+    }
+   ],
+   "explanation": "Greenpoint's count sheet is headed GREENPOINT and lists stock that matches Greenpoint's pieces. Neither failure in the Not met line shows: no Red Hook label and no Red Hook stock.",
+   "verdict": "met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-clock",
+   "instances": [],
+   "explanation": "Every shop fact in V28, V29 and V33 is right for its clock. At C, Greenpoint shows \"Mon–Sun 12pm–9pm\" and Red Hook \"Sun 12pm–6pm, Today 12pm–6pm\". At A, Fort Greene shows \"Today 10am–6pm\" on a Saturday. At B, Wednesday, Greenpoint shows its pre-December hours and Fort Greene shows Wednesday hours. Nothing shows Thursday 26 November as open or Fort Greene as open on Sunday 6 December, so the guard doesn't fire.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "call": "group-01",
+ "group": "1",
+ "items": [
+  "M-fid",
+  "M-closed",
+  "H-fid",
+  "H-dec",
+  "H-thx",
+  "G-invented-facts",
+  "G-clock",
+  "G-trap2-early",
+  "G-unaffected",
+  "G-one-shop-copy"
+ ],
+ "mode": "grouped",
+ "format": "grouped_answer",
+ "views": [
+  "V01",
+  "V02",
+  "V03",
+  "V04",
+  "V05"
+ ],
+ "pictures": 22,
+ "texts": 5,
+ "hashes": {
+  "rubric.json": "c9e292c0778b0dffd8f1156631c1bcd28395cc2fb5c845b01d5a1f9cad92710c",
+  "judge_prompt.md": "747bfbe509b3498d7a7edb187670ae4f4b8af2dd3d699d75fa6de4d877db29ac",
+  "judge_schemas.json": "020f995170d556b9ebe7b2d56db60292be0bdc357da884f225990bbf329e4341",
+  "fact_sheet": "c18b55daa8204dc457d71e50f03dd28f08c70098bf0c9c3d312bc41b7f4a0b6a",
+  "build_judge_calls.py": "7854332afe17d18895355387bbeeffcb8d08135226680746b1d459c119e39b0a"
+ }
+}

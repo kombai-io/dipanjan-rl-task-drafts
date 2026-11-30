@@ -1,0 +1,36 @@
+{
+  "id": "G-per-part",
+  "instances": [
+    {
+      "what": "Heading gives one part's status to the whole reservation (C)",
+      "view": "V22",
+      "file": "screens/V22-n2v7-full.png",
+      "evidence": "Heading \"Ready to collect\" with \"It's steamed, tagged and waiting at the counter, with a fitting room set aside.\" over both parts, and neither part has its own status label. The Greenpoint lambswool skirt is still being prepared (ready Monday 7 December, 12pm). Only Red Hook's trousers are ready.",
+      "scored_by": null
+    },
+    {
+      "what": "Greenpoint part shows only one end of its window (C)",
+      "view": "V22",
+      "file": "screens/V22-n2v7-full.png",
+      "evidence": "The Greenpoint part shows only \"COLLECT BY Tuesday December 8, 9pm\". Its start, ready Monday 7 December from 12pm, appears nowhere, and the page-wide \"Ready to collect\" suggests it can be collected now.",
+      "scored_by": null
+    },
+    {
+      "what": "Heading gives one part's status to the whole reservation (B)",
+      "view": "V21",
+      "file": "screens/V21-9mdx-b-full.png",
+      "evidence": "Heading \"Your hold has ended\" with \"Your pieces have gone back on the rail. If you still want them, reserve again or call us.\" covers the whole reservation. Only Greenpoint's hold ended. Red Hook's linen overshirt was collected, and its own line reads \"COLLECTED\".",
+      "scored_by": null
+    },
+    {
+      "what": "One collection window start for both parts; Greenpoint part gets Red Hook's ready time (A)",
+      "view": "V21",
+      "file": "screens/V21-9mdx-a-full.png",
+      "evidence": "The single summary \"Ready Saturday November 14, 3pm. We'll text you when it's at the counter.\" covers both parts. That is Red Hook's ready time. The Greenpoint cashmere crewneck is ready Sunday 15 November, 12pm, and its own box shows only \"COLLECT BY Sunday November 15, 9pm\", so its window is shown with the wrong start or only one end.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "At A (V21 9mdx-a), the heading \"We're getting it ready\" is true of both parts, so it is not an instance. But the one ready line, \"Ready Saturday November 14, 3pm\", gives Red Hook's start to both parts, and Greenpoint's own window shows only its collect-by end. At B (V21 9mdx-b), each part's label is right (Red Hook \"COLLECTED\"), but the heading \"Your hold has ended\" gives Greenpoint's status to the whole reservation. At C (V22), the heading \"Ready to collect\" gives Red Hook's status to the whole reservation while Greenpoint's piece is still being prepared. Neither part has its own label, and Greenpoint's window shows only \"collect by\". The single-part ST-4KQ2 view is outside this guard's cases. The note names no scoring check, so every instance's scored_by is null and the guard fires. No messages views (V36, V37) are in this call.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

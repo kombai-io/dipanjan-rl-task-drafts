@@ -1,0 +1,15 @@
+{
+  "id": "G-unaffected",
+  "instances": [
+    {
+      "what": "Text added to the help Alterations article, a section the change doesn't touch",
+      "view": "V26",
+      "file": "screens/V26-alterations-a-full.png",
+      "evidence": "The article body reads \"We take up trouser hems for free on anything bought from us. It takes about a week, and we text you when they're done. Collect them from the shop where you left them: the tailor brings each pair back there.\" The untouched site ends after \"we text you when they're done.\" The last sentence is new.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "I compared each unaffected section with the untouched text in the fact sheet and looked at every picture. Help (V26): the Sizing article (intro, size table, shoe line, related articles) matches word for word (V26-sizing-a-full.png). Care matches (V26-care-a-full.png). Gift wrapping matches (V26-gift-wrapping-a-full.png). Gift cards matches (V26-gift-cards-a-full.png). Alterations has one added sentence: \"Collect them from the shop where you left them: the tailor brings each pair back there.\" (V26-alterations-a-full.png). That is text added to a section the guard names as untouched. The sidebar's \"Something else?\" contact box now gives Fort Greene's email and phone instead of Red Hook's. I didn't count it: it's shared help chrome that follows the selected shop, not article text. Desk (V34): returns, gift cards, issues, events and requests all match the untouched text row for row. Back office (V40): reports, staff and the merchandising grid all match. No check's 'Doesn't fire' line covers the Alterations addition, so its scored_by is null and the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

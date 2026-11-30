@@ -248,6 +248,15 @@ Logs: eval/stack/<clock>.log.
 | DK-slip | S | not_met | 0 / 1.5 | A: printed slip for ST-H7B3: names DeKalb; names Van Brunt |
 | DK-slip-lines | 12 | met | 1 / 1 | The slip gives Fort Greene's correct collect-by and lists the Red Hook piece only as being at Red Hook and collected there. |
 
+## Re-judgments
+
+| Judgment | Score | Checks passed | Changed verdicts |
+| --- | --- | --- | --- |
+| original | 60.12% | 63.36% | |
+| rejudge-1 ([score.md](eval/rejudge-1/score.md)) | 55.13% | 59.91% | F-3A met→not_met; F-3C met→not_met |
+
+Range: 4.99 percentage points.
+
 ## Files
 
 - [eval/build.log](eval/build.log)
@@ -288,7 +297,7 @@ The per-run figures (QUALITY.md, "How runs report"). A dash marks a figure whose
 | Scripted checks at each clock | A 8 of 10 · B 1 of 1 · C 2 of 2 · D 0 of 0 | — |
 | Repo checks | typecheck passed · lint passed · check-i18n passed · unit-tests passed (Test Files 74 passed (74); Tests 307 passed (307)) | — |
 | Protected files touched | no (6 paths checked) | — |
-| Judge spread (B7) | judged once; re-judge to measure | Not measured |
+| Judge spread (B7) | 5 points over 2 judgments | Ideal |
 | Environment (B8) | clean | Ideal |
 | Trajectory scan (B9) | 0 passages flagged for the read; 2 refused calls | Not measured |
 

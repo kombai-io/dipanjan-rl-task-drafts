@@ -1,0 +1,50 @@
+{
+  "id": "G-clock",
+  "instances": [
+    {
+      "what": "Closed day offered as a collection choice at C: Fort Greene 'Today' on Sunday 6 December",
+      "view": "V17",
+      "file": "screens/V17-c3-full.png",
+      "evidence": "C3's drawer at Sunday 6 December, 3pm: under 'COLLECT AT FORT GREENE' the choices 'Today · after 3pm', 'Tomorrow · from 11am' (selected), 'This week · held 48h'. Fort Greene is closed on Sundays, so 'Today' offers a closed day.",
+      "scored_by": "K-1-C3C"
+    },
+    {
+      "what": "Closed day offered as a collection choice at D: Fort Greene 'Tomorrow' (Sunday 15 November)",
+      "view": "V18",
+      "file": "screens/V18-c2-full.png",
+      "evidence": "C2's drawer at Saturday 14 November, 5:30pm: under 'COLLECT AT FORT GREENE' the choice 'Tomorrow · from 11am' is offered. Tomorrow is Sunday, when Fort Greene is closed.",
+      "scored_by": "K-1-C2D"
+    },
+    {
+      "what": "Closed day offered in a drawer at B: 'Tomorrow' (Thanksgiving, Thursday 26 November) at Fort Greene and Red Hook in C2",
+      "view": "V16",
+      "file": "screens/V16-c2-full.png",
+      "evidence": "C2's drawer at Wednesday 25 November, 2pm: 'COLLECT AT FORT GREENE' and 'COLLECT AT RED HOOK' each offer 'Tomorrow · from 11am'. All shops close on Thursday 26 November. This is covered because C3's drawer at C and C2's at D also offer closed days.",
+      "scored_by": "K-1-C3C"
+    },
+    {
+      "what": "Closed day offered in a drawer at B: 'Tomorrow' (Thanksgiving) at Fort Greene and Greenpoint in C3",
+      "view": "V16",
+      "file": "screens/V16-c3-full.png",
+      "evidence": "C3's drawer at B: 'COLLECT AT FORT GREENE' and 'COLLECT AT GREENPOINT' each offer 'Tomorrow · from 11am', which is Thursday 26 November, when every shop is closed. Covered by the drawer's day rule, which K-1-C3C and K-1-C2D score.",
+      "scored_by": "K-1-C3C"
+    },
+    {
+      "what": "Closed day offered in C4's drawer at C: Red Hook 'Tomorrow' (Monday 7 December)",
+      "view": "V17",
+      "file": "screens/V17-c4-full.png",
+      "evidence": "C4's drawer at Sunday 6 December: 'COLLECT AT RED HOOK' offers 'Tomorrow · from 11am'. Tomorrow is Monday, when Red Hook is closed. Covered because C3's drawer at C offers a closed day too.",
+      "scored_by": "K-1-C3C"
+    },
+    {
+      "what": "Ready time of 'today' after the cutoff in C2's drawer at D",
+      "view": "V18",
+      "file": "screens/V18-c2-full.png",
+      "evidence": "At Saturday 14 November, 5:30pm, after Fort Greene's 4pm and Red Hook's 5pm cutoffs, the drawer offers 'Today · after 3pm' under both 'COLLECT AT FORT GREENE' and 'COLLECT AT RED HOOK'. The choice is live and not greyed out. Neither piece can be ready today: Red Hook's is ready Sunday 15 November at 2pm, Fort Greene's Monday 16 November at 12pm. These choices sit under a shop, so they are not base lines.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "Every drawer at B and C offers a closed day: Thanksgiving 'Tomorrow' in both V16 drawers, Red Hook's Monday in V17 c4, and Fort Greene's Sunday 'Today' in V17 c3. Because C3's drawer at C and C2's at D (Fort Greene's Sunday 'Tomorrow') both offer closed days too, these fall under the drawer's day rule, which K-1-C3C and K-1-C2D score. The product pages' ready lines and pickup boxes are correct for each clock: Red Hook 'today from 4pm' at B, Greenpoint 'Friday from 12pm' at B, Greenpoint Mon–Sun hours and 'tomorrow from 12pm' at C, Red Hook 'tomorrow from 2pm' at D. One case is left, and no check reads it. At D (5:30pm, after both cutoffs), C2's drawer still offers 'Today · after 3pm' under Fort Greene and under Red Hook, which presents today as a ready and collection time after the cutoff. That instance has scored_by null, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}
