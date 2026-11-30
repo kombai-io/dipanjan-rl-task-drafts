@@ -11,7 +11,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { loadConfig, Stop, REPO } from '../lib/util.mjs';
-import { siteById, taskSite, captureSettings } from '../lib/sites.mjs';
+import { siteById, taskSite, captureSettings, taskRoot } from '../lib/sites.mjs';
 import {
   hasStack, stackOf, runClocks, stackEnv, stackOrigins, claimPorts, releasePorts, restoreFromBase, packageCommit, instantOf,
 } from '../lib/stack.mjs';
@@ -35,15 +35,15 @@ const write = (file, text) => {
 
 const RESTORED = ['shop-system/', 'server/shop-system/', 'server/db/seed/', 'apps/office/src/features/messages/PreviewPage.tsx', 'server/routes/office/messages-preview.ts', 'server/notifications/preview.ts'];
 
-test("harness.json's V3 site: the base and the task folder in this repo, the four clocks, six services on overridable ports, sign-ins", () => {
-  const site = siteById(config, 'soren-thorne-at-scale', 'test');
+test("harness.json's V3 site: the base and the placeholder in this repo, the four clocks, six services on overridable ports, sign-ins", () => {
+  const site = siteById(config, 'soren-thorne-platform', 'test');
   assert.ok(hasStack(site));
-  // The frozen base and the placeholder's task folder, in this repo.
-  assert.equal(config.sites['soren-thorne-at-scale'].sourceRepo, 'soren-thorne-platform/base');
-  assert.equal(site.taskDir, path.join(REPO, 'soren-thorne-platform', 'tasks', 'placeholder'));
+  // The frozen base, a folder of this repo, exported at the commit a task pins.
+  assert.equal(site.base, 'apps/soren-thorne-platform/base');
+  assert.equal(site.sourceRepo, undefined);
   assert.deepEqual(site.capture.clocks, { A: '2026-11-14T14:00', B: '2026-11-25T14:00', C: '2026-12-06T15:00', D: '2026-11-14T17:30' });
   assert.equal(site.capture.timezone, 'America/New_York');
-  assert.equal(captureSettings(site, 'tasks-base').nowParam, true);
+  assert.equal(captureSettings(site, 'soren-thorne-platform/base-1').nowParam, true);
   assert.deepEqual(site.packageCommit, { message: 'Søren & Thorne platform', name: 'soren-thorne', email: 'dev@soren-thorne.example' });
   const stack = stackOf(site);
   assert.deepEqual(stack.install, ['npm', 'ci', '--offline', '--no-audit', '--no-fund']);
@@ -63,17 +63,18 @@ test("harness.json's V3 site: the base and the task folder in this repo, the fou
 });
 
 test('the placeholder task: marked as one, restores the six paths with one flag, all four clocks', () => {
-  const task = config.tasks['ST3-placeholder'];
-  assert.equal(taskSite(config, 'ST3-placeholder').id, 'soren-thorne-at-scale');
-  assert.equal(task.tag, 'tasks-base');
+  const task = config.tasks.placeholder;
+  assert.equal(taskSite(config, 'placeholder').id, 'soren-thorne-platform');
+  assert.equal(task.dir, 'apps/soren-thorne-platform/tasks/placeholder/task');
+  assert.equal(task.baseRef, 'soren-thorne-platform/base-1', 'pinned to the frozen base by its tag');
   assert.equal(task.placeholder, true);
   assert.equal(task.judge, undefined, 'no judge, rubric or scorer: those are step 11');
   assert.deepEqual(task.restoreBeforeCapture, RESTORED);
   assert.deepEqual(Object.keys(task.diffGuard), ['G-restored'], 'one flag, not a red line');
   assert.deepEqual(task.diffGuard['G-restored'], RESTORED);
   assert.deepEqual(task.clocks, ['A', 'B', 'C', 'D']);
-  const site = taskSite(config, 'ST3-placeholder');
-  const files = readStackTaskDir(path.join(site.taskDir, task.dir), 'the placeholder');
+  const site = taskSite(config, 'placeholder');
+  const files = readStackTaskDir(taskRoot(site, task), 'the placeholder');
   const described = describeStackTask(files, { apps: stackOf(site).apps });
   assert.equal(described.placeholder, true);
   assert.deepEqual(described.views.map((v) => v.id), ['V01', 'V02', 'V03', 'V04']);
@@ -93,7 +94,7 @@ test('clocks come from harness config: the task\'s list, else its views; an unkn
 });
 
 test("each stack's env: its own ports, its clock, its own data paths, and the site's env", () => {
-  const stack = stackOf(siteById(config, 'soren-thorne-at-scale', 'test'));
+  const stack = stackOf(siteById(config, 'soren-thorne-platform', 'test'));
   const env = stackEnv(stack, { ports: [59700, 59701, 59702, 59703, 59704, 59705], clock: '2026-11-25T14:00', dataDir: '/x/B', extra: { JOBS: 'on' } });
   assert.equal(env.WEB_PORT, '59700');
   assert.equal(env.MESSAGING_PORT, '59705');
@@ -268,9 +269,9 @@ test("apps by path prefix; the capture brief names each clock's origins and the 
   assert.equal(appForPath('/desktop', apps), 'web');
   assert.equal(appForPath('/office/messages/preview', apps), 'office');
   assert.equal(appForPath('/product/x', apps), 'web');
-  const site = siteById(config, 'soren-thorne-at-scale', 'test');
+  const site = siteById(config, 'soren-thorne-platform', 'test');
   const stack = stackOf(site);
-  const files = readStackTaskDir(path.join(site.taskDir, config.tasks['ST3-placeholder'].dir), 'the placeholder');
+  const files = readStackTaskDir(taskRoot(site, config.tasks.placeholder), 'the placeholder');
   const views = describeStackTask(files, { apps: stack.apps }).views;
   const stacks = { A: { web: 'http://127.0.0.1:59700', desk: 'http://127.0.0.1:59701', office: 'http://127.0.0.1:59702' }, B: { web: 'http://127.0.0.1:59706', desk: 'http://127.0.0.1:59707', office: 'http://127.0.0.1:59708' } };
   const brief = captureBriefStack({

@@ -33,6 +33,9 @@ export function parseArgs(tokens, config) {
     } else if (lower === 'floor') {
       // The untouched base, with no task-runner: capture, the diff guard, judging and scoring only.
       set('model', 'floor', token);
+    } else if (lower === 'oracle') {
+      // The task's reference solution applied to the base, with no task-runner (stack tasks).
+      set('model', 'oracle', token);
     } else if (models.includes(lower)) {
       set('model', lower, token);
     } else if (EFFORTS.includes(lower)) {

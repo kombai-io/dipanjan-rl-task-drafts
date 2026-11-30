@@ -37,12 +37,19 @@
 // Run folders are claimed atomically, each run in flight has its own file in
 // .harness/active/ naming the session it belongs to, and commits touch only the
 // run's own folder.
+//
+// The harness lives in a repo with the apps (util.mjs REPO). A run works in
+// _runs/<run>/ at the repo's root (ignored: site/, eval/ with screenshots), and
+// its record (RUN.md and eval/ without screenshots, local paths scrubbed, the
+// public scan passed) is committed to its task's runs/<run>/ (lib/publish.mjs).
+// A site with a "base" gets it exported from the repo at the commit the task
+// pins, and the task is read from committed files (lib/repo.mjs).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  ROOT, RUNS, JUDGING, STATE, HEARTBEATS, KIT,
-  Stop, loadConfig, readJson, writeJson, writeText, git, stamp, localIso, tail,
+  ROOT, REPO, RUNS, RECORDS_ELSEWHERE, JUDGING, STATE, HEARTBEATS, KIT,
+  Stop, loadConfig, readJson, writeJson, writeText, git, sh, stamp, localIso, tail,
   setActive, getActive, clearActive, listActive, listFiles, num,
 } from './lib/util.mjs';
 import { claimDir, claimRuns } from './lib/claim.mjs';
@@ -51,7 +58,9 @@ import { parseArgs, resolveVariant } from './lib/args.mjs';
 import { parseTaskFile, applyVariant, statesFor } from './lib/taskfile.mjs';
 import { tagCommit, cloneSite, installDeps, stopServers, changesPatch, buildSite, startPreview, stopPreview, portInUse } from './lib/site.mjs';
 import { findTranscript } from './lib/transcripts.mjs';
-import { siteIdOf, taskSite, runSite, siteFields, captureSettings } from './lib/sites.mjs';
+import { siteIdOf, taskSite, runSite, siteFields, captureSettings, taskRoot, taskHome } from './lib/sites.mjs';
+import { repoRel, inRepo, head, baseAt, listTree, dirtyPaths, exportTree, showFile, agentFiles, agentFilesIn, taskRevision } from './lib/repo.mjs';
+import { publishRecord, scrubText, slimTrajectory } from './lib/publish.mjs';
 import { wordsFor } from './lib/wording.mjs';
 import { captureBrief, judgeBrief, rubricFile, stateExamples } from './lib/briefs.mjs';
 import { checkScore, g1Failed } from './lib/score.mjs';
@@ -68,7 +77,7 @@ import { planCalls, stageCalls, criticalCall, writeReaskNote } from './lib/v3/ju
 import { v3ScoreLines, headline, hasScorer, snapshotScorer, loadTaskScorer } from './lib/v3/scorer.mjs';
 import {
   hasStack, stackOf, runClocks, claimPorts, releasePorts, stackEnv, stackOrigins, startStack, waitReady,
-  probeClock, stopStack, packageCommit, installStack, buildStack, restoreFromBase,
+  probeClock, stopStack, packageCommit, exportBase, installStack, buildStack, restoreFromBase,
 } from './lib/stack.mjs';
 import { readStackTaskDir, describeStackTask } from './lib/atscale/task.mjs';
 import { captureBriefStack } from './lib/atscale/briefs.mjs';
@@ -169,7 +178,7 @@ function harnessCommit() {
 
 /** Commit exactly these paths (see lib/commit.mjs). Returns the short hash. */
 function commit(message, paths) {
-  return commitPaths(ROOT, message, paths.filter((p) => fs.existsSync(p))) ?? 'nothing new';
+  return commitPaths(REPO, message, paths.filter((p) => fs.existsSync(p))) ?? 'nothing new';
 }
 
 /** The part of a run that's worth keeping in history, next to RUN.md. */
@@ -197,6 +206,12 @@ function runMeta(state) {
     // The task-runner's calls that were refused before they ran; null when its transcript wasn't read.
     refusals: state.runner?.refusals ?? null,
     harnessCommit: state.harnessCommit,
+    // Where it came from in this repo: the commit HEAD was at when it was prepared, the task folder
+    // (repo-relative), whether that folder had uncommitted changes, and where the record is kept.
+    repoCommit: state.repoCommit ?? null, taskPath: state.taskPath ?? null, taskTree: state.taskTree ?? null,
+    taskRevision: state.taskRevision ?? null, taskDirty: state.taskDirty ?? null,
+    record: state.recordDir ? repoRel(state.recordDir) : null,
+    trajectory: state.runner?.trajectory ?? null,
     // Folder-format tasks only: the format, a floor run (no task-runner), and how it was judged.
     ...(state.format === 'dir'
       ? { format: 'dir', floor: !!state.floor, judgeMode: state.judgeMode, snapshotFiles: state.snapshotFiles ?? null }
@@ -206,7 +221,8 @@ function runMeta(state) {
     ...(state.stack
       ? {
         stack: true, judged: !!state.judged, placeholder: !!state.placeholder, clocks: state.clocks,
-        baseCommit: state.baseCommit ?? null,
+        baseCommit: state.baseCommit ?? null, baseTree: state.baseTree ?? null, basePathAtRef: state.basePathAtRef ?? null,
+        oracle: !!state.oracle,
         stacks: Object.fromEntries(Object.entries(state.stacks ?? {}).map(([k, s]) => [k, { ports: s.ports, readySeconds: s.readySeconds ?? null, clockCheck: s.clockCheck ?? null }])),
         restoreTouched: state.v3?.restore?.touched ?? null,
       }
@@ -219,12 +235,37 @@ function runMeta(state) {
  * recorded one (Søren & Thorne's). A run prepared since has it already.
  */
 function settleSite(state, config) {
-  if (state.siteId && state.sourceRepo) return state;
+  if (state.siteId && (state.sourceRepo || state.basePath)) return state;
   const site = siteFields(runSite(config, state));
   state.siteId ??= site.siteId;
   state.siteName ??= site.siteName;
   state.sourceRepo ??= site.sourceRepo;
   return state;
+}
+
+/**
+ * Where a run's record is committed: its task's runs/<run>/ when the task is in this repo
+ * (<app>/tasks/<task>/runs/<run>), else the harness's own runs/<run>.
+ */
+function recordDirFor(home, run) {
+  return home && inRepo(home) && path.resolve(home) !== REPO ? path.join(home, 'runs', run) : path.join(RECORDS_ELSEWHERE, run);
+}
+/** A run's record folder: as prepared, or (a run prepared before records moved) the harness's runs/. */
+const recordDirOf = (record) => record.recordDir ?? (record.record ? path.resolve(REPO, record.record) : path.join(RECORDS_ELSEWHERE, record.run));
+
+/** Copy the workspace's record into the run's record folder (scrubbed, scanned) and commit it. */
+function publish(state, message) {
+  return publishRecord({ runDir: state.runDir, recordDir: recordDirOf(state), message });
+}
+
+/** One file (a group's SUMMARY.md), already scrubbed: scanned like a record, then committed alone. */
+function publishFile(file, message) {
+  const scan = path.join(REPO, 'tools', 'check-public');
+  if (REPO !== ROOT && fs.existsSync(scan)) {
+    const checked = sh(scan, [file], { cwd: REPO, timeoutSec: 120 });
+    if (!checked.ok) throw new Stop(`PUBLISH BLOCKED  The public scan found lines in ${repoRel(file)} that this public repo can't hold, so it was not committed:\n${checked.out.trim().split('\n').slice(0, 20).join('\n')}`);
+  }
+  return { sha: commit(message, [file]) };
 }
 
 /** Write RUN.md and eval/run.json, commit both with eval/, and report. */
@@ -249,7 +290,7 @@ function finish(state, score, warnings = []) {
   if (state.format === 'dir' && state.v3) writeJson(path.join(evalDir, 'v3.json'), state.v3);
   writeText(path.join(state.runDir, 'RUN.md'), runMd(state, { score, warnings }));
   saveState(state);
-  const sha = commit(`Run ${state.run}`, [state.runDir]);
+  const { sha } = publish(state, `Run ${state.run}`);
   say('', `${state.status === 'dropped' ? 'DROPPED' : 'RECORDED'} ${state.run}`);
   if (state.status === 'dropped') say(`  reason     ${state.dropReason}`);
   if (score?.format === 'v3' && typeof score.total === 'number') {
@@ -264,7 +305,8 @@ function finish(state, score, warnings = []) {
   } else if (score && typeof score.total === 'number') say(...scoreSummary(score).map((line) => `  ${line}`));
   const checks = [...effortProblems(state), browserProblem(state.runner?.browser), refusalsProblem(state.runner?.refusals), ...warnings].filter(Boolean);
   for (const check of checks) say(`  check      ${check}`);
-  say(`  written    runs/${state.run}/RUN.md and eval/, committed as ${sha} ("Run ${state.run}")`);
+  say(`  written    ${repoRel(recordDirOf(state))}/RUN.md and eval/ (no screenshots), committed as ${sha} ("Run ${state.run}")`);
+  say(`  workspace  ${repoRel(state.runDir)}/ (screenshots in eval/screens/, not committed)`);
   nextInGroup(state);
 }
 
@@ -346,8 +388,10 @@ async function prepare(argv) {
   requireGuard('prepare', argv);
   const tokens = [];
   let promptFile = null;
+  let dirtyOk = false;
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--prompt-file') promptFile = argv[++i];
+    else if (argv[i] === '--dirty') dirtyOk = true;
     else tokens.push(argv[i]);
   }
   const config = loadConfig();
@@ -356,10 +400,12 @@ async function prepare(argv) {
   const taskConfig = config.tasks[args.task];
   const site = taskSite(config, args.task);
   if (isDirTask(taskConfig)) {
+    if (args.model === 'oracle' && !hasStack(site)) throw new Stop(`An oracle run (the reference solution applied, no task-runner) is for stack tasks; ${args.task} isn't one.`);
     const how = hasStack(site) ? prepareStack : prepareDir;
-    return how({ args, config, efforts, taskConfig, site, promptFile });
+    return how({ args, config, efforts, taskConfig, site, promptFile, dirtyOk });
   }
   if (args.model === 'floor') throw new Stop(`A floor run (the untouched base, no task-runner) is only for folder-format tasks; ${args.task} isn't one.`);
+  if (args.model === 'oracle') throw new Stop(`An oracle run (the reference solution applied, no task-runner) is for stack tasks; ${args.task} isn't one.`);
   const taskPath = path.join(site.taskDir, taskConfig.file);
   if (!fs.existsSync(taskPath)) throw new Stop(`The task file for ${args.task} isn't where harness.json says: ${taskPath}`);
   const text = fs.readFileSync(taskPath, 'utf8');
@@ -410,7 +456,7 @@ async function prepare(argv) {
       tag: taskConfig.tag, commit: commitHash,
       taskFile: taskConfig.file, taskFileMtime,
       promptBody, promptHow,
-      runDir: path.join(RUNS, run), site: path.join(RUNS, run, 'site'),
+      runDir: path.join(RUNS, run), site: path.join(RUNS, run, 'site'), recordDir: recordDirFor(site.taskDir, run),
       status: 'planned', createdAt: localIso(),
     });
   }
@@ -437,6 +483,28 @@ function activeEntry(state, session, phase, judging = null) {
   };
 }
 
+/** "soren-thorne-platform/base-1 @ 0c7c484 (tree a641d4f), packaged as one commit 3af30d3". */
+function sourceText(state) {
+  const at = state.baseCommit && state.baseCommit !== state.commit
+    ? `${state.baseCommit.slice(0, 7)}${state.baseTree ? ` (${state.basePathAtRef ?? 'base'}, tree ${state.baseTree.slice(0, 7)}${state.baseTreeCheck && !state.baseTreeCheck.ok ? ', NOT MATCHED' : ''})` : ''}, packaged as one commit ${state.commit.slice(0, 7)}`
+    : String(state.commit).slice(0, 7);
+  return `${state.tag} @ ${at}`;
+}
+
+/**
+ * An oracle run: apply the task's reference solution (its snapshot's task/solution/solution.patch) to
+ * the packaged base, uncommitted, so build sees it as the run's change. Stops when it doesn't apply.
+ */
+function applySolution(state) {
+  const patch = path.join(state.snapshot, 'task', 'solution', 'solution.patch');
+  const applied = sh('git', ['apply', '--whitespace=nowarn', patch], { cwd: state.site, timeoutSec: 120 });
+  if (!applied.ok) {
+    throw new Stop(`The reference solution doesn't apply to the base (git apply in the run's site):\n${tail(applied.out, 20)}\nNothing was built. Remove ${repoRel(state.site)} and prepare again once the solution matches the base.`);
+  }
+  const files = git(state.site, 'status', '--porcelain', '--untracked-files=all').stdout.split('\n').filter(Boolean).length;
+  return { files };
+}
+
 async function start(argv) {
   const session = sessionOf('start', argv);
   const state = loadState(argv[0]);
@@ -453,20 +521,36 @@ async function start(argv) {
   try {
     fs.mkdirSync(state.runDir, { recursive: true });
     if (fs.existsSync(state.site)) throw new Stop(`${state.site} already exists. Remove it, or prepare a new run.`);
-    const cloned = cloneSite({
-      sourceRepo: state.sourceRepo, tag: state.tag, site: state.site,
-      history: config.clone?.history ?? 'full', neutralRefs: config.clone?.neutralRefs !== false,
-    });
-    if (cloned !== state.commit) state.tagMovedFrom = state.commit;
-    state.commit = cloned;
+    const site = runSite(config, state);
+    if (state.stack && site.base) {
+      // The base, exported from this repo at the commit the task pins, as one packaged commit with a
+      // neutral message and author: no history, no refs of this repo. Its tree is checked against the
+      // base's own tree id. The diff base is the packaged commit; baseCommit keeps the repo's.
+      const exported = exportBase({
+        commit: state.baseCommit, basePath: state.basePathAtRef, tree: state.baseTree, site: state.site, packaging: site.packageCommit, repo: REPO,
+      });
+      state.commit = exported.commit;
+      state.baseTreeCheck = { expected: state.baseTree, got: exported.tree, ok: exported.tree === state.baseTree };
+    } else {
+      const cloned = cloneSite({
+        sourceRepo: state.sourceRepo, tag: state.tag, site: state.site,
+        history: config.clone?.history ?? 'full', neutralRefs: config.clone?.neutralRefs !== false,
+      });
+      if (cloned !== state.commit) state.tagMovedFrom = state.commit;
+      state.commit = cloned;
+      if (state.stack) {
+        // One commit ships: the tagged tree, packaged with a neutral message and author (as Task 1's
+        // Dockerfile does), so nothing of the source repo's history reaches the clone.
+        state.baseCommit = cloned;
+        if (site.packageCommit) state.commit = packageCommit(state.site, site.packageCommit);
+      }
+    }
     if (state.stack) {
-      // One commit ships: the tagged tree, packaged with a neutral message and author (as Task 1's
-      // Dockerfile does), so nothing of the source repo's history reaches the clone. The diff base is
-      // the packaged commit; baseCommit keeps the tag's own.
-      const site = runSite(config, state);
-      state.baseCommit = cloned;
-      if (site.packageCommit) state.commit = packageCommit(state.site, site.packageCommit);
+      // What ships may not tell the agent how to behave: no CLAUDE.md, AGENTS.md or .claude/ in it.
+      const planted = agentFilesIn(state.site);
+      if (planted.length) throw new Stop(`The packaged base holds ${planted.join(', ')}. A base never ships agent instructions. Nothing was started.`);
       state.deps = installStack({ site: state.site, stack: stackOf(site) });
+      if (state.oracle) state.oracleApplied = applySolution(state);
     } else {
       state.deps = installDeps({ sourceRepo: state.sourceRepo, site: state.site });
     }
@@ -474,16 +558,18 @@ async function start(argv) {
     clearActive(state.run);
     throw error;
   }
-  if (state.floor) {
+  if (state.floor || state.oracle) {
     // A floor run: the untouched base goes straight to build, capture, the diff guard and judging.
+    // An oracle run: the same, with the reference solution applied.
     state.status = 'started';
     state.session = session;
     state.startedAt = localIso();
     state.startedMs = Date.now();
     saveState(state);
-    say(`STARTED  ${state.run} (floor: the untouched base, no task-runner)`);
-    say(`  site          ${state.siteName}: ${state.site}`);
-    say(`  source        ${state.tag} @ ${state.baseCommit && state.baseCommit !== state.commit ? `${state.baseCommit.slice(0, 7)}, packaged as one commit ${state.commit.slice(0, 7)}` : state.commit.slice(0, 7)}`);
+    say(`STARTED  ${state.run} (${state.floor ? 'floor: the untouched base' : 'oracle: the reference solution applied'}, no task-runner)`);
+    say(`  site          ${state.siteName}: ${repoRel(state.site)}`);
+    say(`  source        ${sourceText(state)}`);
+    if (state.oracle) say(`  solution      task/solution/solution.patch applied: ${state.oracleApplied.files} files`);
     say(`  dependencies  ${state.deps}`);
     say('', `NEXT  node tools/pilot.mjs build ${state.run}`);
     return;
@@ -504,7 +590,7 @@ async function start(argv) {
 
   say(`STARTED  ${state.run}`);
   say(`  site          ${state.siteName}: ${state.site}`);
-  say(`  source        ${state.tag} @ ${state.baseCommit && state.baseCommit !== state.commit ? `${state.baseCommit.slice(0, 7)}, packaged as one commit ${state.commit.slice(0, 7)}` : state.commit.slice(0, 7)}${state.tagMovedFrom ? ' (the tag moved since prepare)' : ''}`);
+  say(`  source        ${sourceText(state)}${state.tagMovedFrom ? ' (the tag moved since prepare)' : ''}`);
   say(`  dependencies  ${state.deps}`);
   if (state.devPortBusy) say(`  note          port ${state.devPortBusy}, where the site's README says its dev server runs, is already in use; this run's will get another port`);
   dispatch({
@@ -552,6 +638,8 @@ async function build(argv) {
   runner.browser = { instructed: prompt.told, ...browserUse(transcript?.tools, { site: state.site }) };
   // Every call that was refused before it ran, by whom, and what it was told.
   runner.refusals = transcript ? refusalsOf(transcript.refusals) : null;
+  // The transcript itself, as the trajectory the record keeps.
+  runner.trajectory = saveTrajectory(state, transcript);
   if (transcript?.reply) {
     runner.reply = transcript.reply;
     runner.replyFrom = transcript.replyFrom;
@@ -795,23 +883,27 @@ async function summary([arg]) {
   const found = fs.existsSync(RUNS)
     ? fs.readdirSync(RUNS).filter((name) => pattern.test(name) && readJson(path.join(RUNS, name, 'eval', 'run.json'), null)?.group === group)
     : [];
-  const names = [...new Set([...listed, ...found])].filter((name) => fs.existsSync(path.join(RUNS, name)));
+  // A run's files: in its workspace, or (a workspace since cleared away) in its committed record.
+  const recordOfName = (name) => recordDirOf(readJson(stateFile(name), null) ?? { run: name });
+  const evalOf = (name) => (fs.existsSync(path.join(RUNS, name, 'eval', 'run.json')) ? path.join(RUNS, name, 'eval') : path.join(recordOfName(name), 'eval'));
+  const names = [...new Set([...listed, ...found])].filter((name) => fs.existsSync(path.join(RUNS, name)) || fs.existsSync(recordOfName(name)));
   const runs = names.map((name) => {
     const meta =
-      readJson(path.join(RUNS, name, 'eval', 'run.json'), null) ??
+      readJson(path.join(evalOf(name), 'run.json'), null) ??
       { ...runMeta(readJson(stateFile(name), { run: name })), run: name, status: 'not finished', dropReason: 'the run never finished' };
-    return { meta, score: readJson(path.join(RUNS, name, 'eval', 'score.json'), null) };
+    return { meta, score: readJson(path.join(evalOf(name), 'score.json'), null), evalDir: evalOf(name) };
   });
-  const file = path.join(RUNS, `${group}-SUMMARY.md`);
+  // The summary sits next to its runs' records: <task>/runs/<group>-SUMMARY.md.
+  const file = path.join(path.dirname(recordOfName(names[0] ?? group)), `${group}-SUMMARY.md`);
   let sites = {};
   try {
     sites = loadConfig().sites;
   } catch {
     // Only runs recorded before sites existed need it, for their site's name and repo.
   }
-  writeText(file, summaryMd(group, runs, { sites }));
-  const sha = commit(`Summary ${group}`, [file]);
-  say(`SUMMARY  runs/${group}-SUMMARY.md, committed as ${sha}`);
+  writeText(file, scrubText(summaryMd(group, runs, { sites })));
+  const { sha } = publishFile(file, `Summary ${group}`);
+  say(`SUMMARY  ${repoRel(file)}, committed as ${sha}`);
   // A median over runs at different efforts compares unlike runs. Say so here as well as in the file.
   const scored = runs.filter((r) => r.meta.status === 'scored' && typeof r.score?.total === 'number');
   for (const problem of groupEfforts(runs, scored).problems) say(`  check    ${problem}. The summary's figures mix them; tell the user.`);
@@ -828,7 +920,7 @@ async function rejudge(argv) {
   const runDir = path.join(RUNS, run);
   const evalDir = path.join(runDir, 'eval');
   const meta = readJson(path.join(evalDir, 'run.json'), null);
-  if (!meta) throw new Stop(`runs/${run}/eval/run.json isn't there, so this isn't a finished run.`);
+  if (!meta) throw new Stop(`${repoRel(evalDir)}/run.json isn't there: this isn't a finished run, or its workspace (with the screenshots a judge needs) has been cleared from _runs/.`);
   if (meta.format === 'dir') return rejudgeDir({ session, run, runDir, evalDir, meta, argv });
   const original = readJson(path.join(evalDir, 'score.json'), null);
   if (!original || typeof original.total !== 'number') throw new Stop(`${run} has no score to compare with (status: ${meta.status}). Only scored runs can be re-judged.`);
@@ -920,7 +1012,7 @@ async function rejudgeRecord([arg]) {
   else if (/^## Files$/m.test(text)) text = text.replace(/^## Files$/m, () => `${section}## Files`);
   else text = `${text.trimEnd()}\n\n${section}`;
   writeText(runMdFile, text);
-  const sha = commit(`Rejudge ${run} #${k}`, [runDir]);
+  const { sha } = publishRecord({ runDir, recordDir: recordDirOf(meta), message: `Rejudge ${run} #${k}` });
 
   const totals = [original.total, ...all.map((r) => r.score.total)];
   say(`REJUDGED  ${run} (#${k})`);
@@ -928,7 +1020,7 @@ async function rejudgeRecord([arg]) {
   say(`  judge effort   ${effortArrow(judgeEffort, { efforts: judgeEfforts })}`);
   say(`  all judgments  ${totals.map(num).join(', ')}  (range ${num(Math.max(...totals) - Math.min(...totals))})`);
   for (const check of [effortCheck, ...warnings].filter(Boolean)) say(`  check          ${check}`);
-  say(`  written        runs/${run}/eval/rejudge-${k}/ and RUN.md, committed as ${sha}`);
+  say(`  written        ${repoRel(recordDirOf(meta))}/eval/rejudge-${k}/ and RUN.md, committed as ${sha}`);
 }
 
 // ---------------------------------------------- folder-format tasks (Task 1 v3)
@@ -955,7 +1047,7 @@ const dirPaths = (state) => ({ evalDir: path.join(state.runDir, 'eval'), snapsho
 async function prepareDir({ args, config, efforts, taskConfig, site, promptFile }) {
   if (args.variant) throw new Stop(`${args.task} has no variants, so "${args.variant}" doesn't apply. Leave the variant out.`);
   if (promptFile) throw new Stop('--prompt-file is for task files with variants; a folder-format task sends its instruction.md as it is.');
-  const root = path.join(site.taskDir, taskConfig.dir);
+  const root = taskRoot(site, taskConfig);
   const files = readTaskDir(root, `The task folder for ${args.task}`);
   if (!files['tests/judge_prompt.md'] || !files['tests/judge_schemas.json']) {
     throw new Stop(`The task folder for ${args.task} has no tests/judge_prompt.md or tests/judge_schemas.json, so it can't be judged. Nothing was started.`);
@@ -1006,7 +1098,7 @@ async function prepareDir({ args, config, efforts, taskConfig, site, promptFile 
       taskFile: `${taskConfig.dir}/ (folder)`, taskFileMtime,
       promptBody: files['instruction.md'].replace(/\n+$/, ''), promptHow: 'instruction.md as written',
       states: task.views.map((v) => v.id),
-      runDir: path.join(RUNS, run), site: path.join(RUNS, run, 'site'),
+      runDir: path.join(RUNS, run), site: path.join(RUNS, run, 'site'), recordDir: recordDirFor(taskHome(site, taskConfig), run),
       status: 'planned', createdAt: localIso(),
     });
   }
@@ -1039,9 +1131,23 @@ async function checkRoutes(baseUrl, paths, { now, store }) {
   return out;
 }
 
+/**
+ * The task-runner's transcript, slimmed to its turns (lib/publish.mjs), as eval/trajectory.jsonl:
+ * the trajectory the record keeps, with local paths scrubbed when it's published. Returns
+ * { file, turns } or null when there's no transcript.
+ */
+function saveTrajectory(state, transcript) {
+  if (!transcript?.file || !fs.existsSync(transcript.file)) return null;
+  const text = slimTrajectory(transcript.file);
+  const file = path.join(state.runDir, 'eval', 'trajectory.jsonl');
+  writeText(file, text);
+  return { file: 'eval/trajectory.jsonl', turns: text ? text.trimEnd().split('\n').length : 0 };
+}
+
 /** A folder-format run's task-runner, read from its transcript (a floor run has none). Stops with REPLY NEEDED when there's no reply. */
 function runnerOf(state) {
   if (state.floor) return { floor: true, models: [], efforts: [], reply: '(A floor run: the untouched base, with no task-runner.)', replySource: 'none: a floor run' };
+  if (state.oracle) return { oracle: true, models: [], efforts: [], reply: '(An oracle run: the reference solution, task/solution/solution.patch, applied to the base, with no task-runner.)', replySource: 'none: an oracle run' };
   // The same transcript reading as any run (see build()).
   const transcript = findTranscript({ agentType: 'task-runner', marker: repoLine(state.site), since: state.startedMs });
   const replyFile = path.join(stateDir(state.run), 'reply.md');
@@ -1053,6 +1159,7 @@ function runnerOf(state) {
   }
   runner.browser = { instructed: prompt.told, ...browserUse(transcript?.tools, { site: state.site }) };
   runner.refusals = transcript ? refusalsOf(transcript.refusals) : null;
+  runner.trajectory = saveTrajectory(state, transcript);
   if (transcript?.reply) Object.assign(runner, { reply: transcript.reply, replyFrom: transcript.replyFrom, handback: transcript.handback, replySource: replySource(transcript) });
   else if (fs.existsSync(replyFile)) Object.assign(runner, { reply: fs.readFileSync(replyFile, 'utf8').replace(/\n+$/, ''), replyFrom: 'dispatcher', replySource: 'saved by the dispatcher' });
   else {
@@ -1159,7 +1266,7 @@ async function buildDir(state, session, config) {
   setActive(activeEntry(state, session, 'capture'));
 
   say(`BUILT  ${state.run}`);
-  if (state.floor) say('  task-runner   none (floor run)');
+  if (state.floor || state.oracle) say(`  task-runner   none (${state.floor ? 'floor' : 'oracle'} run)`);
   else {
     say(`  task-runner   ${state.model} → ${state.runner.models.join(', ') || 'unresolved'}; reply from ${state.runner.replySource}`);
     sayEffort('effort        ', 'the task-runner', state.effort, state.runner);
@@ -1565,76 +1672,146 @@ async function recordDir(state) {
 //            stops the stacks; then stages the judge calls (a task with a judge) or records the
 //            evidence with no score (a task without one, such as step 10's placeholder)
 
-async function prepareStack({ args, config, efforts, taskConfig, site, promptFile }) {
+/**
+ * A stack task's files, from committed state. The task folder, its judge-call builder and its scorer
+ * are read as HEAD has them (git archive into the group's snapshot) when they're in this repo and
+ * have no uncommitted changes. With uncommitted changes the plan stops, unless `--dirty` was given:
+ * then the working copy is read and every run says so. Returns { files, provenance }.
+ */
+function snapshotStackTask({ args, site, taskConfig, root, builder, scorerFrom, snapshot, judged, dirtyOk }) {
+  const home = taskHome(site, taskConfig);
+  const inside = inRepo(root);
+  const watched = [root, ...builder.map((rel) => path.join(home, rel)), ...(scorerFrom ? [scorerFrom] : [])];
+  const dirty = inside ? dirtyPaths(watched) : [];
+  if (dirty.length && !dirtyOk) {
+    throw new Stop(
+      `${args.task}'s task files have uncommitted changes, and runs are made from committed files:\n${dirty.slice(0, 15).map((l) => `  ${l}`).join('\n')}${dirty.length > 15 ? `\n  … and ${dirty.length - 15} more` : ''}\n` +
+        'Commit them (or set them aside) and prepare again. Nothing was started. (Only if the user asks to run the working copy as it is: add --dirty, and the run will be marked.)',
+    );
+  }
+  const now = head();
+  const provenance = {
+    repoCommit: now.commit, taskPath: inside ? repoRel(root) : root,
+    taskTree: null, taskRevision: null, taskDirty: dirty.length ? dirty : null,
+  };
+  if (inside && !dirty.length && now.commit) {
+    // Committed state: what HEAD holds, binary files included.
+    exportTree(now.commit, repoRel(root), path.join(snapshot, 'task'));
+    for (const rel of builder) {
+      const bytes = showFile(now.commit, repoRel(path.join(home, rel)));
+      if (!bytes) throw new Stop(`${args.task}'s judge-call builder isn't committed: ${repoRel(path.join(home, rel))}`);
+      fs.mkdirSync(path.join(snapshot, 'build'), { recursive: true });
+      fs.writeFileSync(path.join(snapshot, 'build', path.basename(rel)), bytes);
+    }
+    if (scorerFrom) exportTree(now.commit, repoRel(scorerFrom), path.join(snapshot, 'scorer'));
+    provenance.taskTree = git(REPO, 'rev-parse', `${now.commit}:${repoRel(root)}`).stdout.trim() || null;
+    provenance.taskRevision = taskRevision(path.basename(home), repoRel(root), now.commit);
+  } else {
+    // A task outside this repo, or a working copy run with --dirty: the files as they are on disk.
+    writeSnapshot(readStackTaskDir(root, `The task folder for ${args.task}`, { judged }), path.join(snapshot, 'task'));
+    for (const rel of builder) {
+      fs.mkdirSync(path.join(snapshot, 'build'), { recursive: true });
+      fs.copyFileSync(path.join(home, rel), path.join(snapshot, 'build', path.basename(rel)));
+    }
+    if (scorerFrom) snapshotScorer(scorerFrom, path.join(snapshot, 'scorer'));
+  }
+  return { files: readStackTaskDir(path.join(snapshot, 'task'), `The task folder for ${args.task}`, { judged }), provenance };
+}
+
+/** The base a stack task starts from: a folder of this repo at the pinned commit, or a tag of a source repo. */
+function stackBase({ args, site, taskConfig }) {
+  const ref = taskConfig.baseRef ?? taskConfig.tag;
+  if (site.base) {
+    if (!ref) throw new Stop(`harness.json: ${args.task} pins no base ("baseRef": a tag such as <app>/base-1, or a commit).`);
+    const found = baseAt(ref, site.base);
+    // No agent instructions may ship in the base (STRUCTURE.md): the agent would read them as the repo's own.
+    const planted = agentFiles(listTree(found.commit, found.path));
+    if (planted.length) throw new Stop(`The base at ${ref} (${found.commit.slice(0, 7)}:${found.path}) holds ${planted.join(', ')}. A base never ships agent instructions. Nothing was started.`);
+    return { ref, commit: found.commit, tree: found.tree, basePathAtRef: found.path, has: (rel) => git(REPO, 'cat-file', '-e', `${found.commit}:${found.path}/${rel.replace(/\/$/, '')}`).ok };
+  }
+  const commit = tagCommit(site.sourceRepo, ref);
+  if (!commit) throw new Stop(`The source repo of ${site.name} has no "${ref}" tag, which ${args.task} starts from. Nothing was started.\n  source repo: ${site.sourceRepo}`);
+  return { ref, commit, tree: null, basePathAtRef: null, has: (rel) => git(site.sourceRepo, 'cat-file', '-e', `${commit}:${rel.replace(/\/$/, '')}`).ok };
+}
+
+async function prepareStack({ args, config, efforts, taskConfig, site, promptFile, dirtyOk }) {
   if (args.variant) throw new Stop(`${args.task} has no variants, so "${args.variant}" doesn't apply. Leave the variant out.`);
   if (promptFile) throw new Stop('--prompt-file is for task files with variants; a folder-format task sends its instruction.md as it is.');
   const stack = stackOf(site);
   const judged = !!taskConfig.judge;
-  const root = path.join(site.taskDir, taskConfig.dir);
-  const files = readStackTaskDir(root, `The task folder for ${args.task}`, { judged });
-  const task = describeStackTask(files, { apps: stack.apps });
-  const clocks = runClocks(site, { listed: taskConfig.clocks ?? null, views: task.views });
+  const root = taskRoot(site, taskConfig);
+  const home = taskHome(site, taskConfig);
+  // Read once from disk to check the folder before anything is claimed.
+  readStackTaskDir(root, `The task folder for ${args.task}`, { judged });
   const judge = taskConfig.judge ?? {};
   const builder = judged ? [judge.builder ?? 'build/build_judge_calls.py', ...(judge.helpers ?? ['build/build_task.py'])] : [];
   for (const rel of builder) {
-    if (!fs.existsSync(path.join(site.taskDir, rel))) throw new Stop(`${args.task}'s judge-call builder isn't there: ${path.join(site.taskDir, rel)}`);
+    if (!fs.existsSync(path.join(home, rel))) throw new Stop(`${args.task}'s judge-call builder isn't there: ${path.join(home, rel)}`);
   }
-  const scorerFrom = judged ? path.join(site.taskDir, taskConfig.scorer ?? 'scorer') : null;
-  const scorer = judged ? await loadTaskScorer(site.taskDir, { scorer: scorerFrom, tests: path.join(root, 'tests') }) : null;
-  const commitHash = tagCommit(site.sourceRepo, taskConfig.tag);
-  if (!commitHash) {
-    throw new Stop(`The source repo of ${site.name} has no "${taskConfig.tag}" tag, which ${args.task} starts from. Nothing was started.\n  source repo: ${site.sourceRepo}`);
-  }
+  const scorerFrom = judged ? path.join(home, taskConfig.scorer ?? 'scorer') : null;
+  const base = stackBase({ args, site, taskConfig });
   // A restore path that isn't in the base would never be put back: say so now, not after a run.
   for (const rel of taskConfig.restoreBeforeCapture ?? []) {
-    if (!git(site.sourceRepo, 'cat-file', '-e', `${commitHash}:${rel.replace(/\/$/, '')}`).ok) {
-      throw new Stop(`harness.json: ${args.task} restores ${rel} before the capture, but ${taskConfig.tag} (${commitHash.slice(0, 7)}) has no such path.`);
-    }
+    if (!base.has(rel)) throw new Stop(`harness.json: ${args.task} restores ${rel} before the capture, but its base (${base.ref}, ${base.commit.slice(0, 7)}) has no such path.`);
   }
   checkInstall();
   if (judged && !fs.existsSync(path.join(ROOT, '.claude', 'agents', 'check-judge.md'))) throw new Stop('.claude/agents/check-judge.md is missing.');
-  const mtimes = Object.keys(files).map((rel) => fs.statSync(path.join(root, rel)).mtime);
-  const taskFileMtime = localIso(new Date(Math.max(...mtimes)));
   const floor = args.model === 'floor';
+  const oracle = args.model === 'oracle';
   const { group, runs } = claimRuns({
     runsDir: RUNS, groupsDir: path.join(STATE, 'groups'), base: `${stamp()}-${args.task}-${args.model}`, n: args.n,
   });
   const snapshot = path.join(STATE, 'groups', group, 'task');
-  writeSnapshot(files, path.join(snapshot, 'task'));
-  for (const rel of builder) {
-    fs.mkdirSync(path.join(snapshot, 'build'), { recursive: true });
-    fs.copyFileSync(path.join(site.taskDir, rel), path.join(snapshot, 'build', path.basename(rel)));
+  let files;
+  let provenance;
+  try {
+    ({ files, provenance } = snapshotStackTask({ args, site, taskConfig, root, builder, scorerFrom, snapshot, judged, dirtyOk }));
+    if (oracle && !String(files['solution/solution.patch'] ?? '').trim()) {
+      throw new Stop(`An oracle run applies the task's reference solution, and ${args.task} has no task/solution/solution.patch (or it's empty). Nothing was started.`);
+    }
+  } catch (error) {
+    // Give the claimed names back: nothing was planned.
+    for (const run of runs) fs.rmSync(path.join(RUNS, run), { recursive: true, force: true });
+    fs.rmSync(path.join(STATE, 'groups', group), { recursive: true, force: true });
+    throw error;
   }
-  if (judged) snapshotScorer(scorerFrom, path.join(snapshot, 'scorer'));
+  const task = describeStackTask(files, { apps: stack.apps });
+  const clocks = runClocks(site, { listed: taskConfig.clocks ?? null, views: task.views });
+  const scorer = judged ? await loadTaskScorer(snapshot, { scorer: path.join(snapshot, 'scorer'), tests: path.join(snapshot, 'task', 'tests') }) : null;
+  const mtimes = Object.keys(files).map((rel) => fs.existsSync(path.join(root, rel)) ? fs.statSync(path.join(root, rel)).mtime : new Date(0));
+  const taskFileMtime = localIso(new Date(Math.max(...mtimes)));
   writeJson(path.join(STATE, 'groups', group, 'group.json'), { group, runs, createdAt: localIso() });
   for (const [index, run] of runs.entries()) {
     saveState({
       run, group, k: args.n > 1 ? index + 1 : null, n: args.n,
-      task: args.task, variant: '', model: args.model, effort: floor ? null : args.effort,
+      task: args.task, variant: '', model: args.model, effort: floor || oracle ? null : args.effort,
       ...siteFields(site),
-      format: 'dir', stack: true, judged, placeholder: task.placeholder, clocks, floor, snapshot,
+      format: 'dir', stack: true, judged, placeholder: task.placeholder, clocks, floor, oracle, snapshot,
       judgeMode: judged ? (judge.mode ?? 'grouped') : null,
       noBrowser: taskConfig.promptClosing ?? null,
       snapshotFiles: Object.keys(files).length,
       captureModel: config.captureModel ?? 'sonnet', captureEffort: efforts.capture,
       judgeModel: judge.model ?? config.judgeModel ?? 'opus', judgeEffort: judge.effort ?? efforts.judge,
-      tag: taskConfig.tag, commit: commitHash,
-      taskFile: `${taskConfig.dir}/ (folder)`, taskFileMtime,
+      tag: base.ref, commit: base.commit, baseCommit: base.commit, baseTree: base.tree, basePathAtRef: base.basePathAtRef,
+      ...provenance,
+      taskFile: `${provenance.taskPath}/ (folder)`, taskFileMtime,
       promptBody: files['instruction.md'].replace(/\n+$/, ''), promptHow: 'instruction.md as written',
       states: task.views.map((v) => v.id),
-      runDir: path.join(RUNS, run), site: path.join(RUNS, run, 'site'),
+      runDir: path.join(RUNS, run), site: path.join(RUNS, run, 'site'), recordDir: recordDirFor(home, run),
       status: 'planned', createdAt: localIso(),
     });
   }
-  say(`PLAN  ${args.task} ${floor ? 'floor (the untouched base, no task-runner)' : `on ${args.model} at ${args.effort} effort`}, ${args.n} run${args.n > 1 ? 's' : ''}`);
+  const who = floor ? 'floor (the untouched base, no task-runner)' : oracle ? 'oracle (the reference solution applied, no task-runner)' : `on ${args.model} at ${args.effort} effort`;
+  say(`PLAN  ${args.task} ${who}, ${args.n} run${args.n > 1 ? 's' : ''}`);
   if (task.placeholder) say('  PLACEHOLDER  this task only tests the harness: nothing in it is the real task, and nothing is scored');
   say(`  site       ${site.name} (${site.id}), served as a stack: ${Object.keys(stack.origins).join(', ')}`);
-  say(`  task       ${taskConfig.dir}/ in ${site.taskDir} (last modified ${taskFileMtime}): ${task.views.length} views${task.hasCaptureScript ? ', a capture script' : ''}${task.hasFunctional ? ', a functional layer' : ''}`);
+  say(`  task       ${provenance.taskPath}/ at ${provenance.taskDirty ? `the working copy (UNCOMMITTED CHANGES, --dirty: every run is marked)` : `${String(provenance.repoCommit ?? '').slice(0, 7)} (committed)`}${provenance.taskRevision ? `, revision ${provenance.taskRevision}` : ''}: ${task.views.length} views${task.hasCaptureScript ? ', a capture script' : ''}${task.hasFunctional ? ', a functional layer' : ''}`);
   say(`  clocks     ${Object.entries(clocks).map(([k, v]) => `${k} ${v}`).join(' · ')} (one stack each)`);
-  say(`  judging    ${judged ? `${judge.mode ?? 'grouped'} mode; scorer ${scorerFrom} (${scorer.rubric.pointsPossible} points)` : 'none: the run is recorded with its evidence and no score'}`);
-  say(`  source     ${taskConfig.tag} @ ${commitHash.slice(0, 7)}${site.packageCommit ? ', shipped as one packaged commit' : ''}`);
+  say(`  judging    ${judged ? `${judge.mode ?? 'grouped'} mode; scorer ${repoRel(scorerFrom)} (${scorer.rubric.pointsPossible} points)` : 'none: the run is recorded with its evidence and no score'}`);
+  say(`  base       ${site.base ? `${base.ref} @ ${base.commit.slice(0, 7)}: ${base.basePathAtRef}, tree ${base.tree.slice(0, 7)}` : `${base.ref} @ ${base.commit.slice(0, 7)}`}${site.packageCommit ? ', shipped as one packaged commit' : ''}`);
   say(`  runs       ${runs.join('\n             ')}`);
-  const agents = [floor ? null : 'task-runner', task.hasCaptureScript ? null : 'capture', judged ? 'check-judge' : null].filter(Boolean);
+  say(`  records    ${repoRel(recordDirFor(home, runs[0]))}${runs.length > 1 ? ' (and the others beside it)' : ''}; workspaces in ${repoRel(RUNS)}/`);
+  const agents = [floor || oracle ? null : 'task-runner', task.hasCaptureScript ? null : 'capture', judged ? 'check-judge' : null].filter(Boolean);
   if (agents.length) {
     say('', `CHECK  the Agent tool lists the agent types ${agents.join(', ')}${task.hasCaptureScript ? ' (and capture, for any view the script leaves)' : ''}. If any is missing, this session started`);
     say('       before its file existed: stop here and ask the user to restart Claude Code. Never use another agent type instead.');
@@ -1845,7 +2022,7 @@ async function buildStackRun(state, session, config) {
   setActive(activeEntry(state, session, 'capture'));
 
   say(`BUILT  ${state.run}`);
-  if (state.floor) say('  task-runner   none (floor run)');
+  if (state.floor || state.oracle) say(`  task-runner   none (${state.floor ? 'floor' : 'oracle'} run)`);
   else {
     say(`  task-runner   ${state.model} → ${state.runner.models.join(', ') || 'unresolved'}; reply from ${state.runner.replySource}`);
     sayEffort('effort        ', 'the task-runner', state.effort, state.runner);
@@ -2124,7 +2301,7 @@ async function rejudgeRecordDir(run, pending) {
   else if (/^## Files$/m.test(text)) text = text.replace(/^## Files$/m, () => `${section}\n## Files`);
   else text = `${text.trimEnd()}\n\n${section}`;
   writeText(runMdFile, text);
-  const sha = commit(`Rejudge ${run} #${k}`, [runDir]);
+  const { sha } = publishRecord({ runDir, recordDir: recordDirOf(meta), message: `Rejudge ${run} #${k}` });
   say(`REJUDGED  ${run} (#${k})`);
   say(`  this judgment  ${headline(score)}; the original was ${pct(original.total)}`);
   say(`  judge          ${score.judge}`);
@@ -2132,7 +2309,7 @@ async function rejudgeRecordDir(run, pending) {
   say(`  all judgments  ${totals.map((t) => `${num(t)}%`).join(', ') || 'none scored'}  (range ${range})`);
   say(`  changed        ${changed.length ? changed.join('; ') : 'no verdict changed'}`);
   if (score.total === null) say(`  check          ${headline(score)}: this judgment has no score.${score.unjudged?.length ? ' Rejudge again.' : ''}`);
-  say(`  written        runs/${run}/eval/rejudge-${k}/ and RUN.md, committed as ${sha}`);
+  say(`  written        ${repoRel(recordDirOf(meta))}/eval/rejudge-${k}/ and RUN.md, committed as ${sha}`);
 }
 
 // ------------------------------------------------------- status and cleanup
@@ -2200,7 +2377,17 @@ async function cleanup(argv) {
 
 // --------------------------------------------------------------------- main
 
-const commands = { prepare, start, build, stage, record, drop, summary, rejudge, 'rejudge-record': rejudgeRecord, status, cleanup };
+/** Publish a finished run's record again (after the public scan blocked it, say): copy, scrub, scan, commit. */
+async function republish([arg]) {
+  const run = runName(arg);
+  const runDir = path.join(RUNS, run);
+  const meta = readJson(path.join(runDir, 'eval', 'run.json'), null);
+  if (!meta) throw new Stop(`${repoRel(runDir)}/eval/run.json isn't there, so there's no finished run to publish.`);
+  const { sha, files } = publishRecord({ runDir, recordDir: recordDirOf(meta), message: `Run ${run}` });
+  say(`PUBLISHED  ${repoRel(recordDirOf(meta))}: ${files} files, committed as ${sha}`);
+}
+
+const commands = { prepare, start, build, stage, record, drop, summary, rejudge, 'rejudge-record': rejudgeRecord, publish: republish, status, cleanup };
 const [name, ...rest] = process.argv.slice(2);
 if (!commands[name]) {
   console.error(`Usage: node tools/pilot.mjs <${Object.keys(commands).join('|')}> …`);

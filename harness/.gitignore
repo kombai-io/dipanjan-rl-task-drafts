@@ -1,7 +1,9 @@
 node_modules/
+# Run workspaces are in the repo's _runs/ (ignored at the root). A task outside this repo keeps its
+# records in runs/<run>/ here; its site/ never goes in.
 runs/*/site/
 # The live judge-call folders (pictures and all). A run's saved calls, eval/judging/ and
-# eval/rejudge-<k>/judging/, are committed with the run: they are what its score is worked out from.
+# eval/rejudge-<k>/judging/, are committed with the run's record: they are what its score is worked out from.
 /judging/
 .harness/
 .DS_Store

@@ -14,7 +14,12 @@ export const REPO = (() => {
 })();
 /** A path from harness.json: absolute as it is, or relative to the repo. */
 export const repoPath = (value) => (typeof value === 'string' ? path.resolve(REPO, value) : value);
-export const RUNS = path.join(ROOT, 'runs');
+// Run workspaces (each run's site/ and eval/, screenshots included) live in the repo's ignored
+// _runs/. A run's record, without screenshots, is copied to its task's runs/ folder and committed
+// there (lib/publish.mjs): <app>/tasks/<task>/runs/<run>/ for a task in this repo, else the
+// harness's own runs/.
+export const RUNS = path.join(REPO, '_runs');
+export const RECORDS_ELSEWHERE = path.join(ROOT, 'runs');
 export const JUDGING = path.join(ROOT, 'judging');
 export const STATE = path.join(ROOT, '.harness');
 export const ACTIVE = path.join(STATE, 'active');

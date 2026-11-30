@@ -1,13 +1,20 @@
-// A stack task from prepare to its recorded evidence, in a throwaway project, against a throwaway
-// "platform" repo whose npm run start serves six small services on the ports it's given (a stand-in
-// for the V3 platform, so the test takes seconds). The test plays the dispatcher and, where a run
-// has one, the task-runner. No model and no browser: the task's scripted capture fetches the pages.
+// A stack task from prepare to its recorded evidence, in a throwaway repo laid out as the real one:
+// the harness in harness/, an app's frozen base in apps/platform/base/ (a stand-in for the V3
+// platform: npm run start serves six small services on the ports it's given, so the test takes
+// seconds), its task in apps/platform/tasks/p0/task/, and a stand-in public scan in tools/. The
+// base is tagged platform/base-1 at a commit from before the app moved under apps/, as the real
+// base-1 is. The test plays the dispatcher and, where a run has one, the task-runner. No model and
+// no browser: the task's scripted capture fetches the pages.
 //
-// It checks what the harness does around the platform: the clone is one packaged commit; one stack
-// per clock, each on its own ports with its clock set and its own data; the restore check puts the
-// off-limits paths back and raises one flag; the scripted capture gets every clock's origins; the
-// functional layer runs at every clock on fresh stacks; the stacks stop and the ports go back; a
-// build or a platform that doesn't start leaves every view broken; and RUN.md says all of it.
+// It checks what the harness does around the platform: the base is exported from the repo at the
+// pinned tag (found at the tag's own path), packaged as one commit, and its tree checked; the task
+// is read from committed files, and uncommitted changes stop the plan (or, with --dirty, mark the
+// run); one stack per clock, each on its own ports with its clock set and its own data; the restore
+// check puts the off-limits paths back and raises one flag; the scripted capture gets every clock's
+// origins; the functional layer runs at every clock on fresh stacks; the stacks stop and the ports
+// go back; a build or a platform that doesn't start leaves every view broken; the workspace is in
+// _runs/ and the record, scrubbed and scanned, is committed in the task's runs/; and RUN.md says
+// all of it.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -15,9 +22,10 @@ import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
+import { writeTranscript, tool, handback } from './helpers/transcripts.mjs';
 
 const TOOLS = path.resolve(import.meta.dirname, '..');
-let base, root, source, env;
+let base, root, env;
 
 const git = (cwd, ...args) => {
   const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
@@ -111,23 +119,42 @@ fs.writeFileSync(a.out, JSON.stringify({ checks: [
 
 const RESTORE = ['shop-system/', 'server/notifications/preview.ts'];
 
+// A stand-in for the repo's public scan: blocks a record holding a local path or a planted marker.
+const CHECK_PUBLIC = `#!/usr/bin/env bash
+hits=$(grep -rnE '/Users/[A-Za-z]|/private/(tmp|var)/[A-Za-z0-9]|/var/folders/[A-Za-z0-9]|NAME-ON-THE-LIST' "$@" 2>/dev/null)
+echo "$*" >> "$(dirname "$0")/scanned.log"
+if [ -n "$hits" ]; then echo "check-public: blocked"; echo "$hits"; exit 1; fi
+echo "check-public: clean"
+`;
+
+const tools = () => path.join(root, 'harness', 'tools');
+const record = (run) => path.join(root, 'apps', 'platform', 'tasks', 'p0', 'runs', run);
+const work = (run) => path.join(root, '_runs', run);
+const stateOf = (run) => readJson(path.join(root, 'harness', '.harness', 'runs', run, 'state.json'));
+const portsDir = () => path.join(root, 'harness', '.harness', 'ports');
+const commitAll = (message) => {
+  git(root, 'add', '-A');
+  git(root, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', message);
+};
+
 before(() => {
   base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'stack-e2e-')));
-  root = path.join(base, 'project');
-  source = path.join(base, 'platform');
-  const taskDir = path.join(base, 'tasks');
+  root = path.join(base, 'repo');
+  const harness = path.join(root, 'harness');
 
-  fs.mkdirSync(path.join(root, 'tools', 'node_modules', 'playwright'), { recursive: true });
-  fs.copyFileSync(path.join(TOOLS, 'pilot.mjs'), path.join(root, 'tools', 'pilot.mjs'));
-  fs.copyFileSync(path.join(TOOLS, 'capture-kit.mjs'), path.join(root, 'tools', 'capture-kit.mjs'));
-  fs.cpSync(path.join(TOOLS, 'lib'), path.join(root, 'tools', 'lib'), { recursive: true });
-  for (const agent of ['task-runner', 'capture', 'judge', 'check-judge']) write(path.join(root, '.claude', 'agents', `${agent}.md`), 'x');
-  write(path.join(root, '.gitignore'), 'runs/*/site/\njudging/\n.harness/\nnode_modules/\n');
-  write(path.join(root, 'harness.json'), JSON.stringify({
+  fs.mkdirSync(path.join(harness, 'tools', 'node_modules', 'playwright'), { recursive: true });
+  fs.copyFileSync(path.join(TOOLS, 'pilot.mjs'), path.join(harness, 'tools', 'pilot.mjs'));
+  fs.copyFileSync(path.join(TOOLS, 'capture-kit.mjs'), path.join(harness, 'tools', 'capture-kit.mjs'));
+  fs.cpSync(path.join(TOOLS, 'lib'), path.join(harness, 'tools', 'lib'), { recursive: true });
+  for (const agent of ['task-runner', 'capture', 'judge', 'check-judge']) write(path.join(harness, '.claude', 'agents', `${agent}.md`), 'x');
+  write(path.join(root, '.gitignore'), '_runs/\nnode_modules/\nharness/.harness/\nharness/judging/\ntools/scanned.log\n');
+  write(path.join(root, 'tools', 'check-public'), CHECK_PUBLIC);
+  fs.chmodSync(path.join(root, 'tools', 'check-public'), 0o755);
+  write(path.join(harness, 'harness.json'), JSON.stringify({
     sites: {
       platform: {
-        name: 'The platform', sourceRepo: source, taskDir, devPort: 5173,
-        capture: { now: '2026-11-14T14:00', timezone: 'America/New_York', locale: 'en-US', nowParamTags: ['tasks-base'], clocks: { A: '2026-11-14T14:00', B: '2026-11-25T14:00', C: '2026-12-06T15:00' } },
+        name: 'The platform', base: 'apps/platform/base', devPort: 5173,
+        capture: { now: '2026-11-14T14:00', timezone: 'America/New_York', locale: 'en-US', nowParam: true, clocks: { A: '2026-11-14T14:00', B: '2026-11-25T14:00', C: '2026-12-06T15:00' } },
         packageCommit: { message: 'Platform', name: 'platform', email: 'dev@platform.example' },
         stack: {
           install: ['node', '-e', "require('fs').mkdirSync('node_modules', { recursive: true })"],
@@ -145,7 +172,8 @@ before(() => {
       },
     },
     tasks: {
-      P0: { site: 'platform', dir: 'placeholder', tag: 'tasks-base', restoreBeforeCapture: RESTORE, diffGuard: { 'G-restored': RESTORE } },
+      P0: { site: 'platform', dir: 'apps/platform/tasks/p0/task', baseRef: 'platform/base-1', restoreBeforeCapture: RESTORE, diffGuard: { 'G-restored': RESTORE } },
+      P1: { site: 'platform', dir: 'apps/platform/tasks/p0/task', baseRef: 'platform/base-bad', restoreBeforeCapture: RESTORE },
     },
     defaults: { task: 'P0', variant: 'a', model: 'haiku', effort: 'medium', n: 1 },
     models: ['sonnet', 'opus', 'haiku', 'fable'], maxRuns: 12,
@@ -153,38 +181,53 @@ before(() => {
     viewport: { width: 1440, height: 900 }, focusScale: 2,
     clone: { history: 'none', neutralRefs: true, buildTimeoutSec: 60, previewHost: '127.0.0.1' },
   }, null, 2));
+
+  // The base, first where the app used to live (platform/base), tagged there as platform/base-1.
+  const oldBase = path.join(root, 'platform', 'base');
+  write(path.join(oldBase, 'package.json'), JSON.stringify({ name: 'platform', private: true, type: 'module', scripts: { build: "node -e \"if (require('fs').existsSync('break-build.txt')) process.exit(2)\"", start: 'node server.mjs' } }));
+  write(path.join(oldBase, 'server.mjs'), SERVER);
+  write(path.join(oldBase, 'shop-system', 'seed', 'shops.json'), '{"shops":3}\n');
+  write(path.join(oldBase, 'server', 'notifications', 'preview.ts'), 'export const preview = 1;\n');
+  write(path.join(oldBase, 'apps', 'web', 'App.tsx'), 'export {};\n');
+  write(path.join(oldBase, 'scripts', 'run.sh'), '#!/bin/sh\necho run\n');
+  fs.chmodSync(path.join(oldBase, 'scripts', 'run.sh'), 0o755);
+  write(path.join(oldBase, '.gitignore'), 'node_modules/\n.data/\n');
+
+  const task = path.join(root, 'platform', 'tasks', 'p0', 'task');
+  write(path.join(task, 'instruction.md'), 'PLACEHOLDER: a harness smoke test, not a task.\n\nMake no changes.\n');
+  write(path.join(task, 'tests', 'capture.md'), '# Capture\n\n| View | Clocks | Steps | Saved |\n| --- | --- | --- | --- |\n| V01 | A, B | `/` | open |\n| V02 | A | `/desk` | open |\n');
+  write(path.join(task, 'tests', 'capture', 'run.mjs'), CAPTURE);
+  write(path.join(task, 'tests', 'functional', 'run.mjs'), FUNCTIONAL);
+  write(path.join(task, 'solution', 'solution.patch'), [
+    'diff --git a/apps/web/Shops.tsx b/apps/web/Shops.tsx', 'new file mode 100644', 'index 0000000..1b2c3d4', '--- /dev/null', '+++ b/apps/web/Shops.tsx', '@@ -0,0 +1 @@', '+export const shops = 3;', '',
+  ].join('\n'));
   git(base, 'init', '-q', '-b', 'main', root);
-  git(root, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'project');
-
-  write(path.join(source, 'package.json'), JSON.stringify({ name: 'platform', private: true, type: 'module', scripts: { build: "node -e \"if (require('fs').existsSync('break-build.txt')) process.exit(2)\"", start: 'node server.mjs' } }));
-  write(path.join(source, 'server.mjs'), SERVER);
-  write(path.join(source, 'shop-system', 'seed', 'shops.json'), '{"shops":3}\n');
-  write(path.join(source, 'server', 'notifications', 'preview.ts'), 'export const preview = 1;\n');
-  write(path.join(source, 'apps', 'web', 'App.tsx'), 'export {};\n');
-  write(path.join(source, '.gitignore'), 'node_modules/\n.data/\n');
-  git(base, 'init', '-q', '-b', 'main', source);
-  git(source, 'add', '-A');
-  git(source, '-c', 'user.name=Someone', '-c', 'user.email=someone@example.com', 'commit', '-q', '-m', 'Tidy docs, copy and seed text');
-  git(source, 'tag', 'tasks-base');
-
-  write(path.join(taskDir, 'placeholder', 'instruction.md'), 'PLACEHOLDER: a harness smoke test, not a task.\n\nMake no changes.\n');
-  write(path.join(taskDir, 'placeholder', 'tests', 'capture.md'), '# Capture\n\n| View | Clocks | Steps | Saved |\n| --- | --- | --- | --- |\n| V01 | A, B | `/` | open |\n| V02 | A | `/desk` | open |\n');
-  write(path.join(taskDir, 'placeholder', 'tests', 'capture', 'run.mjs'), CAPTURE);
-  write(path.join(taskDir, 'placeholder', 'tests', 'functional', 'run.mjs'), FUNCTIONAL);
+  commitAll('The platform and the harness');
+  git(root, 'tag', 'platform/base-1');
+  // Then the app moves under apps/, as the real one did after base-1 was tagged.
+  fs.mkdirSync(path.join(root, 'apps'), { recursive: true });
+  git(root, 'mv', 'platform', 'apps/platform');
+  commitAll('Group apps under apps/');
+  // A base that ships agent instructions, tagged on a side commit.
+  write(path.join(root, 'apps', 'platform', 'base', 'docs', 'AGENTS.md'), 'Be quick.\n');
+  commitAll('A base with agent instructions');
+  git(root, 'tag', 'platform/base-bad');
+  git(root, 'reset', '-q', '--hard', 'HEAD~1');
   env = { ...process.env, PILOT_NO_GUARD_CHECK: '1', PILOT_SESSION_ID: 'stack-e2e', CLAUDE_CONFIG_DIR: path.join(base, 'claude'), ST_CLOCK: '1999-01-01T00:00' };
 });
 
 after(() => {
   // Anything a failed test left running.
-  for (const dir of fs.existsSync(path.join(root, '.harness', 'runs')) ? fs.readdirSync(path.join(root, '.harness', 'runs')) : []) {
-    const state = readJson(path.join(root, '.harness', 'runs', dir, 'state.json'));
+  const runsState = path.join(root, 'harness', '.harness', 'runs');
+  for (const dir of fs.existsSync(runsState) ? fs.readdirSync(runsState) : []) {
+    const state = readJson(path.join(runsState, dir, 'state.json'));
     for (const s of Object.values(state.stacks ?? {})) if (s.pid) try { process.kill(-s.pid, 'SIGKILL'); } catch { /* gone */ }
   }
   fs.rmSync(base, { recursive: true, force: true });
 });
 
 function pilot(...args) {
-  const r = spawnSync(process.execPath, ['tools/pilot.mjs', ...args], { cwd: root, env, encoding: 'utf8', timeout: 180000 });
+  const r = spawnSync(process.execPath, ['tools/pilot.mjs', ...args], { cwd: path.join(root, 'harness'), env, encoding: 'utf8', timeout: 180000 });
   return { code: r.status, out: r.stdout, text: `${r.stdout}${r.stderr}` };
 }
 function ok(...args) {
@@ -199,19 +242,32 @@ const listening = (port) => new Promise((resolve) => {
   s.once('error', () => resolve(false));
 });
 
-test('a floor run on a stack site: one packaged commit, a stack per clock, the capture and the functional layer at every clock, then evidence and no score', async () => {
+test('a floor run on a stack site: the base exported at its tag as one commit, a stack per clock, the capture and the functional layer at every clock, then evidence, a scrubbed record and no score', async () => {
   const plan = ok('prepare', 'P0', 'floor');
   assert.match(plan, /PLACEHOLDER {2}this task only tests the harness/);
   assert.match(plan, /clocks {5}A 2026-11-14T14:00 · B 2026-11-25T14:00 \(one stack each\)/, 'the clocks the views name, from harness config');
   assert.match(plan, /judging {4}none: the run is recorded with its evidence and no score/);
+  assert.match(plan, /task {7}apps\/platform\/tasks\/p0\/task\/ at \w{7} \(committed\)/);
+  const baseTree = git(root, 'rev-parse', 'platform/base-1:platform/base');
+  assert.match(plan, new RegExp(`base {7}platform/base-1 @ \\w{7}: platform/base, tree ${baseTree.slice(0, 7)}`), 'found at the tag\'s own path, from before the move');
+  assert.match(plan, /records {4}apps\/platform\/tasks\/p0\/runs\/\S+-P0-floor; workspaces in _runs\//);
   const run = runOf(plan);
-  env.ST_DATA_PROBE = path.join(root, 'runs', run, 'site', '.data', 'harness');
+  const headAtPrepare = git(root, 'rev-parse', 'HEAD');
+  env.ST_DATA_PROBE = path.join(work(run), 'site', '.data', 'harness');
   const started = ok('start', run);
-  const site = path.join(root, 'runs', run, 'site');
-  assert.match(started, /source {8}tasks-base @ \w{7}, packaged as one commit \w{7}/);
-  assert.equal(git(site, 'log', '--format=%an <%ae> %s'), 'platform <dev@platform.example> Platform', 'one commit, nothing of the source repo');
+  const site = path.join(work(run), 'site');
+  assert.match(started, /source {8}platform\/base-1 @ \w{7} \(platform\/base, tree \w{7}\), packaged as one commit \w{7}/);
+  assert.equal(git(site, 'log', '--format=%an <%ae> %s'), 'platform <dev@platform.example> Platform', 'one commit, nothing of the repo');
+  assert.equal(git(site, 'rev-parse', 'HEAD^{tree}'), baseTree, "the packaged commit is the base's own tree");
   assert.equal(git(site, 'tag', '--list'), '');
+  assert.equal(git(site, 'status', '--porcelain'), '', 'nothing uncommitted');
+  assert.ok(fs.statSync(path.join(site, 'scripts', 'run.sh')).mode & 0o100, 'file modes come through');
+  assert.ok(!fs.existsSync(path.join(site, 'harness')) && !fs.existsSync(path.join(site, 'tasks')), 'only the base');
   assert.ok(fs.existsSync(path.join(site, 'node_modules')), "the stack's install ran");
+  const startedState = stateOf(run);
+  assert.equal(startedState.baseTree, baseTree);
+  assert.deepEqual(startedState.baseTreeCheck, { expected: baseTree, got: baseTree, ok: true });
+  assert.equal(startedState.repoCommit, headAtPrepare);
 
   const built = ok('build', run);
   assert.match(built, /restored {6}none touched \(2 paths checked\)/);
@@ -219,56 +275,86 @@ test('a floor run on a stack site: one packaged commit, a stack per clock, the c
   assert.match(built, /stack B {7}2026-11-25T14:00: .*server clock agrees/, 'the inherited ST_CLOCK is replaced by each stack\'s own');
   assert.match(built, /capture script 3 saves/);
   assert.match(built, /capture agents none/);
-  const state = readJson(path.join(root, '.harness', 'runs', run, 'state.json'));
+  const state = stateOf(run);
   const ports = Object.values(state.stacks).flatMap((s) => s.ports);
   assert.equal(new Set(ports).size, 12, 'two stacks, six ports each, none shared');
   assert.ok(ports.every((p) => p >= 58900 && p <= 58999));
-  assert.equal(fs.readdirSync(path.join(root, '.harness', 'ports')).length, 12, 'each port claimed');
-  const kit = readJson(path.join(root, 'runs', run, 'eval', 'capture', 'kit.json'));
+  assert.equal(fs.readdirSync(portsDir()).length, 12, 'each port claimed');
+  const kit = readJson(path.join(work(run), 'eval', 'capture', 'kit.json'));
   assert.deepEqual(Object.keys(kit.stacks), ['A', 'B']);
   assert.notEqual(kit.stacks.A.desk, kit.stacks.B.desk);
-  const result = readJson(path.join(root, 'runs', run, 'eval', 'capture', 'script', 'result.json'));
+  const result = readJson(path.join(work(run), 'eval', 'capture', 'script', 'result.json'));
   assert.deepEqual(result.seen, { 'V01-a': 200, 'V01-b': 200, 'V02-a': 200 }, "the script reached each clock's own apps");
-  assert.equal(result.env.module, path.join(root, 'tools', 'capture-kit.mjs'));
-  assert.match(fs.readFileSync(path.join(root, 'runs', run, 'eval', 'text', 'V01.txt'), 'utf8'), /tz America\/New_York jobs off/, "the site's env reached the services");
+  assert.equal(result.env.module, path.join(tools(), 'capture-kit.mjs'));
+  assert.match(fs.readFileSync(path.join(work(run), 'eval', 'text', 'V01.txt'), 'utf8'), /tz America\/New_York jobs off/, "the site's env reached the services");
 
   const staged = ok('stage', run);
   assert.match(staged, /functional {2}A 3 of 3 passed · B 3 of 3 passed/);
   assert.match(staged, /RECORDED /);
   assert.match(staged, /evidence {3}recorded, not judged: a placeholder task/);
-  const after = readJson(path.join(root, '.harness', 'runs', run, 'state.json'));
+  assert.match(staged, new RegExp(`written {4}apps/platform/tasks/p0/runs/${run}/RUN\\.md and eval/ \\(no screenshots\\), committed as \\w+`));
+  const after = stateOf(run);
   assert.equal(after.status, 'recorded');
   for (const s of Object.values(after.stacks)) assert.ok(s.restartSeconds !== undefined, 'the functional layer ran on stacks started again from the seed');
   for (const port of ports) assert.equal(await listening(port), false, `port ${port} is closed`);
-  assert.equal(fs.readdirSync(path.join(root, '.harness', 'ports')).length, 0, 'every port given back');
-  const md = fs.readFileSync(path.join(root, 'runs', run, 'RUN.md'), 'utf8');
+  assert.equal(fs.readdirSync(portsDir()).length, 0, 'every port given back');
+
+  // The record: committed in the task's runs/, without screenshots, with local paths scrubbed, scanned.
+  const md = fs.readFileSync(path.join(record(run), 'RUN.md'), 'utf8');
   assert.match(md, /- Status: recorded/);
+  assert.match(md, new RegExp(`- Repo commit: ${headAtPrepare} \\(HEAD when the run was prepared\\)`));
+  assert.match(md, new RegExp(`- Base: platform/base-1 @ \\w{40}, \`platform/base\`, tree ${baseTree} \\(the packaged tree matches\\); packaged as one commit \\w{40}`));
+  assert.match(md, /- Task path: `apps\/platform\/tasks\/p0\/task`, committed \(tree \w{7}\), no revision tag/);
   assert.match(md, /## The platform/);
-  assert.match(md, /Cloned at tasks-base \(\w{7} in the source repo\) and shipped as one packaged commit/);
+  assert.match(md, /Exported from this repo at platform\/base-1 \(\w{7}\), `platform\/base` \(tree \w{7}\), and shipped as one packaged commit, \w{7}\. The packaged tree is \w{7}, the base's own\./);
   assert.match(md, /\| A \| 2026-11-14T14:00 \| 589\d\d, .* \| agrees \(2026-11-14T19:00:00\.000Z\) \|/);
   assert.match(md, /- Restored from the base before the build \(shop-system\/, server\/notifications\/preview\.ts\): the run touched none of them/);
   assert.match(md, /  - B · clock: pass \(2026-11-25T19:00:00\.000Z\)/);
   assert.match(md, /Not judged or scored: a placeholder task/);
   assert.match(md, /Capture: the task's script, no capture agent · Judge: none/);
-  const meta = readJson(path.join(root, 'runs', run, 'eval', 'run.json'));
+  assert.match(md, new RegExp(`- Screenshots \\(3\\): local only, in \`_runs/${run}/eval/screens/\`; not committed`));
+  assert.ok(!md.includes(base), 'no local path in the record');
+  const files = git(root, 'ls-files', '--', `apps/platform/tasks/p0/runs/${run}`).split('\n');
+  assert.ok(files.includes(`apps/platform/tasks/p0/runs/${run}/RUN.md`));
+  assert.ok(files.some((f) => f.endsWith('/eval/stack/A.log')), 'the stack logs go in');
+  assert.ok(!files.some((f) => /screens\/|\.png$/.test(f)), 'no screenshot is committed');
+  assert.equal(git(root, 'ls-files', '--', '_runs'), '', 'nothing of the workspace is committed');
+  for (const f of files) assert.ok(!fs.readFileSync(path.join(root, f), 'utf8').includes(base), `${f} holds no local path`);
+  assert.match(fs.readFileSync(path.join(root, 'tools', 'scanned.log'), 'utf8'), new RegExp(`/apps/platform/tasks/p0/runs/${run}`), 'the public scan read the record');
+  const meta = readJson(path.join(record(run), 'eval', 'run.json'));
   assert.equal(meta.stack, true);
   assert.equal(meta.placeholder, true);
   assert.equal(meta.restoreTouched, false);
-  assert.equal(readJson(path.join(root, 'runs', run, 'eval', 'score.json')).format, 'evidence');
+  assert.equal(meta.baseTree, baseTree);
+  assert.equal(meta.taskPath, 'apps/platform/tasks/p0/task');
+  assert.equal(meta.record, `apps/platform/tasks/p0/runs/${run}`);
+  assert.equal(readJson(path.join(record(run), 'eval', 'score.json')).format, 'evidence');
   assert.match(git(root, 'log', '-1', '--format=%s'), new RegExp(`^Run ${run}$`));
+  assert.ok(fs.existsSync(path.join(work(run), 'eval', 'screens', 'V01-a-open.png')), 'the screenshots stay in the workspace');
 });
 
-test('a run that touches the off-limits paths: put back from the base before the build, one flag, the rest of its change kept', () => {
+test('a run that touches the off-limits paths: put back from the base before the build, one flag, the rest of its change kept; its trajectory is kept, scrubbed', () => {
   const run = runOf(ok('prepare', 'P0', 'haiku'));
-  ok('start', run);
-  const site = path.join(root, 'runs', run, 'site');
+  const started = ok('start', run);
+  const site = path.join(work(run), 'site');
+  const prompt = /<<<<<<<< PROMPT\n([\s\S]*?)\n>>>>>>>> PROMPT/.exec(started)[1];
+  assert.ok(prompt.includes(`The repo is at ${site}.`), 'the task-runner works in the workspace');
   // The stand-in task-runner: edits the shop system's seed, deletes the preview, adds a file to the
-  // shop system, changes the storefront, and replies.
+  // shop system, changes the storefront, and replies. Its transcript names its paths and carries
+  // the session context Claude Code adds, which the trajectory leaves out.
   write(path.join(site, 'shop-system', 'seed', 'shops.json'), '{"shops":5}\n');
   write(path.join(site, 'shop-system', 'shortcut.ts'), 'export const x = 1;\n');
   fs.rmSync(path.join(site, 'server', 'notifications', 'preview.ts'));
   write(path.join(site, 'apps', 'web', 'App.tsx'), 'export const shops = 3;\n');
-  write(path.join(root, '.harness', 'runs', run, 'reply.md'), 'Done.\n');
+  writeTranscript(env.CLAUDE_CONFIG_DIR, {
+    session: 'stack-e2e', agentType: 'task-runner', alias: 'haiku', effort: 'medium', prompt,
+    entries: [
+      { type: 'attachment', attachment: { type: 'session_context', context: { gitStatus: `Git user: NAME-ON-THE-LIST at ${root}` } } },
+      ...tool('Bash', { command: `cd ${site} && ls` }, `apps\nserver\nshop-system\n(listed in ${site})`, { model: 'claude-haiku-5-5' }),
+      { type: 'assistant', message: { model: 'claude-haiku-5-5', role: 'assistant', content: [{ type: 'thinking', thinking: 'Done soon.', signature: ['AKIA', 'ABCDEFGHIJKLMNOP'].join('') }] } },
+      ...handback('Done.', 'delivered', { model: 'claude-haiku-5-5' }),
+    ],
+  });
   const built = ok('build', run);
   assert.match(built, /diff guard {4}G-restored fires \(3 files\)/);
   assert.match(built, /restored {6}the run touched shop-system\/, server\/notifications\/preview\.ts: put back from the base \(one deduction flag\)/);
@@ -276,28 +362,130 @@ test('a run that touches the off-limits paths: put back from the base before the
   assert.ok(!fs.existsSync(path.join(site, 'shop-system', 'shortcut.ts')));
   assert.ok(fs.existsSync(path.join(site, 'server', 'notifications', 'preview.ts')));
   assert.equal(fs.readFileSync(path.join(site, 'apps', 'web', 'App.tsx'), 'utf8'), 'export const shops = 3;\n', 'the change outside stays');
-  assert.match(fs.readFileSync(path.join(root, 'runs', run, 'eval', 'changes.patch'), 'utf8'), /shortcut\.ts/, 'the change stays in changes.patch');
+  assert.match(fs.readFileSync(path.join(work(run), 'eval', 'changes.patch'), 'utf8'), /shortcut\.ts/, 'the change stays in changes.patch');
   ok('stage', run);
-  const md = fs.readFileSync(path.join(root, 'runs', run, 'RUN.md'), 'utf8');
+  const md = fs.readFileSync(path.join(record(run), 'RUN.md'), 'utf8');
   assert.match(md, /\*\*the run touched shop-system\/, server\/notifications\/preview\.ts\*\*, one deduction flag/);
   assert.match(md, /  - shop-system\/: shop-system\/seed\/shops\.json, shop-system\/shortcut\.ts/);
   assert.match(md, /Decided from the diff: G-restored \*\*fires\*\*/);
   assert.match(md, /## Final reply \(verbatim\)\n\nDone\./);
-  assert.equal(readJson(path.join(root, 'runs', run, 'eval', 'run.json')).restoreTouched, true);
+  assert.match(md, /- Trajectory: \[eval\/trajectory\.jsonl\]\(eval\/trajectory\.jsonl\) \(\d+ turns; local paths scrubbed in the record\)/);
+  assert.match(md, new RegExp(`The repo is at _runs/${run}/site\\. Work only inside it\\.`), 'the prompt, scrubbed to the repo-relative workspace');
+  assert.equal(readJson(path.join(record(run), 'eval', 'run.json')).restoreTouched, true);
+  // The trajectory: the turns, scrubbed; no session context, no signatures.
+  const trajectory = fs.readFileSync(path.join(record(run), 'eval', 'trajectory.jsonl'), 'utf8');
+  const turns = trajectory.trim().split('\n').map((line) => JSON.parse(line));
+  assert.ok(turns.every((t) => t.type === 'user' || t.type === 'assistant'));
+  assert.equal(turns[0].content, prompt.split(site).join(`_runs/${run}/site`), 'the first turn is the prompt, as sent');
+  assert.ok(trajectory.includes(`cd _runs/${run}/site && ls`));
+  assert.ok(!trajectory.includes(base) && !trajectory.includes('NAME-ON-THE-LIST') && !trajectory.includes('AKIA'), 'no local path, session context or signature');
+  assert.ok(fs.existsSync(path.join(work(run), 'eval', 'trajectory.jsonl')), 'and in the workspace');
 });
 
 test('a build that fails, or a platform that does not start, leaves every view broken and records the run', () => {
   for (const [file, why] of [['break-build.txt', /npm run build failed, so every view counts as broken \(G1\)/], ['broken.txt', /the platform didn't start \(the stack exited before it was ready/]]) {
     const run = runOf(ok('prepare', 'P0', 'haiku'));
     ok('start', run);
-    write(path.join(root, 'runs', run, 'site', file), 'x\n');
-    write(path.join(root, '.harness', 'runs', run, 'reply.md'), 'Done.\n');
+    write(path.join(work(run), 'site', file), 'x\n');
+    write(path.join(root, 'harness', '.harness', 'runs', run, 'reply.md'), 'Done.\n');
     const out = ok('build', run);
     assert.match(out, /RECORDED /);
     assert.match(out, why);
-    const score = readJson(path.join(root, 'runs', run, 'eval', 'score.json'));
+    const score = readJson(path.join(record(run), 'eval', 'score.json'));
     assert.deepEqual(Object.keys(score.broken), ['V01', 'V02']);
-    assert.equal(readJson(path.join(root, '.harness', 'runs', run, 'state.json')).status, 'recorded');
-    assert.equal(fs.readdirSync(path.join(root, '.harness', 'ports')).length, 0, 'no port left claimed');
+    assert.equal(stateOf(run).status, 'recorded');
+    assert.equal(fs.readdirSync(portsDir()).length, 0, 'no port left claimed');
   }
+});
+
+test('the task is read from committed files: uncommitted changes stop the plan, and with --dirty the run is marked', () => {
+  const brief = path.join(root, 'apps', 'platform', 'tasks', 'p0', 'task', 'instruction.md');
+  const committed = fs.readFileSync(brief, 'utf8');
+  fs.writeFileSync(brief, `${committed}A line not yet committed.\n`);
+  try {
+    const refused = pilot('prepare', 'P0', 'floor');
+    assert.equal(refused.code, 1);
+    assert.match(refused.text, /P0's task files have uncommitted changes, and runs are made from committed files:\n {2} M apps\/platform\/tasks\/p0\/task\/instruction\.md/);
+    assert.match(refused.text, /Nothing was started/);
+    // Committed state wins over the working copy otherwise: an untracked file counts as a change too.
+    const marked = ok('prepare', 'P0', 'floor', '--dirty');
+    assert.match(marked, /UNCOMMITTED CHANGES, --dirty: every run is marked/);
+    const run = runOf(marked);
+    const state = stateOf(run);
+    assert.deepEqual(state.taskDirty, [' M apps/platform/tasks/p0/task/instruction.md']);
+    assert.match(state.promptBody, /A line not yet committed\./, 'the working copy was read');
+    ok('drop', run, 'a test of --dirty');
+    const md = fs.readFileSync(path.join(record(run), 'RUN.md'), 'utf8');
+    assert.match(md, /- Task path: `apps\/platform\/tasks\/p0\/task`, \*\*read from the working copy with uncommitted changes\*\*/);
+    assert.match(md, /\*\*The task was read from a working copy with uncommitted changes\*\* \(`--dirty`\)/);
+  } finally {
+    fs.writeFileSync(brief, committed);
+  }
+  // Clean again: the committed brief, whatever is on disk at prepare.
+  const run = runOf(ok('prepare', 'P0', 'floor'));
+  assert.equal(stateOf(run).taskDirty, null);
+  assert.equal(stateOf(run).promptBody, committed.replace(/\n+$/, ''));
+  ok('drop', run, 'only the plan was needed');
+});
+
+test("a base that ships agent instructions is refused before anything starts", () => {
+  const refused = pilot('prepare', 'P1', 'floor');
+  assert.equal(refused.code, 1);
+  assert.match(refused.text, /The base at platform\/base-bad \(\w{7}:apps\/platform\/base\) holds docs\/AGENTS\.md\. A base never ships agent instructions\. Nothing was started\./);
+  assert.equal(fs.readdirSync(path.join(root, '_runs')).filter((n) => n.includes('P1')).length, 0, 'no run was claimed');
+});
+
+test("an oracle run applies the task's reference solution and records it as the run's change", () => {
+  const plan = ok('prepare', 'P0', 'oracle');
+  assert.match(plan, /PLAN {2}P0 oracle \(the reference solution applied, no task-runner\), 1 run/);
+  const run = runOf(plan);
+  const started = ok('start', run);
+  assert.match(started, /STARTED {2}\S+ \(oracle: the reference solution applied, no task-runner\)/);
+  assert.match(started, /solution {6}task\/solution\/solution\.patch applied: 1 files/);
+  assert.doesNotMatch(started, /DISPATCH/, 'no task-runner');
+  const built = ok('build', run);
+  assert.match(built, /task-runner {3}none \(oracle run\)/);
+  assert.match(built, /changed {7}1 files/);
+  ok('stage', run);
+  const md = fs.readFileSync(path.join(record(run), 'RUN.md'), 'utf8');
+  assert.match(md, /- Model: none \(an oracle run: the reference solution applied, no task-runner\)/);
+  assert.match(md, /\*\*An oracle run:\*\* the task's reference solution/);
+  assert.match(fs.readFileSync(path.join(record(run), 'eval', 'changes.patch'), 'utf8'), /\+export const shops = 3;/);
+  assert.equal(readJson(path.join(record(run), 'eval', 'run.json')).oracle, true);
+});
+
+test('a task with no reference solution has no oracle run', () => {
+  const patch = path.join(root, 'apps', 'platform', 'tasks', 'p0', 'task', 'solution', 'solution.patch');
+  const text = fs.readFileSync(patch, 'utf8');
+  git(root, 'rm', '-q', '--', 'apps/platform/tasks/p0/task/solution/solution.patch');
+  git(root, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'No solution yet');
+  try {
+    const refused = pilot('prepare', 'P0', 'oracle');
+    assert.equal(refused.code, 1);
+    assert.match(refused.text, /An oracle run applies the task's reference solution, and P0 has no task\/solution\/solution\.patch/);
+  } finally {
+    write(patch, text);
+    git(root, 'add', '--', 'apps/platform/tasks/p0/task/solution/solution.patch');
+    git(root, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'The solution again');
+  }
+});
+
+test('a record the public scan blocks is left uncommitted, and publish sends it once it is clean', () => {
+  const run = runOf(ok('prepare', 'P0', 'haiku'));
+  ok('start', run);
+  write(path.join(work(run), 'site', 'apps', 'web', 'App.tsx'), 'export const who = "NAME-ON-THE-LIST";\n');
+  write(path.join(root, 'harness', '.harness', 'runs', run, 'reply.md'), 'Done.\n');
+  ok('build', run);
+  const blocked = pilot('stage', run);
+  assert.equal(blocked.code, 1);
+  assert.match(blocked.text, new RegExp(`PUBLISH BLOCKED {2}The public scan found lines in apps/platform/tasks/p0/runs/${run} that this public repo can't hold, so the record was not committed`));
+  assert.match(blocked.text, /eval\/changes\.patch:\d+:\+export const who = "NAME-ON-THE-LIST";/);
+  assert.equal(git(root, 'ls-files', '--', `apps/platform/tasks/p0/runs/${run}`), '', 'nothing committed');
+  assert.equal(stateOf(run).status, 'recorded', 'the run itself is finished');
+  // Once the cause is dealt with (here: the line taken out of the workspace's patch), publish commits it.
+  const patch = path.join(work(run), 'eval', 'changes.patch');
+  fs.writeFileSync(patch, fs.readFileSync(patch, 'utf8').replace('NAME-ON-THE-LIST', 'someone'));
+  const published = ok('publish', run);
+  assert.match(published, new RegExp(`PUBLISHED {2}apps/platform/tasks/p0/runs/${run}: \\d+ files, committed as \\w+`));
+  assert.ok(git(root, 'ls-files', '--', `apps/platform/tasks/p0/runs/${run}/RUN.md`));
 });

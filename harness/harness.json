@@ -1,17 +1,14 @@
 {
   "sites": {
-    "soren-thorne-at-scale": {
-      "name": "Søren & Thorne at scale (V3 platform)",
-      "sourceRepo": "soren-thorne-platform/base",
-      "taskDir": "soren-thorne-platform/tasks/placeholder",
+    "soren-thorne-platform": {
+      "name": "Søren & Thorne platform",
+      "base": "apps/soren-thorne-platform/base",
       "devPort": 5173,
       "capture": {
         "now": "2026-11-14T14:00",
         "timezone": "America/New_York",
         "locale": "en-US",
-        "nowParamTags": [
-          "tasks-base"
-        ],
+        "nowParam": true,
         "clocks": {
           "A": "2026-11-14T14:00",
           "B": "2026-11-25T14:00",
@@ -151,10 +148,10 @@
     }
   },
   "tasks": {
-    "ST3-placeholder": {
-      "site": "soren-thorne-at-scale",
-      "dir": "task",
-      "tag": "tasks-base",
+    "placeholder": {
+      "site": "soren-thorne-platform",
+      "dir": "apps/soren-thorne-platform/tasks/placeholder/task",
+      "baseRef": "soren-thorne-platform/base-1",
       "placeholder": true,
       "promptClosing": "Don't open a browser or take screenshots to check your work; build it and read the code instead.",
       "clocks": [
@@ -194,7 +191,7 @@
     }
   },
   "defaults": {
-    "task": "ST3-placeholder",
+    "task": "placeholder",
     "variant": "a",
     "model": "sonnet",
     "effort": "medium",

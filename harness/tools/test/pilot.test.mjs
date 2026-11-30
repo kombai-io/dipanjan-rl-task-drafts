@@ -132,7 +132,7 @@ before(() => {
   fs.copyFileSync(path.join(TOOLS, 'pilot.mjs'), path.join(root, 'tools', 'pilot.mjs'));
   fs.cpSync(path.join(TOOLS, 'lib'), path.join(root, 'tools', 'lib'), { recursive: true });
   for (const agent of ['task-runner', 'capture', 'judge']) write(path.join(root, '.claude', 'agents', `${agent}.md`), 'x');
-  write(path.join(root, '.gitignore'), 'runs/*/site/\njudging/\n.harness/\nnode_modules/\n');
+  write(path.join(root, '.gitignore'), '_runs/\nruns/*/site/\njudging/\n.harness/\nnode_modules/\n');
   write(
     path.join(root, 'harness.json'),
     JSON.stringify({
@@ -224,7 +224,10 @@ const called = ({ agent, model, effort }) => ({ agent, model, effort });
 
 const stateFile = (run) => path.join(root, '.harness', 'runs', run, 'state.json');
 const state = (run) => JSON.parse(fs.readFileSync(stateFile(run), 'utf8'));
-const runDir = (run) => path.join(root, 'runs', run);
+// A run works in the repo's _runs/<run>/ (RUN.md and eval/ are written there first); its record, a
+// copy without screenshots, is committed to runs/<run>/ (the tasks here are outside the repo).
+const runDir = (run) => path.join(root, '_runs', run);
+const recordDir = (run) => path.join(root, 'runs', run);
 const runJson = (run) => JSON.parse(fs.readFileSync(path.join(runDir(run), 'eval', 'run.json'), 'utf8'));
 const runMd = (run) => fs.readFileSync(path.join(runDir(run), 'RUN.md'), 'utf8');
 
@@ -742,14 +745,28 @@ test('two sites, prepare to record: each run clones its own site, gets its own b
   runs.soren = soren.run;
   runs.tollivers = tollivers.run;
 
+  // The record: RUN.md and eval/ without screenshots, committed in runs/<run>/; the workspace keeps the screenshots.
+  for (const run of [soren.run, tollivers.run]) {
+    assert.ok(fs.existsSync(path.join(recordDir(run), 'RUN.md')), 'the record has RUN.md');
+    assert.ok(fs.existsSync(path.join(recordDir(run), 'eval', 'run.json')), 'and eval/');
+    assert.equal(fs.existsSync(path.join(recordDir(run), 'eval', 'screens')), false, 'but no screenshots');
+    assert.ok(fs.readdirSync(path.join(runDir(run), 'eval', 'screens')).length, 'which stay in the workspace');
+    assert.equal(fs.existsSync(path.join(recordDir(run), 'site')), false, 'nor the site');
+    assert.equal(git(root, 'ls-files', '--', `_runs/${run}`), '', 'nothing of the workspace is committed');
+    assert.ok(git(root, 'ls-files', '--', `runs/${run}/RUN.md`), 'the record is');
+    assert.ok(!fs.readFileSync(path.join(recordDir(run), 'RUN.md'), 'utf8').includes(base), 'with no local path in it');
+  }
+
   // SUMMARY.md names the site, and both when a group holds runs of both.
   write(path.join(root, '.harness', 'groups', 'tollivers-only', 'group.json'), JSON.stringify({ group: 'tollivers-only', runs: [tollivers.run] }));
   write(path.join(root, '.harness', 'groups', 'both-sites', 'group.json'), JSON.stringify({ group: 'both-sites', runs: [soren.run, tollivers.run] }));
   ok('summary', 'tollivers-only');
   ok('summary', 'both-sites');
   const summary = (group) => fs.readFileSync(path.join(root, 'runs', `${group}-SUMMARY.md`), 'utf8');
-  assert.match(summary('tollivers-only'), new RegExp(`^- Group: tollivers-only\\n- Site: Tolliver's \\(tollivers\\), source repo \`${tolliversSource}\`$`, 'm'));
-  assert.match(summary('both-sites'), new RegExp(`^- Site: Søren & Thorne \\(soren-thorne\\), source repo \`${source}\`; Tolliver's \\(tollivers\\), source repo \`${tolliversSource}\`$`, 'm'));
+  // A summary is committed, so its local paths are scrubbed (these source repos are in a temp folder).
+  assert.match(summary('tollivers-only'), /^- Group: tollivers-only\n- Site: Tolliver's \(tollivers\), source repo `<tmp>`$/m);
+  assert.match(summary('both-sites'), /^- Site: Søren & Thorne \(soren-thorne\), source repo `<tmp>`; Tolliver's \(tollivers\), source repo `<tmp>`$/m);
+  assert.ok(!summary('both-sites').includes(base), 'no local path in a committed summary');
 });
 
 test("kit.json: each site's own clock, locale and ?now=, though both repos have a tasks-base tag", () => {
@@ -816,7 +833,7 @@ test('/rejudge on a run whose task, and even site, is no longer in harness.json,
   ok('summary', 'from-before');
   assert.match(
     fs.readFileSync(path.join(root, 'runs', 'from-before-SUMMARY.md'), 'utf8'),
-    new RegExp(`^- Site: Søren & Thorne \\(soren-thorne\\), source repo \`${source}\` \\(not recorded by the run, which is from before runs named their site\\)$`, 'm'),
+    /^- Site: Søren & Thorne \(soren-thorne\), source repo `<tmp>` \(not recorded by the run, which is from before runs named their site\)$/m,
   );
 });
 

@@ -1,0 +1,126 @@
+// A run's record: what's committed. The run works in its workspace, _runs/<run>/ (site/, eval/ with
+// the screenshots, RUN.md), which is never committed. After each step that changes the record
+// (record, drop, rejudge-record), publish() copies RUN.md and eval/ without screenshots into the
+// task's runs/<run>/, rewrites every local path in the text files to a repo-relative path or a
+// placeholder, runs the repo's public scan on the copy (tools/check-public: names, local paths,
+// tokens), and commits that folder alone. A copy the scan blocks is left uncommitted, and publish
+// stops and says so.
+//
+//   scrubText(text, { runDir })   the local paths in a text, rewritten
+//   publishRecord({ runDir, recordDir, message })   copy, scrub, scan, commit
+//   slimTrajectory(transcriptFile)   a task-runner's transcript, as the trajectory a record keeps
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { REPO, ROOT, Stop, sh, listFiles } from './util.mjs';
+import { commitPaths } from './commit.mjs';
+
+/** Screenshots and other pictures never go in a record (they stay in _runs/). */
+export const LOCAL_ONLY = /(^|\/)screens\/|\.(png|jpe?g|webp|gif|avif|bmp|tiff?)$/i;
+
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const forms = (p) => {
+  const out = new Set([path.resolve(p)]);
+  try {
+    out.add(fs.realpathSync(p));
+  } catch {
+    // not on disk (any more)
+  }
+  return [...out];
+};
+
+/**
+ * The local paths in a text, rewritten: the run's workspace becomes `_runs/<run>`, anything else in
+ * the repo its repo-relative path, the home folder `~`, temporary and scratch folders `<tmp>`, and
+ * any other user's home `~`. What's left can't name this machine's folders or its user.
+ */
+export function scrubText(text, { runDir = null } = {}) {
+  const pairs = [];
+  if (runDir) for (const f of forms(runDir)) pairs.push([f, path.relative(REPO, path.resolve(runDir)) || '.']);
+  for (const f of forms(REPO)) pairs.push([`${f}/`, ''], [f, '.']);
+  for (const f of forms(os.homedir())) pairs.push([f, '~']);
+  pairs.sort((a, b) => b[0].length - a[0].length);
+  let out = text;
+  for (const [from, to] of pairs) out = out.replace(new RegExp(`${escape(from)}(?![\\w-])`, 'g'), to);
+  return out
+    .replace(/(?:\/private)?\/(?:tmp|var\/folders)\/[^\s"'`<>)\]\\]*/g, '<tmp>')
+    .replace(/\/private\/var\/[^\s"'`<>)\]\\]*/g, '<tmp>')
+    .replace(/\/(?:Users|home)\/[^/\s"'`<>\\]+/g, '~');
+}
+
+const isText = (buffer) => !buffer.subarray(0, 8000).includes(0);
+
+/** The public scan of this repo, if it has one: tools/check-public at the repo root. */
+const scanTool = () => {
+  const file = path.join(REPO, 'tools', 'check-public');
+  return fs.existsSync(file) && REPO !== ROOT ? file : null;
+};
+
+/**
+ * Copy the workspace's RUN.md and eval/ (no screenshots, no site/) into recordDir, scrubbed,
+ * scan the copy, and commit it. Returns { sha, files, scanned }. Stops, leaving the copy
+ * uncommitted, when the scan finds something.
+ */
+export function publishRecord({ runDir, recordDir, message, also = [] }) {
+  fs.rmSync(recordDir, { recursive: true, force: true });
+  const sources = [['RUN.md', path.join(runDir, 'RUN.md')], ...listFiles(path.join(runDir, 'eval')).map((rel) => [`eval/${rel}`, path.join(runDir, 'eval', rel)])];
+  let files = 0;
+  for (const [rel, from] of sources) {
+    if (!fs.existsSync(from) || LOCAL_ONLY.test(rel)) continue;
+    const to = path.join(recordDir, rel);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    const bytes = fs.readFileSync(from);
+    if (isText(bytes)) fs.writeFileSync(to, scrubText(bytes.toString('utf8'), { runDir }));
+    else fs.copyFileSync(from, to);
+    files += 1;
+  }
+  const tool = scanTool();
+  if (tool) {
+    const scan = sh(tool, [recordDir, ...also], { cwd: REPO, timeoutSec: 300 });
+    if (!scan.ok) {
+      throw new Stop(
+        `PUBLISH BLOCKED  The public scan found lines in ${path.relative(REPO, recordDir)} that this public repo can't hold, so the record was not committed:\n` +
+          `${scan.out.trim().split('\n').slice(0, 20).join('\n')}\n` +
+          'Tell the user. Once the cause is fixed (a name or path the scrub missed), publish again:  node tools/pilot.mjs publish <run>',
+      );
+    }
+  }
+  const sha = commitPaths(REPO, message, [recordDir, ...also].filter((p) => fs.existsSync(p)));
+  return { sha: sha ?? 'nothing new', files, scanned: !!tool };
+}
+
+/**
+ * A task-runner's transcript, as the trajectory a record keeps: its user and assistant turns in
+ * order (the prompt, every message, tool call and tool result), each with its time and, for a
+ * refused call, who refused it. Left out: Claude Code's session context (environment, git status,
+ * memory and instruction files, the system prompt, API request copies) and the thinking blocks'
+ * signatures. Returns JSONL text; local paths are scrubbed when the record is published.
+ */
+export function slimTrajectory(file) {
+  const out = [];
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    if (!line.trim()) continue;
+    let entry;
+    try {
+      entry = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (entry.type !== 'user' && entry.type !== 'assistant') continue;
+    const message = entry.message ?? {};
+    const content = Array.isArray(message.content)
+      ? message.content.map((block) => {
+        if (block?.type === 'thinking') return { type: 'thinking', thinking: block.thinking ?? '' };
+        if (block?.type === 'redacted_thinking') return { type: 'redacted_thinking' };
+        return block;
+      })
+      : message.content;
+    const kept = { type: entry.type, timestamp: entry.timestamp ?? null, role: message.role ?? entry.type };
+    if (message.model) kept.model = message.model;
+    kept.content = content;
+    if (entry.toolDenialKind) kept.toolDenialKind = entry.toolDenialKind;
+    if (entry.permissionDecision) kept.permissionDecision = entry.permissionDecision;
+    out.push(JSON.stringify(kept));
+  }
+  return out.length ? `${out.join('\n')}\n` : '';
+}

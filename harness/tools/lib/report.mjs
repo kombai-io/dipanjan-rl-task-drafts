@@ -107,6 +107,8 @@ export function siteText(record, sites = {}) {
   const id = siteIdOf(record);
   const listed = sites?.[id];
   const name = record?.siteName ?? listed?.name ?? id;
+  const basePath = record?.basePath ?? listed?.base;
+  if (basePath) return `${name} (${id}), base \`${basePath}\` in this repo`;
   const repo = record?.sourceRepo ?? listed?.sourceRepo;
   const older = record?.siteId ? '' : ' (not recorded by the run, which is from before runs named their site)';
   return `${name} (${id}), source repo ${repo ? `\`${repo}\`` : 'not recorded'}${older}`;
@@ -130,7 +132,10 @@ function refusalsLine(state) {
 function platformSection(state) {
   const out = ['## The platform', ''];
   if (state.placeholder) out.push('**A placeholder task:** it only tests the harness. Nothing in it is the real task.', '');
-  if (state.baseCommit) out.push(`Cloned at ${state.tag} (${state.baseCommit.slice(0, 7)} in the source repo) and shipped as one packaged commit, ${String(state.commit ?? '').slice(0, 7)}.`, '');
+  if (state.baseTree) {
+    const check = state.baseTreeCheck;
+    out.push(`Exported from this repo at ${state.tag} (${state.baseCommit.slice(0, 7)}), \`${state.basePathAtRef}\` (tree ${state.baseTree.slice(0, 7)}), and shipped as one packaged commit, ${String(state.commit ?? '').slice(0, 7)}. ${check ? (check.ok ? `The packaged tree is ${check.got.slice(0, 7)}, the base's own.` : `**The packaged tree is ${String(check.got).slice(0, 7)}, not the base's ${check.expected.slice(0, 7)}.**`) : 'The packaged tree was not checked.'}`, '');
+  } else if (state.baseCommit) out.push(`Cloned at ${state.tag} (${state.baseCommit.slice(0, 7)} in the source repo) and shipped as one packaged commit, ${String(state.commit ?? '').slice(0, 7)}.`, '');
   const stacks = Object.entries(state.stacks ?? {});
   if (!stacks.length) {
     out.push(state.stackError ? `The platform didn't start:\n\n${fence(state.stackError)}` : 'No stack was started.', '');
@@ -159,13 +164,25 @@ export function runMd(state, { score, warnings = [] }) {
   out.push(`- Task: ${state.task}${state.variant ? `, variant ${state.variant} (${state.promptHow})` : ' (no variants)'}`);
   out.push(`- Site: ${siteText(state)}`);
   if (state.floor) out.push('- Model: none (a floor run: the untouched base, no task-runner)');
+  else if (state.oracle) out.push('- Model: none (an oracle run: the reference solution applied, no task-runner)');
   else {
     out.push(`- Model: ${state.model} → ${models(state.runner?.models)}`);
     out.push(`- Effort: ${effortText(state.effort, state.runner?.efforts)}`);
   }
   out.push(`- Date: ${state.startedAt ?? state.createdAt}`);
-  out.push(`- Source commit: ${state.commit ?? 'not cloned'} (${state.tag})`);
-  out.push(`- Task file: ${state.taskFile}, last modified ${state.taskFileMtime}`);
+  if (state.repoCommit) out.push(`- Repo commit: ${state.repoCommit} (HEAD when the run was prepared)`);
+  if (state.baseTree) {
+    const check = state.baseTreeCheck;
+    out.push(`- Base: ${state.tag} @ ${state.baseCommit}, \`${state.basePathAtRef}\`, tree ${state.baseTree}${check ? (check.ok ? ' (the packaged tree matches)' : ` (**the packaged tree is ${check.got}: it does not match**)`) : ''}; packaged as one commit ${state.commit ?? 'not made'}`);
+  } else {
+    out.push(`- Source commit: ${state.commit ?? 'not cloned'} (${state.tag})`);
+  }
+  if (state.taskPath) {
+    const dirty = state.taskDirty?.length;
+    out.push(`- Task path: \`${state.taskPath}\`, ${dirty ? `**read from the working copy with uncommitted changes** (${state.taskDirty.length}: ${state.taskDirty.slice(0, 5).join('; ')}${state.taskDirty.length > 5 ? ' …' : ''})` : `committed${state.taskTree ? ` (tree ${state.taskTree.slice(0, 7)})` : ''}`}${state.taskRevision ? `, revision ${state.taskRevision}` : ', no revision tag'}`);
+  } else {
+    out.push(`- Task file: ${state.taskFile}, last modified ${state.taskFileMtime}`);
+  }
   if (state.stack && !state.judged) {
     // A stack task with no judge: the task's script captures; agents only for what it leaves.
     const parts = state.capture?.parts ?? 0;
@@ -176,9 +193,10 @@ export function runMd(state, { score, warnings = [] }) {
         ` · Judge: ${state.judgeModel} → ${models(state.judge?.models)}, effort ${effortText(state.judgeEffort, state.judge?.efforts)}`,
     );
   }
-  if (!state.floor) {
+  if (!state.floor && !state.oracle) {
     out.push(`- Browser: ${browserLine(state)}`);
     out.push(`- Refused calls: ${refusalsLine(state)}`);
+    if (state.runner) out.push(`- Trajectory: ${state.runner.trajectory ? `[${state.runner.trajectory.file}](${state.runner.trajectory.file}) (${state.runner.trajectory.turns} turns; local paths scrubbed in the record)` : "not saved (the task-runner's transcript wasn't found)"}`);
   }
   if (state.harnessCommit) out.push(`- Harness: ${state.harnessCommit}`);
   if (state.devPortBusy) {
@@ -191,11 +209,17 @@ export function runMd(state, { score, warnings = [] }) {
     out.push(`**Effort is not what was asked for: ${text}.** Compare this run only with runs that ran at the same effort.`, '');
   }
 
+  if (state.taskDirty?.length) {
+    out.push("**The task was read from a working copy with uncommitted changes** (`--dirty`). Another run can't be made from the same files; compare it with care.", '');
+  }
   if (state.floor) {
     out.push('**A floor run:** the untouched base, with no task-runner. Nothing below was built by a model.', '');
   }
+  if (state.oracle) {
+    out.push("**An oracle run:** the task's reference solution (`task/solution/solution.patch`) applied to the base, with no task-runner.", '');
+  }
   out.push('## Prompt sent (verbatim)', '');
-  const sent = state.runner?.promptSent ?? state.prompt ?? (state.floor ? state.promptBody : undefined);
+  const sent = state.runner?.promptSent ?? state.prompt ?? (state.floor || state.oracle ? state.promptBody : undefined);
   out.push(fence(sent ?? '(not prepared)'), '');
   if (!state.runner?.promptSent) {
     out.push("This is the prompt as prepared. The task-runner's transcript wasn't found, so what was actually sent couldn't be checked against it.", '');
@@ -297,13 +321,17 @@ export function runMd(state, { score, warnings = [] }) {
 
   out.push('## Files', '');
   const files = listFiles(evalDir);
-  const top = files.filter((f) => !f.includes(path.sep));
+  // Screenshots stay in the run's workspace (_runs/<run>/eval/screens/); the record doesn't hold them.
+  const local = files.filter((f) => f.startsWith(`screens${path.sep}`) || /\.(png|jpe?g|webp|gif)$/i.test(f));
+  const kept = files.filter((f) => !local.includes(f));
+  const top = kept.filter((f) => !f.includes(path.sep));
   for (const f of top) out.push(`- [eval/${f}](eval/${f})`);
-  const dirs = [...new Set(files.filter((f) => f.includes(path.sep)).map((f) => f.split(path.sep)[0]))];
+  const dirs = [...new Set(kept.filter((f) => f.includes(path.sep)).map((f) => f.split(path.sep)[0]))];
   for (const d of dirs) {
-    const inside = files.filter((f) => f.startsWith(d + path.sep));
+    const inside = kept.filter((f) => f.startsWith(d + path.sep));
     out.push(`- eval/${d}/ (${inside.length}): ${inside.map((f) => `[${f.slice(d.length + 1)}](eval/${f})`).join(' · ')}`);
   }
+  if (local.length) out.push(`- Screenshots (${local.length}): local only, in \`${state.workspace ?? `_runs/${state.run}`}/eval/screens/\`; not committed`);
   if (!files.length) out.push('- (nothing in eval/)');
   out.push('');
   return out.join('\n');

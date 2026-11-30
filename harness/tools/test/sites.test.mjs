@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { loadConfig, Stop, REPO } from '../lib/util.mjs';
-import { FIRST_SITE, siteIdOf, siteById, taskSite, runSite, siteFields, captureSettings } from '../lib/sites.mjs';
+import { FIRST_SITE, siteIdOf, siteById, taskSite, runSite, siteFields, captureSettings, taskRoot, taskHome } from '../lib/sites.mjs';
 import { WORDS, NEUTRAL, wordsFor } from '../lib/wording.mjs';
 
 const config = loadConfig();
@@ -21,7 +21,8 @@ const OLD = {
 };
 
 test('harness.json holds only sites and tasks in this repo, by repo-relative path', () => {
-  assert.deepEqual(Object.keys(config.sites), ['soren-thorne-at-scale']);
+  assert.deepEqual(Object.keys(config.sites), ['soren-thorne-platform']);
+  assert.equal(config.sites['soren-thorne-platform'].base, 'apps/soren-thorne-platform/base');
   for (const site of Object.values(config.sites)) {
     for (const key of ['sourceRepo', 'taskDir', 'base']) {
       if (site[key] !== undefined) assert.ok(!path.isAbsolute(site[key]), `${key} is relative to the repo: ${site[key]}`);
@@ -41,6 +42,19 @@ test("a site's folders are read relative to the repo the harness lives in; absol
   const site = siteById({ sites: { s: { name: 'S', sourceRepo: 'app/base', taskDir: '/abs/tasks', capture: { now: '2026-01-01T09:00' } } } }, 's', 'test');
   assert.equal(site.sourceRepo, path.join(REPO, 'app', 'base'));
   assert.equal(site.taskDir, '/abs/tasks');
+});
+
+test("a site with a base in this repo needs no source repo or task folder; its tasks' folders are repo-relative", () => {
+  const site = siteById(config, 'soren-thorne-platform', 'test');
+  assert.equal(site.sourceRepo, undefined);
+  assert.equal(site.taskDir, undefined);
+  const task = config.tasks.placeholder;
+  assert.equal(taskRoot(site, task), path.join(REPO, 'apps', 'soren-thorne-platform', 'tasks', 'placeholder', 'task'));
+  assert.equal(taskHome(site, task), path.join(REPO, 'apps', 'soren-thorne-platform', 'tasks', 'placeholder'), 'the folder that holds task/, design/ and runs/');
+  assert.deepEqual(siteFields(site), { siteId: 'soren-thorne-platform', siteName: 'Søren & Thorne platform', sourceRepo: null, basePath: 'apps/soren-thorne-platform/base' });
+  assert.equal(captureSettings(site, 'soren-thorne-platform/base-1').nowParam, true, 'capture.nowParam: ?now= at every version');
+  // A site with neither a base nor a source repo stops.
+  assert.throws(() => siteById({ sites: { s: { name: 'S', capture: { now: '2026-01-01T09:00' } } } }, 's', 'test'), /has no "sourceRepo"/);
 });
 
 test('every task names its site', () => {
@@ -78,7 +92,7 @@ test('a task or site entry that is wrong stops with what to fix', () => {
     tasks: { ...OLD.tasks, T8: { file: 'T8.md', tag: 'tasks-base' }, T9: { site: 'nowhere', file: 'T9.md', tag: 'tasks-base' } },
     sites: { ...OLD.sites, half: { name: 'Half', sourceRepo: '/x' } },
   };
-  assert.throws(() => taskSite(broken, 'T8'), (e) => e instanceof Stop && /the task T8 names no "site"\. Sites: soren-thorne-at-scale, soren-thorne, tollivers, half/.test(e.message));
+  assert.throws(() => taskSite(broken, 'T8'), (e) => e instanceof Stop && /the task T8 names no "site"\. Sites: soren-thorne-platform, soren-thorne, tollivers, half/.test(e.message));
   assert.throws(() => taskSite(broken, 'T9'), /The task T9 belongs to the site "nowhere", which isn't under "sites"/);
   assert.throws(() => siteById(broken, 'half', 'test'), /the site "half" has no "taskDir"/);
   assert.throws(() => taskSite(broken, 'T7'), /"T7" isn't one of the tasks/);

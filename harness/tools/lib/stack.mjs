@@ -24,6 +24,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { STATE, Stop, sh, git, mustGit, tail, readJson } from './util.mjs';
 import { portInUse } from './site.mjs';
+import { exportTree } from './repo.mjs';
 
 export const PORTS = path.join(STATE, 'ports');
 
@@ -362,6 +363,38 @@ export function packageCommit(site, { message, name, email }) {
   git(site, 'gc', '--quiet', '--prune=now');
   if (git(site, 'cat-file', '-e', `${old}^{commit}`).ok) throw new Error(`the source commit ${old} is still in ${site} after packaging`);
   return commit;
+}
+
+/**
+ * A site whose base is a folder in this repo: the run's site/ is that folder exported at the commit
+ * the task pins (git archive, so only committed files), and packaged as one commit with a neutral
+ * message and author and the pinned commit's date, with no parent and no history. The packaged
+ * commit's tree has to be the base's own tree id (`tree`): the same files, modes and links.
+ * Returns the packaged commit.
+ */
+export function exportBase({ commit, basePath, tree, site, packaging, repo }) {
+  if (fs.existsSync(site)) throw new Stop(`${site} already exists. Remove it, or prepare a new run.`);
+  exportTree(commit, basePath, site, repo);
+  const { message, name, email } = packaging ?? {};
+  if (!message || !name || !email) throw new Stop('harness.json: a site with a "base" needs "packageCommit" ({ message, name, email }) for the one commit the run starts from.');
+  const when = mustGit(repo, 'log', '-1', '--format=%aI', commit);
+  const env = {
+    GIT_AUTHOR_NAME: name, GIT_AUTHOR_EMAIL: email, GIT_AUTHOR_DATE: when,
+    GIT_COMMITTER_NAME: name, GIT_COMMITTER_EMAIL: email, GIT_COMMITTER_DATE: when,
+  };
+  const run = (...args) => {
+    // No hooks, no signing, no line-ending or ignore rules from anyone's git config: the tree goes in as it is.
+    const result = sh('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgSign=false', '-c', 'core.autocrlf=false', '-c', 'core.excludesFile=/dev/null', ...args], { cwd: site, env, timeoutSec: 300 });
+    if (!result.ok) throw new Error(`git ${args.join(' ')} failed in ${site}:\n${result.out.trim()}`);
+    return result.stdout.trim();
+  };
+  run('init', '--quiet', '-b', 'main');
+  run('add', '--all', '--force');
+  const madeTree = run('write-tree');
+  if (tree && madeTree !== tree) throw new Error(`the exported base's tree is ${madeTree}, not ${tree} as at ${commit.slice(0, 7)}:${basePath}`);
+  const packaged = run('commit-tree', madeTree, '-m', message);
+  run('update-ref', 'refs/heads/main', packaged);
+  return { commit: packaged, tree: madeTree };
 }
 
 /** Runs the stack's install command in the clone (npm ci, offline from the cache). */
