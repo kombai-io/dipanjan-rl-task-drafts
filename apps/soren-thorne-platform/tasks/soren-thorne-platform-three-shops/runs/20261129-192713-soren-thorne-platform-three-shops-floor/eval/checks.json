@@ -1,0 +1,39 @@
+{
+  "ran": true,
+  "checks": [
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "ok": true,
+      "code": 0,
+      "seconds": 18.5,
+      "summary": "passed"
+    },
+    {
+      "id": "lint",
+      "command": "npm run lint",
+      "ok": true,
+      "code": 0,
+      "seconds": 6.1,
+      "summary": "passed"
+    },
+    {
+      "id": "check-i18n",
+      "command": "npm run check:i18n",
+      "ok": true,
+      "code": 0,
+      "seconds": 0.1,
+      "summary": "passed"
+    },
+    {
+      "id": "unit-tests",
+      "command": "npm test",
+      "ok": true,
+      "code": 0,
+      "seconds": 28,
+      "summary": "Test Files 73 passed (73); Tests 295 passed (295)"
+    }
+  ],
+  "passed": true,
+  "failed": []
+}

@@ -1,0 +1,164 @@
+{
+  "run": "20261129-192713-soren-thorne-platform-three-shops-floor",
+  "group": "20261129-192713-soren-thorne-platform-three-shops-floor",
+  "k": null,
+  "n": 1,
+  "task": "soren-thorne-platform-three-shops",
+  "variant": "",
+  "model": "floor",
+  "siteId": "soren-thorne-platform",
+  "siteName": "Søren & Thorne platform",
+  "sourceRepo": null,
+  "runnerModels": [],
+  "captureModel": "sonnet",
+  "captureModels": [],
+  "judgeModel": "opus",
+  "judgeModels": [],
+  "effort": "medium",
+  "runnerEfforts": [],
+  "captureEffort": "medium",
+  "captureEfforts": [],
+  "judgeEffort": "xhigh",
+  "judgeEfforts": [],
+  "replyFrom": null,
+  "tag": "soren-thorne-platform/base-1",
+  "commit": "8e9477b7d603cef8a3c5f13db9da49f3bb1c1623",
+  "taskFile": "apps/soren-thorne-platform/tasks/soren-thorne-platform-three-shops/task/ (folder)",
+  "taskFileMtime": "2026-11-29T19:21:30-0800",
+  "date": "2026-11-29T19:27:19-0800",
+  "status": "recorded",
+  "dropReason": null,
+  "promptVerified": null,
+  "browser": null,
+  "refusals": null,
+  "harnessCommit": "6af76a2",
+  "repoCommit": "6af76a2119b530921d5d54074483d78dcdf52cc5",
+  "taskPath": "apps/soren-thorne-platform/tasks/soren-thorne-platform-three-shops/task",
+  "taskTree": "a99a18e270f8135a630d6eb4a9df29fcc794fedc",
+  "taskRevision": null,
+  "taskDirty": null,
+  "record": "apps/soren-thorne-platform/tasks/soren-thorne-platform-three-shops/runs/20261129-192713-soren-thorne-platform-three-shops-floor",
+  "checkout": "<checkout>",
+  "trajectory": null,
+  "format": "dir",
+  "floor": true,
+  "judgeMode": null,
+  "snapshotFiles": 48,
+  "stack": true,
+  "judged": false,
+  "placeholder": false,
+  "clocks": {
+    "A": "2026-11-14T14:00",
+    "B": "2026-11-25T14:00",
+    "C": "2026-12-06T15:00",
+    "D": "2026-11-14T17:30"
+  },
+  "baseCommit": "0c7c48477bf66ee188de3312ff72a9cc1ae3903a",
+  "baseTree": "a641d4f17e5730d47d53db8f761a12894e8d57f2",
+  "basePathAtRef": "soren-thorne-platform/base",
+  "oracle": false,
+  "captureWithoutAgents": {
+    "parts": [
+      {
+        "n": 1,
+        "views": [
+          "V01",
+          "V02",
+          "V03",
+          "V06",
+          "V07",
+          "V08"
+        ]
+      },
+      {
+        "n": 2,
+        "views": [
+          "V10"
+        ]
+      },
+      {
+        "n": 3,
+        "views": [
+          "V15"
+        ]
+      },
+      {
+        "n": 5,
+        "views": [
+          "V30"
+        ]
+      }
+    ],
+    "problems": [
+      "no pictures, and no step logged as not offered: V02",
+      "no entry in views.json: V01, V02, V03, V06, V07, V08, V10, V15, V30"
+    ]
+  },
+  "stacks": {
+    "A": {
+      "ports": [
+        59700,
+        59701,
+        59702,
+        59703,
+        59704,
+        59705
+      ],
+      "readySeconds": 8.4,
+      "clockCheck": {
+        "expected": "2026-11-14T19:00:00.000Z",
+        "got": "2026-11-14T19:00:00.000Z",
+        "ok": true
+      }
+    },
+    "B": {
+      "ports": [
+        59706,
+        59707,
+        59708,
+        59709,
+        59710,
+        59711
+      ],
+      "readySeconds": 8.1,
+      "clockCheck": {
+        "expected": "2026-11-25T19:00:00.000Z",
+        "got": "2026-11-25T19:00:00.000Z",
+        "ok": true
+      }
+    },
+    "C": {
+      "ports": [
+        59712,
+        59713,
+        59714,
+        59715,
+        59716,
+        59717
+      ],
+      "readySeconds": 8.4,
+      "clockCheck": {
+        "expected": "2026-12-06T20:00:00.000Z",
+        "got": "2026-12-06T20:00:00.000Z",
+        "ok": true
+      }
+    },
+    "D": {
+      "ports": [
+        59718,
+        59719,
+        59720,
+        59721,
+        59722,
+        59723
+      ],
+      "readySeconds": 8.5,
+      "clockCheck": {
+        "expected": "2026-11-14T22:30:00.000Z",
+        "got": "2026-11-14T22:30:00.000Z",
+        "ok": true
+      }
+    }
+  },
+  "restoreTouched": false
+}

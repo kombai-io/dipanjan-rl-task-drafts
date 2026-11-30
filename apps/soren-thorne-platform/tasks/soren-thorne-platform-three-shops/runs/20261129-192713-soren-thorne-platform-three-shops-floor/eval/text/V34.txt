@@ -1,0 +1,360 @@
+===== V34-returns · /desk/returns?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns (selected)
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 11am–7pm
+Returns and exchanges
+Receipt number
+[field: ]
+Find receipt
+Returns at this shop
+Search returns
+[field: ]
+RETURN
+RECEIPT
+PIECES
+RETURNED ↓
+OUTCOME
+VALUE
+RT-1071
+P-9041
+Cropped Selvedge Jeans · S
+Friday 13 November, 3:57pm
+Original payment refund
+$245.00
+RT-1068
+P-9038
+Silk Camisole · M
+Monday 9 November, 10:19am
+Shop credit
+$165.00
+RT-1065
+P-9035
+Heavy Jersey T-Shirt · S
+Thursday 5 November, 3:04pm
+Original payment refund
+$65.00
+RT-1062
+P-9032
+Breton Long-Sleeve Top · S
+Monday 2 November, 1:07pm
+Original payment refund
+$95.00
+RT-1059
+P-9029
+Collarless Wool Jacket · XS
+Wednesday 28 October, 5:02pm
+Original payment refund
+$385.00
+RT-1056
+P-9026
+Merino Knit Vest · XS
+Saturday 24 October, 4:59pm
+Shop credit
+$175.00
+RT-1053
+P-9023
+Heavy Jersey T-Shirt · S
+Tuesday 20 October, 2:17pm
+Original payment refund
+$65.00
+RT-1050
+P-9020
+Breton Long-Sleeve Top · S
+Friday 16 October, 2:09pm
+Original payment refund
+$95.00
+RT-1047
+P-9017
+Split Hem Merino Pullover · XS
+Monday 12 October, 12:23pm
+Exchange
+$245.00
+RT-1044
+P-9014
+Boxy Merino Cardigan · XS
+Thursday 8 October, 2:12pm
+Shop credit
+$230.00
+RT-1041
+P-9011
+Heavy Jersey T-Shirt · S
+Monday 5 October, 12:13pm
+Original payment refund
+$65.00
+
+===== V34-gift-cards · /desk/gift-cards?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards (selected)
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 11am–7pm
+Gift cards
+Issue gift card
+Gift card number
+[field: ]
+Look up balance
+Issued at this shop
+Search gift cards
+[field: ]
+CARD
+ISSUED ↓
+RECIPIENT
+AMOUNT
+BALANCE
+STATUS
+GC-0D38E35F71
+Thursday 12 November, 11:41am
+Harper Park
+$150.00
+$150.00
+Active
+GC-0D38E35F79
+Monday 9 November, 10:19am
+Rosa Stone
+$165.00
+$165.00
+Active
+GC-0D38E35F76
+Saturday 24 October, 4:59pm
+Lena Vogel
+$175.00
+$175.00
+Active
+GC-0D38E35F73
+Thursday 8 October, 2:12pm
+Flora Wu
+$230.00
+$230.00
+Active
+GC-0D38E35F6E
+Wednesday 7 October, 12:20pm
+Estelle Khan
+$75.00
+$50.00
+Active
+
+===== V34-issues · /desk/issues?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues (selected)
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 11am–7pm
+Issues and handover
+Record an issue
+Shift handover
+4 (selected)
+OPEN (selected)
+1
+DUE TODAY
+2
+OVERDUE
+Latest notes
+Order another receipt roll
+The stationer confirmed the box will come on Friday.
+Jonas Berg · Thursday 12 November, 11:06am
+Move the packing bench
+The bench is catching the stockroom door. Leave room for the driver.
+Freja Holm · Monday 9 November, 10:25am
+Hold the window skirt
+Keep the skirt with the till slip until the customer comes after work.
+Jonas Berg · Sunday 8 November, 10:42am
+Counter issues
+Search issues
+[field: ]
+Issue status
+[Open ▾]
+Issue type
+[All types ▾]
+Due
+[Any date ▾]
+Owner
+[All staff ▾]
+ISSUE
+TYPE
+OWNER
+DUE ↑
+STATUS
+Find the missing blue hanger
+Piece to chase
+Nora Bello
+Tue 10 Nov Overdue
+Open
+Order another receipt roll
+Call-back
+Jonas Berg
+Thu 12 Nov Overdue
+Open
+Hold the window skirt
+Hold extension
+Jonas Berg
+Sat 14 Nov
+Open
+Move the packing bench
+Shift note
+Freja Holm
+Sun 15 Nov
+Open
+
+===== V34-events · /desk/events?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events (selected)
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 11am–7pm
+Today’s events
+Search events
+[field: ]
+There are no events at this shop today.
+Coming up at this shop
+Winter coats with Maren Aas
+Sat 5 Dec · 2pm
+Kaare leather goods
+Sat 12 Dec · 1–5pm
+Halden denim fitting
+Sat 9 Jan 2027 · 12–4pm
+
+===== V34-requests · /desk/requests?now=2026-11-14T14%3A00 =====
+Søren & Thorne
+SHOP DESK
+Jonas Berg MANAGER
+Sign out
+COUNTER
+Today
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests (selected)
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 11am–7pm
+Customer requests
+Record a customer request
+Search customer requests
+[field: ]
+Request status
+[Open ▾]
+Assigned staff
+[All staff ▾]
+CUSTOMER
+PIECE
+SIZE
+OWNER
+DUE DATE ↑
+STATUS
+Eva Lind
+Double-breasted jacket
+S
+Nora Bello
+Sun 15 Nov
+Open
+Milo Chen
+Canvas tote
+—
+Eli Martin
+Mon 16 Nov
+Open
+Omar Vale
+Selvedge jeans
+32
+Jonas Berg
+Wed 18 Nov
+Open

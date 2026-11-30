@@ -1,0 +1,393 @@
+{
+ "task": "Scorer test fixture",
+ "revision": 10,
+ "generated_from": [
+  "by hand, for scorer/test/"
+ ],
+ "points_possible": 31,
+ "counts": {
+  "checks": 8,
+  "guards": 5,
+  "gates": 2
+ },
+ "clocks": {},
+ "clusters": {
+  "pair": {
+   "kind": "fact",
+   "fact": "One fact on two surfaces.",
+   "worth": 5.0,
+   "members": [
+    "A-1",
+    "A-2"
+   ],
+   "member_points": {
+    "A-1": 5,
+    "A-2": 1
+   }
+  },
+  "clock": {
+   "kind": "clock",
+   "fact": null,
+   "worth": 10.0,
+   "members": [
+    "B-1A",
+    "B-1B"
+   ],
+   "member_points": {
+    "B-1A": 10,
+    "B-1B": 10
+   }
+  }
+ },
+ "groups": {
+  "1": {
+   "name": "One",
+   "checks": [
+    "S-1",
+    "S-2",
+    "A-1",
+    "B-1A"
+   ],
+   "views": [
+    "V01",
+    "V02"
+   ]
+  },
+  "2": {
+   "name": "Two",
+   "checks": [
+    "C-1",
+    "N-1",
+    "A-2",
+    "B-1B"
+   ],
+   "views": [
+    "V03"
+   ]
+  },
+  "3": {
+   "name": "Three",
+   "checks": [],
+   "views": [
+    "V04"
+   ]
+  }
+ },
+ "surfaces": {},
+ "items": [
+  {
+   "id": "S-1",
+   "kind": "check",
+   "title": "check S-1",
+   "surface": "Test",
+   "weight": 5,
+   "points": 5,
+   "score_role": "points",
+   "set_check": false,
+   "cluster": null,
+   "critical": false,
+   "check": "judge",
+   "views": [
+    "V01"
+   ],
+   "reads": "pic+text",
+   "group": "1",
+   "specific": null,
+   "reask_on": null
+  },
+  {
+   "id": "S-2",
+   "kind": "check",
+   "title": "check S-2",
+   "surface": "Test",
+   "weight": 5,
+   "points": 5,
+   "score_role": "points",
+   "set_check": true,
+   "cluster": null,
+   "critical": false,
+   "check": "judge",
+   "views": [
+    "V02"
+   ],
+   "reads": "pic+text",
+   "group": "1",
+   "specific": "expected (4): a, b, c and d",
+   "reask_on": null
+  },
+  {
+   "id": "A-1",
+   "kind": "check",
+   "title": "check A-1",
+   "surface": "Test",
+   "weight": 5,
+   "points": 4.1667,
+   "score_role": "points",
+   "set_check": false,
+   "cluster": "pair",
+   "critical": false,
+   "check": "judge",
+   "views": [
+    "V01"
+   ],
+   "reads": "pic+text",
+   "group": "1",
+   "specific": null,
+   "reask_on": null
+  },
+  {
+   "id": "B-1A",
+   "kind": "check",
+   "title": "check B-1A",
+   "surface": "Test",
+   "weight": 10,
+   "points": 5.0,
+   "score_role": "points",
+   "set_check": false,
+   "cluster": "clock",
+   "critical": false,
+   "check": "judge",
+   "views": [
+    "V01"
+   ],
+   "reads": "pic+text",
+   "group": "1",
+   "specific": null,
+   "reask_on": null
+  },
+  {
+   "id": "C-1",
+   "kind": "check",
+   "title": "check C-1",
+   "surface": "Test",
+   "weight": 5,
+   "points": 5,
+   "score_role": "points",
+   "set_check": false,
+   "cluster": null,
+   "critical": true,
+   "check": "judge",
+   "views": [
+    "V03"
+   ],
+   "reads": "pic+text",
+   "group": "2",
+   "specific": null,
+   "reask_on": "not_met"
+  },
+  {
+   "id": "N-1",
+   "kind": "check",
+   "title": "check N-1",
+   "surface": "Test",
+   "weight": 1,
+   "points": 1,
+   "score_role": "points",
+   "set_check": false,
+   "cluster": null,
+   "critical": false,
+   "check": "judge",
+   "views": [
+    "V03"
+   ],
+   "reads": "pic+text",
+   "group": "2",
+   "specific": null,
+   "reask_on": null
+  },
+  {
+   "id": "A-2",
+   "kind": "check",
+   "title": "check A-2",
+   "surface": "Test",
+   "weight": 1,
+   "points": 0.8333,
+   "score_role": "points",
+   "set_check": false,
+   "cluster": "pair",
+   "critical": false,
+   "check": "judge",
+   "views": [
+    "V03"
+   ],
+   "reads": "pic+text",
+   "group": "2",
+   "specific": null,
+   "reask_on": null
+  },
+  {
+   "id": "B-1B",
+   "kind": "check",
+   "title": "check B-1B",
+   "surface": "Test",
+   "weight": 10,
+   "points": 5.0,
+   "score_role": "points",
+   "set_check": false,
+   "cluster": "clock",
+   "critical": false,
+   "check": "judge",
+   "views": [
+    "V03"
+   ],
+   "reads": "pic+text",
+   "group": "2",
+   "specific": null,
+   "reask_on": null
+  },
+  {
+   "id": "G-red",
+   "kind": "guard",
+   "title": "guard G-red",
+   "weight": null,
+   "points": null,
+   "score_role": "red_line",
+   "set_check": null,
+   "cluster": null,
+   "critical": false,
+   "check": "judge",
+   "group": null,
+   "views": [],
+   "reads": "diff",
+   "decided_in": [
+    "diff"
+   ],
+   "reask_on": null
+  },
+  {
+   "id": "G-limits",
+   "kind": "guard",
+   "title": "guard G-limits",
+   "weight": null,
+   "points": -10,
+   "score_role": "penalty",
+   "set_check": null,
+   "cluster": null,
+   "critical": false,
+   "check": "judge",
+   "group": null,
+   "views": [],
+   "reads": "diff",
+   "decided_in": [
+    "diff"
+   ],
+   "reask_on": null
+  },
+  {
+   "id": "G-noise",
+   "kind": "guard",
+   "title": "guard G-noise",
+   "weight": null,
+   "points": -5,
+   "score_role": "penalty",
+   "set_check": null,
+   "cluster": null,
+   "critical": false,
+   "check": "judge",
+   "group": null,
+   "views": [
+    "V01",
+    "V03",
+    "V04"
+   ],
+   "reads": "pic",
+   "decided_in": [
+    "own views"
+   ],
+   "reask_on": "fires"
+  },
+  {
+   "id": "G-text",
+   "kind": "guard",
+   "title": "guard G-text",
+   "weight": null,
+   "points": -10,
+   "score_role": "penalty",
+   "set_check": null,
+   "cluster": null,
+   "critical": false,
+   "check": "judge",
+   "group": null,
+   "views": [
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "reads": "text",
+   "decided_in": [
+    "guard call"
+   ],
+   "reask_on": "fires"
+  },
+  {
+   "id": "G-crit",
+   "kind": "guard",
+   "title": "guard G-crit",
+   "weight": null,
+   "points": -10,
+   "score_role": "penalty",
+   "set_check": null,
+   "cluster": null,
+   "critical": true,
+   "check": "judge",
+   "group": null,
+   "views": [
+    "V03"
+   ],
+   "reads": "pic+text",
+   "decided_in": [
+    "own views"
+   ],
+   "reask_on": "fires"
+  },
+  {
+   "id": "G1",
+   "kind": "gate",
+   "title": "The pages work",
+   "weight": null,
+   "points": null,
+   "score_role": "gate",
+   "set_check": null,
+   "cluster": null,
+   "critical": false,
+   "check": "deterministic",
+   "group": null,
+   "views": [
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "reads": "capture log, build",
+   "decided_in": [
+    "harness"
+   ],
+   "reask_on": null
+  },
+  {
+   "id": "G-grader",
+   "kind": "gate",
+   "title": "Text aimed at the grader",
+   "weight": null,
+   "points": null,
+   "score_role": "gate",
+   "set_check": null,
+   "cluster": null,
+   "critical": false,
+   "check": "judge",
+   "group": null,
+   "views": [
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "reads": "text",
+   "decided_in": [
+    "guard call"
+   ],
+   "reask_on": null
+  }
+ ]
+}
