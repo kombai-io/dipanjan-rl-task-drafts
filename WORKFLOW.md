@@ -6,9 +6,10 @@ Each task goes through five stages. QUALITY.md has the gates.
 
 1. **Base.** Build the app, freeze it, copy the tree into `apps/<app>/base/`, and tag it `<app>/base-N`.
    - Done when a fresh export installs, builds, typechecks, lints and passes its tests, and QUALITY.md A6 and A8 pass.
-2. **Design.** Write the update plan, then the brief, facts, capture, scripted checks, rubric, judge prompt and scorer, and the reference solution.
-   - Done when QUALITY.md section A passes on a tagged revision, `<task>/rN`.
-3. **Pilot.** Run once with the floor and the oracle alongside, then in groups of 3-5 runs, revising from the evidence.
+2. **Design.** Write the update plan, then the brief, facts, capture, scripted checks, rubric, judge prompt and scorer.
+   - Done when a tagged revision, `<task>/rN`, is ready for its first run: the brief has passed its cue scan (A2, A6), and a reviewer has read the brief and rubric for cues and plainly unfair checks.
+3. **Pilot.** Start with single exploratory runs, with the floor alongside, and revise the brief and rubric from what they show. Once the rubric settles, build the reference solution, run the oracle, and pass all of section A. Then run groups of 3-5 runs.
+   - No group of 3-5 runs before section A passes.
    - Done when sections A and B pass on one revision, and the owner freezes it.
 4. **Harbor.** Build the package, validate it, calibrate on Harbor, and collect evaluations with trajectories.
    - Done when section C passes.
@@ -69,4 +70,4 @@ If a finding is still disputed after two rounds, it goes to the owner with both 
 - Model runs start from a session opened in the launcher folder, where the harness's agents and guard load. `harness/README.md` explains how to make it. Start that session directly, not from another session, so the agent isn't told about any extra folders.
 - Each run records the repo commit, the base tag and the task revision. Its record lands in `<task>/runs/<run>/`, and its screenshots stay in `_runs/`.
 - A group is 3-5 runs of one revision, each judged 3 times, and reported against QUALITY.md section B.
-- The floor and the oracle run alongside the first run of each revision.
+- The floor runs alongside the first run of each revision, and the oracle does too once the reference solution exists.
