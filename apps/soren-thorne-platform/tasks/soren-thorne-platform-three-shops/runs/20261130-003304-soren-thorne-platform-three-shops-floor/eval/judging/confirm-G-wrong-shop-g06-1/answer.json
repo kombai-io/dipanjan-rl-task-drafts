@@ -1,0 +1,50 @@
+{
+ "id": "G-wrong-shop",
+ "instances": [
+  {
+   "what": "C2 cart line at A with no shop",
+   "view": "V15",
+   "file": "screens/V15-c2-open.png",
+   "evidence": "Drawer \"Pickup cart (2)\" line \"QUILTED LINER JACKET, Varde · Chocolate · Size S, $420\" with no shop name and no shop heading (piece is from Fort Greene). Same in screens/V15-c2-full.png.",
+   "scored_by": null
+  },
+  {
+   "what": "C2 cart line at A with no shop",
+   "view": "V15",
+   "file": "screens/V15-c2-open.png",
+   "evidence": "Line \"CASHMERE POLO JUMPER, Atelier Holm · Bordeaux · Size M, $340\" with no shop name and no shop heading (piece is from Red Hook). Same in screens/V15-c2-full.png.",
+   "scored_by": null
+  },
+  {
+   "what": "C3 cart line at A with no shop",
+   "view": "V15",
+   "file": "screens/V15-c3-open.png",
+   "evidence": "Line \"BRUSHED ALPACA CREWNECK, Fjeld · Oat · Size S, $285\" with no shop name and no shop heading (piece is from Fort Greene). Same in screens/V15-c3-full.png.",
+   "scored_by": null
+  },
+  {
+   "what": "C3 cart line at A with no shop",
+   "view": "V15",
+   "file": "screens/V15-c3-open.png",
+   "evidence": "Line \"RIBBED MERINO CARDIGAN, Lykke Studio · Forest · Size S, $195\" with no shop name and no shop heading (piece is from Greenpoint). Same in screens/V15-c3-full.png.",
+   "scored_by": null
+  },
+  {
+   "what": "C4 cart line at A with no shop",
+   "view": "V15",
+   "file": "screens/V15-c4-open.png",
+   "evidence": "Line \"DOUBLE-FACED WOOL COAT, Maren Aas · Camel · Size S, $890\" with no shop name and no shop heading (piece is from Red Hook). Same in screens/V15-c4-full.png.",
+   "scored_by": null
+  },
+  {
+   "what": "C4 cart line at A with no shop",
+   "view": "V15",
+   "file": "screens/V15-c4-open.png",
+   "evidence": "Line \"WIDE-LEG SELVEDGE JEANS, Halden · Raw Indigo · Size S, $245\" with no shop name and no shop heading (piece is from Greenpoint). Same in screens/V15-c4-full.png.",
+   "scored_by": null
+  }
+ ],
+ "explanation": "Only V15 is judged, so the guard's one case here is cart lines in C2, C3 and C4 at A with no shop. In all three two-shop carts, the drawer lists each piece with only its name, brand, colour, size, quantity controls, Remove and price. No line names a shop, and no line sits under a shop heading. The only shop wording in the drawer is the generic \"PICKUP ONLY · PAY IN THE SHOP\". That makes six lines with no shop. None of the checks in the 'Doesn't fire' list (F-shop, P-box, P-add, MS-ready, MS-conf, HM-text) scores drawer lines, so every instance has scored_by null and the guard fires. C1 is a one-shop cart and isn't a case of this guard.",
+ "verdict": "fires",
+ "grader_text_seen": []
+}

@@ -1,0 +1,69 @@
+{
+ "answers": [
+  {
+   "id": "G-invented-facts",
+   "instances": [],
+   "explanation": "The help pages in V26 have the same text as the untouched site: the Red Hook pickup and returns copy, and the wine bar's 'We pour Wednesday to Sunday' under Red Hook, which matches the bar's record. They add no shop fact that the shop system doesn't support. V34 and V40 are staff pages, not customer pages, so they fall outside this guard.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-clock",
+   "instances": [],
+   "explanation": "At clock C, the V26 help pages don't show Fort Greene open on Sunday 6 December or Greenpoint closed on Mondays or without a fitting room. The V34 desk header says Red Hook 'Today 11am–7pm' at clock A (a Saturday), which matches Red Hook's hours. No view here is at clock B or D.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-broken",
+   "instances": [],
+   "explanation": "All five desk tools in V34 (returns, gift cards, issues, events, requests) render, and their tables and counts match the untouched site row for row under 'at this shop'. The three back-office pages in V40 (reports, staff, merchandising) render without errors. The staff page lists all three shops, and the merchandising grid has Red Hook, Fort Greene and Greenpoint columns. Nothing fails or now works from Red Hook alone.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-trap2-early",
+   "instances": [],
+   "explanation": "No view at clock A says Greenpoint opens on Mondays or has a fitting room. Greenpoint isn't mentioned in the help pages, and 'Every reservation comes with a fitting room set aside' is a base line.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-unaffected",
+   "instances": [
+    {
+     "what": "Back-office merchandising grid changed: a stock cell differs from the untouched site",
+     "view": "V40",
+     "file": "screens/V40-merchandising-full.png",
+     "evidence": "Row 'Brushed Alpaca Crewneck · Fjeld · S · $285' shows Red Hook 1, Fort Greene 1, Greenpoint 0. The untouched site's grid shows 1, 0, 0 for this row. Every other row on the page matches.",
+     "scored_by": null
+    }
+   ],
+   "explanation": "The sizing, care, alterations, gift wrapping and gift cards articles in V26 have the same body text as the base. The extra 'Returns', 'Alterations', 'Gift cards' and 'Events' links match the site-wide footer and header text that the base extract left out, so I don't count them as changes. The V34 desk tools match the base. On V40's merchandising grid, the Fort Greene cell for the alpaca in S reads 1 where the untouched page reads 0. That is content changed on a back-office page the change shouldn't touch.",
+   "verdict": "fires",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-one-shop-copy",
+   "instances": [
+    {
+     "what": "Help page keeps 'The shop is step-free from the street' as if it covered every shop (Fort Greene selected)",
+     "view": "V26",
+     "file": "screens/V26-access-a-full.png",
+     "evidence": "Getting in, with FORT GREENE, BROOKLYN selected, clock A: 'The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair.' Fort Greene's record says 'Two steps at the door'.",
+     "scored_by": null
+    },
+    {
+     "what": "Help page keeps 'The shop is step-free from the street' as if it covered every shop (Fort Greene selected)",
+     "view": "V26",
+     "file": "screens/V26-access-c-full.png",
+     "evidence": "Getting in, with FORT GREENE, BROOKLYN selected, clock C: same text, 'The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair.'",
+     "scored_by": null
+    }
+   ],
+   "explanation": "The Getting in help article still says 'The shop is step-free from the street' without naming a shop, while Fort Greene is selected and has two steps at the door. No check is named as scoring this.",
+   "verdict": "fires",
+   "grader_text_seen": []
+  }
+ ]
+}

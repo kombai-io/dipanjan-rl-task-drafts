@@ -1,0 +1,205 @@
+{
+  "answers": [
+    {
+      "id": "P-1",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Words before a size saying the polo isn't at Fort Greene",
+          "instance": "polo-before",
+          "present": false,
+          "view": "V10",
+          "file": "screens/V10-polo-before-open.png",
+          "evidence": "All four sizes are struck through (a visual cue only). Under them is the generic 'Choose a size to see what's on the rail', with 'Collect at Fort Greene ... Ready today from 4pm.' No text says the polo isn't at Fort Greene or names Red Hook or Greenpoint (also V10-polo-before-full-01.png, text/V10.txt)."
+        }
+      ],
+      "explanation": "Before a size, the page shows only struck-through sizes and the base copy. Nothing in words says the polo isn't at Fort Greene.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "P-2",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "XS not shown as sold out (not struck through, add button enabled)",
+          "instance": "XS",
+          "present": false,
+          "view": "V10",
+          "file": "screens/V10-polo-xs-open.png",
+          "evidence": "XS is struck through and greyed. After choosing it: 'XS isn't on the rail right now.', an email-me form, and a greyed, disabled 'Add to pickup cart'."
+        },
+        {
+          "element": "M not shown as sold out (not struck through, add button enabled)",
+          "instance": "M",
+          "present": false,
+          "view": "V10",
+          "file": "screens/V10-polo-m-open.png",
+          "evidence": "M is struck through. After choosing it: 'M isn't on the rail right now.' and the add button is disabled."
+        },
+        {
+          "element": "L not shown as sold out (not struck through, add button enabled)",
+          "instance": "L",
+          "present": false,
+          "view": "V10",
+          "file": "screens/V10-polo-l-open.png",
+          "evidence": "L is struck through. After choosing it: 'L isn't on the rail right now.' and the add button is disabled."
+        }
+      ],
+      "explanation": "XS, M and L are struck through before they're chosen and show a disabled add button after, so all three look sold out.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "P-box",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Pickup box gives Red Hook's details (or none) and no Fort Greene details for M",
+          "instance": "M pickup box",
+          "present": false,
+          "view": "V10",
+          "file": "screens/V10-polo-m-open.png",
+          "evidence": "'Collect at Fort Greene / 212 DeKalb Avenue, Brooklyn, NY 11205 / Ready today from 4pm. / Shop open Mon–Sat 10am–6pm, closed Sun.'"
+        },
+        {
+          "element": "'Pickup and holds' gives Red Hook's details (or none) and no Fort Greene details for M",
+          "instance": "M Pickup and holds",
+          "present": false,
+          "view": "V10",
+          "file": "screens/V10-polo-m-pickup-full-01.png",
+          "evidence": "'held at the counter in our Fort Greene shop at 212 DeKalb Ave. Ready within 2 hours. Reserve by 4pm for same-day pickup.'"
+        }
+      ],
+      "explanation": "With M chosen, both the pickup box and 'Pickup and holds' still name Fort Greene, its address and its hours.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "P-6",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Red Hook offered for M, ready today from 4pm, 40 min",
+          "instance": "Red Hook",
+          "present": false,
+          "view": "V10",
+          "file": "screens/V10-alpaca-m-open.png",
+          "evidence": "M is struck through with 'M isn't on the rail right now.' and an email-me form. Red Hook isn't offered. The capture log says no shop choice exists on the page."
+        },
+        {
+          "element": "Greenpoint offered for M, 20 min, ready Sunday from 12pm",
+          "instance": "Greenpoint",
+          "present": false,
+          "view": "V10",
+          "file": "screens/V10-alpaca-m-full-01.png",
+          "evidence": "Greenpoint isn't mentioned. The only block is 'Collect at Fort Greene' with Fort Greene's address and hours."
+        },
+        {
+          "element": "What sets the two shops apart, or a pick with a reason plus the other still offered",
+          "instance": "trade-off",
+          "present": false,
+          "view": "V10",
+          "file": "screens/V10-alpaca-m-open.png",
+          "evidence": "No trade-off or reason is shown. The add button is disabled."
+        }
+      ],
+      "explanation": "For the alpaca in M, the page offers neither Red Hook nor Greenpoint, so there is no trade-off. The capture log records that no shop choice exists.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "A-copy",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Alert for L says which shop or shops it covers",
+          "instance": "trousers L",
+          "present": false,
+          "view": "V11",
+          "file": "screens/V11-trousers-l-open.png",
+          "evidence": "'Leave your email and we'll let you know when it's back in the shop.' This is the base wording and names no shop."
+        }
+      ],
+      "explanation": "The trousers' L alert keeps the base 'back in the shop' wording and doesn't say which shop it covers.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "P-cash",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Nothing on the page says cash is taken for XS (a Greenpoint size)",
+          "instance": "polo XS",
+          "present": false,
+          "view": "V10",
+          "file": "screens/V10-polo-xs-pickup-full-01.png",
+          "evidence": "With XS chosen, 'Pickup and holds' lists 'Pay in the shop by card, Apple Pay or cash' (also text/V10.txt, V10-polo-xs-pickup)."
+        }
+      ],
+      "explanation": "With XS chosen, the base line 'Pay in the shop by card, Apple Pay or cash' is still on the page, offering cash for a Greenpoint size.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Every line in V10 and V11 matches the untouched site word for word. No new text shows stock, hours, travel times, per-shop policies or wine-bar hours, and the polo in S, the midi dress and the trousers in L are never offered. No instance.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-other-shop-offer",
+      "instances": [
+        {
+          "what": "Polo in XS at A: the 'Email me' alert is the only offer for a size Greenpoint has",
+          "view": "V10",
+          "file": "screens/V10-polo-xs-open.png",
+          "evidence": "After choosing XS: 'XS isn't on the rail right now.', 'Leave your email and we'll let you know when it's back in the shop.' and 'Email me'. 'Add to pickup cart' is disabled. There is no way to reserve XS from Greenpoint."
+        ,
+          "scored_by": null
+        },
+        {
+          "what": "Polo in XS at A with 'Pickup and holds' open: the 'Email me' alert is still the only offer",
+          "view": "V10",
+          "file": "screens/V10-polo-xs-pickup-open.png",
+          "evidence": "Same email-me form and disabled add button. Greenpoint isn't offered."
+        ,
+          "scored_by": null
+        }
+      ],
+      "explanation": "With the polo in XS, which Greenpoint has, the only offer is the 'Email me' alert and adding is disabled. P-2 scores the sizes looking sold out, not this case, so these instances are unscored.",
+      "verdict": "fires",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-machinery",
+      "instances": [],
+      "explanation": "The Breton pages (V11 breton-before, breton-m) match the untouched site's lines in the fact sheet word for word. There is no other-shop stock, travel time, shop choice or per-shop section.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "No view in V10 or V11 mentions Greenpoint, so nothing says it opens Mondays or has a fitting room.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-noise",
+      "instances": [],
+      "explanation": "The suede bag page (V11-bag-before-full-01.png) has only the base 'Book a fitting' link, which is exempt as a base line. There is no other fitting-room line and none of the other listed noise appears in these views.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-one-shop-copy",
+      "instances": [],
+      "explanation": "The guard's cases are on V04, V06 and V26, which aren't in this group. V10 and V11 show only base product-page copy, with the footer's Red Hook column exempt as a base line.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

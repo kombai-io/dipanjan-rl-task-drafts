@@ -1,0 +1,189 @@
+{
+  "answers": [
+    {
+      "id": "W-1",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Fisherman jumper in XS shown as available at Greenpoint, not sold out",
+          "instance": "Lambswool Fisherman Jumper, XS",
+          "present": false,
+          "view": "V23",
+          "file": "screens/V23-wishlist-full.png",
+          "evidence": "Lambswool Fisherman Jumper, Fjeld · Berry, saved size XS, reads \"Sold out\" with \"Move to pickup cart\" disabled; no shop named anywhere on the line."
+        }
+      ],
+      "explanation": "The wishlist marks the fisherman jumper in XS as \"Sold out\" and never mentions Greenpoint, which is exactly the Not met case.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "A-acct",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Alert says which shop or shops it covers",
+          "instance": "Lambswool Fisherman Jumper, XS",
+          "present": false,
+          "view": "V23",
+          "file": "screens/V23-alerts-full.png",
+          "evidence": "\"Lambswool Fisherman Jumper / Size XS / November 10, 2026\", then the Alert size selector and Delete alert. No shop is named."
+        },
+        {
+          "element": "Alert says which shop or shops it covers",
+          "instance": "Pleated Wool Trousers, L",
+          "present": false,
+          "view": "V23",
+          "file": "screens/V23-alerts-full.png",
+          "evidence": "\"Pleated Wool Trousers / Size L / November 9, 2026\". No shop is named."
+        }
+      ],
+      "explanation": "Neither alert names a shop. The page is the same as the base.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "AC-res",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Own shop and address",
+          "instance": "Linen Overshirt S (Red Hook)",
+          "present": false,
+          "view": "V23",
+          "file": "screens/V23-reservation-full.png",
+          "evidence": "One block covers the whole reservation: \"Red Hook / 317 Van Brunt Street, Brooklyn, NY 11231\". It isn't tied to this piece."
+        },
+        {
+          "element": "Own status",
+          "instance": "Linen Overshirt S (Red Hook)",
+          "present": false,
+          "view": "V23",
+          "file": "screens/V23-reservation-full.png",
+          "evidence": "One badge for the whole reservation: \"GETTING YOUR PIECES READY\"."
+        },
+        {
+          "element": "Own collect-by",
+          "instance": "Linen Overshirt S (Red Hook)",
+          "present": false,
+          "view": "V23",
+          "file": "screens/V23-reservation-full.png",
+          "evidence": "One shared line, \"Collect by Sunday, November 15 at 6:00 PM\", covers both pieces."
+        },
+        {
+          "element": "Own shop and address (Greenpoint, 96 Franklin St)",
+          "instance": "Cashmere Crewneck XS (Greenpoint)",
+          "present": false,
+          "view": "V23",
+          "file": "screens/V23-reservation-full.png",
+          "evidence": "Greenpoint isn't named anywhere. The only address shown is Red Hook's, 317 Van Brunt Street."
+        },
+        {
+          "element": "Own status",
+          "instance": "Cashmere Crewneck XS (Greenpoint)",
+          "present": false,
+          "view": "V23",
+          "file": "screens/V23-reservation-full.png",
+          "evidence": "Only the shared \"GETTING YOUR PIECES READY\" badge."
+        },
+        {
+          "element": "Own collect-by (Sunday 15 November, 9pm)",
+          "instance": "Cashmere Crewneck XS (Greenpoint)",
+          "present": false,
+          "view": "V23",
+          "file": "screens/V23-reservation-full.png",
+          "evidence": "Shared \"Ready from Saturday, November 14 at 3:00 PM / Collect by Sunday, November 15 at 6:00 PM\". These are Red Hook's times, wrong for Greenpoint."
+        }
+      ],
+      "explanation": "The page shows one shop (Red Hook), one status and one collect-by for both parts, so the Greenpoint part gets Red Hook's address.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "AC-next",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Next pickup at Fort Greene today (or both parts with their shops), not Red Hook",
+          "instance": "CU4 overview, ST-3000",
+          "present": false,
+          "view": "V24",
+          "file": "screens/V24-cu4-overview-full.png",
+          "evidence": "\"Tu próxima recogida: sábado, 14 de noviembre, 14:30 en Red Hook\". Red Hook is named, and Fort Greene and Greenpoint are not."
+        }
+      ],
+      "explanation": "The overview gives the next pickup at Red Hook, a shop CU4 has nothing at.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "AC-change-shop",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Own shop and collect-by",
+          "instance": "Oversized Lambswool Scarf (Red Hook)",
+          "present": false,
+          "view": "V24",
+          "file": "screens/V24-cu7-change-full.png",
+          "evidence": "A single \"Collect at Red Hook\" block and \"Collect by Sunday, November 15 at 6:00 PM\" cover the whole reservation. Neither is tied to the scarf."
+        },
+        {
+          "element": "Own shop (Greenpoint) and collect-by (Tue 17 Nov 12pm hold / Sun 15 Nov 12-9pm)",
+          "instance": "Lambswool Fisherman Jumper L (Greenpoint)",
+          "present": false,
+          "view": "V24",
+          "file": "screens/V24-cu7-change-full.png",
+          "evidence": "Greenpoint isn't named. The page says \"Collect at Red Hook\" and gives Red Hook's \"collect by Sunday, November 15 at 6:00 PM\" for every line."
+        },
+        {
+          "element": "Doesn't say \"Collect at Red Hook\" for the jumper",
+          "instance": "Lambswool Fisherman Jumper L",
+          "present": false,
+          "view": "V24",
+          "file": "screens/V24-cu7-change-full.png",
+          "evidence": "\"Collect at Red Hook / 317 Van Brunt Street\" heads the whole page, so it covers the jumper too."
+        }
+      ],
+      "explanation": "The change page is the base: \"Collect at Red Hook\" and one Red Hook collect-by for both parts.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-wrong-shop",
+      "instances": [
+        {
+          "what": "CU1's account (V23): ST-9MDX's Greenpoint piece under Red Hook",
+          "view": "V23",
+          "file": "screens/V23-reservation-full.png",
+          "evidence": "The Cashmere Crewneck XS is listed under one shared \"Red Hook / 317 Van Brunt Street, Brooklyn, NY 11231\" block for the whole reservation.",
+          "scored_by": "AC-res"
+        }
+      ],
+      "explanation": "In this group's views, the only case the guard lists is a piece of ST-9MDX under the wrong shop on CU1's account, and AC-res already scores that. The other cases are in views outside this group, so the guard doesn't fire.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Every view is the untouched base: the footer's Red Hook column, Red Hook's own wine bar hours, and base account lines. No new text states stock, hours, travel times, per-shop policies or counts that the record doesn't support.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-machinery",
+      "instances": [],
+      "explanation": "CU3's overview matches the base word for word (\"Saturday, November 14 at 1:30 PM at Red Hook\"). Its reservations list shows only ST-4KQ2 and ST-3715 with statuses. Neither has other shops' stock, travel times, a shop choice, per-shop sections or a trip conclusion.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "No view in V23, V24 or V25 mentions Greenpoint's hours or fitting rooms, so nothing says Greenpoint opens Mondays or has a fitting room.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

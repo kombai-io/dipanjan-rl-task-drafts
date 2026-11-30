@@ -1,0 +1,166 @@
+
+> soren-and-thorne@0.1.0 test
+> TZ=America/New_York vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m<checkout>[39m
+
+ [32m✓[39m packages/ui/src/work.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 533[2mms[22m[39m
+ [32m✓[39m apps/office/src/features/work/WorkPages.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 2368[2mms[22m[39m
+   [33m[2m✓[22m[39m shows the rota week as day columns with shift rows, a cover pill and the hours [33m 437[2mms[22m[39m
+   [33m[2m✓[22m[39m opens the shift and cover editor from a name, with one primary action per form [33m 334[2mms[22m[39m
+   [33m[2m✓[22m[39m shows people by name, filters by a staff member and opens changes in a sheet [33m 836[2mms[22m[39m
+[90mstdout[2m | apps/web/src/features/catalog/storefront.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m apps/office/src/features/content/content.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 2577[2mms[22m[39m
+   [33m[2m✓[22m[39m lists journal posts with their status and Spanish body, and starts a new post [33m 386[2mms[22m[39m
+   [33m[2m✓[22m[39m opens a draft post on its draft and saves drafts and schedules from one row [33m 510[2mms[22m[39m
+   [33m[2m✓[22m[39m saves a lookbook from buttons, confirms panel removal and guards unsaved edits [33m 759[2mms[22m[39m
+ [32m✓[39m apps/office/src/features/catalog/CatalogPages.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 2642[2mms[22m[39m
+   [33m[2m✓[22m[39m lists products in one table with photo, swatch, sizes, right-hand prices and brand links [33m 521[2mms[22m[39m
+   [33m[2m✓[22m[39m edits a brand country by name, lists its pieces and only guards unsaved edits [33m 398[2mms[22m[39m
+   [33m[2m✓[22m[39m pairs English and Spanish copy and orders sizes as chips [33m 504[2mms[22m[39m
+   [33m[2m✓[22m[39m fills an image path from the media library and counts it as an edit [33m 385[2mms[22m[39m
+ [32m✓[39m apps/office/src/features/work/OfficePages.test.tsx [2m([22m[2m25 tests[22m[2m)[22m[33m 2930[2mms[22m[39m
+   [33m[2m✓[22m[39m 'rota' shows its loading layout, failure and retry to empty result [33m 530[2mms[22m[39m
+   [33m[2m✓[22m[39m edits an ordered draft during a catalog outage [33m 489[2mms[22m[39m
+[90mstdout[2m | apps/web/src/features/public/Letters.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | apps/web/src/layout/SearchBox.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m apps/desk/src/DeskPages.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[33m 3521[2mms[22m[39m
+   [33m[2m✓[22m[39m /desk shows a skeleton, error recovery and empty state [33m 541[2mms[22m[39m
+   [33m[2m✓[22m[39m /desk/reservations/ST-TEST shows a skeleton, error recovery and empty state [33m 651[2mms[22m[39m
+ [32m✓[39m apps/web/src/features/public/Letters.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 338[2mms[22m[39m
+ [32m✓[39m apps/desk/src/DeskApp.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 638[2mms[22m[39m
+   [33m[2m✓[22m[39m opens the queue after a staff link signs in and returns to sign-in on logout [33m 615[2mms[22m[39m
+[90mstdout[2m | apps/web/src/features/account/StoreCredit.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m apps/web/src/layout/SearchBox.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1091[2mms[22m[39m
+   [33m[2m✓[22m[39m recovers an editorial search without losing input and exposes the localized event group [33m 530[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps the last suggestions in place while the next query loads [33m 344[2mms[22m[39m
+ [32m✓[39m apps/web/src/features/account/StoreCredit.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 305[2mms[22m[39m
+ [32m✓[39m apps/web/src/features/catalog/storefront.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 2010[2mms[22m[39m
+   [33m[2m✓[22m[39m uses the selected shop to count cards and size facets [33m 557[2mms[22m[39m
+   [33m[2m✓[22m[39m links a successful hold to the guest lookup [33m 586[2mms[22m[39m
+   [33m[2m✓[22m[39m signs a customer in from the account link and clears their session on sign-out [33m 647[2mms[22m[39m
+ [32m✓[39m apps/desk/src/DeskOperationsPages.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 4812[2mms[22m[39m
+   [33m[2m✓[22m[39m /desk/requests displays loading, retry and its resulting content [33m 700[2mms[22m[39m
+   [33m[2m✓[22m[39m /desk/requests/CR-TEST displays loading, retry and its resulting content [33m 685[2mms[22m[39m
+   [33m[2m✓[22m[39m /desk/counts?mode=sheet displays loading, retry and its resulting content [33m 316[2mms[22m[39m
+   [33m[2m✓[22m[39m validates gift-card creation fields without submitting [33m 410[2mms[22m[39m
+   [33m[2m✓[22m[39m confirms closure and rolls the outcome back if someone else changed the thread [33m 308[2mms[22m[39m
+[90mstdout[2m | apps/web/src/features/public/Lookbooks.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | apps/web/src/features/public/events-calendar.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m apps/office/src/features/overview/OverviewPage.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 323[2mms[22m[39m
+[90mstdout[2m | apps/web/src/features/public/BrandDirectory.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m apps/web/src/features/public/Lookbooks.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 350[2mms[22m[39m
+ [32m✓[39m packages/legacy-ui/src/AccountList.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 238[2mms[22m[39m
+ [32m✓[39m packages/shared/tests/browser-clock.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+[90mstdout[2m | apps/web/src/features/public/EventArchive.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m apps/web/src/features/public/BrandDirectory.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 415[2mms[22m[39m
+ [32m✓[39m apps/web/src/features/public/events-calendar.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 685[2mms[22m[39m
+   [33m[2m✓[22m[39m moves across a leap day and opens each booking in Spanish [33m 473[2mms[22m[39m
+ [32m✓[39m apps/web/src/features/public/EventArchive.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 477[2mms[22m[39m
+   [33m[2m✓[22m[39m preserves past event links when a recap is retried [33m 347[2mms[22m[39m
+[90mstdout[2m | apps/web/src/features/public/SizeGuideHub.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m apps/office/src/features/reports/office-dates.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m packages/ui/src/StaffEntry.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 285[2mms[22m[39m
+ [32m✓[39m packages/ui/src/StaffShell.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+[90mstdout[2m | apps/web/src/features/events/BookingCard.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m apps/web/src/features/public/SizeGuideHub.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 493[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps the general chart during a loading or failed label read and retries [33m 376[2mms[22m[39m
+ [32m✓[39m packages/ui/src/components.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+ [32m✓[39m apps/web/src/shop/shop.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m apps/web/src/features/events/BookingCard.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 187[2mms[22m[39m
+ [32m✓[39m apps/web/src/shop/reservation-attempt.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m packages/legacy-ui/src/components.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 69[2mms[22m[39m
+ [32m✓[39m shop-system/retail.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 409[2mms[22m[39m
+ [32m✓[39m messaging/provider.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 284[2mms[22m[39m
+ [32m✓[39m shop-system/reservations.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 608[2mms[22m[39m
+ [32m✓[39m shop-system/webhooks.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 471[2mms[22m[39m
+ [32m✓[39m server/notifications/index.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m server/routes/web/account.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 7413[2mms[22m[39m
+ [32m✓[39m server/db/queries/office-operations.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 7492[2mms[22m[39m
+ [32m✓[39m server/routes/web/catalog.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 7712[2mms[22m[39m
+ [32m✓[39m server/routes/desk/today.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 7038[2mms[22m[39m
+ [32m✓[39m server/routes/desk/operations.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 7226[2mms[22m[39m
+ [32m✓[39m server/routes/sessions.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 5969[2mms[22m[39m
+ [32m✓[39m server/db/queries/hems.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 5659[2mms[22m[39m
+ [32m✓[39m server/db/queries/office-studio.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 6608[2mms[22m[39m
+ [32m✓[39m server/db/queries/office-mail.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 6631[2mms[22m[39m
+   [33m[2m✓[22m[39m retries a failed submission with the original preferences token and counts the delivered webhook [33m 6630[2mms[22m[39m
+ [32m✓[39m server/jobs/customer-messages.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 6879[2mms[22m[39m
+   [33m[2m✓[22m[39m delivers scheduled messages once across retries [33m 452[2mms[22m[39m
+ [32m✓[39m server/db/queries/office-events.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 6588[2mms[22m[39m
+ [32m✓[39m apps/desk/src/features/today/queue.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m packages/shared/tests/pickup.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m server/routes/office/reports.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m server/jobs/queue.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 4469[2mms[22m[39m
+ [32m✓[39m packages/shared/contracts/customer-reservation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m server/db/queries/translation-work.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 11051[2mms[22m[39m
+   [33m[2m✓[22m[39m edits current catalog and editorial records atomically and ties review to both languages [33m 6202[2mms[22m[39m
+   [33m[2m✓[22m[39m opens catalog or content fields and counts the ones missing Spanish [33m 4844[2mms[22m[39m
+ [32m✓[39m server/db/queries/reconciliation.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 10504[2mms[22m[39m
+   [33m[2m✓[22m[39m reconciles independent historical confirmations and later register activity at the report clock [33m 5510[2mms[22m[39m
+   [33m[2m✓[22m[39m counts each day’s references and mismatches over a range with one register read [33m 4993[2mms[22m[39m
+ [32m✓[39m server/db/queries/lookbooks.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 5430[2mms[22m[39m
+ [32m✓[39m shop-system/inventory.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m server/db/queries/customer-credit.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m scripts/audit-history.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m server/db/queries/customer-requests.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 6471[2mms[22m[39m
+ [32m✓[39m server/db/queries/media-library.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 7863[2mms[22m[39m
+   [33m[2m✓[22m[39m replaces an image across its uses [33m 5477[2mms[22m[39m
+   [33m[2m✓[22m[39m renders requested centre crops once and preserves the full original bytes [33m 2386[2mms[22m[39m
+ [32m✓[39m packages/shared/tests/time.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 114[2mms[22m[39m
+ [32m✓[39m packages/shared/tests/naming.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m server/db/queries/deliveries.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 7787[2mms[22m[39m
+   [33m[2m✓[22m[39m filters the send log by each delivery’s latest provider receipt [33m 7786[2mms[22m[39m
+ [32m✓[39m packages/shared/tests/stock.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m apps/office/src/features/messages/delivery-display.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m server/notifications/digest.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m apps/web/src/features/public/schedule.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m apps/desk/src/routes.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m server/lib/clock.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m server/routes/hooks/shop-system.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 6442[2mms[22m[39m
+ [32m✓[39m apps/office/src/routes.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m server/lib/timezone.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1328[2mms[22m[39m
+   [33m[2m✓[22m[39m launches the shop calendar consistently from both host time zones [33m 1328[2mms[22m[39m
+ [32m✓[39m apps/web/src/features/catalog/listing.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m apps/web/src/routes.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m server/db/queries/audit-retention.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 5011[2mms[22m[39m
+   [33m[2m✓[22m[39m archives a month of entries once [33m 5004[2mms[22m[39m
+ [32m✓[39m server/db/queries/letter-archive.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3953[2mms[22m[39m
+   [33m[2m✓[22m[39m lists only sent issues by clock and exposes original copy without subscriber data [33m 3952[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m73 passed[39m[22m[90m (73)[39m
+[2m      Tests [22m [1m[32m295 passed[39m[22m[90m (295)[39m
+[2m   Start at [22m 03:34:07
+[2m   Duration [22m 39.62s[2m (transform 6.83s, setup 6.77s, collect 49.90s, tests 175.35s, environment 16.77s, prepare 7.22s)[22m
+
+(node:31148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31354) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31547) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31558) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

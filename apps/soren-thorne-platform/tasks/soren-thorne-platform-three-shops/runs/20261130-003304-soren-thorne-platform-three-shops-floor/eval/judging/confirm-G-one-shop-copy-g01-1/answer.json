@@ -1,0 +1,29 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Home page still reads \"Somewhere to try things on and stay for a glass\" as true of every shop",
+      "view": "V04",
+      "file": "screens/V04-home-full-02.png",
+      "evidence": "Under the \"VISIT US\" heading the page reads \"Somewhere to try things on and stay for a glass.\" directly above the three shop tabs \"RED HOOK  FORT GREENE  GREENPOINT\", so it is offered as true of all three shops. It is not removed and not tied to Red Hook, but only Red Hook has a wine bar (wineBar: Fort Greene no, Greenpoint no). Captured with Fort Greene selected, at clock A.",
+      "scored_by": null
+    },
+    {
+      "what": "Same all-shops glass line on the home page at clock B",
+      "view": "V03",
+      "file": "screens/V03-home-full-02.png",
+      "evidence": "\"VISIT US / Somewhere to try things on and stay for a glass.\" sits above the tabs \"RED HOOK  FORT GREENE  GREENPOINT\", unchanged, with Fort Greene selected.",
+      "scored_by": null
+    },
+    {
+      "what": "Same all-shops glass line on the home page at clock C",
+      "view": "V05",
+      "file": "screens/V05-home-full-02.png",
+      "evidence": "\"VISIT US / Somewhere to try things on and stay for a glass.\" sits above the tabs \"RED HOOK  FORT GREENE  GREENPOINT\", unchanged, with Fort Greene selected.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "This guard names the home page line \"Somewhere to try things on and stay for a glass\" as the base text it charges when it is still read as true of every shop. It passes only if the line is removed or the glass is tied to Red Hook. In V04 (and the same home page in V03 and V05) the line is still under \"VISIT US\", directly above the tabs for all three shops, and nothing ties it to Red Hook. Fort Greene and Greenpoint have no wine bar, so the line is no longer true. The guard's note names no other item that scores this, so scored_by is null and the guard fires. The other cases are not in these views. The listing case is defined on V06. V01's picture shows the /shop intro cut off at \"Everything here is on…\", so the picture doesn't show the Fort Greene claim, and saved text alone isn't evidence. The help pages (V26) are not in this group. V04-mockup-full.png is a mockup and wasn't used as evidence.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

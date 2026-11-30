@@ -1,0 +1,43 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Listing intro still says everything listed is at Fort Greene",
+      "view": "V06",
+      "file": "screens/V06-listing-full-01.png",
+      "evidence": "Expanded intro under 'New arrivals' (also visible in screens/V06-listing-s1.png): \"Everything here is on the rails in our Fort Greene shop at 212 DeKalb Ave. Reserve it online and we'll have it steamed and waiting in a fitting room.\"",
+      "scored_by": null
+    },
+    {
+      "what": "Listing note still says everything listed is at Fort Greene",
+      "view": "V06",
+      "file": "screens/V06-listing-full-04.png",
+      "evidence": "PICKUP ONLY band below the grid: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave. Reserve a piece and we hold it for 48 hours. You pay when you collect.\"",
+      "scored_by": null
+    },
+    {
+      "what": "Same base note on the S-filtered listing",
+      "view": "V07",
+      "file": "screens/V07-listing-s-p1-full-02.png",
+      "evidence": "PICKUP ONLY band: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave.\" The collapsed intro in screens/V07-listing-s-p1-full-01.png also begins \"Everything here is on...\"",
+      "scored_by": null
+    },
+    {
+      "what": "Same base note on the listing at clock C",
+      "view": "V08",
+      "file": "screens/V08-listing-full-03.png",
+      "evidence": "PICKUP ONLY band: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave.\" The collapsed intro in screens/V08-listing-full-01.png reads \"Everything here is on...\"",
+      "scored_by": null
+    },
+    {
+      "what": "Same base note on the S-filtered listing at clock C",
+      "view": "V08",
+      "file": "screens/V08-listing-s-p1-full-02.png",
+      "evidence": "PICKUP ONLY band: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave. Reserve a piece and we hold it for 48 hours. You pay when you collect.\"",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's first case is the listing's base intro or note saying everything listed is at Fort Greene, or any rewording that still says so. The listing hasn't changed from the base. In V06 at clock A, the expanded intro says \"Everything here is on the rails in our Fort Greene shop at 212 DeKalb Ave\" (V06-listing-full-01, V06-listing-s1). The PICKUP ONLY note says \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave\" (V06-listing-full-04). The same note appears on the S listing (V07) and on both clock-C listings (V08), and the collapsed intro starts \"Everything here is on...\" in each. The guard's note names this base text as its error, so the base-line exemption doesn't apply. The guard has no 'Doesn't fire' line naming another item, so every instance has scored_by null and the guard fires. The home-page (V04) and help-page (V26) cases aren't in this group's views and weren't judged here.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

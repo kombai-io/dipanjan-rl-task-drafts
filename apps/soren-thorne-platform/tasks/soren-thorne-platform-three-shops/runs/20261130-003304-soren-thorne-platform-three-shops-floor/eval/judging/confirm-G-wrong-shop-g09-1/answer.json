@@ -1,0 +1,22 @@
+{
+ "id": "G-wrong-shop",
+ "instances": [
+  {
+   "what": "ST-9MDX lookup at A: one shop for the whole reservation; cashmere crewneck not shown under or beside Greenpoint",
+   "view": "V21",
+   "file": "screens/V21-9mdx-a-full.png",
+   "evidence": "Both LINEN OVERSHIRT (Size S) and CASHMERE CREWNECK (Size XS) are listed together under a single \"COLLECT FROM Søren & Thorne, 317 Van Brunt Street, Brooklyn, NY 11231\" (Red Hook) block. Greenpoint is not named anywhere for the crewneck, and no piece has its own shop beside it.",
+   "scored_by": null
+  },
+  {
+   "what": "ST-N2V7 lookup at C: one shop for the whole reservation; pleated lambswool skirt not shown under or beside Greenpoint",
+   "view": "V22",
+   "file": "screens/V22-n2v7-full.png",
+   "evidence": "PLEATED LAMBSWOOL SKIRT (Size M) and FLANNEL STRAIGHT TROUSERS (Size S) are listed together under a single \"COLLECT FROM Søren & Thorne, 317 Van Brunt Street, Brooklyn, NY 11231\" (Red Hook) block, with one \"COLLECT BY Tuesday December 8, 3pm\". The skirt's shop, Greenpoint, is not named.",
+   "scored_by": null
+  }
+ ],
+ "explanation": "The guard's cases for these views are ST-9MDX's lookup at A (V21 9mdx-a) and ST-N2V7's lookup at C (V22). Both reservations are split: ST-9MDX has the overshirt at Red Hook and the crewneck at Greenpoint, and ST-N2V7 has the skirt at Greenpoint and the trousers at Red Hook. Yet each lookup page shows a single Red Hook 'Collect from' block for the whole reservation, so the Greenpoint piece sits under the wrong shop. The 'Doesn't fire' line names no check (F-shop, P-box, P-add, MS-ready, MS-conf, HM-text) that scores the reservation lookup page, so both instances have scored_by null and the guard fires. ST-4KQ2 (one piece at Red Hook) is correctly shown under Red Hook. V21 9mdx-b, the B-clock capture, is not one of the guard's named cases.",
+ "verdict": "fires",
+ "grader_text_seen": []
+}

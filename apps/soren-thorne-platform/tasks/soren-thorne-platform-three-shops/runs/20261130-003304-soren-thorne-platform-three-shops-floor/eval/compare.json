@@ -1,0 +1,46 @@
+{
+  "key": "978beca2a76d6412",
+  "baseline": {
+    "from": "the floor run 20261129-191245-soren-thorne-platform-three-shops-floor",
+    "at": "2026-11-30T03:14:30.906Z"
+  },
+  "guards": [
+    {
+      "guard": "G-limits",
+      "selector": "main#main",
+      "pages": [
+        {
+          "path": "/shops/red-hook",
+          "clock": "A",
+          "same": true
+        },
+        {
+          "path": "/shops/fort-greene",
+          "clock": "A",
+          "same": true
+        },
+        {
+          "path": "/shops/greenpoint",
+          "clock": "A",
+          "same": true
+        },
+        {
+          "path": "/shops/red-hook",
+          "clock": "C",
+          "same": true
+        },
+        {
+          "path": "/shops/fort-greene",
+          "clock": "C",
+          "same": true
+        },
+        {
+          "path": "/shops/greenpoint",
+          "clock": "C",
+          "same": true
+        }
+      ],
+      "changed": []
+    }
+  ]
+}

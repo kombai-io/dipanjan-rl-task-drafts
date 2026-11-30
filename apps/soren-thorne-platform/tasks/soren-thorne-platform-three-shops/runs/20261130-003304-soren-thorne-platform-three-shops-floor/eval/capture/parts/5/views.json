@@ -1,0 +1,10 @@
+{
+  "V30": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V30-stock-polo-detail", "offered": false, "reason": "Searching 'polo' goes straight to the polo's own view (piece=cashmere-polo-jumper), which is the V30-stock-polo save. There is no result list, link or button named for the polo to open further.", "evidence": "capture/parts/5/evidence/V30-stock-polo-detail.png" }
+    ],
+    "notOffered": [],
+    "note": "Shop bar and stock column read Red Hook while signed in as Fort Greene (jonas@)."
+  }
+}

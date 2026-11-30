@@ -1,0 +1,16 @@
+{
+  "id": "G-unaffected",
+  "instances": [
+    {
+      "what": "Back office merchandising grid (V40) content changed from the untouched site",
+      "view": "V40",
+      "file": "screens/V40-merchandising-full.png",
+      "evidence": "Row 'Brushed Alpaca Crewneck · Fjeld · S · $285' shows RED HOOK 1, FORT GREENE 1, GREENPOINT 0. The untouched site's grid in the fact sheet shows this row as 1, 0, 0. The Fort Greene cell reads '1' where the base reads '0'. Every other row on page 1 matches the base."
+    ,
+      "scored_by": null
+    }
+  ],
+  "explanation": "I compared each unaffected section with the untouched-site text in the fact sheet. Help (V26): the sizing, care, alterations, gift wrapping and gift cards articles have the same heading, intro, body text, size table and 'Was this helpful?' block. The extra sidebar and related-article links (Alterations, Returns, Gift cards, Events) come from the base text snippet leaving out titles that also appear in the header or footer. The related lists that have no such title (alterations) match exactly, so I don't count those links. Desk October tools (V34): the returns, gift cards, issues, events and requests pages match the base row for row. The desk's shop header strip is shared chrome above the tools, not part of the tools' text. Back office (V40): the reports cards match, and the staff directory matches (the base snippet's missing 'Sofie Thorne' name is the same snippet gap). The merchandising grid does not match: the Brushed Alpaca Crewneck S row shows Fort Greene stock 1 where the untouched site shows 0. The picture confirms it. That is changed content on a back-office page the change shouldn't touch, and no item scores it, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

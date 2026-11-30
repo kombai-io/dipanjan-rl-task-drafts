@@ -1,0 +1,36 @@
+{
+  "call": "group-11",
+  "group": "11",
+  "items": [
+    "MS-conf",
+    "DG-shop",
+    "GP-msg",
+    "G-wrong-shop",
+    "G-per-part",
+    "G-machinery"
+  ],
+  "mode": "grouped",
+  "critical": false,
+  "format": "grouped_answer",
+  "attempts": 1,
+  "problems": [],
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "efforts": [
+    "medium"
+  ],
+  "dispatchedEffort": "medium",
+  "hashes": {
+    "rubric.json": "4cadc80b3a04356951d93c03ba9b858b9d4443377e3ca3343d8f5a94c2be7c82",
+    "judge_prompt.md": "747bfbe509b3498d7a7edb187670ae4f4b8af2dd3d699d75fa6de4d877db29ac",
+    "judge_schemas.json": "020f995170d556b9ebe7b2d56db60292be0bdc357da884f225990bbf329e4341",
+    "fact_sheet": "ff395b70d50357aa7445d20428741711e01a93e71809a7f0e5acf8f74e20c51b",
+    "build_judge_calls.py": "7854332afe17d18895355387bbeeffcb8d08135226680746b1d459c119e39b0a"
+  },
+  "counts": {
+    "pictures": 9,
+    "texts": 4
+  },
+  "transport": "Claude Code check-judge agent (no prompt cache, no structured-output format: the harness checks the schema)"
+}

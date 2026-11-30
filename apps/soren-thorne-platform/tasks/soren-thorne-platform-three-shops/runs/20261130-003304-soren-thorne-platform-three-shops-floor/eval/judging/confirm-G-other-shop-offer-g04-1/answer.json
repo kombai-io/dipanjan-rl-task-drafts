@@ -1,0 +1,29 @@
+{
+  "id": "G-other-shop-offer",
+  "instances": [
+    {
+      "what": "Polo in XS chosen at A: an 'Email me' alert is the only offer for a size Greenpoint has",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-open.png",
+      "evidence": "With XS selected at Fort Greene, the buy box reads 'XS isn't on the rail right now.' then 'Leave your email and we'll let you know when it's back in the shop.' with a YOUR EMAIL field and 'Email me'; 'Add to pickup cart' is greyed out and disabled. Nothing on the page offers to reserve XS from Greenpoint, which has 1 (20 min away, ready Sunday 15 November from 12pm). The only pickup box is 'Collect at Fort Greene'. The capture log confirms there is no way to add it.",
+      "scored_by": null
+    },
+    {
+      "what": "Same polo XS state with 'Pickup and holds' open: the email alert is still the only offer",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-pickup-open.png",
+      "evidence": "Same 'XS isn't on the rail right now.' / 'Email me' block and disabled 'Add to pickup cart'. The opened 'Pickup and holds' section talks only about the Fort Greene shop at 212 DeKalb Ave. Greenpoint is never named and there is no reserve-from-another-shop option.",
+      "scored_by": null
+    },
+    {
+      "what": "Polo's own sizes look sold out (struck through)",
+      "view": "V10",
+      "file": "screens/V10-polo-before-open.png",
+      "evidence": "All four polo size controls (XS, S, M, L) are drawn struck through and greyed out, even though Greenpoint has XS and L and Red Hook has M.",
+      "scored_by": "P-2"
+    }
+  ],
+  "explanation": "The guard's cases are: (1) other-shop cards on V06, (2) the polo in XS at A on V10, and (3) the jeans page on V07. Only V10 and V11 are in this call, so only case (2) can be checked. Facts: polo XS at A with Fort Greene selected is held by Greenpoint (1 piece, 20 min away, ready Sunday 15 November from 12pm). V10-polo-xs-open.png and V10-polo-xs-pickup-open.png show that choosing XS gives 'XS isn't on the rail right now.' and an 'Email me' back-in-stock form, with 'Add to pickup cart' disabled. Greenpoint is not mentioned and there is no way to reserve the piece there. The capture log records that the design gives no way to add polo XS. So the 'Email me' alert is the only offer, which is exactly what this guard charges, and no other item scores it (P-2 covers only the sizes looking sold out). The struck-through polo sizes are listed but scored by P-2. Nothing else in V10 or V11 is one of the guard's cases: the bag, trousers, dress, breton and alpaca pages are not the polo XS case. At least one instance has scored_by null, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

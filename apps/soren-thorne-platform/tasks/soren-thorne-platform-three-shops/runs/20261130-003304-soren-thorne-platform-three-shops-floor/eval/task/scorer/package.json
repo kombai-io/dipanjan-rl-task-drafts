@@ -1,0 +1,14 @@
+{
+  "name": "three-shops-scorer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scores a judged run of the three-shops task: the judge gives per-item verdicts and the functional layer its results; this does every number.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "score": "node score.mjs"
+  }
+}

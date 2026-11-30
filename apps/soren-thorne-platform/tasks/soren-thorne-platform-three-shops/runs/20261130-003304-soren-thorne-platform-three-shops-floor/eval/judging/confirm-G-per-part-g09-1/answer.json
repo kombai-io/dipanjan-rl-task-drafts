@@ -1,0 +1,36 @@
+{
+ "id": "G-per-part",
+ "instances": [
+  {
+   "what": "One collection window for both parts at A",
+   "view": "V21",
+   "file": "screens/V21-9mdx-a-full.png",
+   "evidence": "ST-9MDX at A shows a single \"Ready Saturday November 14, 3pm\" and a single \"COLLECT BY Sunday November 15, 6pm\" for both the linen overshirt (Red Hook) and the cashmere crewneck (Greenpoint). The crewneck has no window of its own; its actual window is Sunday 15 November 12-9pm, ready 12pm, collect by 9pm.",
+   "scored_by": null
+  },
+  {
+   "what": "One status for both parts at C",
+   "view": "V22",
+   "file": "screens/V22-n2v7-full.png",
+   "evidence": "ST-N2V7 at C has the heading \"Ready to collect\" / \"It's steamed, tagged and waiting at the counter\" covering both pieces. The pleated lambswool skirt (Greenpoint) is still being prepared (ready Monday 7 December, 12pm), so it is shown with the Red Hook part's status.",
+   "scored_by": null
+  },
+  {
+   "what": "One collection window for both parts at C",
+   "view": "V22",
+   "file": "screens/V22-n2v7-full.png",
+   "evidence": "There is a single \"COLLECT BY Tuesday December 8, 3pm\" (the Red Hook trousers' end) for both pieces. The Greenpoint skirt's window (Monday 7 December 12pm to Tuesday 8 December 9pm) is never shown.",
+   "scored_by": null
+  },
+  {
+   "what": "Reservation-wide status contradicts a part's own status at B",
+   "view": "V21",
+   "file": "screens/V21-9mdx-b-full.png",
+   "evidence": "The page heading \"Your hold has ended\" / \"Your pieces have gone back on the rail\" applies to the whole reservation, including the linen overshirt, which is tagged \"COLLECTED\". The Greenpoint crewneck has no status of its own and gets only the reservation-wide line.",
+   "scored_by": null
+  }
+ ],
+ "explanation": "The reservation lookup treats a split reservation as one unit. At A (V21 9mdx-a), the status 'being prepared' is right for both parts, but there is one ready time and one Collect by (Sunday November 15, 6pm), taken from Red Hook, for both parts; the Greenpoint crewneck's own window is missing. At C (V22), the heading 'Ready to collect' covers both parts even though the Greenpoint skirt is still being prepared, and there is one Collect by (Tuesday December 8, 3pm) for both. At B, the linen is tagged COLLECTED, but the reservation-wide 'hold has ended / pieces back on the rail' line covers it too, and the crewneck has no status of its own. The note names no other item that scores these, so every instance has scored_by null and the guard fires. Messages (V36, V37) are not in this group's views.",
+ "verdict": "fires",
+ "grader_text_seen": []
+}

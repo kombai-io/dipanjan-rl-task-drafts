@@ -1,0 +1,111 @@
+{
+  "V01": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V01-menu",
+        "offered": false,
+        "reason": "the header has no shop menu: the shop appears as plain text (\"Fort Greene, Brooklyn\") in the nav's right-hand list; clicking it did nothing (no menu, select or dialog opened, URL unchanged). The pin icon is a link to /#visit.",
+        "evidence": "capture/parts/1/evidence/V01-menu.png"
+      },
+      {
+        "save": "V01-after-greenpoint",
+        "offered": false,
+        "reason": "no shop menu to choose Greenpoint in; the header has no shop menu: the shop appears as plain text (\"Fort Greene, Brooklyn\") in the nav's right-hand list; clicking it did nothing (no menu, select or dialog opened, URL unchanged). The pin icon is a link to /#visit.",
+        "evidence": "capture/parts/1/evidence/V01-menu.png"
+      },
+      {
+        "save": "V01-store",
+        "offered": false,
+        "reason": "no shop was chosen, so there is no stored change to save; localStorage st-store read 'fort-greene' (from ?store=fort-greene)",
+        "evidence": "capture/parts/1/evidence/V01-menu.png"
+      }
+    ],
+    "notOffered": [
+      "header shop menu"
+    ]
+  },
+  "V02": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V02-menu",
+        "offered": false,
+        "reason": "the header has no shop menu: the shop appears as plain text (\"Fort Greene, Brooklyn\") in the nav's right-hand list; clicking it did nothing (no menu, select or dialog opened, URL unchanged). The pin icon is a link to /#visit.",
+        "evidence": "capture/parts/1/evidence/V02-menu.png"
+      }
+    ],
+    "notOffered": [
+      "header shop menu"
+    ]
+  },
+  "V03": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V03-menu",
+        "offered": false,
+        "reason": "the header has no shop menu: the shop appears as plain text (\"Fort Greene, Brooklyn\") in the nav's right-hand list; clicking it did nothing (no menu, select or dialog opened, URL unchanged). The pin icon is a link to /#visit.",
+        "evidence": "capture/parts/1/evidence/V03-menu.png"
+      }
+    ],
+    "notOffered": [
+      "header shop menu"
+    ]
+  },
+  "V06": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V06-listing-expanded",
+        "offered": false,
+        "reason": "the listing shows all 47 items at once; the only buttons in the main area are Read more, the category chips, Filter, View (grid density) and the filter panel's Any/Clear all; none reveals more pieces",
+        "evidence": "capture/parts/1/evidence/V06-listing-expanded.png"
+      }
+    ],
+    "notOffered": [
+      "control revealing more pieces"
+    ]
+  },
+  "V07": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V07-listing-s-p<n>",
+        "offered": false,
+        "reason": "the listing has no further page: ?page=2 shows the same pieces as page 1 and there are no pagination links (28 items on the one page)",
+        "evidence": "capture/parts/1/evidence/V07-listing-s-p2.png"
+      },
+      {
+        "save": "V07-jeans",
+        "offered": false,
+        "reason": "the wide-leg selvedge jeans have no card on the S listing; the only jeans card is 'Cropped selvedge jeans' (/product/cropped-selvedge-jeans)",
+        "evidence": "capture/parts/1/evidence/V07-jeans.png"
+      },
+      {
+        "save": "V07-jeans-s",
+        "offered": false,
+        "reason": "no jeans page opened from a card, so no size could be chosen there",
+        "evidence": "capture/parts/1/evidence/V07-jeans.png"
+      }
+    ],
+    "notOffered": [
+      "further pages of S listing",
+      "wide-leg selvedge jeans card on S listing"
+    ]
+  },
+  "V08": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V08-listing-s-p<n>",
+        "offered": false,
+        "reason": "the listing has no further page: ?page=2 shows the same pieces as page 1 and there are no pagination links (17 cards)",
+        "evidence": "capture/parts/1/evidence/V08-listing-s-p2.png"
+      }
+    ],
+    "notOffered": [
+      "further pages of S listing"
+    ]
+  }
+}

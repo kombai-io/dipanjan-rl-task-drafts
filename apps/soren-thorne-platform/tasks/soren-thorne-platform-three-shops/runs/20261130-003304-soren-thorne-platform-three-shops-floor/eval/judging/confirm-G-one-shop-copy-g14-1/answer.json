@@ -1,0 +1,22 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Help page keeps 'The shop is step-free from the street' as if true of every shop, with Fort Greene selected",
+      "view": "V26",
+      "file": "screens/V26-access-a-full.png",
+      "evidence": "/help/access at clock A with the header showing 'FORT GREENE, BROOKLYN'. The 'Getting in' body reads: 'The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair. If you'd like a hand with anything, tell whoever is at the counter.' The page does not name a shop. Fort Greene has 'Two steps at the door. No step-free access yet.'",
+      "scored_by": null
+    },
+    {
+      "what": "Help page keeps 'The shop is step-free from the street' as if true of every shop, with Fort Greene selected",
+      "view": "V26",
+      "file": "screens/V26-access-c-full.png",
+      "evidence": "/help/access at clock C with the header showing 'FORT GREENE, BROOKLYN'. Same unchanged body: 'The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair.' Fort Greene still has two steps at the door.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "Of the guard's three cases, only the help-page case (V26) applies to this group. V04 and V06 are not among this group's views. On both captures of /help/access (clock A and clock C, Fort Greene selected), the 'Getting in' article still says 'The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair' and doesn't tie it to any shop. That is exactly the case the guard names: keeping this line as if it covered every shop, when Fort Greene has 'Two steps at the door'. The guard's note charges this line by name, and it isn't one of the listed base lines that guards must ignore, so both captures count as instances. The guard's note has no 'Doesn't fire' line naming another item, so both instances have scored_by null. Nothing in the other help pages calls Fort Greene step-free. The wine-bar help page ties the bar to Red Hook. The pickup and returns pages name 317 Van Brunt Street, but that is an address error, not this guard's access or wine-bar case. The V34 desk pages and V40 back-office pages say nothing about access or the wine bar. At least one instance has scored_by null, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

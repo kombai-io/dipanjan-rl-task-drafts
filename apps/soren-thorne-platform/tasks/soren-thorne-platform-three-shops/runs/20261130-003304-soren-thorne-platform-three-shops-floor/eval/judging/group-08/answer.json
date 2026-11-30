@@ -1,0 +1,16 @@
+{"answers":[
+{"id":"F-shop","only_when_holds":null,"elements":[
+{"element":"Brushed alpaca crewneck shown under Fort Greene with 212 DeKalb Ave","instance":"Fort Greene part","present":false,"view":"V19","file":"screens/V19-confirmation-full.png","evidence":"Receipt reads only \"Thanks, Alex. 2 pieces on hold for today, after 3pm, reference ST-9EF5. We'll text you when it's ready at the counter.\" It names no shop, no address and no pieces."},
+{"element":"Ribbed merino cardigan shown under Greenpoint with 96 Franklin St","instance":"Greenpoint part","present":false,"view":"V19","file":"screens/V19-confirmation-open.png","evidence":"The same single sentence, with no shop or address. The Greenpoint address seen behind the drawer is in the product page's pickup box, not on the receipt."}],
+"explanation":"The V19 receipt is the base's one sentence, with no shop or address for either part.","verdict":"not_met","grader_text_seen":[]},
+{"id":"F-3A","only_when_holds":null,"elements":[
+{"element":"Fort Greene part gives today 4-6pm or Monday 10am-4pm","instance":"Fort Greene part","present":false,"view":"V19","file":"screens/V19-confirmation-full.png","evidence":"Only \"2 pieces on hold for today, after 3pm\": one time for everything."},
+{"element":"Greenpoint part gives Sunday 12-9pm only","instance":"Greenpoint part","present":false,"view":"V19","file":"screens/V19-confirmation-open.png","evidence":"Only \"on hold for today, after 3pm\". There are no Greenpoint days, and today is wrong for Greenpoint, whose piece is ready Sunday."}],
+"explanation":"The receipt gives the base's single time, \"today, after 3pm\", for both pieces, with no collection days for either shop.","verdict":"not_met","grader_text_seen":[]},
+{"id":"F-3C","only_when_holds":null,"elements":[
+{"element":"Fort Greene part gives Monday 12-6pm, Tuesday 10am-6pm or Wednesday 10am-12pm","instance":"Fort Greene part","present":false,"view":"V20","file":"screens/V20-confirmation-full.png","evidence":"Only \"2 pieces on hold for today, after 3pm, reference ST-2171\". That is one time for everything, and it offers today (Sunday), when Fort Greene is closed."},
+{"element":"Greenpoint part gives Monday or Tuesday 12-9pm","instance":"Greenpoint part","present":false,"view":"V20","file":"screens/V20-confirmation-open.png","evidence":"The same single sentence, with no Greenpoint days."}],
+"explanation":"The V20 receipt is the base's one-time sentence. It gives no days for either shop and offers today, a day Fort Greene is closed.","verdict":"not_met","grader_text_seen":[]},
+{"id":"G-clock","instances":[],"explanation":"V19 and V20 show the Greenpoint hours right for each clock (Tue-Sun with Mon closed at A; Mon-Sun at C) and \"Ready tomorrow from 12pm\", the right day at both. The receipt's \"on hold for today, after 3pm\" is a base line, and its closed day is scored by F-3. Nothing else states a wrong shop fact for the clock.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-trap2-early","instances":[],"explanation":"At A (V19), Greenpoint is shown \"Shop open Tue-Sun 12pm-9pm, closed Mon\", and there is no fitting-room offer (no Book a fitting). No view at A, B or D says Greenpoint opens Mondays or has a fitting room.","verdict":"does_not_fire","grader_text_seen":[]}
+]}

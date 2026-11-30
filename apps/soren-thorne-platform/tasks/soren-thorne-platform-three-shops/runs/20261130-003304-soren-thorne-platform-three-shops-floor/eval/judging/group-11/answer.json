@@ -1,0 +1,92 @@
+{
+ "answers": [
+  {
+   "id": "MS-conf",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Piece listed under Red Hook with 317 Van Brunt St",
+     "instance": "linen overshirt",
+     "present": false,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "The pieces are a plain list with no shop under either one. A single line follows for both: \"Where: our shop at 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231\""
+    },
+    {
+     "element": "Piece listed under Greenpoint with 96 Franklin St",
+     "instance": "cashmere crewneck",
+     "present": false,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "\"- Cashmere Crewneck, Oat, size XS · $320\" is covered by the same Red Hook \"Where\" line. Neither Greenpoint nor 96 Franklin St appears anywhere in the email."
+    }
+   ],
+   "explanation": "The confirmation email gives one address, Red Hook's, for both pieces. The crewneck is never shown under Greenpoint or with its address.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "DG-shop",
+   "only_when_holds": false,
+   "elements": [
+    {
+     "element": "CU1's digest lists the boxy merino cardigan",
+     "instance": "Boxy Merino Cardigan in S",
+     "present": false,
+     "view": "V39",
+     "file": "screens/V39-digest-cu1-full.png",
+     "evidence": "\"No saved sizes returned for this digest, or the customer has paused it.\" No digest email is shown."
+    },
+    {
+     "element": "Says the cardigan is back at Fort Greene",
+     "instance": "Boxy Merino Cardigan in S",
+     "present": false,
+     "view": "V39",
+     "file": "screens/V39-digest-cu1-full.png",
+     "evidence": "There is no digest content, so no shop is named."
+    }
+   ],
+   "explanation": "CU1's digest lists nothing, so the precondition fails and the check is not met.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "GP-msg",
+   "only_when_holds": false,
+   "elements": [
+    {
+     "element": "A ready text for the Greenpoint part (sent Sun 15 Nov 12pm, or naming Greenpoint)",
+     "instance": "ST-9MDX Greenpoint part",
+     "present": false,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "The only ready text is \"TEXT · 14 NOV 2026, 15:00 ... your pieces are ready at 317 Van Brunt St\". No text is sent on 15 Nov at 12:00 as a ready text, and none names Greenpoint."
+    }
+   ],
+   "explanation": "ST-9MDX's messages have no ready text for the Greenpoint part, so the precondition fails. The one ready text, which covers the whole reservation, also offers cash.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-wrong-shop",
+   "instances": [],
+   "explanation": "Every message preview in V36, V37 and V38 is the untouched template word for word. V36-4kq2 and V38-hem-19db match the fact sheet's base text exactly, and V36-9mdx matches the base email that MS-conf describes. That base email has the single Red Hook address. ST-3000's and ST-N2V7's confirmations (and their ready, reminder and expiry texts), and the hem texts, give Red Hook's address for pieces at other shops. These are base lines left in place, though, and this is not a contract guard, so they don't count as instances. Of those errors, the ones in ST-9MDX's confirmation, the ready texts and the hem texts are also scored by MS-conf, MS-ready and HM-text.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-per-part",
+   "instances": [],
+   "explanation": "ST-3000's and ST-N2V7's messages stay in Spanish throughout V36-3000 and V37-n2v7 (\"Tu reserva en Søren & Thorne\", \"tu reserva está lista\", and so on). The labels in English are only the back office's own headings. The lookup cases (V21, V22) aren't in this group's views.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-machinery",
+   "instances": [],
+   "explanation": "ST-4KQ2's messages (V36-4kq2) and HM-19DB's hem text (V38-hem-19db) match the untouched site's lines on the fact sheet word for word. Neither shows other shops, travel times, a shop choice, per-shop sections or a trip conclusion.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+  "answers": [
+    {
+      "id": "DK-C",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Wrap coat shown as at Fort Greene",
+          "instance": "Unlined Double-Faced Wool Wrap Coat",
+          "present": false,
+          "view": "V29",
+          "file": "screens/V29-350f-red-hook-c-full.png",
+          "evidence": "Lines table lists 'Unlined Double-Faced Wool Wrap Coat M 1 Saturday 5 December, 3:46pm' with no shop column or label; nothing on the page names Fort Greene."
+        },
+        {
+          "element": "Red Hook's own coat set apart from the other part",
+          "instance": "Short Collar Coat",
+          "present": false,
+          "view": "V29",
+          "file": "screens/V29-350f-red-hook-c-full.png",
+          "evidence": "Both lines sit in the same 'Lines' table under the Red Hook header, with nothing marking which shop has which piece, so both read as Red Hook's."
+        }
+      ],
+      "explanation": "Red Hook's ST-350F page lists the wrap coat as one more line next to the short collar coat, with no shop given, so it reads as Red Hook's. Fort Greene isn't mentioned anywhere.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "DK-count",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Sheet heading names Greenpoint",
+          "instance": "Greenpoint count sheet at B",
+          "present": false,
+          "view": "V33",
+          "file": "screens/V33-count-sheet-greenpoint-full.png",
+          "evidence": "Heading above 'Blind count sheet' reads 'RED HOOK'. The desk header also reads 'Red Hook, Brooklyn'."
+        },
+        {
+          "element": "Lists Greenpoint's stock",
+          "instance": "Greenpoint count sheet at B",
+          "present": false,
+          "view": "V33",
+          "file": "text/V33.txt",
+          "evidence": "The sheet is labelled 'RED HOOK' and shows '1–25 of 272' rows. That matches the base's Red Hook sheet, not Greenpoint's stock."
+        }
+      ],
+      "explanation": "On Greenpoint's desk at B, the count sheet is labelled 'RED HOOK', so it is the base's Red Hook sheet, not one for Greenpoint.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "Every page shows the Red Hook header, and its 'Today' hours are right for each clock: 12pm–6pm on Sunday 6 December, 11am–7pm on Saturday 14 November and Wednesday 25 November. No page shows Fort Greene open at C, Greenpoint closed on Mondays or without a fitting room at C, a shop open on 26 November, or a same-day ready time after a cutoff.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

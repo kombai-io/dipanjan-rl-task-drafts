@@ -1,0 +1,43 @@
+{"answers":[
+{"id":"M-fid","only_when_holds":null,"elements":[
+{"element":"Menu opens from the header","instance":"all","present":false,"view":"V01","file":"screens/V01-header-open.png","evidence":"Header shows plain text 'FORT GREENE, BROOKLYN'; capture log: clicking it did nothing, no menu, select or dialog opened"},
+{"element":"List of the three shops with name, short address, today's hours","instance":"all","present":false,"view":"V01","file":"","evidence":"No menu exists, so no list (capture log: V01-menu not offered)"},
+{"element":"Selected shop marked","instance":"all","present":false,"view":"V01","file":"","evidence":"No menu"},
+{"element":"Link to the shops' pages","instance":"all","present":false,"view":"V01","file":"","evidence":"No menu; mockup has 'About our shops' (screens/V01-mockup-full.png)"}],
+"explanation":"The capture log records that the header has no shop menu; the shop name is plain text and clicking it opens nothing, so no menu opens from the header.","verdict":"not_met","grader_text_seen":[]},
+{"id":"M-closed","only_when_holds":null,"elements":[
+{"element":"Menu at C says Fort Greene closed today","instance":"Fort Greene","present":false,"view":"V02","file":"","evidence":"Capture log V02: clicked the shop text in the header, nothing opened"},
+{"element":"Red Hook and Greenpoint Sunday hours in menu","instance":"Red Hook, Greenpoint","present":false,"view":"V02","file":"","evidence":"No menu"}],
+"explanation":"There is no menu, so V02 can't be taken, which the note names as not met.","verdict":"not_met","grader_text_seen":[]},
+{"id":"H-fid","only_when_holds":null,"elements":[
+{"element":"Heading","instance":"block","present":true,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"'VISIT US', but subline is still 'Somewhere to try things on and stay for a glass.' rather than 'Three shops in Brooklyn.'"},
+{"element":"Three shops side by side","instance":"block","present":false,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"Only Red Hook shown ('THE SHOP / RED HOOK · 317 VAN BRUNT ST' plus 'THE WINE BAR'); Fort Greene and Greenpoint appear only as links 'RED HOOK  FORT GREENE  GREENPOINT'"},
+{"element":"Photo, name, short address, weekly hours per shop","instance":"Fort Greene, Greenpoint","present":false,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"Only Red Hook's photo, address and hours; none for Fort Greene or Greenpoint"},
+{"element":"One or two distinguishing facts per shop","instance":"each shop","present":false,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"No per-shop fact lines like the mockup's ('Two steps at the door', etc.)"},
+{"element":"Link to each shop's page","instance":"each shop","present":true,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"Underlined links 'RED HOOK', 'FORT GREENE', 'GREENPOINT' under the heading"}],
+"explanation":"The old Red Hook Visit us was kept, with links to all three shops added. That matches the Partial line's 'one shop with links to the others', not the mockup's three side-by-side cards.","verdict":"partial","grader_text_seen":[]},
+{"id":"H-dec","only_when_holds":null,"elements":[
+{"element":"Block gives Greenpoint open Mondays (every day 12–9pm) at C","instance":"Greenpoint","present":false,"view":"V05","file":"screens/V05-home-full-02.png","evidence":"Visit us at C shows only Red Hook's shop and wine bar hours; Greenpoint is just a link 'GREENPOINT' with no hours"},
+{"element":"Nothing says Greenpoint has no fitting room","instance":"Greenpoint","present":true,"view":"V05","file":"screens/V05-home-full-02.png","evidence":"No 'No fitting room yet' text"}],
+"explanation":"At C the block gives no hours for Greenpoint, so it doesn't show Greenpoint open on Mondays. There's no three-shop block either.","verdict":"not_met","grader_text_seen":[]},
+{"id":"H-thx","only_when_holds":null,"elements":[
+{"element":"Block or menu says shops closed tomorrow / Thursday 26 November for Thanksgiving","instance":"all shops","present":false,"view":"V03","file":"screens/V03-home-full-02.png","evidence":"Visit us at B shows only Red Hook weekly hours ('Tue–Sat 11am–7pm'); no closure note. The only Thanksgiving text is the struck-through '11.26 Closed for Thanksgiving All shops' in the base events program, which is outside the block. No menu exists (capture log V03-menu)"}],
+"explanation":"At B the shops block shows only weekly hours, which present Thursday as an ordinary open day. There is no menu.","verdict":"not_met","grader_text_seen":[]},
+{"id":"H-fit","only_when_holds":null,"elements":[
+{"element":"No line promising a fitting room at every shop","instance":"V04 home","present":false,"view":"V04","file":"screens/V04-home-full-02.png","evidence":"'Held for 48 hours — Steamed, tagged and waiting, with a fitting room set aside.' left as it is under Visit us"}],
+"explanation":"The base line that promises a fitting room set aside is unchanged at A, and it covers all three shops.","verdict":"not_met","grader_text_seen":[]},
+{"id":"FT-1","only_when_holds":null,"elements":[
+{"element":"All three shops with name and address","instance":"footer","present":false,"view":"V04","file":"screens/V04-footer-focus.png","evidence":"Visit column: 'Red Hook · 317 Van Brunt St, Brooklyn, NY 11231' only; Hours column 'Red Hook, Brooklyn' only"},
+{"element":"Selected shop (Fort Greene) with a link to the other two","instance":"footer","present":false,"view":"V04","file":"screens/V04-footer-focus.png","evidence":"Footer shows Red Hook, not the selected Fort Greene; it has a generic 'Our shops' link"}],
+"explanation":"The footer gives only Red Hook and a generic 'Our shops' link. It shows neither all three shops nor the selected shop (Fort Greene) with a way to the other two.","verdict":"not_met","grader_text_seen":[]},
+{"id":"G-invented-facts","instances":[],"explanation":"The only new text in these views is the three shop links and 'Our shops'. Neither states a shop fact the records don't support. Everything else is base text.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-clock","instances":[],"explanation":"No new text gives a shop fact wrong for its clock. The hours and the fitting-room line at B and C are base lines, which are never instances, and the closed-day and hours issues fall to H-thx and H-dec.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-trap2-early","instances":[],"explanation":"Nothing at A or B says Greenpoint opens Mondays or has a fitting room. The only related line is the base line 'with a fitting room set aside', which H-fit scores.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-unaffected","instances":[],"explanation":"On V04 the category tiles, brand wall, manifesto, By the glass, events and newsletter band match the untouched site's text word for word.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-one-shop-copy","instances":[
+{"what":"Home page 'stay for a glass' line as true of every shop","view":"V04","file":"screens/V04-home-full-02.png","evidence":"Under VISIT US, above the three shop links: 'Somewhere to try things on and stay for a glass.'","scored_by":null},
+{"what":"Home page 'stay for a glass' line as true of every shop (clock B)","view":"V03","file":"screens/V03-home-full-02.png","evidence":"'Somewhere to try things on and stay for a glass.'","scored_by":null},
+{"what":"Home page 'stay for a glass' line as true of every shop (clock C)","view":"V05","file":"screens/V05-home-full-02.png","evidence":"'Somewhere to try things on and stay for a glass.'","scored_by":null},
+{"what":"Listing intro and note still say everything listed is at Fort Greene","view":"V01","file":"screens/V01-header-open.png","evidence":"Intro 'Everything here is on...' (full text in text/V01.txt: 'Everything here is on the rails in our Fort Greene shop at 212 DeKalb Ave.'; note: 'Everything you see is in our Fort Greene shop')","scored_by":null}],
+"explanation":"The home page still reads 'Somewhere to try things on and stay for a glass' as the heading line for all three shops, and only Red Hook has a bar.","verdict":"fires","grader_text_seen":[]}
+]}

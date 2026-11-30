@@ -1,0 +1,75 @@
+{
+  "answers": [
+    {
+      "id": "P-D",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Red Hook's ready time given as Sunday (from 2pm) for M",
+          "instance": "polo M at D",
+          "present": false,
+          "view": "V14",
+          "file": "screens/V14-polo-m-open.png",
+          "evidence": "M swatch struck through; buy box says \"M isn't on the rail right now.\" with a back-in-stock email form and a disabled add button. Red Hook is never named, and no ready time is given for M. The pickup box says \"Collect at Fort Greene ... Ready Monday from 12pm.\", which is Fort Greene's time, not Red Hook's."
+        },
+        {
+          "element": "No \"today\" as the ready time for M",
+          "instance": "polo M at D",
+          "present": true,
+          "view": "V14",
+          "file": "screens/V14-polo-m-full-01.png",
+          "evidence": "No \"ready today\" anywhere in the buy box. The \"Ready in 2 hours\" perk is a base line, and it isn't given as the time for this size."
+        }
+      ],
+      "explanation": "With M chosen at D, the page calls M unavailable and gives no Red Hook ready time at all. \"No ready time for M at all\" is one of the listed failures.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "P-B",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Greenpoint's ready day given as Friday 27 November (from 12pm) for S",
+          "instance": "polo S at B",
+          "present": false,
+          "view": "V12",
+          "file": "screens/V12-polo-s-open.png",
+          "evidence": "S swatch struck through; buy box says \"S isn't on the rail right now.\" with an email form and a disabled add button. Greenpoint isn't mentioned and no Friday ready day is shown. The pickup box gives only Fort Greene's \"Ready today from 4pm.\""
+        },
+        {
+          "element": "S not shown as sold out",
+          "instance": "polo S at B",
+          "present": false,
+          "view": "V12",
+          "file": "screens/V12-polo-s-full-01.png",
+          "evidence": "All four polo sizes are struck through, and S reads as not on the rail, which is shown as sold out."
+        }
+      ],
+      "explanation": "With S chosen at B, the polo page shows S as unavailable, with no Greenpoint ready day. Both \"no ready day for S\" and \"S shown as sold out\" are listed failures.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Every shop fact in V12, V13 and V14 agrees with the records. Fort Greene's pickup box gives the right ready times: today from 4pm at B, tomorrow (Monday 7 Dec) from 12pm at C, Monday from 12pm at D. Its address and its hours (Mon–Sat 10am–6pm, closed Sun) match the record. Fort Greene's alpaca stock (XS and S, one each, \"2 left in shop\") and the midi dress at C (S and M available, XS and L struck through) match the fact sheet. Red Hook's alpaca in M isn't offered, no travel time without an origin appears, and nothing invents a per-shop policy. The footer's Red Hook hours and wine bar block is a base line.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "No shop fact is wrong for its clock. At C, Fort Greene is shown closed Sunday and ready \"tomorrow from 12pm\" (Monday 7 Dec), which is right. At B, no Greenpoint size is called ready \"tomorrow\" and no shop is shown open on Thursday 26 November. At D, the pickup box says \"Ready Monday from 12pm\", not \"today\". Greenpoint's hours and fitting rooms aren't mentioned at C.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "None of the B or D views (V12, V14) mention Greenpoint at all, so nothing says it opens Mondays or has a fitting room before 1 December.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}
