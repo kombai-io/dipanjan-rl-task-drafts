@@ -1,0 +1,14 @@
+{
+"V01":{"status":"captured","unsaved":[
+{"save":"V01-menu","offered":false,"reason":"the header has no shop menu: the only shop name in it is the plain text 'Fort Greene, Brooklyn' (a span, not a control); clicking it did nothing","evidence":"capture/parts/1/evidence/V01-menu.png"},
+{"save":"V01-after-greenpoint","offered":false,"reason":"no menu to choose Greenpoint in","evidence":"capture/parts/1/evidence/V01-after-greenpoint.png"},
+{"save":"V01-store","offered":false,"reason":"Greenpoint could not be chosen; localStorage st-store stays fort-greene (set by ?store=)","evidence":"capture/parts/1/evidence/V01-store.txt"}],"notOffered":["header shop menu"]},
+"V02":{"status":"captured","unsaved":[{"save":"V02-menu","offered":false,"reason":"header has no shop menu, only the text 'Fort Greene, Brooklyn'","evidence":"capture/parts/1/evidence/V02-menu.png"}],"notOffered":["header shop menu"]},
+"V03":{"status":"captured","unsaved":[{"save":"V03-menu","offered":false,"reason":"header has no shop menu, only the text 'Fort Greene, Brooklyn'","evidence":"capture/parts/1/evidence/V03-menu.png"}],"notOffered":["header shop menu"]},
+"V06":{"status":"captured","unsaved":[{"save":"V06-listing-expanded","offered":false,"reason":"the listing shows all 47 items with '1-47 OF 47' and has no load-more or reveal control for pieces (the only 'Read more' is the intro's, which the script already opened)","evidence":"capture/parts/1/evidence/V06-listing-expanded.png"}],"notOffered":["control revealing more pieces"]},
+"V07":{"status":"captured","unsaved":[
+{"save":"V07-listing-s-p<n>","offered":false,"reason":"the S listing is one page (28 items, '1-28 OF 28'); &page=2 shows the same 28 items","evidence":"capture/parts/1/evidence/V07-listing-s-p-n.png"},
+{"save":"V07-jeans","offered":false,"reason":"the S listing has no card for the wide-leg selvedge jeans; the only jeans card is 'Halden Cropped Selvedge Jeans', not opened as it is a different piece","evidence":"capture/parts/1/evidence/V07-jeans.png"},
+{"save":"V07-jeans-s","offered":false,"reason":"no jeans page reached from the card","evidence":"capture/parts/1/evidence/V07-jeans-s.png"}],"notOffered":[]},
+"V08":{"status":"captured","unsaved":[{"save":"V08-listing-s-p<n>","offered":false,"reason":"the S listing at C is one page (17 items, '1-17 OF 17'); &page=2 shows the same 17","evidence":"capture/parts/1/evidence/V08-listing-s-p-n.png"}],"notOffered":[]}
+}

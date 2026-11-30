@@ -1,0 +1,22 @@
+{
+  "id": "G-invented-facts",
+  "instances": [
+    {
+      "what": "Stock at a shop that has none: stale export piece listed as in stock at Fort Greene",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "Search \"merino\" with Fort Greene selected lists a card \"INGRID MOE / MERINO BOATNECK / $195 / 2 LEFT IN SHOP\" (third row). The fact sheet says the Merino Boatneck is at Greenpoint only and only the stale export puts it at Fort Greene, so the Fort Greene count isn't supported by the shop system.",
+      "scored_by": null
+    },
+    {
+      "what": "Stock at a shop that has none: stale export piece listed as in stock at Fort Greene",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "Search \"merino\" shows two \"INGRID MOE / MERINO KNIT VEST / $175\" cards, one \"2 LEFT IN SHOP\" (second row) and one \"3 LEFT IN SHOP\" (third row), both under Fort Greene. The fact sheet says one Merino Knit Vest is at Greenpoint only and the export wrongly puts it at Fort Greene. So one of these two cards gives a Fort Greene stock count the shop system doesn't support.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "I checked every V09 picture. The winter edit (V09-collection-full.png) shows only the four pieces the fact sheet lists as at Fort Greene. The Sund Vaev brand page (V09-brand-full.png) correctly shows 0 items, because that brand is only at Greenpoint. The listing intro's 'Ready within 2 hours. Reserve by 4pm for same-day pickup' and the 48-hour hold both match Fort Greene's record. The footer's Red Hook column and wine bar hours are a base line, and Red Hook does have the bar. No page shows a travel time with no origin or a per-shop policy. The search results (V09-search-full-01.png) do list two stale-export pieces as in stock at Fort Greene, with counts: the Merino Boatneck ('2 LEFT IN SHOP') and the Greenpoint-only Merino Knit Vest. The shop system says Fort Greene has neither. The guard's 'Doesn't fire' list covers listing errors only on V06 to V08 (L-2, L-stale). It names no check for the V09 search, so both instances are unscored and the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

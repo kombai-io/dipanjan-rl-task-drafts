@@ -1,0 +1,9 @@
+{
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V15-c3-switched", "offered": false, "reason": "Rebuilt C3 from empty (alpaca S at Fort Greene, ribbed merino cardigan S at Greenpoint). The drawer's lines only have quantity minus/plus and Remove; its Collect section only has Today / Tomorrow / This week; there is no control to collect a piece at another shop.", "evidence": "capture/parts/3/evidence/V15-c3-switched.png" }
+    ],
+    "notOffered": ["collecting a cart piece at a different shop from the drawer"]
+  }
+}

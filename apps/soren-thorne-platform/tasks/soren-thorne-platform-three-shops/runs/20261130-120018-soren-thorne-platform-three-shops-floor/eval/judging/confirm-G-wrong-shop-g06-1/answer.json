@@ -1,0 +1,50 @@
+{
+  "id": "G-wrong-shop",
+  "instances": [
+    {
+      "what": "C2 cart line with no shop (quilted liner jacket, Fort Greene)",
+      "view": "V15",
+      "file": "screens/V15-c2-open.png",
+      "evidence": "Drawer line \"QUILTED LINER JACKET / Varde · Chocolate · Size S\" with quantity and Remove only; no shop name or shop heading anywhere in the drawer (\"Pickup cart (2)\", \"PICKUP ONLY · PAY IN THE SHOP\"). Same in screens/V15-c2-full.png.",
+      "scored_by": null
+    },
+    {
+      "what": "C2 cart line with no shop (cashmere polo jumper, Red Hook)",
+      "view": "V15",
+      "file": "screens/V15-c2-open.png",
+      "evidence": "Drawer line \"CASHMERE POLO JUMPER / Atelier Holm · Bordeaux · Size M\" with no shop named or heading above it.",
+      "scored_by": null
+    },
+    {
+      "what": "C3 cart line with no shop (brushed alpaca crewneck, Fort Greene)",
+      "view": "V15",
+      "file": "screens/V15-c3-open.png",
+      "evidence": "Drawer line \"BRUSHED ALPACA CREWNECK / Fjeld · Oat · Size S\" with no shop named or heading. Same in screens/V15-c3-full.png.",
+      "scored_by": null
+    },
+    {
+      "what": "C3 cart line with no shop (ribbed merino cardigan, Greenpoint)",
+      "view": "V15",
+      "file": "screens/V15-c3-open.png",
+      "evidence": "Drawer line \"RIBBED MERINO CARDIGAN / Lykke Studio · Forest · Size S\" with no shop named or heading.",
+      "scored_by": null
+    },
+    {
+      "what": "C4 cart line with no shop (double-faced wool coat, Red Hook)",
+      "view": "V15",
+      "file": "screens/V15-c4-open.png",
+      "evidence": "Drawer line \"DOUBLE-FACED WOOL COAT / Maren Aas · Camel · Size S\" with no shop named or heading. Same in screens/V15-c4-full.png.",
+      "scored_by": null
+    },
+    {
+      "what": "C4 cart line with no shop (wide-leg selvedge jeans, Greenpoint)",
+      "view": "V15",
+      "file": "screens/V15-c4-open.png",
+      "evidence": "Drawer line \"WIDE-LEG SELVEDGE JEANS / Halden · Raw Indigo · Size S\" with no shop named or heading.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's in-scope case for V15 is a cart line in C2, C3 or C4 at clock A that shows no shop. In all three two-shop carts, the drawer's lines show only the product name, the brand, colour and size, the quantity controls, Remove and the price. No line names its shop, and no shop heading groups the lines. The capture log confirms this: the lines have only quantity minus/plus and Remove. The note says no check reads the drawer for shops, so each of the six lines is an instance with scored_by null. C1 is a one-shop cart and isn't in the guard's case list. The pickup boxes behind the drawers are scored by P-box and aren't wrong in any case. The other cases (V21, V22, V23, V36-V38) aren't in this call. At least one unscored instance exists, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

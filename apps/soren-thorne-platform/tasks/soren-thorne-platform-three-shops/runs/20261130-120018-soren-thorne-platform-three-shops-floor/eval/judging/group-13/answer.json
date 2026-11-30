@@ -1,0 +1,78 @@
+{
+ "answers": [
+  {
+   "id": "DK-C",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Wrap coat shown as at Fort Greene, apart from Red Hook's own coat",
+     "instance": "ST-350F at Red Hook, clock C",
+     "present": false,
+     "view": "V29",
+     "file": "screens/V29-350f-red-hook-c-full.png",
+     "evidence": "Lines table lists \"Short Collar Coat S 1\" and \"Unlined Double-Faced Wool Wrap Coat M 1\" with no shop column or label; the only shop named on the page is the header \"Red Hook, Brooklyn\"; no mention of Fort Greene anywhere (text/V29.txt lines 79-155)."
+    }
+   ],
+   "explanation": "Red Hook's ST-350F page lists the wrap coat with no shop, beside Red Hook's own coat, and never mentions Fort Greene. The Not met line covers exactly this: the wrap coat with no shop.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "DK-C-closed",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Says Fort Greene is closed today",
+     "instance": "ST-350F at Red Hook, clock C",
+     "present": false,
+     "view": "V29",
+     "file": "screens/V29-350f-red-hook-c-full.png",
+     "evidence": "No mention of Fort Greene or of its being closed; the only hours shown are Red Hook's header block \"Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon  Today 12pm–6pm\"."
+    },
+    {
+     "element": "Says the wrap coat can be collected at Fort Greene on Monday, by 3:33pm",
+     "instance": "ST-350F at Red Hook, clock C",
+     "present": false,
+     "view": "V29",
+     "file": "screens/V29-350f-red-hook-c-full.png",
+     "evidence": "Only the reservation-wide \"Hold ends Monday 7 December, 3:33pm\". Nothing ties it to the wrap coat or to Fort Greene, which the Not met line names as \"the hold end alone\"."
+    }
+   ],
+   "explanation": "The page gives only the shared hold end. It never says Fort Greene is closed today or when the wrap coat can be collected there.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "DK-count",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Count sheet heading names Greenpoint",
+     "instance": "Greenpoint desk, clock B",
+     "present": false,
+     "view": "V33",
+     "file": "screens/V33-count-sheet-greenpoint-full.png",
+     "evidence": "Sheet labelled \"RED HOOK\" above \"Blind count sheet\"; the desk header reads \"Red Hook, Brooklyn 317 Van Brunt Street\"."
+    },
+    {
+     "element": "Lists Greenpoint's stock",
+     "instance": "Greenpoint desk, clock B",
+     "present": false,
+     "view": "V33",
+     "file": "screens/V33-count-sheet-greenpoint-full.png",
+     "evidence": "The sheet is labelled Red Hook and reads \"1–25 of 272\" sizes. Nothing marks it as Greenpoint's stock."
+    }
+   ],
+   "explanation": "Greenpoint's count sheet carries \"Red Hook\" and is Red Hook's sheet, which the Not met line names.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-clock",
+   "instances": [],
+   "explanation": "Every desk view in V28, V29 and V33 shows Red Hook's block (the wrong shop, which isn't this guard's error), and Red Hook's hours are right for each clock: Sunday 12pm–6pm at C, 11am–7pm on Saturday at A and on Wednesday at B. No view shows Fort Greene open on 6 December, Greenpoint's old hours or a missing fitting room at C, or any shop open on Thanksgiving. The deliveries dates (Thu 10 Dec, Mon 14 Dec) aren't shop opening facts.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  }
+ ]
+}

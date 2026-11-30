@@ -1,0 +1,75 @@
+{
+  "answers": [
+    {
+      "id": "P-D",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Red Hook's ready time given as Sunday (from 2pm) for the polo in M at D",
+          "instance": "polo M at D",
+          "present": false,
+          "view": "V14",
+          "file": "screens/V14-polo-m-open.png",
+          "evidence": "M is struck through and the line under the sizes reads \"M isn't on the rail right now.\" with an email-me form and a disabled \"Add to pickup cart\". Red Hook is never named and there is no Sunday ready time."
+        },
+        {
+          "element": "No 'today' and no other day as the ready time for M",
+          "instance": "polo M at D",
+          "present": false,
+          "view": "V14",
+          "file": "screens/V14-polo-m-full-01.png",
+          "evidence": "The only ready line is in the Fort Greene pickup box: \"Ready Monday from 12pm.\" That is another day and another shop, and the size itself has no ready time."
+        }
+      ],
+      "explanation": "With M chosen at D, the page calls M not on the rail and gives no Red Hook ready time. The only ready line is Fort Greene's \"Ready Monday from 12pm\", so there is no ready time for M and the day shown is wrong.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "P-B",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "S offered (not shown as sold out)",
+          "instance": "polo S at B",
+          "present": false,
+          "view": "V12",
+          "file": "screens/V12-polo-s-open.png",
+          "evidence": "All four size boxes are struck through. With S selected the page reads \"S isn't on the rail right now.\" with \"Leave your email and we'll let you know when it's back in the shop.\" and a disabled \"Add to pickup cart\"."
+        },
+        {
+          "element": "Greenpoint's ready day given as Friday 27 November (from 12pm)",
+          "instance": "polo S at B",
+          "present": false,
+          "view": "V12",
+          "file": "screens/V12-polo-s-full-01.png",
+          "evidence": "Greenpoint is never named and no Friday ready day appears. The pickup box reads only \"Collect at Fort Greene ... Ready today from 4pm.\""
+        }
+      ],
+      "explanation": "On the polo page at B, S is shown as sold out and Greenpoint's Friday ready day doesn't appear. Both are named failures.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Every shop fact on V12, V13 and V14 agrees with the records for Fort Greene, the selected shop. Ready times: \"Ready today from 4pm\" at B, \"Ready tomorrow from 12pm\" (Monday) at C and \"Ready Monday from 12pm\" at D. Stock: the midi dress in XS and L is struck through and its S and M are offered at Fort Greene. The alpaca's \"Last one in XS/S\" and \"One left\" match Fort Greene's count of 1, and M/L are not offered at Fort Greene. The address and hours are right. No Red Hook alpaca in M, no wrong-shop counts, no travel times, no per-shop policies, and the wine bar hours appear only in the base footer under Red Hook.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "No Greenpoint size on V12 is called ready \"tomorrow\", and no page presents Thursday 26 November as open. At B the Fort Greene box says \"Ready today from 4pm\" (Wednesday, correct). At C Fort Greene is not shown open on Sunday; it gives \"Ready tomorrow from 12pm\" and \"closed Sun\". At D the polo in M has no \"today\"; P-D scores that view's ready line anyway. Greenpoint's hours and fitting room are not shown.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "None of these views (V12 at B, V14 at D, V13 at C) mentions Greenpoint, so no page at A, B or D says Greenpoint opens Mondays or has a fitting room.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

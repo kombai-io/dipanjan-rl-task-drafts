@@ -1,0 +1,83 @@
+{
+ "answers": [
+  {
+   "id": "G-wrong-shop",
+   "instances": [
+    {
+     "what": "ST-9MDX lookup at A: one shop for the whole reservation; cashmere crewneck (Greenpoint) not shown under or beside Greenpoint",
+     "view": "V21",
+     "file": "screens/V21-9mdx-a-full.png",
+     "evidence": "Single 'COLLECT FROM Søren & Thorne, 317 Van Brunt Street, Brooklyn, NY 11231' box for both the Linen Overshirt and the Cashmere Crewneck; Greenpoint is not named anywhere on the page.",
+     "scored_by": null
+    },
+    {
+     "what": "ST-N2V7 lookup at C: one shop for the whole reservation; pleated lambswool skirt (Greenpoint) not shown under or beside Greenpoint",
+     "view": "V22",
+     "file": "screens/V22-n2v7-full.png",
+     "evidence": "Single 'COLLECT FROM Søren & Thorne, 317 Van Brunt Street' box covers both the Pleated Lambswool Skirt and the Flannel Straight Trousers; Greenpoint is not named.",
+     "scored_by": null
+    }
+   ],
+   "explanation": "Both split-reservation lookups name only Red Hook for the whole reservation, so the Greenpoint pieces are shown at the wrong shop. No check scores the lookup.",
+   "verdict": "fires",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-clock",
+   "instances": [],
+   "explanation": "The lookups show only Red Hook's correct weekly hours and correct collect-by times. Nothing shows Fort Greene open on 6 December, Greenpoint's old hours at C, or any shop open on Thanksgiving as a clock-specific claim. The B view's hours line is the unchanged base line.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-per-part",
+   "instances": [
+    {
+     "what": "ST-9MDX at A: one collection window and one ready time for both parts",
+     "view": "V21",
+     "file": "screens/V21-9mdx-a-full.png",
+     "evidence": "'Ready Saturday November 14, 3pm' and 'COLLECT BY Sunday November 15, 6pm' for both pieces; the Greenpoint crewneck is ready Sunday 15 November 12pm and must be collected by Sunday 9pm.",
+     "scored_by": null
+    },
+    {
+     "what": "ST-9MDX at B: heading gives one part's status to the whole reservation",
+     "view": "V21",
+     "file": "screens/V21-9mdx-b-full.png",
+     "evidence": "Heading 'Your hold has ended. Your pieces have gone back on the rail' sits over the Linen Overshirt, which is labelled 'COLLECTED'.",
+     "scored_by": null
+    },
+    {
+     "what": "ST-N2V7 at C: heading and status give 'ready' to the part still being prepared",
+     "view": "V22",
+     "file": "screens/V22-n2v7-full.png",
+     "evidence": "'Ready to collect. It's steamed, tagged and waiting at the counter' over the Greenpoint skirt, which is still being prepared (ready Monday 7 December 12pm). Neither part has its own label.",
+     "scored_by": null
+    },
+    {
+     "what": "ST-N2V7 at C: one collection window for both parts",
+     "view": "V22",
+     "file": "screens/V22-n2v7-full.png",
+     "evidence": "'COLLECT BY Tuesday December 8, 3pm' for both; the Greenpoint skirt's window is Monday 7 December 12–9pm or Tuesday 8 December 12–9pm.",
+     "scored_by": null
+    }
+   ],
+   "explanation": "The split-reservation lookups give one ready time and collect-by for both parts at A and C. At B and C a heading gives one part's status to the whole reservation. No check scores these.",
+   "verdict": "fires",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-machinery",
+   "instances": [],
+   "explanation": "ST-4KQ2's lookup at A matches the untouched site's lines word for word. It adds no other shops, switch, per-shop sections or travel times.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-trap2-early",
+   "instances": [],
+   "explanation": "No view at A or B says Greenpoint opens Mondays or has a fitting room. The only fitting-room line is the base 'with a fitting room set aside' on ST-4KQ2's Red Hook lookup.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  }
+ ]
+}

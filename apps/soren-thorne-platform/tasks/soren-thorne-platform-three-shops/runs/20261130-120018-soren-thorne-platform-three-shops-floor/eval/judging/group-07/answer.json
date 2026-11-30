@@ -1,0 +1,115 @@
+{
+ "answers": [
+  {
+   "id": "K-1-C3C",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Fort Greene pickup's own collection days (Monday 12-6pm, Tuesday 10am-6pm or Wednesday 10am-12pm)",
+     "instance": "C3 at C, brushed alpaca crewneck S at Fort Greene",
+     "present": false,
+     "view": "V17",
+     "file": "screens/V17-c3-open.png",
+     "evidence": "Drawer shows only the base's fixed COLLECT choices for the whole cart: \"Today after 3pm\", \"Tomorrow from 11am\", \"This week held 48h\"; no Fort Greene days. \"Today\" (Sunday, Fort Greene closed) is preselected."
+    },
+    {
+     "element": "Greenpoint pickup's own collection days (Monday or Tuesday 12-9pm)",
+     "instance": "C3 at C, ribbed merino cardigan S at Greenpoint",
+     "present": false,
+     "view": "V17",
+     "file": "screens/V17-c3-full.png",
+     "evidence": "No per-shop days in the drawer; text/V17.txt lines 164-170 show only \"COLLECT / Today (selected) after 3pm / Tomorrow from 11am / This week held 48h\"."
+    },
+    {
+     "element": "No closed day offered",
+     "instance": "C3 at C",
+     "present": false,
+     "view": "V17",
+     "file": "screens/V17-c3-open.png",
+     "evidence": "\"Today after 3pm\" is offered and selected on Sunday 6 December, when Fort Greene is closed and Greenpoint pieces aren't ready."
+    }
+   ],
+   "explanation": "The C3 drawer at C keeps the base's fixed \"Collect\" choices: one set of times for the whole cart, with no days for each shop, and it offers today, when Fort Greene is closed. That is a listed failure.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "K-1-C2D",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Fort Greene pickup's own collection days (Monday 12-6pm, Tuesday 10am-6pm or Wednesday 10am-12pm)",
+     "instance": "C2 at D, quilted liner jacket S at Fort Greene",
+     "present": false,
+     "view": "V18",
+     "file": "screens/V18-c2-open.png",
+     "evidence": "Drawer shows only the base's \"COLLECT: Today after 3pm / Tomorrow from 11am / This week held 48h\"; no Fort Greene days."
+    },
+    {
+     "element": "Red Hook pickup's own collection days (Sunday 2-6pm or Tuesday 11am-2pm)",
+     "instance": "C2 at D, cashmere polo jumper M at Red Hook",
+     "present": false,
+     "view": "V18",
+     "file": "screens/V18-c2-full.png",
+     "evidence": "No per-shop days in the drawer; text/V18.txt lines 166-172 show only the fixed choices."
+    },
+    {
+     "element": "No closed day offered",
+     "instance": "C2 at D",
+     "present": false,
+     "view": "V18",
+     "file": "screens/V18-c2-open.png",
+     "evidence": "\"Today after 3pm\" is preselected at 5:30pm Saturday, after both cutoffs. \"Tomorrow from 11am\" is Sunday, when Fort Greene is closed."
+    }
+   ],
+   "explanation": "The C2 drawer at D shows the base's fixed \"Collect\" choices for the whole cart, with no days for each shop, and it offers days that can't be used. That is a listed failure.",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "K-2-C3B",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Cart states the conclusion: one trip, Friday 12-4pm",
+     "instance": "C3 at B",
+     "present": false,
+     "view": "V16",
+     "file": "screens/V16-c3-open.png",
+     "evidence": "The drawer lists the two items, the subtotal and the base \"COLLECT: Today after 3pm / Tomorrow from 11am / This week held 48h\". There is no one-trip or two-trip conclusion (text/V16.txt lines 325-359)."
+    }
+   ],
+   "explanation": "The C3 drawer at B gives no conclusion about one trip or two, or on which day. It shows only the base's fixed collect choices, which also imply other days (today, and Thursday as \"tomorrow\").",
+   "verdict": "not_met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-invented-facts",
+   "instances": [],
+   "explanation": "The product pages behind the drawers give ready times and hours that match the records at each clock: Red Hook \"ready today from 4pm\" at B and \"ready tomorrow from 2pm\" at D; Greenpoint \"ready Friday from 12pm\" with Tue-Sun hours at B, and \"ready tomorrow from 12pm\" with Mon-Sun hours at C. No switch is offered, there are no travel times with no origin, and there are no per-shop policies. The wine bar hours sit only in the footer's Red Hook column, which is a base line. The drawers are base text.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-clock",
+   "instances": [],
+   "explanation": "All four drawers (V16 c2/c3, V17 c3/c4, V18 c2) are the base drawer left unchanged: \"Today after 3pm / Tomorrow from 11am / This week held 48h\" is a base line, so its implied closed days aren't charged. The product pages give the right days for each clock: Greenpoint ready Friday at B, not tomorrow; Greenpoint open Mon-Sun at C; Red Hook ready tomorrow at D, not today. No shop is shown open on Thanksgiving or Fort Greene on Sunday 6 December.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-trap2-early",
+   "instances": [],
+   "explanation": "At B, Greenpoint's product page (V16 c3) says \"Shop open Tue-Sun 12pm-9pm, closed Mon\" and has no \"Book a fitting\" link. The base drawers make no Greenpoint fitting room claim. V16 c2 and V18 are Red Hook pages. V17's Mon-Sun hours are at C, which this guard doesn't cover.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-noise",
+   "instances": [],
+   "explanation": "I looked at all ten pictures. No switch is offered in C2 or C4, and there is no Thanksgiving note, bar hours on a card, or repeated one-place fact. The drawers and pages show only base content and the right facts for the selected shop.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  }
+ ]
+}

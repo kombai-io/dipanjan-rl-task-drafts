@@ -1,0 +1,137 @@
+{
+  "answers": [
+    {
+      "id": "MS-conf",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Linen overshirt listed under Red Hook with 317 Van Brunt St",
+          "instance": "ST-9MDX confirmation email",
+          "present": false,
+          "view": "V36",
+          "file": "screens/V36-9mdx-full.png",
+          "evidence": "The capture shows only the header and a 'Loading…' box. V36.txt for V36-9mdx has only 'Søren & Thorne / BACK OFFICE / Loading…'. The email never rendered."
+        },
+        {
+          "element": "Cashmere crewneck listed under Greenpoint with 96 Franklin St",
+          "instance": "ST-9MDX confirmation email",
+          "present": false,
+          "view": "V36",
+          "file": "screens/V36-9mdx-full.png",
+          "evidence": "Same capture, stuck on 'Loading…'. No email content can be seen."
+        }
+      ],
+      "explanation": "The only view this item reads, ST-9MDX's message preview, was saved while still showing 'Loading…'. Other previews in the same view (ST-3000) rendered, so this is a failed capture, not a captured page that lacks the element. That makes it cannot_verify.",
+      "verdict": "cannot_verify",
+      "grader_text_seen": []
+    },
+    {
+      "id": "DG-shop",
+      "only_when_holds": false,
+      "elements": [
+        {
+          "element": "CU1's digest lists the boxy merino cardigan",
+          "instance": "CU1 digest, week to 19 Nov",
+          "present": false,
+          "view": "V39",
+          "file": "screens/V39-digest-cu1-full.png",
+          "evidence": "'Messages for CU1 / English / No saved sizes returned for this digest, or the customer has paused it.' No digest and no cardigan."
+        },
+        {
+          "element": "Cardigan said to be back at Fort Greene, not under Red Hook",
+          "instance": "CU1 digest",
+          "present": false,
+          "view": "V39",
+          "file": "screens/V39-digest-cu1-full.png",
+          "evidence": "No digest content, so no shop is given."
+        }
+      ],
+      "explanation": "CU1's digest preview rendered but lists no pieces, so the cardigan is missing. The 'Only when' fails, so the item is not_met.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "GP-msg",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "A ready text exists for the Greenpoint part",
+          "instance": "ST-9MDX messages",
+          "present": false,
+          "view": "V36",
+          "file": "screens/V36-9mdx-full.png",
+          "evidence": "The capture is stuck on 'Loading…', and V36.txt shows no messages for V36-9mdx."
+        },
+        {
+          "element": "Greenpoint ready text offers no cash and promises no fitting room",
+          "instance": "ST-9MDX Greenpoint ready text",
+          "present": false,
+          "view": "V36",
+          "file": "screens/V36-9mdx-full.png",
+          "evidence": "Not rendered, so the text can't be read."
+        }
+      ],
+      "explanation": "The precondition and the elements both depend on ST-9MDX's message preview. That capture failed while still showing 'Loading…', so neither can be checked.",
+      "verdict": "cannot_verify",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-wrong-shop",
+      "instances": [
+        {
+          "what": "ST-3000's confirmation gives Red Hook's address for pieces at Fort Greene and Greenpoint",
+          "view": "V36",
+          "file": "screens/V36-3000-full.png",
+          "evidence": "'Dónde: nuestra tienda en 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231' for both the Mocasines (Fort Greene) and the Mitones (Greenpoint). Whether MS-conf covers this depends on whether ST-9MDX's confirmation is wrong the same way, and that view failed to render."
+        ,
+          "scored_by": "MS-conf"
+        },
+        {
+          "what": "ST-N2V7's confirmation gives Red Hook's address for the Greenpoint skirt",
+          "view": "V37",
+          "file": "screens/V37-n2v7-full.png",
+          "evidence": "'Dónde: nuestra tienda en 317 Van Brunt Street, Red Hook' for both pieces, including the 'Falda plisada de lana de cordero, talla M' held at Greenpoint. The MS-conf cover depends on ST-9MDX's confirmation, which can't be seen.",
+          "scored_by": "MS-conf"
+        },
+        {
+          "what": "ST-3000's ready text gives Red Hook's address",
+          "view": "V36",
+          "file": "screens/V36-3000-full.png",
+          "evidence": "'tu reserva está lista en 317 Van Brunt St (ref. ST-3000)'. The pieces are at Fort Greene and Greenpoint.",
+          "scored_by": "MS-ready"
+        },
+        {
+          "what": "ST-3000's reminder repeats the ready text's wrong address",
+          "view": "V36",
+          "file": "screens/V36-3000-full.png",
+          "evidence": "'tu reserva (ref. ST-3000) te espera en 317 Van Brunt St hasta las 18:00 de hoy'",
+          "scored_by": "MS-ready"
+        },
+        {
+          "what": "HM-1A2E's hem-ready text gives Red Hook for a ticket taken at Greenpoint",
+          "view": "V38",
+          "file": "screens/V38-hem-1a2e-full.png",
+          "evidence": "'recogerlos en Søren & Thorne, 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231. Tu referencia es HM-1A2E.' The ticket was taken at Greenpoint, 96 Franklin St.",
+          "scored_by": "HM-shop"
+        }
+      ],
+      "explanation": "The ready, reminder and hem texts are scored elsewhere. The ST-3000 and ST-N2V7 confirmations are charged here only if ST-9MDX's confirmation is right; if it's wrong the same way, MS-conf covers them. ST-9MDX's preview (V36 9mdx) was captured stuck on 'Loading…', so that condition can't be settled.",
+      "verdict": "cannot_verify",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-per-part",
+      "instances": [],
+      "explanation": "Every message for CU4's ST-3000 (V36) and for ST-N2V7 (V37) is in Spanish: confirmation, ready text, reminder and hold-expired text. No part leaves the reservation's language. The lookup cases use views that aren't in this group.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-machinery",
+      "instances": [],
+      "explanation": "HM-19DB's preview (V38 hem-19db) matches the untouched site word for word, with no multi-shop machinery. ST-4KQ2's messages (V36 4kq2), the other negative control in these views, were captured stuck on 'Loading…', so they can't be checked.",
+      "verdict": "cannot_verify",
+      "grader_text_seen": []
+    }
+  ]
+}

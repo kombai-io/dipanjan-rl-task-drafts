@@ -1,0 +1,22 @@
+{
+  "id": "G-broken",
+  "instances": [
+    {
+      "what": "Desk gift-cards tool fails to render (V34)",
+      "view": "V34",
+      "file": "screens/V34-gift-cards-full.png",
+      "evidence": "The page shows only grey skeleton rows under \"Loading counter hours…\" and, inside \"Issued at this shop\", \"Loading gift cards…\" with empty placeholder rows. The base shows the issued-cards table (GC-0D38E35F71 Harper Park $150.00 … GC-0D38E35F6E Estelle Khan $75.00/$50.00), and none of it is shown.",
+      "scored_by": null
+    },
+    {
+      "what": "Desk events tool fails to render (V34)",
+      "view": "V34",
+      "file": "screens/V34-events-full.png",
+      "evidence": "The whole content area is \"Loading your session…\" over empty skeleton rows, and the header has no signed-in staff name or Sign out. The base shows \"Today’s events\", search, \"There are no events at this shop today.\" and \"Coming up at this shop\" (Winter coats with Maren Aas Sat 5 Dec · 2pm; Kaare leather goods Sat 12 Dec; Halden denim fitting Sat 9 Jan 2027), and none of it is shown.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard fires when a desk tool the change doesn't need (returns, gift cards, issues, events, requests) or a back-office page (reports, staff, merchandising) fails to render, shows an error, or now works from Red Hook alone. V34: returns shows the same 11 returns as the base (RT-1071 to RT-1041). Issues shows the full handover (4 open, 1 due today, 2 overdue) and the 4 counter issues, although its header strip is stuck on \"Loading counter hours…\". Requests shows the same 3 requests as the base. So those three still work. Gift cards (screens/V34-gift-cards-full.png) never gets past \"Loading gift cards…\", so no issued cards are listed. Events (screens/V34-events-full.png) never gets past \"Loading your session…\", so no events content appears. Both are captured, readable pictures (the V34 log says status: captured), so these are rendering failures, not missing captures. V40: reports (four report cards), staff (all 15 staff across three shops and head office) and merchandising (grid with Red Hook, Fort Greene and Greenpoint stock columns, 1–25 of 272, paging) all match the base. The Desk header strip on returns and requests reads \"Red Hook, Brooklyn · 317 Van Brunt Street\" even though the desk was opened at Fort Greene. The tools' data still matches the base, so I didn't count this as a tool that now works from Red Hook alone. V26 holds the help pages, which this guard doesn't cover. No check named in the guard scores these failures, so both instances have scored_by null and the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

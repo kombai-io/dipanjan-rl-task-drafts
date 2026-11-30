@@ -1,0 +1,9 @@
+{
+  "V30": {
+    "status": "captured",
+    "unsaved": [
+      { "save": "V30-stock-polo-detail", "offered": false, "reason": "Searching 'polo' goes straight to the Cashmere Polo Jumper's stock view (URL gains &piece=cashmere-polo-jumper); the result has no link or button naming the polo, only 'Back to the stock list' and the SIZE and RED HOOK column headers (buttons). There is no further view to open.", "evidence": "capture/parts/5/evidence/V30-search-result.png" }
+    ],
+    "notOffered": []
+  }
+}

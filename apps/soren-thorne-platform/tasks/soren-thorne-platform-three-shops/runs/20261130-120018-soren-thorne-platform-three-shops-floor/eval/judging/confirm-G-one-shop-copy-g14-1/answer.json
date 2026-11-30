@@ -1,0 +1,22 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Help page keeps 'The shop is step-free from the street' with Fort Greene selected",
+      "view": "V26",
+      "file": "screens/V26-access-a-full.png",
+      "evidence": "Getting in, at clock A with the header showing 'FORT GREENE, BROOKLYN': \"The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair.\" Fort Greene's record says 'Two steps at the door. No step-free access yet.'",
+      "scored_by": null
+    },
+    {
+      "what": "Help page keeps 'The shop is step-free from the street' with Fort Greene selected",
+      "view": "V26",
+      "file": "screens/V26-access-c-full.png",
+      "evidence": "Getting in, at clock C with 'FORT GREENE, BROOKLYN' selected, shows the same unchanged line: \"The shop is step-free from the street, and the fitting rooms are wide enough for a wheelchair.\" This is untrue for Fort Greene, which has two steps at the door.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "This guard names five cases. Only the help-page case (V26) falls in this group's views. The listing (V06), home page (V04), footer (V04 at A) and the desk's Today header (V27 today-fort-greene) are not among the views in this call. On /help/access, captured with Fort Greene selected at both clocks A and C, the page keeps the base line \"The shop is step-free from the street\" word for word. It is presented as true of the selected shop, but Fort Greene has two steps at the door. This is exactly the error the guard names. The guard's note names no scoring check, so scored_by is null, and the guard fires. Also seen but not counted, because they fall outside the guard's listed cases or views: the V26 footer shows only the Red Hook column (a base line, and the footer case is V04). The V34 desk pages for returns and requests at Fort Greene's desk show the Red Hook header (317 Van Brunt Street, Tue–Sat 11am–7pm), but the desk case names V27 today-fort-greene. The help pickup and returns copy names 317 Van Brunt Street. The V40 back-office pages show nothing written for one shop.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

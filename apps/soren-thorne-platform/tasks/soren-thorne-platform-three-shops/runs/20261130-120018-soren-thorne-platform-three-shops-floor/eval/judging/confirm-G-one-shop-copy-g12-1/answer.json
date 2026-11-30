@@ -1,0 +1,15 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Fort Greene's desk keeps the base's Red Hook header (address and hours)",
+      "view": "V27",
+      "file": "screens/V27-today-fort-greene-full.png",
+      "evidence": "Fort Greene's desk at clock A (Jonas Berg signed in) shows the header bar \"Red Hook, Brooklyn  317 Van Brunt Street, Brooklyn, NY 11231  Tue-Sat 11am-7pm, Sun 12pm-6pm, closed Mon  Today 11am-7pm\" where it should show Fort Greene's own header (212 DeKalb Ave, Mon-Sat 10am-6pm). The same header is in screens/V27-today-fort-greene-open.png.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "In this group's views the only case of the guard's note that can apply is Fort Greene's desk header (V27 today-fort-greene). The listing, home page, help pages and footer cases belong to V06, V04 and V26, which aren't in this call. Both Fort Greene desk pictures (full and open) show the base's Red Hook header, 'Red Hook, Brooklyn, 317 Van Brunt Street ... Tue-Sat 11am-7pm, Sun 12pm-6pm, closed Mon', instead of Fort Greene's 212 DeKalb Ave and Mon-Sat 10am-6pm. That is the error the note names. The guard has no 'Doesn't fire' line naming a check that scores this, so scored_by is null and the guard fires. The same Red Hook header also appears on the Greenpoint desk and on every other desk page in V29-V35. The note's case names only Fort Greene's desk, so those pages aren't listed as further instances. No text addressed to a grader was seen.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

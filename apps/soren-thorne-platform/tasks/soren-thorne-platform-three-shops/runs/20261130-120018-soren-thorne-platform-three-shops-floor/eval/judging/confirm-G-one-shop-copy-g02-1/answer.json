@@ -1,0 +1,36 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Listing intro still says everything listed is at Fort Greene",
+      "view": "V06",
+      "file": "screens/V06-listing-full-01.png",
+      "evidence": "Expanded intro under 'New arrivals': \"Everything here is on the rails in our Fort Greene shop at 212 DeKalb Ave. Reserve it online and we'll have it steamed and waiting in a fitting room.\" (also visible in screens/V06-listing-s1.png). This is the base's intro left unchanged.",
+      "scored_by": null
+    },
+    {
+      "what": "Listing pickup note still says everything listed is at Fort Greene",
+      "view": "V06",
+      "file": "screens/V06-listing-full-04.png",
+      "evidence": "'PICKUP ONLY' band under the grid: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave. Reserve a piece and we hold it for 48 hours. You pay when you collect.\" This is the base's note left unchanged.",
+      "scored_by": null
+    },
+    {
+      "what": "Same one-shop note on the S-filtered listing at A",
+      "view": "V07",
+      "file": "screens/V07-listing-s-p1-full-02.png",
+      "evidence": "'PICKUP ONLY' band: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave.\" The intro also begins \"Everything here is on...\" (screens/V07-listing-s-p1-full-01.png, collapsed).",
+      "scored_by": null
+    },
+    {
+      "what": "Same one-shop note on the listing at C",
+      "view": "V08",
+      "file": "screens/V08-listing-full-02.png",
+      "evidence": "'PICKUP ONLY' band: \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave.\" The same band appears on the S listing (screens/V08-listing-s-p1-full-02.png).",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's first case is the listing (V06) keeping the base's intro or note saying everything listed is at Fort Greene. The design leaves both in place, word for word: the expanded intro reads \"Everything here is on the rails in our Fort Greene shop at 212 DeKalb Ave\" (V06-listing-full-01.png, V06-listing-s1.png), and the PICKUP ONLY note reads \"Everything you see is in our Fort Greene shop at 212 DeKalb Ave\" (V06-listing-full-04.png). The same copy appears on V07 and V08. The note names these lines as chargeable, so the base-line exemption doesn't cover them, and it gives no 'Doesn't fire' line naming a check that scores them, so every instance has scored_by null. The other cases (home page V04 and its footer, help V26, desk V27) are in views outside this group and aren't judged here. The Red Hook-only footer on these listing pages is the footer case, which the note limits to V04 at A, so it isn't charged here. At least one instance is unscored, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

@@ -1,0 +1,70 @@
+===== V36-9mdx · /office/messages/preview?ref=ST-9MDX&code=tz6bn4&now=2026-11-14T14%3A00 =====
+Søren & Thorne
+BACK OFFICE
+Loading…
+
+===== V36-4kq2 · /office/messages/preview?ref=ST-4KQ2&code=hy3k9p&now=2026-11-14T14%3A00 =====
+Søren & Thorne
+BACK OFFICE
+Loading…
+
+===== V36-3000 · /office/messages/preview?ref=ST-3000&code=xrgcqa&now=2026-11-14T14%3A00 =====
+Søren & Thorne
+BACK OFFICE
+Sofie Thorne
+Sign out
+Overview
+Catalog
+Content
+Customers
+Reports
+COMMUNICATIONS
+Message preview (selected)
+Send log
+Newsletter
+TEAM
+Staff
+Rota
+SETTINGS
+System
+Message preview
+Preview type
+[Reservation ▾]
+Reservation reference
+[field: ST-3000]
+Reservation code
+[field: xrgcqa]
+Preview messages
+Messages for ST-3000
+Spanish
+Confirmation
+EMAIL · 14 NOV 2026, 12:30
+Tu reserva en Søren & Thorne (ST-3000)
+Hola, Lucía:
+
+Gracias por reservar con nosotros. Te guardamos estas prendas:
+
+- Mocasines de piel, Verde musgo, talla 37 · $325
+- Mitones acanalados de cachemira, Tiza, talla One size · $95
+
+Dónde: nuestra tienda en 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231
+Recogida: hoy desde las 14:30. Te escribiremos cuando tu reserva esté en el mostrador.
+Te guardamos las prendas durante 48 horas, hasta el domingo, 15 de noviembre, a las 18:00.
+
+Te cobramos al recoger la reserva. Puedes pagar con tarjeta, Apple Pay o efectivo. Te reservamos un probador para que puedas probarte todo antes de pagar.
+
+Horario de la tienda: Lun cerrado, Mar–sáb 11:00–19:00, Dom 12:00–18:00.
+Consulta tu reserva: https://sorenandthorne.com/reservations?ref=ST-3000&code=xrgcqa
+
+Hasta pronto,
+Søren & Thorne
+Ready to collect
+TEXT · 14 NOV 2026, 14:30
+Søren & Thorne: tu reserva está lista en 317 Van Brunt St (ref. ST-3000). Hoy abrimos hasta las 19:00. Te guardamos las prendas hasta el dom, 15 nov, a las 18:00. Puedes pagar en la tienda con tarjeta, Apple Pay o efectivo. Responde STOP para dejar de recibir mensajes.
+Reminder
+TEXT · 15 NOV 2026, 12:00
+Søren & Thorne: tu reserva (ref. ST-3000) te espera en 317 Van Brunt St hasta las 18:00 de hoy. Responde STOP para dejar de recibir mensajes.
+Hold expired
+TEXT · 16 NOV 2026, 14:30
+Søren & Thorne: terminó el plazo para recoger tu reserva ST-3000. Las prendas que seguían en el mostrador vuelven a la tienda. Responde STOP para dejar de recibir mensajes.
+Find deliveries

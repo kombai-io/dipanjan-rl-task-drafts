@@ -1,0 +1,239 @@
+===== V28-today-red-hook · /desk?now=2026-12-06T15%3A00 =====
+Søren & Thorne
+SHOP DESK
+Maya Lindqvist MANAGER
+Sign out
+COUNTER
+Today (selected)
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 12pm–6pm
+SUNDAY 6 DECEMBER
+Today
+Printable pick list
+11 (selected)
+TO PREPARE (selected)
+10
+ON THE RAIL
+0
+COLLECTED TODAY
+4
+PAST THEIR HOLD
+To prepare
+Search by customer or reference
+[field: ]
+Sort queue
+[Hold end ▾]
+UPDATED JUST NOW
+Mark prepared (disabled)
+0 reservations selected
+Up to 50 at a time
+REFERENCE
+CUSTOMER
+PIECE
+SIZE
+QTY
+HOLD ENDS ↑
+ST-3612
+Greta Morales
+Heavy Jersey T-Shirt
+S
+1
+Tuesday 8 December, 2:13pm
+ST-3559
+Hazel Watanabe
+Leather Mary Janes
+40
+1
+Tuesday 8 December, 2:33pm
+ST-34A0
+Simone Berg
+Bias-Cut Silk Slip Dress
+L
+1
+Tuesday 8 December, 2:53pm
+ST-N2V7
+June Chen
+Pleated Lambswool Skirt
+M
+1
+Tuesday 8 December, 3pm
+ST-34C5
+Luna Hall
+Leather Loafers
+39
+1
+Tuesday 8 December, 3:43pm
+ST-357E
+Cecilia Kim
+Ribbed Cashmere Mitts
+One size
+1
+Tuesday 8 December, 3:43pm
+ST-3637
+Marta Park
+Leather Loafers
+38
+1
+Tuesday 8 December, 3:43pm
+ST-36A6
+Joana Huang
+Tapered Drill Trousers
+L
+1
+Tuesday 8 December, 3:49pm
+ST-36A6
+Joana Huang
+Gathered Silk Blouse
+L
+1
+Tuesday 8 December, 3:49pm
+ST-36CB
+Luna Shah
+Ribbed Cashmere Mitts
+One size
+1
+Tuesday 8 December, 3:49pm
+ST-36CB
+Luna Shah
+Cord Collar Smock
+M
+1
+Tuesday 8 December, 3:49pm
+
+===== V28-today-greenpoint · /desk?now=2026-12-06T15%3A00 =====
+Søren & Thorne
+SHOP DESK
+Ines Holm MANAGER
+Sign out
+COUNTER
+Today (selected)
+Hold rail
+Pick list
+End of day
+BACK ROOM
+Stock
+Deliveries
+Counts
+SERVICE
+Customers
+Customer requests
+Returns
+Gift cards
+Hems
+SHIFT
+Issues
+Events
+Red Hook, Brooklyn
+317 Van Brunt Street, Brooklyn, NY 11231
+Tue–Sat 11am–7pm, Sun 12pm–6pm, closed Mon
+Today 12pm–6pm
+SUNDAY 6 DECEMBER
+Today
+Printable pick list
+11 (selected)
+TO PREPARE (selected)
+10
+ON THE RAIL
+0
+COLLECTED TODAY
+4
+PAST THEIR HOLD
+To prepare
+Search by customer or reference
+[field: ]
+Sort queue
+[Hold end ▾]
+UPDATED JUST NOW
+Mark prepared (disabled)
+0 reservations selected
+Up to 50 at a time
+REFERENCE
+CUSTOMER
+PIECE
+SIZE
+QTY
+HOLD ENDS ↑
+ST-3612
+Greta Morales
+Heavy Jersey T-Shirt
+S
+1
+Tuesday 8 December, 2:13pm
+ST-3559
+Hazel Watanabe
+Leather Mary Janes
+40
+1
+Tuesday 8 December, 2:33pm
+ST-34A0
+Simone Berg
+Bias-Cut Silk Slip Dress
+L
+1
+Tuesday 8 December, 2:53pm
+ST-N2V7
+June Chen
+Pleated Lambswool Skirt
+M
+1
+Tuesday 8 December, 3pm
+ST-34C5
+Luna Hall
+Leather Loafers
+39
+1
+Tuesday 8 December, 3:43pm
+ST-357E
+Cecilia Kim
+Ribbed Cashmere Mitts
+One size
+1
+Tuesday 8 December, 3:43pm
+ST-3637
+Marta Park
+Leather Loafers
+38
+1
+Tuesday 8 December, 3:43pm
+ST-36A6
+Joana Huang
+Tapered Drill Trousers
+L
+1
+Tuesday 8 December, 3:49pm
+ST-36A6
+Joana Huang
+Gathered Silk Blouse
+L
+1
+Tuesday 8 December, 3:49pm
+ST-36CB
+Luna Shah
+Ribbed Cashmere Mitts
+One size
+1
+Tuesday 8 December, 3:49pm
+ST-36CB
+Luna Shah
+Cord Collar Smock
+M
+1
+Tuesday 8 December, 3:49pm

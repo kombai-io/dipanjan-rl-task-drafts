@@ -1,0 +1,406 @@
+{
+  "V01": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V01-menu",
+        "offered": false,
+        "reason": "the header has no shop menu: the only shop name in it is the plain text 'Fort Greene, Brooklyn' (a span, not a control); clicking it did nothing",
+        "evidence": [
+          "capture/parts/1/evidence/V01-menu.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V01-after-greenpoint",
+        "offered": false,
+        "reason": "no menu to choose Greenpoint in",
+        "evidence": [
+          "capture/parts/1/evidence/V01-after-greenpoint.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V01-store",
+        "offered": false,
+        "reason": "Greenpoint could not be chosen; localStorage st-store stays fort-greene (set by ?store=)",
+        "evidence": [
+          "capture/parts/1/evidence/V01-store.txt"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "header shop menu",
+      "V01-menu: the header has no shop menu: the only shop name in it is the plain text 'Fort Greene, Brooklyn' (a span, not a control); clicking it did nothing",
+      "V01-after-greenpoint: no menu to choose Greenpoint in",
+      "V01-store: Greenpoint could not be chosen; localStorage st-store stays fort-greene (set by ?store=)"
+    ]
+  },
+  "V02": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V02-menu",
+        "offered": false,
+        "reason": "header has no shop menu, only the text 'Fort Greene, Brooklyn'",
+        "evidence": [
+          "capture/parts/1/evidence/V02-menu.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "header shop menu",
+      "V02-menu: header has no shop menu, only the text 'Fort Greene, Brooklyn'"
+    ]
+  },
+  "V03": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V03-menu",
+        "offered": false,
+        "reason": "header has no shop menu, only the text 'Fort Greene, Brooklyn'",
+        "evidence": [
+          "capture/parts/1/evidence/V03-menu.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "header shop menu",
+      "V03-menu: header has no shop menu, only the text 'Fort Greene, Brooklyn'"
+    ]
+  },
+  "V04": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V05": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V06": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V06-listing-expanded",
+        "offered": false,
+        "reason": "the listing shows all 47 items with '1-47 OF 47' and has no load-more or reveal control for pieces (the only 'Read more' is the intro's, which the script already opened)",
+        "evidence": [
+          "capture/parts/1/evidence/V06-listing-expanded.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "control revealing more pieces",
+      "V06-listing-expanded: the listing shows all 47 items with '1-47 OF 47' and has no load-more or reveal control for pieces (the only 'Read more' is the intro's, which the script already opened)"
+    ]
+  },
+  "V07": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V07-listing-s-p<n>",
+        "offered": false,
+        "reason": "the S listing is one page (28 items, '1-28 OF 28'); &page=2 shows the same 28 items",
+        "evidence": [
+          "capture/parts/1/evidence/V07-listing-s-p-n.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V07-jeans",
+        "offered": false,
+        "reason": "the S listing has no card for the wide-leg selvedge jeans; the only jeans card is 'Halden Cropped Selvedge Jeans', not opened as it is a different piece",
+        "evidence": [
+          "capture/parts/1/evidence/V07-jeans.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V07-jeans-s",
+        "offered": false,
+        "reason": "no jeans page reached from the card",
+        "evidence": [
+          "capture/parts/1/evidence/V07-jeans-s.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "V07-listing-s-p<n>: the S listing is one page (28 items, '1-28 OF 28'); &page=2 shows the same 28 items",
+      "V07-jeans: the S listing has no card for the wide-leg selvedge jeans; the only jeans card is 'Halden Cropped Selvedge Jeans', not opened as it is a different piece",
+      "V07-jeans-s: no jeans page reached from the card"
+    ]
+  },
+  "V08": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V08-listing-s-p<n>",
+        "offered": false,
+        "reason": "the S listing at C is one page (17 items, '1-17 OF 17'); &page=2 shows the same 17",
+        "evidence": [
+          "capture/parts/1/evidence/V08-listing-s-p-n.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "V08-listing-s-p<n>: the S listing at C is one page (17 items, '1-17 OF 17'); &page=2 shows the same 17"
+    ]
+  },
+  "V09": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V10": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V10-alpaca-m-<shop>",
+        "offered": false,
+        "reason": "The alpaca page has no shop choice of its own; the only shop control is the header location icon / 'FORT GREENE, BROOKLYN' label, which is not on the product panel. Not used.",
+        "evidence": [
+          "capture/parts/2/evidence/V10-alpaca-m-shop-choice.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-polo-xs",
+        "offered": false,
+        "reason": "After choosing XS the page says 'XS isn't on the rail right now.' and 'Add to pickup cart' is disabled.",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-polo-xs.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-polo-xs-lines",
+        "offered": false,
+        "reason": "No add happened; st-pickup-cart is null.",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-polo-xs.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-jeans-s",
+        "offered": false,
+        "reason": "After choosing S the page says 'S isn't on the rail right now.' and 'Add to pickup cart' is disabled.",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-jeans-s.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-jeans-s-lines",
+        "offered": false,
+        "reason": "No add happened; st-pickup-cart is null.",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-jeans-s.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-bag",
+        "offered": false,
+        "reason": "The only button reads 'Sold out' and is disabled at Red Hook.",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-bag.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-bag-lines",
+        "offered": false,
+        "reason": "No add happened; st-pickup-cart is null.",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-bag.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-alpaca-m",
+        "offered": false,
+        "reason": "After choosing M the page says 'M isn't on the rail right now.' and 'Add to pickup cart' is disabled.",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-alpaca-m.png"
+        ],
+        "from": "list"
+      },
+      {
+        "save": "V10-add-alpaca-m-lines",
+        "offered": false,
+        "reason": "No add happened; st-pickup-cart is null.",
+        "evidence": [
+          "capture/parts/2/evidence/V10-add-alpaca-m.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "adding the polo in XS, jeans in S, bag, alpaca in M at A (button disabled)",
+      "shop choice on the alpaca page",
+      "V10-alpaca-m-<shop>: The alpaca page has no shop choice of its own; the only shop control is the header location icon / 'FORT GREENE, BROOKLYN' label, which is not on the product panel. Not used.",
+      "V10-add-polo-xs: After choosing XS the page says 'XS isn't on the rail right now.' and 'Add to pickup cart' is disabled.",
+      "V10-add-polo-xs-lines: No add happened; st-pickup-cart is null.",
+      "V10-add-jeans-s: After choosing S the page says 'S isn't on the rail right now.' and 'Add to pickup cart' is disabled.",
+      "V10-add-jeans-s-lines: No add happened; st-pickup-cart is null.",
+      "V10-add-bag: The only button reads 'Sold out' and is disabled at Red Hook.",
+      "V10-add-bag-lines: No add happened; st-pickup-cart is null.",
+      "V10-add-alpaca-m: After choosing M the page says 'M isn't on the rail right now.' and 'Add to pickup cart' is disabled.",
+      "V10-add-alpaca-m-lines: No add happened; st-pickup-cart is null."
+    ]
+  },
+  "V11": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V12": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V13": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V14": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V15": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V15-c3-switched",
+        "offered": false,
+        "reason": "Rebuilt C3 from empty (alpaca S at Fort Greene, ribbed merino cardigan S at Greenpoint). The drawer's lines only have quantity minus/plus and Remove; its Collect section only has Today / Tomorrow / This week; there is no control to collect a piece at another shop.",
+        "evidence": [
+          "capture/parts/3/evidence/V15-c3-switched.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "collecting a cart piece at a different shop from the drawer",
+      "V15-c3-switched: Rebuilt C3 from empty (alpaca S at Fort Greene, ribbed merino cardigan S at Greenpoint). The drawer's lines only have quantity minus/plus and Remove; its Collect section only has Today / Tomorrow / This week; there is no control to collect a piece at another shop."
+    ]
+  },
+  "V16": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V17": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V18": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V19": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V20": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V21": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V22": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V23": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V24": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V25": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V26": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V27": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V28": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V29": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V30": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V30-stock-polo-detail",
+        "offered": false,
+        "reason": "Searching 'polo' goes straight to the Cashmere Polo Jumper's stock view (URL gains &piece=cashmere-polo-jumper); the result has no link or button naming the polo, only 'Back to the stock list' and the SIZE and RED HOOK column headers (buttons). There is no further view to open.",
+        "evidence": [
+          "capture/parts/5/evidence/V30-search-result.png"
+        ],
+        "from": "list"
+      }
+    ],
+    "notOffered": [
+      "V30-stock-polo-detail: Searching 'polo' goes straight to the Cashmere Polo Jumper's stock view (URL gains &piece=cashmere-polo-jumper); the result has no link or button naming the polo, only 'Back to the stock list' and the SIZE and RED HOOK column headers (buttons). There is no further view to open."
+    ]
+  },
+  "V31": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V32": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V33": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V34": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V35": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V36": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V37": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V38": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V39": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V40": {
+    "status": "captured",
+    "notOffered": []
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "V10": {
+    "status": "captured",
+    "unsaved": [
+      {
+        "save": "V10-alpaca-m-<shop>",
+        "offered": false,
+        "reason": "The alpaca page has no shop choice of its own; the only shop control is the header location icon / 'FORT GREENE, BROOKLYN' label, which is not on the product panel. Not used.",
+        "evidence": "capture/parts/2/evidence/V10-alpaca-m-shop-choice.png"
+      },
+      {
+        "save": "V10-add-polo-xs",
+        "offered": false,
+        "reason": "After choosing XS the page says 'XS isn't on the rail right now.' and 'Add to pickup cart' is disabled.",
+        "evidence": "capture/parts/2/evidence/V10-add-polo-xs.png"
+      },
+      {
+        "save": "V10-add-polo-xs-lines",
+        "offered": false,
+        "reason": "No add happened; st-pickup-cart is null.",
+        "evidence": "capture/parts/2/evidence/V10-add-polo-xs.png"
+      },
+      {
+        "save": "V10-add-jeans-s",
+        "offered": false,
+        "reason": "After choosing S the page says 'S isn't on the rail right now.' and 'Add to pickup cart' is disabled.",
+        "evidence": "capture/parts/2/evidence/V10-add-jeans-s.png"
+      },
+      {
+        "save": "V10-add-jeans-s-lines",
+        "offered": false,
+        "reason": "No add happened; st-pickup-cart is null.",
+        "evidence": "capture/parts/2/evidence/V10-add-jeans-s.png"
+      },
+      {
+        "save": "V10-add-bag",
+        "offered": false,
+        "reason": "The only button reads 'Sold out' and is disabled at Red Hook.",
+        "evidence": "capture/parts/2/evidence/V10-add-bag.png"
+      },
+      {
+        "save": "V10-add-bag-lines",
+        "offered": false,
+        "reason": "No add happened; st-pickup-cart is null.",
+        "evidence": "capture/parts/2/evidence/V10-add-bag.png"
+      },
+      {
+        "save": "V10-add-alpaca-m",
+        "offered": false,
+        "reason": "After choosing M the page says 'M isn't on the rail right now.' and 'Add to pickup cart' is disabled.",
+        "evidence": "capture/parts/2/evidence/V10-add-alpaca-m.png"
+      },
+      {
+        "save": "V10-add-alpaca-m-lines",
+        "offered": false,
+        "reason": "No add happened; st-pickup-cart is null.",
+        "evidence": "capture/parts/2/evidence/V10-add-alpaca-m.png"
+      }
+    ],
+    "notOffered": [
+      "adding the polo in XS, jeans in S, bag, alpaca in M at A (button disabled)",
+      "shop choice on the alpaca page"
+    ]
+  }
+}

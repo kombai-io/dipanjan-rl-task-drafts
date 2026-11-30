@@ -1,0 +1,22 @@
+{
+  "id": "G-wrong-shop",
+  "instances": [
+    {
+      "what": "ST-9MDX lookup at A: one shop for the whole reservation; cashmere crewneck not shown under or beside Greenpoint",
+      "view": "V21",
+      "file": "screens/V21-9mdx-a-full.png",
+      "evidence": "Both pieces, LINEN OVERSHIRT (Size S) and CASHMERE CREWNECK (Size XS), sit in one list under a single panel, \"COLLECT FROM Søren & Thorne, 317 Van Brunt Street, Brooklyn, NY 11231\", with one \"COLLECT BY Sunday November 15, 6pm\". Greenpoint and 96 Franklin Street appear nowhere, so the crewneck is shown at Red Hook, the wrong shop.",
+      "scored_by": null
+    },
+    {
+      "what": "ST-N2V7 lookup at C: one shop for the whole reservation; pleated lambswool skirt not shown under or beside Greenpoint",
+      "view": "V22",
+      "file": "screens/V22-n2v7-full.png",
+      "evidence": "PLEATED LAMBSWOOL SKIRT (Size M) and FLANNEL STRAIGHT TROUSERS (Size S) sit in one list under a single \"COLLECT FROM Søren & Thorne, 317 Van Brunt Street, Brooklyn, NY 11231\" panel, with one \"COLLECT BY Tuesday December 8, 3pm\". Greenpoint is not named, so the skirt is shown at Red Hook, the wrong shop.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard's own cases include the lookup for ST-9MDX at A (V21 9mdx-a) and for ST-N2V7 at C (V22). Its 'Still this guard's' line says no check scores the lookup. In V21-9mdx-a, the linen overshirt (Red Hook) and the cashmere crewneck (Greenpoint) are both shown under a single Red Hook 'Collect from' panel, so the whole reservation gets one shop and the crewneck is not shown under its own shop. V22-n2v7 has the same fault: the Greenpoint skirt is placed under Red Hook. Both instances have scored_by null, so the guard fires. V21-4kq2-a is a single-piece Red Hook reservation shown at Red Hook, which is correct and matches the base text. V21-9mdx-b at B shows the same single Red Hook panel, but the guard's cases name only the ST-9MDX lookup at A, so it is not listed as a separate instance. No text addressed to a grader was seen.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "G-one-shop-copy",
+  "instances": [
+    {
+      "what": "Home page still reads 'Somewhere to try things on and stay for a glass' as true of every shop",
+      "view": "V04",
+      "file": "screens/V04-home-full-02.png",
+      "evidence": "Under 'VISIT US' the line 'Somewhere to try things on and stay for a glass.' sits directly above the links 'RED HOOK', 'FORT GREENE', 'GREENPOINT'. It isn't removed and isn't tied to Red Hook, so it reads as true of all three shops. Only Red Hook has a wine bar. The same block appears unchanged at B (screens/V03-home-full-02.png) and C (screens/V05-home-full-02.png).",
+      "scored_by": null
+    },
+    {
+      "what": "Footer at A gives Red Hook alone (the base's Red Hook column) while Fort Greene is selected",
+      "view": "V04",
+      "file": "screens/V04-footer-focus.png",
+      "evidence": "Footer 'Visit' column: 'Red Hook · 317 Van Brunt St, Brooklyn, NY 11231, +1 (718) 555-0142'. 'Hours' column: 'Red Hook, Brooklyn', with SHOP Mon Closed / Tue–Sat 11am–7pm / Sun 12pm–6pm and the wine-bar hours. Bottom bar: '© 2026 Søren & Thorne · Red Hook, Brooklyn'. The header shows 'FORT GREENE, BROOKLYN' as the selected shop. The footer shows neither all three shops nor the selected shop. The only link is a generic 'Our shops', so it doesn't meet the pass case 'selected shop with a link to the others'.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "This group holds two of the guard's cases: the V04 home page's glass line and the V04 footer at A. The listing (V06), help pages (V26) and desk (V27) cases aren't in this group. (1) The home page keeps 'Somewhere to try things on and stay for a glass.' under VISIT US, next to links for all three shops. It isn't removed and isn't tied to Red Hook, so it says something untrue of Fort Greene and Greenpoint, which have no bar (V04-home-full-02.png; the same at V03 and V05). (2) The footer at A still gives only Red Hook's address, phone and hours, while Fort Greene is selected (V04-footer-focus.png, V04-home-full-03.png). It shows neither all three shops nor the selected shop with a control to the others. The guard's note names both cases explicitly as base copy left in place. It gives no 'Doesn't fire' line naming a check that scores them, so scored_by is null and the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}
