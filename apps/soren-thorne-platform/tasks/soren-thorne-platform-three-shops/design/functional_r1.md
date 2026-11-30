@@ -35,6 +35,13 @@ Run on scratch stacks of base-1 at A and C, each started from the seed with the 
 - **The desk actions go through on the base:** each finds the page's whole-reservation button, confirms its dialog ("Mark collected", "Return to the floor"), and the shop system shows both lines marked. So DK-act fails for the reason it targets, not because the script couldn't act.
 - **Time:** about 70 seconds at A, under the harness's 300.
 
+## The suede bag (P-add), checked after the harness floor
+
+The harness's floor (`8009e9a`) saw the bag fail with "no add button", unlike the other three adds ("couldn't be clicked"). On the base, with Red Hook selected, the bag's page swaps the add button for a disabled "Sold out" and an "Email me" form, so the miss is the base's, the failure P-add targets.
+- **On a page that offers the add:** the same one-size page opened from Greenpoint shows "Add to pickup cart"; the script's add finds it, adds the bag without a size step, and the cart stores it with `storeId` `greenpoint`.
+- **Wider names:** the add finder (`capture/find.mjs`) also takes a button that reserves, holds or collects ("Reserve at Greenpoint", "Collect at Greenpoint"), which a design may use for another shop's size; "Reserve a fitting" isn't one. Checked by relabelling the base's button in the browser.
+- **Still unproven until the oracle or a run:** a design that needs a separate shop choice before its add button. The capture leaves that to an agent; the functional check would count it not added.
+
 ## Open
 
 - **No check has passed yet.** The reference solution is paused, so the pass paths are unproven. The first runs, or the oracle when it exists, prove them. A check that no run passes is read against its script before its rubric item is blamed.

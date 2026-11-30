@@ -211,10 +211,14 @@ export function storedPieces(page, key = CART_KEY) {
   }, key).catch(() => null);
 }
 
-/** The product page's own add button: named "Add to … cart" (or bag), else "Add …". */
+/**
+ * The product page's own add button: named "Add to … cart" (or bag), else "Add …", else a button that
+ * reserves, holds or collects the piece ("Reserve at Greenpoint"), which a design may use for a size
+ * at another shop. A disabled "Sold out" button isn't one.
+ */
 export async function addButton(page) {
   const scope = await mainScope(page);
-  for (const re of [/add to (the |your )?(pickup )?(cart|bag|basket)/i, /^\s*add\b/i]) {
+  for (const re of [/add to (the |your )?(pickup )?(cart|bag|basket)/i, /^\s*add\b/i, /^\s*(reserve|hold|collect)\b(?!.*\bfitting\b)/i]) {
     const handles = await shown(scope.getByRole('button', { name: re }));
     if (handles.length) return handles[0];
   }
