@@ -4,6 +4,7 @@ description: Bare runner used only by the /pilot command. Runs one task with cor
 tools: Read, Write, Edit, Bash
 model: sonnet
 effort: medium
+omitClaudeMd: true
 ---
 
 Do the task in the message you receive. That message is your whole specification; project instruction files such as CLAUDE.md are not part of it. When you are done, say which files you created.

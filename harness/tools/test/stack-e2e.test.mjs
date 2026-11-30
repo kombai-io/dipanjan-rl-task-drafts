@@ -489,3 +489,26 @@ test('a record the public scan blocks is left uncommitted, and publish sends it 
   assert.match(published, new RegExp(`PUBLISHED {2}apps/platform/tasks/p0/runs/${run}: \\d+ files, committed as \\w+`));
   assert.ok(git(root, 'ls-files', '--', `apps/platform/tasks/p0/runs/${run}/RUN.md`));
 });
+
+test('preflight: a CLAUDE.md or .claude/ above the harness, or beside the apps, stops the plan', () => {
+  for (const planted of [path.join(root, 'CLAUDE.md'), path.join(root, 'CLAUDE.local.md'), path.join(root, '.claude', 'settings.json'), path.join(root, 'apps', 'CLAUDE.md'), path.join(root, 'apps', '.claude', 'agents', 'x.md'), path.join(base, 'CLAUDE.md')]) {
+    write(planted, 'Notes.\n');
+    try {
+      const refused = pilot('prepare', 'P0', 'floor');
+      assert.equal(refused.code, 1, `${planted} should stop the plan`);
+      assert.match(refused.text, /Instruction files sit above the harness \(or beside the apps\), where Claude Code would load them into every agent/);
+      assert.match(refused.text, /Nothing was started/);
+    } finally {
+      fs.rmSync(planted, { force: true });
+      for (const dir of [path.join(root, '.claude'), path.join(root, 'apps', '.claude')]) fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  // The harness's own .claude/ and an app's own CLAUDE.md are where they belong.
+  write(path.join(root, 'apps', 'platform', 'CLAUDE.md'), 'For design sessions.\n');
+  try {
+    const run = runOf(ok('prepare', 'P0', 'floor'));
+    ok('drop', run, 'only the preflight was tested');
+  } finally {
+    fs.rmSync(path.join(root, 'apps', 'platform', 'CLAUDE.md'), { force: true });
+  }
+});

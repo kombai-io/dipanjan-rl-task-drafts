@@ -6,9 +6,10 @@ It keeps each agent inside the files it is meant to see:
   all three     no Claude Code config, skills or plugins (~/.claude, ~/.agents,
                 any .claude directory, SKILL.md files), and no starting `claude`.
                 Each may hand its final report back (SubagentHandback, below).
-  task-runner   only its run's site/. Read, Write and Edit paths must be inside
-                it, and every shell command must start there (`cd <site>`) and
-                mention nothing else under the home directory or this project.
+  task-runner   only its run's site/ (_runs/<run>/site). Read, Write and Edit paths
+                must be inside it, and every shell command must start there
+                (`cd <site>`) and mention nothing else under the home directory,
+                this project or the repo it is in.
   capture       only its run's site/ (to read) and eval/ (to write), and the
                 capture kit. Same shell rule.
   judge         only its own judging/<id>/ folder. Shell is limited to `ls` and
@@ -21,6 +22,13 @@ What no agent may name, whichever site its run is on, comes from harness.json:
 the task folder and the source repo of every site under "sites", the task files'
 names, and this project. An agent on one site is kept out of every other site's
 folders as well as its own site's.
+
+The harness lives in a repo with the apps (REPO): each app's frozen base, its
+tasks (rubrics, solutions, design notes, earlier runs' records) and the run
+workspaces in _runs/. No guarded agent may name anything in it outside its own
+folders: the repo is protected by path, the names of its folders (the repo's own,
+_runs, each app's, each task's, base-notes) are hidden, and searches that would
+find files by name anywhere on the machine (find /, mdfind, locate) are refused.
 
 Which folders are "its own" comes from .harness/active/<run>.json, one file per
 run in flight, written by tools/pilot.mjs:
@@ -242,6 +250,25 @@ def site_folders(config, key):
     return folders
 
 
+def repo_names(config):
+    """The names of the repo's own folders that only point at the task material: the
+    repo's folder, the run workspaces, each app with a base in the repo, each task
+    folder of such an app, and the base notes. Only distinctive names (see
+    distinctive()), so a plain word that every repo has is never hidden."""
+    names = [os.path.basename(REPO.rstrip(os.sep)), "_runs", "base-notes"]
+    sites = config.get("sites")
+    for site in (sites.values() if isinstance(sites, dict) else []):
+        base = site.get("base") if isinstance(site, dict) else None
+        if isinstance(base, str) and base.strip("/"):
+            names.append(os.path.basename(os.path.dirname(base.rstrip("/"))))  # the app: apps/<app>/base
+    tasks = config.get("tasks")
+    for task in (tasks.values() if isinstance(tasks, dict) else []):
+        folder = task.get("dir") if isinstance(task, dict) else None
+        if isinstance(folder, str) and folder.strip("/") and isinstance(sites, dict) and isinstance(sites.get(task.get("site")), dict) and sites[task["site"]].get("base"):
+            names.append(os.path.basename(os.path.dirname(folder.rstrip("/"))))  # the task: apps/<app>/tasks/<task>/task
+    return [n for n in names if n and distinctive(n)]
+
+
 def hidden_patterns(config):
     """Text that points at the task files, the rubric or the harness itself, on any site.
 
@@ -249,7 +276,7 @@ def hidden_patterns(config):
     name: that is in the site's code (`tollivers-basket`), and hiding it would
     refuse ordinary work while protecting nothing the folder paths don't.
     """
-    words = ["_ClaudeArtifacts"]
+    words = ["_ClaudeArtifacts"] + repo_names(config)
     for task_dir in site_folders(config, "taskDir"):
         words.append(os.path.basename(task_dir.rstrip(os.sep)))
         try:
@@ -283,8 +310,9 @@ def hidden_patterns(config):
 
 def protected_roots(config):
     """Folders no guarded agent's shell command may name, outside its own folder:
-    every site's task folder, source repo and the folder that holds the repo."""
-    paths = [HOME, ROOT] + site_folders(config, "taskDir")
+    the home folder, the harness, the repo it lives in, and every site's task
+    folder, source repo and the folder that holds the repo."""
+    paths = [HOME, ROOT, REPO] + site_folders(config, "taskDir")
     for repo in site_folders(config, "sourceRepo"):
         paths += [repo, os.path.dirname(repo.rstrip(os.sep))]
     return [p for p in roots_of(paths) if p not in ("", os.sep)]
@@ -494,6 +522,34 @@ def grep_patterns_out(text):
     return text
 
 
+# Programs that find files by name anywhere on the machine, whatever folder they run in.
+FINDERS = {"mdfind", "locate", "plocate", "mlocate", "fd", "fdfind"}
+# Programs that list, search or copy a tree: refused when one of their arguments is
+# the filesystem's root itself (`find / -name x`, `grep -r x /`).
+TREE_PROGRAMS = {"find", "grep", "egrep", "fgrep", "rg", "ag", "ls", "du", "tree", "tar", "zip", "rsync", "cp", "xargs"}
+ROOT_WORDS = {"/", "/*", "/.", "//"}
+
+
+def discovery_blocked(text):
+    """True when the shell text searches the whole machine: a name-finding program,
+    or a tree program aimed at the filesystem's root."""
+    for words in words_with_spans(text):
+        names = [w for _, _, w in words]
+        k = 0
+        while k < len(names) and re.match(r"^[A-Za-z_]\w*=", names[k]):
+            k += 1
+        while k < len(names) and names[k] in ("sudo", "env", "command", "exec", "nohup", "time", "nice"):
+            k += 1
+        if k >= len(names):
+            continue
+        program = os.path.basename(names[k])
+        if program in FINDERS:
+            return True
+        if program in TREE_PROGRAMS and any(w in ROOT_WORDS for w in names[k + 1:]):
+            return True
+    return False
+
+
 def walk(text, here, zones):
     """Follow each `cd` in the text and resolve anything with `..` in it, from `here`.
 
@@ -551,6 +607,8 @@ def shell_blocked(command, cwd, zones, allowed_files, hidden, protected, hint):
             rest = re.sub(re.escape(form) + r"(?![\w.\-])", " ", rest)
     lowered = rest.lower()
     if any(p.lower() in lowered for p in protected):
+        return MESSAGE
+    if any(discovery_blocked(text) for kind, text, _ in pieces(command) if kind == "shell"):
         return MESSAGE
     if HOME_REFS.search(rest):
         return MESSAGE

@@ -158,6 +158,42 @@ function sessionOf(command, args) {
   throw new Stop("Two sessions ran this exact command at the same moment, so it isn't clear which one this is. Run it again.");
 }
 
+/**
+ * Claude Code loads every CLAUDE.md from the folder a session opens in up to the filesystem's root,
+ * and passes them to subagents, the task-runner included; a .claude/ folder above the harness would
+ * bring its own settings and agents. So the harness refuses to plan a run when any folder above
+ * harness/ holds a CLAUDE.md, CLAUDE.local.md or .claude/ (the home folder's .claude/ is Claude
+ * Code's own configuration and is left alone), and the same for the folders that hold the apps
+ * (apps/), which STRUCTURE.md keeps as clear as the repo's root. Returns notes to print.
+ */
+function preflight(config) {
+  const home = path.resolve(process.env.HOME ?? '');
+  const found = [];
+  const look = (dir) => {
+    for (const name of ['CLAUDE.md', 'CLAUDE.local.md']) if (fs.existsSync(path.join(dir, name))) found.push(path.join(dir, name));
+    if (fs.existsSync(path.join(dir, '.claude')) && path.resolve(dir) !== home) found.push(`${path.join(dir, '.claude')}/`);
+  };
+  for (let dir = path.dirname(ROOT); ; dir = path.dirname(dir)) {
+    look(dir);
+    if (path.dirname(dir) === dir) break;
+  }
+  const containers = new Set();
+  for (const site of Object.values(config.sites ?? {})) {
+    const parts = typeof site?.base === 'string' ? site.base.split('/').filter(Boolean) : [];
+    for (let i = 1; i <= parts.length - 2; i += 1) containers.add(path.join(REPO, ...parts.slice(0, i)));
+  }
+  for (const dir of containers) look(dir);
+  if (found.length) {
+    throw new Stop(
+      `Instruction files sit above the harness (or beside the apps), where Claude Code would load them into every agent, the task-runner included:\n${found.map((f) => `  ${f.startsWith(REPO) ? repoRel(f) : f}`).join('\n')}\n` +
+        'Move them out (STRUCTURE.md, "CLAUDE.md files"). Nothing was started.',
+    );
+  }
+  const notes = [];
+  if (home && fs.existsSync(path.join(home, '.claude', 'CLAUDE.md'))) notes.push('~/.claude/CLAUDE.md exists: Claude Code loads it into every session; the agents are defined with omitClaudeMd so they skip it');
+  return notes;
+}
+
 function checkInstall() {
   if (!fs.existsSync(path.join(ROOT, 'tools', 'node_modules', 'playwright'))) {
     throw new Stop("Playwright isn't installed. Run:  cd tools && npm ci && npx playwright install chromium");
@@ -395,6 +431,7 @@ async function prepare(argv) {
     else tokens.push(argv[i]);
   }
   const config = loadConfig();
+  for (const note of preflight(config)) say(`NOTE  ${note}`);
   const args = parseArgs(tokens, config);
   const efforts = configEfforts(config);
   const taskConfig = config.tasks[args.task];

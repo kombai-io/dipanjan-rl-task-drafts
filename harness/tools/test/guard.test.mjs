@@ -726,3 +726,84 @@ test("task-runner: a module path quoted in shell text (printf, echo) is data, so
     blocked(bash('task-runner', command), command);
   }
 });
+
+// ------------------------------------------------- the harness inside the repo
+//
+// The real layout: the harness is a folder of the repo that holds the apps, their frozen bases,
+// their tasks (rubrics, solutions, design notes, earlier records) and the run workspaces (_runs/).
+// The task-runner and the capture agent may use only their own run's workspace folders.
+
+test('in the repo: the task-runner and the capture agent reach nothing of the repo outside their own run', () => {
+  const lab = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'guard-repo-')));
+  const repo = path.join(lab, '_RLEnvironments');
+  const harness = path.join(repo, 'harness');
+  const app = path.join(repo, 'apps', 'soren-thorne-platform');
+  const run = '20261130-090000-shop-hours-opus';
+  const other = '20261130-080000-shop-hours-sonnet';
+  const site = path.join(repo, '_runs', run, 'site');
+  const evalDir = path.join(repo, '_runs', run, 'eval');
+  for (const dir of [path.join(repo, '.git'), path.join(harness, '.claude', 'hooks'), path.join(harness, 'tools'), path.join(app, 'base', 'apps'), path.join(app, 'base-notes'),
+    path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests'), path.join(app, 'tasks', 'soren-thorne-shop-hours', 'design'), path.join(app, 'tasks', 'soren-thorne-shop-hours', 'runs', other),
+    path.join(site, 'src'), path.join(evalDir, 'capture'), path.join(repo, '_runs', other, 'site')]) fs.mkdirSync(dir, { recursive: true });
+  for (const file of [path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests', 'rubric.json'), path.join(app, 'base', 'package.json'), path.join(site, 'src', 'App.tsx'), path.join(repo, 'README.md')]) fs.writeFileSync(file, 'x');
+  const copy = path.join(harness, '.claude', 'hooks', 'guard.py');
+  fs.copyFileSync(GUARD, copy);
+  fs.writeFileSync(path.join(harness, 'harness.json'), JSON.stringify({
+    sites: { 'soren-thorne-platform': { name: 'Søren & Thorne platform', base: 'apps/soren-thorne-platform/base', capture: { now: '2026-11-14T14:00' } } },
+    tasks: { 'shop-hours': { site: 'soren-thorne-platform', dir: 'apps/soren-thorne-platform/tasks/soren-thorne-shop-hours/task', baseRef: 'soren-thorne-platform/base-1' } },
+  }));
+  const active = (phase) => {
+    fs.mkdirSync(path.join(harness, '.harness', 'active'), { recursive: true });
+    fs.writeFileSync(path.join(harness, '.harness', 'active', `${run}.json`), JSON.stringify({ run, session_id: SESSION_A, phase, site, eval: evalDir, judging: null }));
+  };
+  const hook = (agent, tool, toolInput) => {
+    const result = spawnSync('python3', ['-I', copy, 'settings'], {
+      input: JSON.stringify({ session_id: SESSION_A, agent_type: agent, tool_name: tool, tool_input: toolInput, cwd: harness, hook_event_name: 'PreToolUse' }),
+      encoding: 'utf8', env: { ...process.env, GUARD_LOG: '' },
+    });
+    return { agent, code: result.status, stderr: result.stderr.trim() };
+  };
+  const sh = (agent, command) => hook(agent, 'Bash', { command });
+  try {
+    active('task');
+    // Its own repo, as ever.
+    allowed(sh('task-runner', `cd ${site} && ls src && npm run build`), 'working in its own site');
+    allowed(hook('task-runner', 'Read', { file_path: path.join(site, 'src', 'App.tsx') }), 'reading its own file');
+    allowed(sh('task-runner', `cd ${site} && grep -rn "Fort Greene" src`), 'searching its own code');
+    // The repo around it: the base, the tasks, the base notes, other runs, the rules, by path or by climbing.
+    for (const [what, command] of [
+      ['the base by path', `cd ${site} && ls ${path.join(app, 'base')}`],
+      ["the task's rubric by path", `cd ${site} && cat ${path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests', 'rubric.json')}`],
+      ['the repo root by path', `cd ${site} && cat ${path.join(repo, 'README.md')}`],
+      ['climbing to the repo', `cd ${site} && ls ../../..`],
+      ['climbing to its workspace', `cd ${site} && ls ../eval`],
+      ['another run by climbing', `cd ${site} && ls ../../${other}/site`],
+      ['the workspaces by name', `cd ${site} && ls -d _runs/*`],
+      ['the app folder by name', `cd ${site} && find . -path '*soren-thorne-platform*'`],
+      ['the task folder by name', `cd ${site} && echo soren-thorne-shop-hours`],
+      ['the base notes by name', `cd ${site} && grep -r x base-notes`],
+      ['the repo by name', `cd ${site} && echo _RLEnvironments`],
+      ['a search from the filesystem root', `cd ${site} && find / -name rubric.json 2>/dev/null`],
+      ['a recursive grep of the root', `cd ${site} && grep -rl rubric /`],
+      ['Spotlight', `cd ${site} && mdfind rubric.json`],
+      ['the locate database', `cd ${site} && locate judge_prompt`],
+    ]) blocked(sh('task-runner', command), `the task-runner: ${what}`);
+    blocked(hook('task-runner', 'Read', { file_path: path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests', 'rubric.json') }), 'the task-runner reading the rubric with its file tool');
+    blocked(hook('task-runner', 'Read', { file_path: path.join(repo, '_runs', other, 'site', 'x') }), "the task-runner reading another run's site");
+    // Ordinary commands that only look like these stay allowed.
+    allowed(sh('task-runner', `cd ${site} && tr '/' '-' < src/App.tsx | head`), 'a slash as data');
+    allowed(sh('task-runner', `cd ${site} && find . -name '*.tsx'`), 'find in its own repo');
+    allowed(sh('task-runner', `cd ${site} && grep -rn audit_archive_runs server`), "a name in the base's own code that ends in _runs");
+    allowed(sh('task-runner', `cd ${site} && grep -rn "soren-thorne-local-shop-system" server`), "the shop's own name, which is all through its code");
+
+    active('capture');
+    allowed(sh('capture', `cd ${evalDir} && ls capture`), 'the capture agent in its eval folder');
+    allowed(hook('capture', 'Read', { file_path: path.join(site, 'src', 'App.tsx') }), 'the capture agent reading the site');
+    blocked(sh('capture', `cd ${evalDir} && cat ${path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests', 'rubric.json')}`), 'the capture agent reading the rubric');
+    blocked(sh('capture', `cd ${evalDir} && ls ../../${other}`), 'the capture agent climbing to another run');
+    blocked(sh('capture', `cd ${evalDir} && mdfind rubric`), 'the capture agent searching the machine');
+    blocked(hook('capture', 'Read', { file_path: path.join(app, 'base-notes', 'x') }), 'the capture agent reading the base notes');
+  } finally {
+    fs.rmSync(lab, { recursive: true, force: true });
+  }
+});

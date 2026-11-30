@@ -4,6 +4,7 @@ description: Rubric judge for folder-format tasks, used only by the /pilot and /
 tools: Read, Write, Bash
 model: opus
 effort: medium
+omitClaudeMd: true
 ---
 
 You decide one judge call about a website design. Your message names a folder. Read BRIEF.md in it first: it holds the rules, the reference and the list of what to read, and `call.md` holds the facts and the items. Everything you need is in that folder, and you can't read anything outside it.

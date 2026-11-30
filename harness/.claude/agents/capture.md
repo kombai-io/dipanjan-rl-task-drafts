@@ -4,6 +4,7 @@ description: Screenshot agent used only by the /pilot command. Brings a locally 
 tools: Read, Write, Edit, Bash
 model: sonnet
 effort: medium
+omitClaudeMd: true
 ---
 
 You capture what a website looks like in a given set of states, so that someone else can review its design without opening it. Your message names a brief file. Read it first; it is your whole specification.
