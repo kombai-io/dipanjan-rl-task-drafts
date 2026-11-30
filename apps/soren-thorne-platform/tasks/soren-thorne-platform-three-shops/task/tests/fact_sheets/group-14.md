@@ -59,13 +59,17 @@ Help
 Reserving and collecting
 Trying on
 Paying
+Returns
 Getting in
 Sizing (selected)
 Caring for wool, cashmere and silk
+Alterations
 Gift wrapping
+Gift cards
 Accounts
 Restock alerts
 The wine bar
+Events
 Something else? Email redhook@sorenandthorne.com or call +1 (718) 555-0142.
 Sizing
 A guide to clothes and shoe sizes.
@@ -95,6 +99,7 @@ Yes
 No
 Related articles
 Trying on
+Alterations
 Caring for wool, cashmere and silk
 All help topics
 Stay in the loop
@@ -106,13 +111,17 @@ Help
 Reserving and collecting
 Trying on
 Paying
+Returns
 Getting in
 Sizing
 Caring for wool, cashmere and silk (selected)
+Alterations
 Gift wrapping
+Gift cards
 Accounts
 Restock alerts
 The wine bar
+Events
 Something else? Email redhook@sorenandthorne.com or call +1 (718) 555-0142.
 Caring for wool, cashmere and silk
 How we wash, dry and store these fabrics.
@@ -123,6 +132,8 @@ Yes
 No
 Related articles
 Sizing
+Alterations
+Returns
 All help topics
 Stay in the loop
 
@@ -133,15 +144,19 @@ Help
 Reserving and collecting
 Trying on
 Paying
+Returns
 Getting in
 Sizing
 Caring for wool, cashmere and silk
 Alterations (selected)
 Gift wrapping
+Gift cards
 Accounts
 Restock alerts
 The wine bar
+Events
 Something else? Email redhook@sorenandthorne.com or call +1 (718) 555-0142.
+Alterations
 Free trouser hems and when they’ll be ready.
 We take up trouser hems for free on anything bought from us. It takes about a week, and we text you when they’re done.
 Was this helpful?
@@ -161,13 +176,17 @@ Help
 Reserving and collecting
 Trying on
 Paying
+Returns
 Getting in
 Sizing
 Caring for wool, cashmere and silk
+Alterations
 Gift wrapping (selected)
+Gift cards
 Accounts
 Restock alerts
 The wine bar
+Events
 Something else? Email redhook@sorenandthorne.com or call +1 (718) 555-0142.
 Gift wrapping
 Ask for oat paper and cotton tape at the counter.
@@ -176,6 +195,7 @@ Was this helpful?
 Yes
 No
 Related articles
+Gift cards
 Reserving and collecting
 Paying
 All help topics
@@ -188,15 +208,19 @@ Help
 Reserving and collecting
 Trying on
 Paying
+Returns
 Getting in
 Sizing
 Caring for wool, cashmere and silk
+Alterations
 Gift wrapping
 Gift cards (selected)
 Accounts
 Restock alerts
 The wine bar
+Events
 Something else? Email redhook@sorenandthorne.com or call +1 (718) 555-0142.
+Gift cards
 Give someone a card to spend in the shop.
 From $50, and they don’t expire. More about gift cards.
 Was this helpful?
@@ -205,19 +229,20 @@ No
 Related articles
 Gift wrapping
 Paying
+Returns
 All help topics
 Stay in the loop
 
 ### What the untouched site shows: the desk's returns (G-unaffected, G-broken, V34)
 
 Returns (selected)
-Issues
-Events
 Returns and exchanges
 Receipt number
+[field: ]
 Find receipt
 Returns at this shop
 Search returns
+[field: ]
 RETURN
 RECEIPT
 PIECES
@@ -293,15 +318,15 @@ $65.00
 
 ### What the untouched site shows: the desk's gift-cards (G-unaffected, G-broken, V34)
 
-Returns
 Gift cards (selected)
-Issues
-Events
+Gift cards
 Issue gift card
 Gift card number
+[field: ]
 Look up balance
 Issued at this shop
 Search gift cards
+[field: ]
 CARD
 ISSUED ↓
 RECIPIENT
@@ -341,9 +366,7 @@ Active
 
 ### What the untouched site shows: the desk's issues (G-unaffected, G-broken, V34)
 
-Returns
 Issues (selected)
-Events
 Issues and handover
 Record an issue
 Shift handover
@@ -365,6 +388,7 @@ Keep the skirt with the till slip until the customer comes after work.
 Jonas Berg · Sunday 8 November, 10:42am
 Counter issues
 Search issues
+[field: ]
 Issue status
 [Open ▾]
 Issue type
@@ -401,11 +425,10 @@ Open
 
 ### What the untouched site shows: the desk's events (G-unaffected, G-broken, V34)
 
-Returns
-Issues
 Events (selected)
 Today’s events
 Search events
+[field: ]
 There are no events at this shop today.
 Coming up at this shop
 Winter coats with Maren Aas
@@ -418,11 +441,10 @@ Sat 9 Jan 2027 · 12–4pm
 ### What the untouched site shows: the desk's requests (G-unaffected, G-broken, V34)
 
 Customer requests (selected)
-Returns
-Issues
-Events
+Customer requests
 Record a customer request
 Search customer requests
+[field: ]
 Request status
 [Open ▾]
 Assigned staff
@@ -454,8 +476,8 @@ Open
 
 ### What the untouched site shows: the back office's reports (G-unaffected, G-broken, V40)
 
-Catalog
 Reports (selected)
+Reports
 Reservations by shop and day
 Reserved lines and pieces for each pickup shop, by the day they were reserved.
 Collected and expired
@@ -467,8 +489,8 @@ Website confirmations checked against the till register, reference by reference.
 
 ### What the untouched site shows: the back office's staff (G-unaffected, G-broken, V40)
 
-Catalog
 Staff (selected)
+Staff
 Filter staff directory
 [field: ]
 Shop
@@ -528,6 +550,7 @@ Ruth Kim
 ruth@sorenandthorne.com
 Red Hook
 Associate
+Sofie Thorne
 sofie@sorenandthorne.com
 Head office
 Owner
@@ -590,7 +613,7 @@ New
 —
 —
 1
-0
+1
 0
 Brushed Alpaca Crewneck
 Fjeld

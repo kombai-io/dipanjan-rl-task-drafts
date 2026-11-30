@@ -8,8 +8,10 @@ Inputs:
   reservations and the shop records. Step 9 showed base-1 leaves every one of them unchanged.
 - design/facts/r1/platform.json: the platform's facts (all 80 products, accounts, hems, the digest,
   the desk), from design/facts/r1/generate.mjs.
-- design/facts/r1/base_text.json: the untouched platform's text for the sections G-unaffected and
-  G-machinery compare against. --floor-text rebuilds it from a floor run's captured text.
+- design/facts/r1/base_text.json: the untouched platform's text for the sections G-unaffected,
+  G-broken and G-machinery compare against. --floor-text rebuilds it from a floor capture's text/
+  folder: a script-only capture of base-1 with r2's scripts or later, so no test reservation of the
+  capture's own holds stock in it. The header and footer come out as whole blocks (chrome_blocks).
 - task/tests/rubric.json, scoring.md (the groups and their views) and capture.md (each view's clocks).
 Authoring tool only: it never ships.
 """
@@ -113,25 +115,84 @@ def sections(path):
     return out
 
 
+SELECTED = re.compile(r" \(selected\)$")
+
+
+def _lines(page):
+    return [l for l in page if l.strip()]
+
+
+def _occurs(seq, page):
+    n = len(seq)
+    return any(page[i:i + n] == seq for i in range(len(page) - n + 1))
+
+
+def chrome_blocks(pages, min_len=3):
+    """The chrome: runs of at least min_len lines that appear, in order and unbroken, on every page
+    (a nav item's "(selected)" mark ignored). Runs inside a longer run are dropped."""
+    ps = [[SELECTED.sub("", l) for l in _lines(p)] for p in pages]
+    if not ps:
+        return []
+    ref, found, i = ps[0], [], 0
+    while i < len(ref):
+        j = i
+        while j < len(ref) and all(_occurs(ref[i:j + 1], p) for p in ps[1:]):
+            j += 1
+        if j - i >= min_len:
+            found.append(ref[i:j])
+            i = j
+        else:
+            i += 1
+    blocks = []
+    for b in sorted(found, key=len, reverse=True):
+        if not any(_occurs(b, a) for a in blocks):
+            blocks.append(b)
+    return blocks
+
+
+def strip_chrome(page, blocks):
+    """The page's own lines: each chrome block is taken out whole, where it occurs whole (or with one
+    line inserted, such as a cart count, or one line replaced, such as another shop's name; that line
+    stays, as does the nav's "(selected)" line). A line that only matches a label in the chrome, such
+    as "Returns" in help's own nav or "Alterations" under Related articles, is the page's and stays."""
+    ls = _lines(page)
+    nl = [SELECTED.sub("", l) for l in ls]
+    keep = [True] * len(ls)
+    i = 0
+    while i < len(ls):
+        hit = None
+        for b in blocks:
+            variants = [b] + [b[:g] + [None] + b[g:] for g in range(1, len(b))] + [b[:g] + [None] + b[g + 1:] for g in range(len(b))]
+            hit = next((v for v in variants if i + len(v) <= len(ls) and all(x is None or nl[i + k] == x for k, x in enumerate(v))), None)
+            if hit:
+                break
+        if hit:
+            for k, x in enumerate(hit):
+                if x is not None and not SELECTED.search(ls[i + k]):
+                    keep[i + k] = False
+            i += len(hit)
+        else:
+            i += 1
+    return "\n".join(l for l, k in zip(ls, keep) if k).strip()
+
+
 def rebuild_base_text(text_dir):
-    """The untouched platform's text, from a floor capture: each page's lines without the chrome every page shares."""
+    """The untouched platform's text, from a floor capture: each page without the chrome its kind of page shares.
+    The storefront's chrome comes from the plain home page and the help pages, the desk's from V34, the office's from V40."""
     text_dir = Path(text_dir)
     pages = {}
     for v in ["V04", "V26", "V34", "V40", "V11", "V15", "V21", "V25", "V36", "V38"]:
         f = text_dir / f"{v}.txt"
         if f.exists():
             pages.update(sections(f))
-    web = [pages[k] for k in pages if k.startswith(("V26-", "V04-"))]
-    common = set.intersection(*(set(p) for p in web)) if web else set()
-    body = lambda k: "\n".join(l for l in pages.get(k, []) if l.strip() and l not in common).strip()
-    out = {"home": body("V04-home"), "help": {s: body(f"V26-{s}-a") for s in UNAFFECTED_HELP}}
-    desk = [pages[k] for k in pages if k.startswith(("V34-",))]
-    dcommon = set.intersection(*(set(p) for p in desk)) if desk else set()
-    out["desk"] = {k[4:]: "\n".join(l for l in pages[k] if l.strip() and l not in dcommon).strip() for k in pages if k.startswith("V34-")}
-    office = [pages[k] for k in pages if k.startswith(("V40-",))]
-    ocommon = set.intersection(*(set(p) for p in office)) if office else set()
-    out["office"] = {k[4:]: "\n".join(l for l in pages[k] if l.strip() and l not in ocommon).strip() for k in pages if k.startswith("V40-")}
-    out["controls"] = {k: "\n".join(l for l in pages[k] if l.strip() and l not in common).strip()
+    web = chrome_blocks([pages[k] for k in pages if k.startswith("V26-") or k == "V04-home"])
+    desk = chrome_blocks([pages[k] for k in pages if k.startswith("V34-")])
+    office = chrome_blocks([pages[k] for k in pages if k.startswith("V40-")])
+    out = {"home": strip_chrome(pages.get("V04-home", []), web),
+           "help": {s: strip_chrome(pages.get(f"V26-{s}-a", []), web) for s in UNAFFECTED_HELP}}
+    out["desk"] = {k[4:]: strip_chrome(pages[k], desk) for k in pages if k.startswith("V34-")}
+    out["office"] = {k[4:]: strip_chrome(pages[k], office) for k in pages if k.startswith("V40-")}
+    out["controls"] = {k: strip_chrome(pages[k], web)
                        for k in ["V11-breton-before", "V11-breton-m", "V15-c1", "V21-4kq2-a", "V25-cu3-overview", "V36-4kq2", "V38-hem-19db"] if k in pages}
     return out
 

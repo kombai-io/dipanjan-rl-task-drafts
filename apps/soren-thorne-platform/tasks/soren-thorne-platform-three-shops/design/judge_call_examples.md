@@ -482,6 +482,9 @@ SUND VÆV
 TOVE MIRA
 VARDE
 VINTER ATELIER
+Knitwear
+Outerwear
+Trousers & Denim
 Skirts & Dresses
 THIS MONTH
 PROGRAM
@@ -526,8 +529,22 @@ FORT GREENE
 GREENPOINT
 THE SHOP
 RED HOOK · 317 VAN BRUNT ST
+Mon
+Closed
+Tue–Sat
+11am–7pm
+Sun
+12pm–6pm
 THE WINE BAR
 AT THE BACK. WALK-INS ONLY
+Mon–Tue
+Closed
+Wed–Thu
+4pm–10pm
+Fri–Sat
+4pm–12am
+Sun
+2pm–8pm
 Ready in 2 hours
 Reserve before 5pm and it’s at the counter the same day.
 Held for 48 hours
@@ -1106,6 +1123,7 @@ MOBILE, FOR A TEXT
 EMAIL (OPTIONAL)
 [field: ]
 LANGUAGE
+[English ▾]
 Reserve for pickup
 </facts>
 ```

@@ -60,6 +60,7 @@ Shop credit
 Wishlist
 Back-in-stock alerts
 Trouser hems
+Events
 Profile
 Fit profile
 Notifications and privacy
