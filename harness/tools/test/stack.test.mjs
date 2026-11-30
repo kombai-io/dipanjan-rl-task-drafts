@@ -309,8 +309,11 @@ test("apps by path prefix; the capture brief names each clock's origins and the 
   assert.match(brief, /\| V03 \| A, B, C, D \|/, "the task's own capture.md, word for word");
   // Each save not made is listed in views.json, with whether the design offers it and why.
   assert.match(brief, /"unsaved": \[\]/);
-  assert.match(brief, /\{ "save": "V04-reserve-xs", "offered": false, "reason": "…" \}/);
+  assert.match(brief, /\{ "save": "V04-reserve-xs", "offered": false, "reason": "…", "evidence": "capture\/parts\/2\/evidence\/V04-reserve-xs\.png" \}/);
+  assert.match(brief, /Each `"offered": false` entry also has `evidence`/);
+  // The script's saves are kept as it made them, and -accordions saves need the kit's openAll.
+  assert.match(brief, /A save whose name ends in `-accordions` is the page with its collapsed sections open, and the kit has to open them/);
   assert.match(brief, /`"offered": true` means the design offers it and you couldn't capture it/);
-  assert.match(brief, /every save you didn't make is in its view's `unsaved`, with a reason/);
+  assert.match(brief, /every save you didn't make is in its view's `unsaved`, with a reason, and with evidence where it isn't offered/);
   for (const word of ['rubric', 'points', 'scor', 'judge']) assert.doesNotMatch(brief.toLowerCase(), new RegExp(word));
 });

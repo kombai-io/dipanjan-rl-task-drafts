@@ -295,6 +295,13 @@ export function runMd(state, { score, warnings = [], gate = null }) {
       if (!state.captureWithoutAgents && s.missingAfter?.length) out.push(`- **Saves still missing after the agents**, in views with no step logged as not offered: ${s.missingAfter.join(', ')}`);
       else if (s.missingAfter && !state.captureWithoutAgents) out.push('- Saves still missing after the agents: none, or only in views whose log lists steps not offered');
     }
+    const kept = state.v3?.scriptSaves;
+    if (kept) {
+      const back = [...(kept.deleted ?? []), ...(kept.replaced ?? [])];
+      out.push(`- The script's pictures, kept as it made them: ${kept.kept ?? '?'}; ${back.length ? `**${kept.deleted?.length ?? 0} deleted and ${kept.replaced?.length ?? 0} replaced by a capture agent, put back by the harness**: ${back.map((f) => path.basename(f)).join(', ')}${kept.displaced?.length ? `. The agent's own pictures made in their place were moved to eval/capture/displaced/: ${kept.displaced.map((f) => path.basename(f)).join(', ')}` : ''}` : 'none deleted or replaced'}${kept.lost?.length ? `; **gone, with no copy to put back**: ${kept.lost.join(', ')}` : ''}`);
+    }
+    for (const r of state.captureRetries ?? []) out.push(`- Capture part${r.parts.length === 1 ? '' : 's'} ${r.parts.join(', ')} dispatched again, each with a note of what came back wrong: ${r.problems.join('; ')}`);
+    if (c.incomplete) out.push(`- **Capture incomplete** when last staged (attempt ${c.incomplete.attempt}): ${c.incomplete.problems.join('; ')}`);
   }
   out.push('');
 

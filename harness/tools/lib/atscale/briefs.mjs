@@ -30,7 +30,7 @@ export function captureBriefStack({ site, evalDir, captureMd, clocks, stacks, ap
   const split = part && part.total > 1 ? ` The work is split into ${part.total} parts, each done by its own agent at the same time.` : '';
   let partText = '';
   if (part && leftover) {
-    partText = `\n## Your part\n\nA script has already captured most of the views: its pictures are in \`screens/\`, its text in \`text/\`, its log in \`capture/script/capture.md\`.${split} **Yours is part ${part.n}: ${viewIds.join(', ')}.** In these views, make only the saves listed for you below. Don't redo or overwrite the saves already made, and leave every other view alone.\n\n## What's left for you\n\n${leftoverSection(leftover, viewIds)}\n`;
+    partText = `\n## Your part\n\nA script has already captured most of the views: its pictures are in \`screens/\`, its text in \`text/\`, its log in \`capture/script/capture.md\`.${split} **Yours is part ${part.n}: ${viewIds.join(', ')}.** In these views, make only the saves listed for you below, and leave every other view alone. **Never delete, move, redo or save over a picture the script made:** the kit refuses to save over one, and the harness puts back any that go missing. If one of the script's pictures looks wrong (the wrong page, an error, a page half loaded), leave it and say so in capture.md under its view.\n\n## What's left for you\n\n${leftoverSection(leftover, viewIds)}\n`;
   } else if (part && part.total > 1) {
     partText = `\n## Your part\n\n${split.trim()} **Yours is part ${part.n}: ${viewIds.join(', ')}.** Capture only these views; the others aren't yours to touch.\n`;
   }
@@ -69,7 +69,7 @@ One browser can hold one sign-in per app. To see the Shop Desk at another shop, 
 
 ## What to save
 
-\`shoot(page, 'V03', 'b fort-greene', { saves: ['open', 'full'] })\` saves \`screens/V03-b-fort-greene-open.png\` (the window from the top, ${viewport.width}×${viewport.height}) and \`-full.png\` (the whole page; taller than ${tileHeight}px, it is saved in pieces, \`-full-01.png\` and on). \`s1\` and \`s2\` are the first two screens. Put the clock in the detail of every save of a view captured at more than one clock, and use exactly the saves the views ask for. Every \`shoot()\` also saves the page's visible text in \`text/<view>.txt\`. \`saveStorage(page, 'V02', 'a cart-lines', 'st-pickup-cart')\` saves what the browser has stored under a key. A view's states all use its id.
+\`shoot(page, 'V03', 'b fort-greene', { saves: ['open', 'full'] })\` saves \`screens/V03-b-fort-greene-open.png\` (the window from the top, ${viewport.width}×${viewport.height}) and \`-full.png\` (the whole page; taller than ${tileHeight}px, it is saved in pieces, \`-full-01.png\` and on). \`s1\` and \`s2\` are the first two screens. Put the clock in the detail of every save of a view captured at more than one clock, and use exactly the saves the views ask for. A save whose name ends in \`-accordions\` is the page with its collapsed sections open, and the kit has to open them: \`shoot(page, 'V10', 'polo-accordions', { saves: ['full'], openAll: true })\`. The kit leaves closed any control that opens a pop-up (a size guide). The harness checks the kit's log for every \`-accordions\` save, so one whose sections you opened yourself doesn't count. Every \`shoot()\` also saves the page's visible text in \`text/<view>.txt\`. \`saveStorage(page, 'V02', 'a cart-lines', 'st-pickup-cart')\` saves what the browser has stored under a key. A view's states all use its id.
 
 ## The capture log
 
@@ -79,14 +79,15 @@ Two files under \`${logDir}/\` in your folder.
 
 **\`${logDir}/views.json\`**: for each of your views, \`{ "status": "captured" | "page-broken" | "not-reached", "unsaved": [], "notOffered": [], "note": "…" }\`. Each of your views (${viewIds.join(', ')}) has an entry, and only those.
 
-- \`unsaved\` lists every save the view asks for that you didn't make, by the name this brief gives it, each \`{ "save": "V04-reserve-xs", "offered": false, "reason": "…" }\`. \`"offered": false\` means the design gives no way to take the step (the button stays disabled, the page has no such choice): a fact about the design, not a failure. \`"offered": true\` means the design offers it and you couldn't capture it. Every entry has a reason: what you tried and what you saw. With every save made, \`unsaved\` is \`[]\`.
+- \`unsaved\` lists every save the view asks for that you didn't make, one entry per save, named exactly as this brief lists it (\`V04-reserve-xs\`, not \`V04-reserve-xs-open\`), each \`{ "save": "V04-reserve-xs", "offered": false, "reason": "…", "evidence": "${logDir}/evidence/V04-reserve-xs.png" }\`. \`"offered": false\` means the design gives no way to take the step (the button stays disabled, the page has no such choice): a fact about the design, not a failure. \`"offered": true\` means the design offers it and you couldn't capture it. Every entry has a reason: what you tried and what you saw.
+- Each \`"offered": false\` entry also has \`evidence\`: the path, in your folder, of a screenshot or the page's text that you saved of that state, showing there's no way to take the step. Save it in \`${logDir}/evidence/\`, not \`screens/\`, so it isn't taken for a save: \`await page.screenshot({ path: '${evalDir}/${logDir}/evidence/V04-reserve-xs.png', fullPage: true })\`. The harness checks that the file is there. With every save made, \`unsaved\` is \`[]\`.
 - \`captured\`: every save was made, or each one you didn't make is in \`unsaved\` with \`"offered": false\`. \`page-broken\`: a page returns an error or doesn't render; quote it in \`note\`. \`not-reached\`: the page renders but you couldn't capture something it offers; those saves are in \`unsaved\` with \`"offered": true\`.
 - \`notOffered\`: any other step the design gives no way to take, in a few words, that isn't a save of its own.
 
 \`\`\`json
 {
   "V03": { "status": "captured", "unsaved": [], "notOffered": [] },
-  "V04": { "status": "captured", "unsaved": [{ "save": "V04-reserve-xs", "offered": false, "reason": "after choosing XS the Reserve button stays disabled, so no drawer opens" }], "notOffered": [] }
+  "V04": { "status": "captured", "unsaved": [{ "save": "V04-reserve-xs", "offered": false, "reason": "after choosing XS the Reserve button stays disabled, so no drawer opens", "evidence": "${logDir}/evidence/V04-reserve-xs.png" }], "notOffered": [] }
 }
 \`\`\`
 
@@ -114,6 +115,6 @@ await done();                                                     // without it 
 
 ## When you're finished
 
-Check a few pictures against what each view asks for, and fix what's wrong. Read your capture.md once more and take out anything that assesses the design. Check that every save you didn't make is in its view's \`unsaved\`, with a reason. Then reply with a short summary: the views you captured, and any marked \`page-broken\` or \`not-reached\`.
+Check a few pictures against what each view asks for, and fix what's wrong. Read your capture.md once more and take out anything that assesses the design. Check that every save you didn't make is in its view's \`unsaved\`, with a reason, and with evidence where it isn't offered. Then reply with a short summary: the views you captured, and any marked \`page-broken\` or \`not-reached\`.
 `;
 }

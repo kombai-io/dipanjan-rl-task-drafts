@@ -13,7 +13,8 @@ It keeps each agent inside the files it is meant to see:
                 directory, this project, the repo it is in, or the checkout root
                 (where other runs' copies are).
   capture       only its run's site/ (to read) and eval/ (to write), and the
-                capture kit. Same shell rule.
+                capture kit. Same shell rule, and its commands may not name a
+                temporary folder (/tmp, $TMPDIR, mktemp): its files go in eval/.
   judge         only its own judging/<id>/ folder. Shell is limited to `ls` and
                 `find` there.
   check-judge   the same as judge, for folder-format tasks, whose judging is
@@ -72,6 +73,7 @@ import hashlib
 import json
 import os
 import re
+import tempfile
 import sys
 import time
 
@@ -690,6 +692,19 @@ def check_task_runner(tool, tool_input, cwd, config, session_id):
     return MESSAGE
 
 
+# A capture agent's files belong in its eval folder (Write and Edit are held there below). Its shell
+# commands may not name a temporary folder either: a part's agent once left an empty /tmp/x behind.
+def temp_roots():
+    """The machine's temporary folders, as written and resolved: /tmp, /var/tmp, and the user's own
+    ($TMPDIR, Python's temp folder)."""
+    found = ["/tmp", "/var/tmp", tempfile.gettempdir()] + ([os.environ["TMPDIR"]] if os.environ.get("TMPDIR") else [])
+    return [r.rstrip(os.sep) for r in roots_of(found) if r.rstrip(os.sep)]
+
+
+TEMP_ROOTS = temp_roots()
+TEMP_REFS = re.compile(r"\$\{?TMPDIR\b|\bmktemp\b|\bos\.tmpdir\b|\btmpdir\s*\(|\btempfile\b|\bgettempdir\b", re.IGNORECASE)
+
+
 def check_capture(tool, tool_input, cwd, config, session_id):
     runs = active_runs(session_id, "capture")
     readable = paths_of(runs, "site", "eval")
@@ -701,10 +716,10 @@ def check_capture(tool, tool_input, cwd, config, session_id):
         hint = HINT.format(where="your eval folder", path="<the eval folder from your brief>")
         # Its own eval/ is where it works, so EVAL_PATTERNS don't apply here.
         hidden = hidden_patterns(config)
-        hidden += [re.compile(r"score\.(?:json|md)", re.IGNORECASE), re.compile(r"\bRUN\.md\b")]
+        hidden += [re.compile(r"score\.(?:json|md)", re.IGNORECASE), re.compile(r"\bRUN\.md\b"), TEMP_REFS]
         return shell_blocked(
             tool_input.get("command"), cwd, readable, kit, hidden,
-            protected_roots(config) + checkout_roots(paths_of(runs, "site")), hint,
+            protected_roots(config) + checkout_roots(paths_of(runs, "site")) + TEMP_ROOTS, hint,
         )
     value = file_path_of(tool_input)
     if not value:

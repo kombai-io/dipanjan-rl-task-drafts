@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { mergeCaptureLogs, settleView, unsavedOf } from '../lib/v3/scripted.mjs';
+import { mergeCaptureLogs, namesSave, settleView, unsavedOf } from '../lib/v3/scripted.mjs';
 import { captureBriefV3 } from '../lib/v3/briefs.mjs';
 
 let base;
@@ -18,7 +18,7 @@ before(() => {
 after(() => fs.rmSync(base, { recursive: true, force: true }));
 
 const ADDS = ['V10-add-polo-xs', 'V10-add-polo-xs-lines', 'V10-add-bag'];
-const disabled = (save) => ({ save, offered: false, reason: "the 'Add to pickup cart' button stays disabled" });
+const disabled = (save) => ({ save, offered: false, reason: "the 'Add to pickup cart' button stays disabled", evidence: `capture/parts/2/evidence/${save}.png` });
 
 test('unsaved list: a not-reached view whose saves are all not offered, with reasons, counts as captured', () => {
   const entry = { status: 'not-reached', unsaved: ADDS.map(disabled), notOffered: [], note: 'the adds could not be done' };
@@ -46,7 +46,7 @@ test('unsaved list: a save the design offers, one with no flag, or one with no r
   assert.equal(unflagged.status, 'not-reached');
   assert.match(unflagged.unsavedProblems[0], /doesn't say whether the design offers it/);
 
-  const unexplained = settleView('V10', { status: 'not-reached', unsaved: [{ save: ADDS[0], offered: false, reason: '  ' }] });
+  const unexplained = settleView('V10', { status: 'not-reached', unsaved: [{ save: ADDS[0], offered: false, reason: '  ', evidence: 'x.png' }] });
   assert.equal(unexplained.status, 'not-reached');
   assert.deepEqual(unexplained.unsavedProblems, ['V10-add-polo-xs (no reason given)']);
   assert.deepEqual(unexplained.notOffered, [], 'never counted as not offered without a reason');
@@ -61,7 +61,7 @@ test("unsaved list: a captured view with a save it couldn't take becomes not-rea
 test("unsaved list: a save the script still finds missing, and the agent doesn't list, keeps the view not-reached", () => {
   const settled = settleView('V10', { status: 'not-reached', unsaved: [disabled(ADDS[0])] }, [], ADDS);
   assert.equal(settled.status, 'not-reached');
-  assert.deepEqual(settled.unsavedProblems, ['V10-add-polo-xs-lines (not saved, and not listed as unsaved)', 'V10-add-bag (not saved, and not listed as unsaved)']);
+  assert.deepEqual(settled.unsavedProblems, ["V10-add-polo-xs-lines (not saved, and not in the view's unsaved list under this name)", "V10-add-bag (not saved, and not in the view's unsaved list under this name)"]);
   // A whole view the script didn't know ("V10-*") can't be checked save by save.
   assert.equal(settleView('V10', { status: 'not-reached', unsaved: [disabled(ADDS[0])] }, [], ['V10-*']).status, 'captured');
 });
@@ -70,9 +70,45 @@ test('unsaved list: a view with nothing unsaved, or a broken page, is left as lo
   const captured = { status: 'captured', unsaved: [], notOffered: [] };
   assert.equal(settleView('V01', captured), captured);
   const failed = { status: 'not-reached', unsaved: [], note: 'the menu never opened' };
-  assert.equal(settleView('V01', failed, [], ['V01-menu']), failed);
+  assert.equal(settleView('V01', failed), failed);
   const broken = { status: 'page-broken', unsaved: [disabled('V01-menu')], note: '500' };
   assert.equal(settleView('V01', broken), broken);
+});
+
+test('unsaved list: a save not offered needs evidence, a file the agent saved in the eval folder', () => {
+  const evalDir = path.join(base, 'evidence', 'eval');
+  fs.mkdirSync(path.join(evalDir, 'capture', 'parts', '2', 'evidence'), { recursive: true });
+  fs.writeFileSync(path.join(evalDir, 'capture', 'parts', '2', 'evidence', 'V10-add-bag.png'), 'png');
+  const there = settleView('V10', { status: 'not-reached', unsaved: [disabled('V10-add-bag')] }, [], ['V10-add-bag'], { evalDir });
+  assert.equal(there.status, 'captured');
+  assert.deepEqual(there.unsaved[0].evidence, ['capture/parts/2/evidence/V10-add-bag.png']);
+
+  const none = settleView('V10', { status: 'not-reached', unsaved: [{ ...disabled('V10-add-bag'), evidence: undefined }] }, [], ['V10-add-bag'], { evalDir });
+  assert.equal(none.status, 'not-reached');
+  assert.deepEqual(none.unsavedProblems, ["V10-add-bag (not offered, but no evidence: a screenshot or the page's text saved of that state)"]);
+  assert.deepEqual(none.notOffered, [], 'never counted as not offered without evidence');
+
+  const gone = settleView('V10', { status: 'not-reached', unsaved: [disabled('V10-add-polo-xs')] }, [], ['V10-add-polo-xs'], { evalDir });
+  assert.deepEqual(gone.unsavedProblems, ["V10-add-polo-xs (not offered, but its evidence isn't in the eval folder: capture/parts/2/evidence/V10-add-polo-xs.png)"]);
+  const outside = settleView('V10', { status: 'not-reached', unsaved: [{ ...disabled('V10-add-bag'), evidence: '../../elsewhere.png' }] }, [], null, { evalDir });
+  assert.equal(outside.status, 'not-reached', 'evidence outside the eval folder does not count');
+});
+
+test('every save the script still finds missing has to be listed, even in a view logged captured', () => {
+  const silent = settleView('V07', { status: 'captured', unsaved: [], notOffered: [] }, [], ['V07-jeans-s']);
+  assert.equal(silent.status, 'not-reached');
+  assert.deepEqual(silent.unsavedProblems, ["V07-jeans-s (not saved, and not in the view's unsaved list under this name)"]);
+  // Listed under a picture's name, or with a placeholder filled in, it is the same save; one entry may name two.
+  const listed = settleView('V07', { status: 'captured', unsaved: [
+    { save: 'V07-jeans-s-open and V07-jeans-s-full', offered: false, reason: 'no S on the jeans page', evidence: 'e.png' },
+    { save: 'V07-listing-s-p2', offered: false, reason: 'one page of results', evidence: 'e.png' },
+  ] }, [], ['V07-jeans-s', 'V07-listing-s-p<n>']);
+  assert.equal(listed.status, 'captured');
+  assert.deepEqual(listed.unsaved.map((u) => u.save), ['V07-jeans-s-open', 'V07-jeans-s-full', 'V07-listing-s-p2']);
+  assert.equal(namesSave('V10-add-bag', 'V10-add-bag-full-01'), true);
+  assert.equal(namesSave('V10-alpaca-m-<shop>', 'V10-alpaca-m-fort-greene'), true);
+  assert.equal(namesSave('V10-add-polo-xs', 'V10-add-polo-xs-lines'), false, 'a save of its own, not a picture of this one');
+  assert.equal(namesSave('V01-store', 'V01-storage-st-store'), false);
 });
 
 // The dropped run's part 2, as its agent wrote it before the list existed.
@@ -129,7 +165,7 @@ test("merge: the part's not-reached V10 is captured in eval/capture/views.json w
   mergeCaptureLogs(evalDir, parts, ['V10'], { missing: { V10: [...V10_LEFT, 'V10-add-jeans-s'] } });
   const again = JSON.parse(fs.readFileSync(path.join(evalDir, 'capture', 'views.json'), 'utf8'));
   assert.equal(again.V10.status, 'not-reached');
-  assert.deepEqual(again.V10.unsavedProblems, ['V10-add-jeans-s (not saved, and not listed as unsaved)']);
+  assert.deepEqual(again.V10.unsavedProblems, ["V10-add-jeans-s (not saved, and not in the view's unsaved list under this name)"]);
 });
 
 test('the v3 brief asks for the unsaved list, with the flag and a reason', () => {

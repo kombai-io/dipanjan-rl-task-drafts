@@ -75,7 +75,7 @@ import { refusalsOf, refusalsText, refusalsProblem } from './lib/refusals.mjs';
 import { isDirTask, readTaskDir, writeSnapshot, describeTask } from './lib/v3/task.mjs';
 import { diffGuard } from './lib/v3/diffguard.mjs';
 import { captureBriefV3 } from './lib/v3/briefs.mjs';
-import { runScripted, checkScripted, leftViews, leftParts, mergeCaptureLogs, scriptedSummary, unopenedAccordions } from './lib/v3/scripted.mjs';
+import { runScripted, checkScripted, leftViews, leftParts, mergeCaptureLogs, scriptedSummary, unopenedAccordions, keepScriptSaves, restoreScriptSaves, lastKitShots, writeRetryNote } from './lib/v3/scripted.mjs';
 import { planCalls, stageCalls, criticalCall, writeReaskNote } from './lib/v3/judging.mjs';
 import { v3ScoreLines, headline, hasScorer, snapshotScorer, loadTaskScorer } from './lib/v3/scorer.mjs';
 import {
@@ -996,7 +996,28 @@ async function record([arg]) {
 async function drop([arg, ...reason]) {
   const state = loadState(arg);
   if (DONE.includes(state.status)) throw new Stop(`${state.run} is already ${state.status}.`);
+  if (state.status === 'built' && state.format === 'dir' && state.captureParts?.length) mergeBeforeDrop(state);
   dropRun(state, reason.join(' ').trim() || 'dropped by the dispatcher, no reason given');
+}
+
+/**
+ * A run dropped during capture keeps what its capture agents logged: the script's saves put back,
+ * the parts' logs merged and checked as stage would, and the result in state.capture, so the
+ * record's RUN.md shows the steps not offered and what came back wrong. Nothing is dispatched.
+ */
+function mergeBeforeDrop(state) {
+  try {
+    const { evalDir, snapshot } = dirPaths(state);
+    const files = state.stack ? readStackTaskDir(path.join(snapshot, 'task'), "The run's copy of its task", { judged: state.judged }) : readTaskDir(path.join(snapshot, 'task'), "The run's copy of its task");
+    const views = (state.stack ? describeStackTask(files, { apps: stackOf(runSite(loadConfig(), state)).apps }) : describeTask(files)).views.map((v) => v.id);
+    putBackScriptSaves(state, evalDir);
+    const noLog = mergeCaptureLogs(evalDir, state.captureParts, views, { missing: missingSaves(snapshot, evalDir, state.stack ? kitEnv(evalDir) : {}) });
+    const cap = captureStatus(evalDir, views);
+    state.capture = incompleteCapture(state, { cap, parts: state.captureParts, noLog });
+    say(`  capture  merged before the drop: ${state.capture.incomplete.problems.length ? state.capture.incomplete.problems.join('; ') : 'nothing missing'}`);
+  } catch (error) {
+    say(`  capture  couldn't be merged before the drop: ${String(error.message ?? error).split('\n')[0]}`);
+  }
 }
 
 // ----------------------------------------------------------------- summary
@@ -1380,19 +1401,18 @@ async function buildDir(state, session, config) {
   const scripted = taskConfig.scriptedCapture === false
     ? { ran: false, why: 'off in harness.json ("scriptedCapture": false)' }
     : runScripted({ snapshot: state.snapshot, baseUrl: state.preview.url, evalDir, jobs: taskConfig.scriptedCaptureJobs ?? 6 });
-  state.v3.scripted = scripted.ok
-    ? { ran: true, ok: true, seconds: scripted.seconds, counts: scripted.result.counts, agentViews: leftViews(scripted.result),
-      captureMdMatches: scripted.result.captureMd?.matches ?? null, errors: scripted.result.errors ?? {}, summary: scriptedSummary(scripted) }
-    : { ran: scripted.ran, ok: false, why: scripted.why, logTail: scripted.logTail ?? null, summary: scriptedSummary(scripted) };
+  state.v3.scripted = scriptedRecord(scripted);
+  // What the script saved is kept as it made it (lib/v3/scripted.mjs keepScriptSaves); stage puts back what an agent removes.
+  if (scripted.result) state.v3.scriptSaves = { kept: keepScriptSaves(evalDir, scriptKeepDir(state.run)) };
   // The capture agents run in parts, one agent each, at the same time (harness.json "captureParts"):
   // after a scripted capture, each part cut down to the views with saves left, and empty parts dropped.
-  const toDispatch = scripted.ok ? leftParts(parts, leftViews(scripted.result)) : parts.map((views, i) => ({ n: i + 1, views }));
+  const toDispatch = scripted.result ? leftParts(parts, leftViews(scripted.result)) : parts.map((views, i) => ({ n: i + 1, views }));
   state.captureParts = toDispatch.map((p) => ({ ...p, brief: path.join(evalDir, 'capture', 'parts', String(p.n), 'BRIEF.md') }));
   for (const part of state.captureParts) {
     writeText(part.brief, captureBriefV3({
       baseUrl: state.preview.url, site: state.site, evalDir, captureMd: files['tests/capture.md'], clocks, views: task.views,
       viewport: config.viewport, tileHeight, part: { n: part.n, total: state.captureParts.length, views: part.views },
-      leftover: scripted.ok ? scripted.result : null,
+      leftover: scripted.result ?? null,
     }));
   }
   state.status = 'built';
@@ -1479,6 +1499,22 @@ function wholeViewParts(state, { evalDir, files, task, config, views, taken }) {
   return out;
 }
 
+/**
+ * The scripted capture in the run's state: its counts and the views it left, or why it failed.
+ * A script that failed after saving (salvaged) has both: what it kept, and why it stopped.
+ */
+function scriptedRecord(scripted) {
+  if (!scripted.result) return { ran: scripted.ran, ok: false, why: scripted.why, logTail: scripted.logTail ?? null, summary: scriptedSummary(scripted) };
+  return {
+    ran: true, ok: !!scripted.ok, ...(scripted.salvaged ? { salvaged: true, why: scripted.why, logTail: scripted.logTail ?? null } : {}),
+    seconds: scripted.seconds, counts: scripted.result.counts, agentViews: leftViews(scripted.result),
+    captureMdMatches: scripted.result.captureMd?.matches ?? null, errors: scripted.result.errors ?? {}, summary: scriptedSummary(scripted),
+  };
+}
+
+/** Where a run keeps the copy of its script's saves: its state folder, outside the eval folder (never published). */
+const scriptKeepDir = (run) => path.join(stateDir(run), 'script-saves');
+
 /** Put the capture logs together (the scripted capture's and the parts'; see mergeCaptureLogs). Returns the parts with no log. */
 function mergeCaptureParts(evalDir, parts, views, missing = null) {
   return mergeCaptureLogs(evalDir, parts, views, { missing });
@@ -1501,18 +1537,31 @@ function settledViews(statuses) {
   }]));
 }
 
-/** The capture log's view statuses, and what's missing from it. */
+/**
+ * The capture log's view statuses, and what's missing from it: problems (one line each, for the
+ * stage output) and issues ({ view, text }: each save that came back wrong and why, for the retry
+ * note of the part that has the view).
+ */
 function captureStatus(evalDir, views) {
   const file = path.join(evalDir, 'capture', 'views.json');
   const statuses = readJson(file, null);
   const counts = captureCounts(evalDir, views);
   const problems = [];
+  const issues = [];
   if (!fs.existsSync(path.join(evalDir, 'capture.md'))) problems.push('there is no capture.md');
   if (!statuses || typeof statuses !== 'object') problems.push('there is no capture/views.json (or it is not valid JSON)');
   const byView = statuses && typeof statuses === 'object' ? statuses : {};
   const notReached = views.filter((v) => byView[v]?.status === 'not-reached');
-  // A save an agent says it couldn't take though the design offers it, or one it gave no reason for.
-  for (const v of notReached) if (byView[v]?.unsavedProblems?.length) problems.push(`${v}: ${byView[v].unsavedProblems.join('; ')}`);
+  // A save an agent says it couldn't take though the design offers it, or one it gave no reason or evidence for.
+  for (const v of notReached) {
+    const why = byView[v]?.unsavedProblems ?? [];
+    if (why.length) problems.push(`${v}: ${why.join('; ')}`);
+    for (const w of why) {
+      const [, save, reason] = /^(\S+) \((.*)\)$/.exec(w) ?? [null, v, w];
+      issues.push({ view: v, text: `\`${save}\`: ${reason}.` });
+    }
+    if (!why.length) issues.push({ view: v, text: `${v}: marked not-reached${byView[v]?.note ? ` ("${String(byView[v].note).slice(0, 200)}")` : ''}. Capture what the design offers; list each save you can't make in \`unsaved\`, with a reason (and evidence where it isn't offered).` });
+  }
   const broken = Object.fromEntries(views.filter((v) => byView[v]?.status === 'page-broken').map((v) => [v, byView[v].note ?? 'page broken']));
   // A view with no pictures is fine when the design offers none of its steps (the log says which), or its page is broken.
   const nothingToSave = (v) => byView[v]?.status === 'captured' && Array.isArray(byView[v].notOffered) && byView[v].notOffered.length > 0;
@@ -1521,12 +1570,69 @@ function captureStatus(evalDir, views) {
   // task's scripted capture, whose own opener does the same before it saves.
   const closedAccordions = unopenedAccordions(evalDir);
   if (closedAccordions.length) problems.push(`-accordions saved neither with the kit's openAll nor by the scripted capture (the sections may be closed): ${closedAccordions.join(', ')}`);
+  const shots = lastKitShots(evalDir);
+  for (const name of closedAccordions) {
+    const view = /^V\d+/.exec(name)?.[0] ?? name;
+    const saves = shots.get(name)?.saves ?? ['full'];
+    issues.push({ view, text: `\`${name}\`: saved without the kit's openAll, so the harness can't tell its sections were open. Take it again with \`shoot(page, '${view}', '${name.slice(view.length + 1)}', { saves: ${JSON.stringify(saves)}, openAll: true })\`: the kit opens the collapsed sections itself and leaves a control that opens a pop-up (a size guide) closed. Don't open them yourself first.` });
+  }
   const missing = views.filter((v) => !counts.statesWithFiles.includes(v) && !broken[v] && !nothingToSave(v));
   if (notReached.length) problems.push(`not reached: ${notReached.join(', ')}`);
   if (missing.length) problems.push(`no pictures, and no step logged as not offered: ${missing.join(', ')}`);
+  for (const v of missing) issues.push({ view: v, text: `${v}: no pictures, and no save listed as not offered.` });
   const unlisted = views.filter((v) => !byView[v]);
   if (statuses && unlisted.length) problems.push(`no entry in views.json: ${unlisted.join(', ')}`);
-  return { counts, statuses: byView, broken, problems };
+  if (statuses) for (const v of unlisted) issues.push({ view: v, text: `${v}: no entry in your views.json.` });
+  return { counts, statuses: byView, broken, problems, issues };
+}
+
+/**
+ * Before the logs are merged: the script's saves an agent deleted or replaced, put back (lib/v3/
+ * scripted.mjs restoreScriptSaves), added to state.v3.scriptSaves across stages, and said.
+ * Returns this stage's { deleted, replaced, displaced, lost }, or null when nothing was kept.
+ */
+function putBackScriptSaves(state, evalDir) {
+  const found = restoreScriptSaves(evalDir, scriptKeepDir(state.run));
+  if (!found) return null;
+  const was = state.v3.scriptSaves ?? {};
+  const add = (key) => [...new Set([...(was[key] ?? []), ...found[key]])];
+  state.v3.scriptSaves = { ...was, deleted: add('deleted'), replaced: add('replaced'), displaced: add('displaced'), lost: add('lost') };
+  const back = [...found.deleted, ...found.replaced];
+  if (back.length) say(`  script saves  ${found.deleted.length} deleted and ${found.replaced.length} replaced by a capture agent, put back: ${back.map((f) => path.basename(f)).join(', ')}${found.displaced.length ? `; the agent's own pictures of them moved to capture/displaced/: ${found.displaced.map((f) => path.basename(f)).join(', ')}` : ''}`);
+  if (found.lost.length) say(`  script saves  GONE, with no copy to put back: ${found.lost.join(', ')}`);
+  return found;
+}
+
+/**
+ * When a stage stops for capture: what was merged is kept in the state (so a dropped run's RUN.md
+ * shows the logs and why), the attempt counted, and each part going out again gets a retry note
+ * in its BRIEF.md naming its saves that came back wrong (writeRetryNote).
+ */
+function incompleteCapture(state, { cap, parts, noLog }) {
+  return {
+    ...cap.counts, parts: parts.length,
+    notOffered: Object.fromEntries(Object.entries(cap.statuses).filter(([, s]) => s?.notOffered?.length).map(([v, s]) => [v, s.notOffered])),
+    settled: settledViews(cap.statuses),
+    incomplete: { attempt: state.captureAttempt ?? 1, problems: [...(noLog.length ? [`no log from part${noLog.length === 1 ? '' : 's'} ${noLog.map((p) => p.n).join(', ')}`] : []), ...cap.problems] },
+  };
+}
+
+function noteCaptureRetry(state, { cap, parts, noLog, redo, putBack }) {
+  state.capture = incompleteCapture(state, { cap, parts, noLog });
+  state.captureAttempt = (state.captureAttempt ?? 1) + 1;
+  state.captureRetries = [...(state.captureRetries ?? []), { parts: redo.map((p) => p.n), problems: state.capture.incomplete.problems }];
+  const back = [...(putBack?.deleted ?? []), ...(putBack?.replaced ?? [])];
+  for (const part of redo) {
+    if (!fs.existsSync(part.brief)) continue;
+    const mine = (v) => part.views.includes(v);
+    writeRetryNote(part.brief, {
+      attempt: state.captureAttempt,
+      noLog: noLog.includes(part),
+      issues: cap.issues.filter((i) => mine(i.view)).map((i) => i.text),
+      putBack: back.filter((f) => mine(/V\d+/.exec(path.basename(f))?.[0])).map((f) => path.basename(f)),
+    });
+  }
+  saveState(state);
 }
 
 /** Claim one folder per call under judging/ and stage them. */
@@ -1604,6 +1710,7 @@ async function stageDir(state, session) {
   const task = describeTask(files);
   const views = task.views.map((v) => v.id);
   const parts = state.captureParts ?? [{ n: 1, views, brief: path.join(evalDir, 'capture', 'BRIEF.md') }];
+  const putBack = putBackScriptSaves(state, evalDir);
   const noLog = mergeCaptureParts(evalDir, parts, views, missingSaves(snapshot, evalDir));
   const cap = captureStatus(evalDir, views);
   if (noLog.length || cap.problems.length) {
@@ -1619,6 +1726,9 @@ async function stageDir(state, session) {
       saveState(state);
     }
     say(`STOP  CAPTURE INCOMPLETE  ${[noLog.length ? `no log from part${noLog.length === 1 ? '' : 's'} ${noLog.map((p) => p.n).join(', ')}` : '', ...cap.problems].filter(Boolean).join('; ')}.`);
+    // Each part going out again is told what came back wrong (its BRIEF.md's retry note); a part new this time isn't.
+    noteCaptureRetry(state, { cap, parts: state.captureParts, noLog, redo: (short.length ? short : parts).filter((p) => parts.includes(p)), putBack });
+    say('Each part going out again has a note at the top of its BRIEF.md naming what came back wrong.');
     say('Dispatch these parts once more with the same values. If they come back incomplete again:', `  node tools/pilot.mjs drop ${state.run} "capture failed twice"`);
     dispatchCapture(state, short.length ? short : parts);
     process.exitCode = 1;
@@ -2278,17 +2388,16 @@ async function buildStackRun(state, session, config) {
       snapshot: state.snapshot, baseUrl: state.stacks[first].origins.web, evalDir, jobs: taskConfig.scriptedCaptureJobs ?? 6,
       timeoutSec: taskConfig.scriptedCaptureTimeoutSec ?? 600, extraArgs: ['--kit', kitFile], env: kitEnv(evalDir),
     });
-  state.v3.scripted = scripted.ok
-    ? { ran: true, ok: true, seconds: scripted.seconds, counts: scripted.result.counts, agentViews: leftViews(scripted.result),
-      captureMdMatches: scripted.result.captureMd?.matches ?? null, errors: scripted.result.errors ?? {}, summary: scriptedSummary(scripted) }
-    : { ran: scripted.ran, ok: false, why: scripted.why, logTail: scripted.logTail ?? null, summary: scriptedSummary(scripted) };
-  const toDispatch = scripted.ok ? leftParts(parts, leftViews(scripted.result)) : parts.map((views, i) => ({ n: i + 1, views }));
+  state.v3.scripted = scriptedRecord(scripted);
+  // What the script saved is kept as it made it (lib/v3/scripted.mjs keepScriptSaves); stage puts back what an agent removes.
+  if (scripted.result) state.v3.scriptSaves = { kept: keepScriptSaves(evalDir, scriptKeepDir(state.run)) };
+  const toDispatch = scripted.result ? leftParts(parts, leftViews(scripted.result)) : parts.map((views, i) => ({ n: i + 1, views }));
   state.captureParts = toDispatch.map((p) => ({ ...p, brief: path.join(evalDir, 'capture', 'parts', String(p.n), 'BRIEF.md') }));
   for (const part of state.captureParts) {
     writeText(part.brief, captureBriefStack({
       site: state.site, evalDir, captureMd: files['tests/capture.md'], clocks: state.clocks, stacks: kitStacks(state), apps: stack.apps,
       logins: stack.logins, views: task.views, viewport: config.viewport, tileHeight,
-      part: { n: part.n, total: state.captureParts.length, views: part.views }, leftover: scripted.ok ? scripted.result : null,
+      part: { n: part.n, total: state.captureParts.length, views: part.views }, leftover: scripted.result ?? null,
     }));
   }
   state.status = 'built';
@@ -2348,6 +2457,7 @@ async function stageStackRun(state, session, options = []) {
   const task = describeStackTask(files, { apps: stack.apps });
   const views = task.views.map((v) => v.id);
   const parts = state.captureParts ?? [];
+  const putBack = putBackScriptSaves(state, evalDir);
   const noLog = mergeCaptureLogs(evalDir, parts, views, { missing: missingSaves(snapshot, evalDir, kitEnv(evalDir)) });
   const cap = captureStatus(evalDir, views);
   if (withoutAgents) state.captureWithoutAgents = { parts: noLog.map((p) => ({ n: p.n, views: p.views })), problems: cap.problems };
@@ -2379,6 +2489,9 @@ async function stageStackRun(state, session, options = []) {
       saveState(state);
     }
     say(`STOP  CAPTURE INCOMPLETE  ${[noLog.length ? `no log from part${noLog.length === 1 ? '' : 's'} ${noLog.map((p) => p.n).join(', ')}` : '', ...cap.problems].filter(Boolean).join('; ')}.`);
+    // Each part going out again is told what came back wrong (its BRIEF.md's retry note); a part new this time isn't.
+    noteCaptureRetry(state, { cap, parts: state.captureParts, noLog, redo: (short.length ? short : parts).filter((p) => parts.includes(p)), putBack });
+    say('Each part going out again has a note at the top of its BRIEF.md naming what came back wrong.');
     say('Dispatch these parts once more with the same values. If they come back incomplete again:', `  node tools/pilot.mjs drop ${state.run} "capture failed twice"`);
     dispatchCapture(state, short.length ? short : parts);
     process.exitCode = 1;

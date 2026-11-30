@@ -22,8 +22,11 @@
 //   saveStorage(page, 'V07', 'cart-lines', 'st-pickup-cart')
 //                                           a localStorage value, into text/V07.txt
 //   shoot(page, 'V07', 'polo-accordions', { saves: ['full'], openAll: true })
-//                                           the page with every collapsed section opened by the kit
-//                                           (logged in capture/kit-log.jsonl, which stage checks)
+//                                           the page with every collapsed section opened by the kit,
+//                                           and any control that opens a dialog or pop-up (a size
+//                                           guide) left closed (logged in capture/kit-log.jsonl,
+//                                           which stage checks)
+// A save the task's capture script made (capture/script/saves.json) is never saved over.
 // and page text that keeps the line breaks of pre-formatted text (kit.json
 // "text.keepLineBreaks"), so an email or a text message reads as it's sent.
 //
@@ -323,6 +326,13 @@ export async function shoot(page, state, detail, options) {
   if (detail && typeof detail === 'object') [detail, options] = [undefined, detail];
   const { focus, fullPage = true, text = true, settle: wait = true, saves, drawer, openAll = false } = options ?? {};
   const name = baseName(state, detail);
+  // A save the task's capture script made stays as it made it (capture/script/saves.json, written
+  // by the harness once the script has run): the kit won't save over it, even after it's deleted.
+  const keys = saves !== undefined ? saves.map((save) => `${name}-${save}`) : fullPage ? [name] : [];
+  const theirs = keys.filter((key) => scriptSaves().has(key));
+  if (theirs.length) {
+    throw new Error(`capture-kit: ${theirs.join(', ')} ${theirs.length === 1 ? 'is a save' : 'are saves'} the capture script made, kept as it made ${theirs.length === 1 ? 'it' : 'them'}. Don't redo or replace a script's save: pass only the saves still missing, and note in capture.md anything about a script's save that looks wrong.`);
+  }
   const screens = path.join(kit.evalDir, 'screens');
   fs.mkdirSync(screens, { recursive: true });
   if (wait) await settle(page);
@@ -359,34 +369,107 @@ export async function shoot(page, state, detail, options) {
   return saved;
 }
 
+let scriptSaveKeys = null;
+/** The saves the task's capture script made (capture/script/saves.json "saves"), read once. Empty before the script has run. */
+function scriptSaves() {
+  if (!scriptSaveKeys) {
+    try {
+      scriptSaveKeys = new Set(JSON.parse(fs.readFileSync(path.join(kit.evalDir, 'capture', 'script', 'saves.json'), 'utf8')).saves ?? []);
+    } catch {
+      scriptSaveKeys = new Set();
+    }
+  }
+  return scriptSaveKeys;
+}
+
 /**
  * Opens what a page keeps collapsed: every <details>, and every control in the page's main content
- * marked aria-expanded="false" (a size guide, an accordion button). Controls in the header, a nav,
- * the footer or a dialog, and ones that open a menu (aria-haspopup), are left alone. Returns counts,
- * including what is still closed afterwards.
+ * marked aria-expanded="false" (an accordion button). Controls in the header, a nav, the footer or
+ * a dialog, ones that open a menu (aria-haspopup), and ones that open a dialog or pop-up (a size
+ * guide: by what they control, or by what appears when clicked, which is then closed again with
+ * Escape) are left alone. Returns counts, the pop-up controls left closed (popups), and what is
+ * still closed afterwards.
  */
 async function openCollapsed(page) {
-  return page.evaluate(async () => {
-    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const found = await page.evaluate(() => {
     const main = document.querySelector('main') ?? document.body;
+    const POPUP = 'dialog, [role="dialog"], [role="alertdialog"], [aria-modal="true"], [popover]';
     const offLimits = (el) => el.closest('header, nav, footer, dialog, [role="dialog"], [aria-modal="true"]') || el.hasAttribute('aria-haspopup');
-    const toggles = () => [...main.querySelectorAll('[aria-expanded="false"]')].filter((el) => !offLimits(el));
+    const opensPopup = (el) => {
+      const target = el.getAttribute('aria-controls') && document.getElementById(el.getAttribute('aria-controls'));
+      return !!target && (target.matches(POPUP) || !!target.closest(POPUP));
+    };
+    const label = (el) => (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
     const details = [...document.querySelectorAll('details')].filter((d) => !offLimits(d));
-    const out = { details: details.length, opened: 0, toggled: 0, stillClosed: 0 };
+    let opened = 0;
     for (const d of details) {
       if (!d.open) {
         d.open = true;
-        out.opened += 1;
+        opened += 1;
       }
     }
-    for (const el of toggles()) {
-      el.click();
-      out.toggled += 1;
+    const popups = [];
+    const toggles = [];
+    for (const el of main.querySelectorAll('[aria-expanded="false"]')) {
+      if (offLimits(el)) continue;
+      if (opensPopup(el)) {
+        el.setAttribute('data-kit-popup', '');
+        popups.push(label(el));
+      } else toggles.push(el);
     }
-    await sleep(400);
-    out.stillClosed = details.filter((d) => !d.open).length + toggles().length;
-    return out;
+    toggles.forEach((el, i) => el.setAttribute('data-kit-toggle', String(i)));
+    return { details: details.length, opened, toggles: toggles.length, popups };
   });
+  const out = { details: found.details, opened: found.opened, toggled: 0, popups: found.popups, stillClosed: 0 };
+  for (let i = 0; i < found.toggles; i += 1) {
+    const tried = await page.evaluate(async (i) => {
+      const el = document.querySelector(`[data-kit-toggle="${i}"]`);
+      if (!el || el.getAttribute('aria-expanded') !== 'false') return null;
+      const shown = (p) => (p.matches('[popover]') ? p.matches(':popover-open') : p.matches('dialog') ? p.open : p.getClientRects().length > 0 && getComputedStyle(p).visibility !== 'hidden');
+      const open = () => [...document.querySelectorAll('dialog, [role="dialog"], [role="alertdialog"], [aria-modal="true"], [popover]')].filter(shown);
+      const before = new Set(open());
+      el.click();
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      const appeared = open().filter((p) => !before.has(p));
+      appeared.forEach((p) => p.setAttribute('data-kit-appeared', ''));
+      return { popup: appeared.length > 0, label: (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) };
+    }, i);
+    if (!tried) continue;
+    if (!tried.popup) {
+      out.toggled += 1;
+      continue;
+    }
+    // It opened a dialog or pop-up, not a section of the page: closed again, as a person would.
+    out.popups.push(tried.label);
+    await page.evaluate((i) => document.querySelector(`[data-kit-toggle="${i}"]`)?.setAttribute('data-kit-popup', ''), i);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+    await page.evaluate(() => {
+      for (const p of document.querySelectorAll('[data-kit-appeared]')) {
+        const stillOpen = p.matches('[popover]') ? p.matches(':popover-open') : p.matches('dialog') ? p.open : p.getClientRects().length > 0;
+        if (stillOpen) {
+          const close = p.querySelector('button[aria-label*="close" i], button[value="close"], [data-close]') ?? [...p.querySelectorAll('button')].find((b) => /close|done/i.test(b.textContent ?? ''));
+          if (close) close.click();
+          else if (p.matches('dialog')) p.close();
+          else if (p.matches('[popover]')) p.hidePopover();
+        }
+        p.removeAttribute('data-kit-appeared');
+      }
+    });
+  }
+  await page.waitForTimeout(400);
+  out.stillClosed = await page.evaluate(() => {
+    const main = document.querySelector('main') ?? document.body;
+    const offLimits = (el) => el.closest('header, nav, footer, dialog, [role="dialog"], [aria-modal="true"]') || el.hasAttribute('aria-haspopup');
+    const closedDetails = [...document.querySelectorAll('details')].filter((d) => !offLimits(d) && !d.open).length;
+    const closedToggles = [...main.querySelectorAll('[aria-expanded="false"]')].filter((el) => !offLimits(el) && !el.hasAttribute('data-kit-popup')).length;
+    for (const el of document.querySelectorAll('[data-kit-toggle], [data-kit-popup]')) {
+      el.removeAttribute('data-kit-toggle');
+      el.removeAttribute('data-kit-popup');
+    }
+    return closedDetails + closedToggles;
+  });
+  return out;
 }
 
 /** One line per shoot() in capture/kit-log.jsonl: what was saved, and whether the kit opened the page's collapsed sections. */

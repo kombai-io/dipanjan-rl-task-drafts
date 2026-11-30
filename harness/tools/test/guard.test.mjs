@@ -399,7 +399,10 @@ test("task-runner and capture: the session's scratchpad is not theirs", () => {
     blocked(bash(agent, `cd ${start} && cat ${scratchpad}/notes.md`), `${agent} reading the scratchpad`);
     blocked(bash(agent, `cd ${start} && python3 - "${scratchpad}/block.ts" <<'EOF'\nprint(1)\nEOF`), `${agent} passing a scratchpad file to a program`);
     blocked(bash(agent, `cd ${start} && ls /tmp/claude-501/${slug}`), `${agent} listing the project's temp folder`);
-    allowed(bash(agent, `cd ${start} && echo x > /tmp/claude-501/pc.tmp && cat /tmp/claude-501/pc.tmp`), `${agent} using a temp file of its own`);
+    // A task-runner may use a temp file of its own; a capture agent's files go in its eval folder.
+    const temp = bash(agent, `cd ${start} && echo x > /tmp/claude-501/pc.tmp && cat /tmp/claude-501/pc.tmp`);
+    if (agent === 'task-runner') allowed(temp, `${agent} using a temp file of its own`);
+    else blocked(temp, `${agent} using a temp file`);
   }
 });
 
@@ -472,6 +475,13 @@ test('capture: its own site (to read) and eval (to write), and the kit', () => {
     `cd ${evalDir} && grep -r "Scored items" ${root}`,
     `cd ${evalDir} && ls ../..`,
     `cd ${root} && node runs/${RUN_A}/eval/capture/shoot.mjs`,
+    // Its files go in its eval folder: no temporary folder (a part's agent once left /tmp/x behind).
+    `cd ${evalDir} && touch /tmp/x`,
+    `cd ${evalDir} && mkdir -p ${fs.realpathSync('/tmp')}/shots && node capture/shoot.mjs`,
+    `cd ${evalDir} && echo hi > $TMPDIR/x`,
+    `cd ${evalDir} && f=$(mktemp) && node capture/shoot.mjs > $f`,
+    `cd ${evalDir} && node -e "require('fs').writeFileSync(require('os').tmpdir() + '/x', '')"`,
+    `cd ${evalDir} && cat > capture/s.mjs <<'EOF'\nimport fs from 'node:fs';\nfs.writeFileSync('${os.tmpdir()}/x', '');\nEOF`,
   ]) {
     blocked(bash('capture', command), command);
   }
