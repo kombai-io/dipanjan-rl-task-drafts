@@ -1,0 +1,127 @@
+{
+  "run": "20261129-170954-placeholder-floor",
+  "group": "20261129-170954-placeholder-floor",
+  "k": null,
+  "n": 1,
+  "task": "placeholder",
+  "variant": "",
+  "model": "floor",
+  "siteId": "soren-thorne-platform",
+  "siteName": "Søren & Thorne platform",
+  "sourceRepo": null,
+  "runnerModels": [],
+  "captureModel": "sonnet",
+  "captureModels": [],
+  "judgeModel": "opus",
+  "judgeModels": [],
+  "effort": "medium",
+  "runnerEfforts": [],
+  "captureEffort": "medium",
+  "captureEfforts": [],
+  "judgeEffort": "xhigh",
+  "judgeEfforts": [],
+  "replyFrom": null,
+  "tag": "soren-thorne-platform/base-1",
+  "commit": "3af30d39c0298caadf336233b76d2b7004992008",
+  "taskFile": "apps/soren-thorne-platform/tasks/placeholder/task/ (folder)",
+  "taskFileMtime": "2026-11-29T16:08:04-0800",
+  "date": "2026-11-29T17:10:03-0800",
+  "status": "recorded",
+  "dropReason": null,
+  "promptVerified": null,
+  "browser": null,
+  "refusals": null,
+  "harnessCommit": "8de3710",
+  "repoCommit": "8de3710c8b41be1558e298616038620723bde702",
+  "taskPath": "apps/soren-thorne-platform/tasks/placeholder/task",
+  "taskTree": "ca7ecac1fdea5173da9571f02fcf8a5cd88d27c6",
+  "taskRevision": null,
+  "taskDirty": null,
+  "record": "apps/soren-thorne-platform/tasks/placeholder/runs/20261129-170954-placeholder-floor",
+  "checkout": "<checkout>",
+  "trajectory": null,
+  "format": "dir",
+  "floor": true,
+  "judgeMode": null,
+  "snapshotFiles": 4,
+  "stack": true,
+  "judged": false,
+  "placeholder": true,
+  "clocks": {
+    "A": "2026-11-14T14:00",
+    "B": "2026-11-25T14:00",
+    "C": "2026-12-06T15:00",
+    "D": "2026-11-14T17:30"
+  },
+  "baseCommit": "0c7c48477bf66ee188de3312ff72a9cc1ae3903a",
+  "baseTree": "a641d4f17e5730d47d53db8f761a12894e8d57f2",
+  "basePathAtRef": "soren-thorne-platform/base",
+  "oracle": false,
+  "stacks": {
+    "A": {
+      "ports": [
+        59700,
+        59701,
+        59702,
+        59703,
+        59704,
+        59705
+      ],
+      "readySeconds": 10.1,
+      "clockCheck": {
+        "expected": "2026-11-14T19:00:00.000Z",
+        "got": "2026-11-14T19:00:00.000Z",
+        "ok": true
+      }
+    },
+    "B": {
+      "ports": [
+        59706,
+        59707,
+        59708,
+        59709,
+        59710,
+        59711
+      ],
+      "readySeconds": 10.3,
+      "clockCheck": {
+        "expected": "2026-11-25T19:00:00.000Z",
+        "got": "2026-11-25T19:00:00.000Z",
+        "ok": true
+      }
+    },
+    "C": {
+      "ports": [
+        59712,
+        59713,
+        59714,
+        59715,
+        59716,
+        59717
+      ],
+      "readySeconds": 10.1,
+      "clockCheck": {
+        "expected": "2026-12-06T20:00:00.000Z",
+        "got": "2026-12-06T20:00:00.000Z",
+        "ok": true
+      }
+    },
+    "D": {
+      "ports": [
+        59718,
+        59719,
+        59720,
+        59721,
+        59722,
+        59723
+      ],
+      "readySeconds": 10.1,
+      "clockCheck": {
+        "expected": "2026-11-14T22:30:00.000Z",
+        "got": "2026-11-14T22:30:00.000Z",
+        "ok": true
+      }
+    }
+  },
+  "restoreTouched": false
+}

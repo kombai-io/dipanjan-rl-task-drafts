@@ -1,0 +1,134 @@
+
+> soren-and-thorne@0.1.0 build
+> npm run build --workspaces
+
+
+> @st/web@0.1.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1831 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                       0.81 kB │ gzip:   0.46 kB
+dist/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff                7.49 kB
+dist/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff                7.50 kB
+dist/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2               9.55 kB
+dist/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2               9.62 kB
+dist/assets/dm-mono-latin-400-normal--0xN8mdc.woff                   11.21 kB
+dist/assets/dm-mono-latin-500-normal-CN8Miw6E.woff                   11.25 kB
+dist/assets/dm-mono-latin-400-normal-4GdczIuU.woff2                  14.82 kB
+dist/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2                  14.99 kB
+dist/assets/schibsted-grotesk-latin-ext-wght-normal-hsMS0n0O.woff2   20.92 kB
+dist/assets/schibsted-grotesk-latin-wght-normal-Bb8VGrTG.woff2       46.75 kB
+dist/assets/GiftCards-DbqwYOAU.css                                    1.12 kB │ gzip:   0.51 kB
+dist/assets/Lookup-bFypR43y.css                                       1.59 kB │ gzip:   0.65 kB
+dist/assets/Listing-Dg2KJVXd.css                                      4.27 kB │ gzip:   1.46 kB
+dist/assets/Account-Tq6hKI5c.css                                      5.79 kB │ gzip:   1.58 kB
+dist/assets/ProductPage-BHK5iG8X.css                                  6.18 kB │ gzip:   1.86 kB
+dist/assets/Home-BlCbUjCM.css                                        10.14 kB │ gzip:   2.75 kB
+dist/assets/index-BeyLo4j1.css                                       57.67 kB │ gzip:  11.89 kB
+dist/assets/Card-ChIPBxEx.js                                          1.53 kB │ gzip:   0.74 kB
+dist/assets/listing-DmiiTOXP.js                                       2.09 kB │ gzip:   0.97 kB
+dist/assets/GiftCards-IcPNIbgi.js                                     6.46 kB │ gzip:   2.63 kB
+dist/assets/Lookup-KK3wyfit.js                                        7.02 kB │ gzip:   2.86 kB
+dist/assets/Listing-DSogALTF.js                                      10.69 kB │ gzip:   3.90 kB
+dist/assets/Home-DpUFcFZ7.js                                         12.86 kB │ gzip:   3.41 kB
+dist/assets/ProductPage-DBDMa9xt.js                                  16.11 kB │ gzip:   5.95 kB
+dist/assets/Account-DkI27s6d.js                                      56.58 kB │ gzip:  15.54 kB
+dist/assets/react-SyAT4r2_.js                                       316.30 kB │ gzip: 101.08 kB
+dist/assets/index-BH3Mz04F.js                                       484.09 kB │ gzip: 141.54 kB
+✓ built in 2.01s
+
+> @st/desk@0.1.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1704 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                       0.41 kB │ gzip:   0.28 kB
+dist/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff                7.49 kB
+dist/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff                7.50 kB
+dist/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2               9.55 kB
+dist/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2               9.62 kB
+dist/assets/dm-mono-latin-400-normal--0xN8mdc.woff                   11.21 kB
+dist/assets/dm-mono-latin-500-normal-CN8Miw6E.woff                   11.25 kB
+dist/assets/dm-mono-latin-400-normal-4GdczIuU.woff2                  14.82 kB
+dist/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2                  14.99 kB
+dist/assets/schibsted-grotesk-latin-ext-wght-normal-hsMS0n0O.woff2   20.92 kB
+dist/assets/schibsted-grotesk-latin-wght-normal-Bb8VGrTG.woff2       46.75 kB
+dist/assets/index-Drp1AqDD.css                                       45.24 kB │ gzip:   9.32 kB
+dist/assets/index-BR3AjFIq.js                                       527.06 kB │ gzip: 156.23 kB
+✓ built in 1.42s
+
+> @st/office@0.1.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1738 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                       0.41 kB │ gzip:   0.29 kB
+dist/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff                7.49 kB
+dist/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff                7.50 kB
+dist/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2               9.55 kB
+dist/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2               9.62 kB
+dist/assets/dm-mono-latin-400-normal--0xN8mdc.woff                   11.21 kB
+dist/assets/dm-mono-latin-500-normal-CN8Miw6E.woff                   11.25 kB
+dist/assets/dm-mono-latin-400-normal-4GdczIuU.woff2                  14.82 kB
+dist/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2                  14.99 kB
+dist/assets/schibsted-grotesk-latin-ext-wght-normal-hsMS0n0O.woff2   20.92 kB
+dist/assets/schibsted-grotesk-latin-wght-normal-Bb8VGrTG.woff2       46.75 kB
+dist/assets/index-CJy_gP5V.css                                       56.64 kB │ gzip:  11.17 kB
+dist/assets/index-BmHXIXPk.js                                       560.14 kB │ gzip: 170.96 kB
+✓ built in 1.46s
+
+> @st/shared@0.1.0 build
+> tsc -p tsconfig.build.json
+
+
+> @st/ui@0.1.0 build
+> tsc -p tsconfig.build.json
+
+
+> @st/legacy-ui@0.1.0 build
+> tsc -p tsconfig.build.json
+
+
+> @st/server@0.1.0 build
+> tsc -p tsconfig.json && esbuild main.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/main.js
+
+
+> @st/shop-system@0.1.0 build
+> tsc -p tsconfig.json && esbuild main.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/main.js
+
+
+> @st/messaging@0.1.0 build
+> tsc -p tsconfig.json && esbuild main.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/main.js
+
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+  dist/main.js  655.7kb
+
+⚡ Done in 28ms
+
+  dist/main.js  49.6kb
+
+⚡ Done in 2ms
+
+  dist/main.js  37.7kb
+
+⚡ Done in 2ms

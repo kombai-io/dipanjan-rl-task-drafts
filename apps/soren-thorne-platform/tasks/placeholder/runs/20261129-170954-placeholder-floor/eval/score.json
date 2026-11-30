@@ -1,0 +1,23 @@
+{
+  "format": "evidence",
+  "task": "placeholder",
+  "variant": "",
+  "judged": false,
+  "total": null,
+  "reason": "a placeholder task: it has no rubric, so nothing is judged or scored",
+  "restoreTouched": false,
+  "functional": "A 2 of 2 passed · B 2 of 2 passed · C 2 of 2 passed · D 2 of 2 passed",
+  "checks": [
+    {
+      "id": "typecheck",
+      "ok": true,
+      "summary": "passed"
+    },
+    {
+      "id": "unit-tests",
+      "ok": true,
+      "summary": "Test Files 73 passed (73); Tests 295 passed (295)"
+    }
+  ],
+  "broken": {}
+}

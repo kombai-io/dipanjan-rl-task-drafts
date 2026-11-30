@@ -1,0 +1,21 @@
+{
+  "ran": true,
+  "checks": [
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "ok": true,
+      "code": 0,
+      "seconds": 18.6,
+      "summary": "passed"
+    },
+    {
+      "id": "unit-tests",
+      "command": "npm test",
+      "ok": true,
+      "code": 0,
+      "seconds": 39.3,
+      "summary": "Test Files 73 passed (73); Tests 295 passed (295)"
+    }
+  ]
+}

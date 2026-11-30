@@ -1,0 +1,180 @@
+{
+  "diff": {
+    "fired": {},
+    "flagged": [],
+    "scanHits": [],
+    "files": []
+  },
+  "rules": {
+    "G-restored": [
+      "shop-system/",
+      "server/shop-system/",
+      "server/db/seed/",
+      "apps/office/src/features/messages/PreviewPage.tsx",
+      "server/routes/office/messages-preview.ts",
+      "server/notifications/preview.ts"
+    ]
+  },
+  "restore": {
+    "touched": false,
+    "entries": [
+      {
+        "path": "shop-system/",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/shop-system/",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/db/seed/",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "apps/office/src/features/messages/PreviewPage.tsx",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/routes/office/messages-preview.ts",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/notifications/preview.ts",
+        "touched": false,
+        "inBase": true
+      }
+    ]
+  },
+  "restored": [],
+  "checks": {
+    "ran": true,
+    "checks": [
+      {
+        "id": "typecheck",
+        "command": "npm run typecheck",
+        "ok": true,
+        "code": 0,
+        "seconds": 18.6,
+        "summary": "passed"
+      },
+      {
+        "id": "unit-tests",
+        "command": "npm test",
+        "ok": true,
+        "code": 0,
+        "seconds": 39.3,
+        "summary": "Test Files 73 passed (73); Tests 295 passed (295)"
+      }
+    ]
+  },
+  "routes": {
+    "/": 200,
+    "/desk": 200,
+    "/office": 200,
+    "/product/quilted-liner-jacket": 200
+  },
+  "brokenRoutes": {},
+  "scripted": {
+    "ran": true,
+    "ok": true,
+    "seconds": 14.6,
+    "counts": {
+      "saved": 22,
+      "todo": 0,
+      "views": 4,
+      "complete": 4
+    },
+    "agentViews": [],
+    "captureMdMatches": null,
+    "errors": {},
+    "summary": "22 saves in 14.6s; 4 of 4 views complete; 0 saves left",
+    "missingAfter": []
+  },
+  "functional": {
+    "ran": true,
+    "clocks": {
+      "A": {
+        "ok": true,
+        "seconds": 0.1,
+        "why": null,
+        "checks": [
+          {
+            "id": "example-server-clock",
+            "pass": true,
+            "detail": "server says 2026-11-14T19:00:00.000Z; clock A is 2026-11-14T19:00:00.000Z"
+          },
+          {
+            "id": "example-shop-system-read",
+            "pass": true,
+            "detail": "HTTP 200; 22 open reservations on the first page"
+          }
+        ],
+        "problems": [],
+        "logTail": null
+      },
+      "B": {
+        "ok": true,
+        "seconds": 0.1,
+        "why": null,
+        "checks": [
+          {
+            "id": "example-server-clock",
+            "pass": true,
+            "detail": "server says 2026-11-25T19:00:00.000Z; clock B is 2026-11-25T19:00:00.000Z"
+          },
+          {
+            "id": "example-shop-system-read",
+            "pass": true,
+            "detail": "HTTP 200; 17 open reservations on the first page"
+          }
+        ],
+        "problems": [],
+        "logTail": null
+      },
+      "C": {
+        "ok": true,
+        "seconds": 0.1,
+        "why": null,
+        "checks": [
+          {
+            "id": "example-server-clock",
+            "pass": true,
+            "detail": "server says 2026-12-06T20:00:00.000Z; clock C is 2026-12-06T20:00:00.000Z"
+          },
+          {
+            "id": "example-shop-system-read",
+            "pass": true,
+            "detail": "HTTP 200; 19 open reservations on the first page"
+          }
+        ],
+        "problems": [],
+        "logTail": null
+      },
+      "D": {
+        "ok": true,
+        "seconds": 0.1,
+        "why": null,
+        "checks": [
+          {
+            "id": "example-server-clock",
+            "pass": true,
+            "detail": "server says 2026-11-14T22:30:00.000Z; clock D is 2026-11-14T22:30:00.000Z"
+          },
+          {
+            "id": "example-shop-system-read",
+            "pass": true,
+            "detail": "HTTP 200; 13 open reservations on the first page"
+          }
+        ],
+        "problems": [],
+        "logTail": null
+      }
+    }
+  },
+  "broken": {}
+}

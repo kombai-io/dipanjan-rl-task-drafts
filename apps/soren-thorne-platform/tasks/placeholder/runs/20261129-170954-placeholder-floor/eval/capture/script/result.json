@@ -1,0 +1,174 @@
+{
+  "views": {
+    "V01": {
+      "clocks": "A, B, C, D",
+      "saved": [
+        {
+          "base": "V01-a",
+          "saves": [
+            "open",
+            "full"
+          ]
+        },
+        {
+          "base": "V01-b",
+          "saves": [
+            "open",
+            "full"
+          ]
+        },
+        {
+          "base": "V01-c",
+          "saves": [
+            "open",
+            "full"
+          ]
+        },
+        {
+          "base": "V01-d",
+          "saves": [
+            "open",
+            "full"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V02": {
+      "clocks": "A",
+      "saved": [
+        {
+          "base": "V02-a",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V02-a-cart-lines",
+          "saves": []
+        }
+      ],
+      "todo": []
+    },
+    "V03": {
+      "clocks": "A, B, C, D",
+      "saved": [
+        {
+          "base": "V03-a-red-hook",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V03-a-fort-greene",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V03-a-greenpoint",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V03-b-red-hook",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V03-b-fort-greene",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V03-b-greenpoint",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V03-c-red-hook",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V03-c-fort-greene",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V03-c-greenpoint",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V03-d-red-hook",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V03-d-fort-greene",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V03-d-greenpoint",
+          "saves": [
+            "open"
+          ]
+        }
+      ],
+      "todo": []
+    },
+    "V04": {
+      "clocks": "A, B, C, D",
+      "saved": [
+        {
+          "base": "V04-a",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V04-b",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V04-c",
+          "saves": [
+            "open"
+          ]
+        },
+        {
+          "base": "V04-d",
+          "saves": [
+            "open"
+          ]
+        }
+      ],
+      "todo": []
+    }
+  },
+  "agentViews": [],
+  "counts": {
+    "saved": 22,
+    "todo": 0,
+    "views": 4,
+    "complete": 4
+  },
+  "errors": {},
+  "captureMd": {
+    "matches": null
+  },
+  "seconds": 14.4
+}

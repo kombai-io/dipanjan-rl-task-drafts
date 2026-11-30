@@ -1,0 +1,14 @@
+{
+  "checks": [
+    {
+      "id": "example-server-clock",
+      "pass": true,
+      "detail": "server says 2026-11-25T19:00:00.000Z; clock B is 2026-11-25T19:00:00.000Z"
+    },
+    {
+      "id": "example-shop-system-read",
+      "pass": true,
+      "detail": "HTTP 200; 17 open reservations on the first page"
+    }
+  ]
+}

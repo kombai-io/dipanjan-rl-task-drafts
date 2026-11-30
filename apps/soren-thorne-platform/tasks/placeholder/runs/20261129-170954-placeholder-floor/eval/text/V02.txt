@@ -1,0 +1,184 @@
+===== V02-a · /product/quilted-liner-jacket?store=fort-greene&now=2026-11-14T14%3A00 =====
+Reserve online, pick up in the shop. We don’t ship.
+SØREN & THORNE
+[field: Search (placeholder)]
+Account
+1
+New in
+Knitwear
+Outerwear
+Trousers & Denim
+Accessories
+Brands
+The Wine Bar
+Events
+Pickup info
+FORT GREENE, BROOKLYN
+SØREN & THORNE / WOMEN / OUTERWEAR / QUILTED LINER JACKET
+VARDE
+QUILTED LINER JACKET
+$420
+CHOCOLATE
+XS
+S (selected)
+One left in size S (selected)
+M
+One left in size M
+L
+One left in size L
+Last one in S · ready today from 4pm
+SIZE GUIDE
+BOOK A FITTING
+Add to pickup cart
+PICKUP ONLY · NO SHIPPING
+READY IN 2 HOURS
+PAY IN THE SHOP
+Collect at Fort Greene
+212 DeKalb Avenue, Brooklyn, NY 11205
+Ready today from 4pm.
+Shop open Mon–Sat 10am–6pm, closed Sun. We hold your pieces for 48 hours at the counter.
+PRODUCT DETAILS
+A collarless liner jacket, onion-quilted in a dry cotton-nylon shell. It is cropped at the hip, so it layers under a long coat or goes on alone over a knit.
+Boxy, cropped fit
+Collarless round neck with snap front
+Welt hand pockets
+Model is 172 cm and wears size S
+MATERIALS AND CARE
+PICKUP AND HOLDS
+ABOUT VARDE
+You may also like
+NEW
+MAREN AAS
+UNLINED DOUBLE-FACED WOOL WRAP COAT
+$840
+VARDE
+WAXED COTTON FIELD JACKET
+$380
+2 LEFT IN SHOP
+NEW
+VARDE
+PADDED GILET
+$260
+2 LEFT IN SHOP
+NEW
+SAGA STRÖM
+COLLARLESS WOOL JACKET
+$385
+NEW
+BRUSHED ALPACA CREWNECK
+2 LEFT IN SHOP
+Complete the look
+NEW
+FJELD
+BRUSHED ALPACA CREWNECK
+$285
+2 LEFT IN SHOP
+NEW
+SØLVI
+SILK CAMISOLE
+$165
+NEW
+INGRID MOE
+SPLIT HEM MERINO PULLOVER
+$245
+NEW
+KAARE
+LEATHER TOTE
+$465
+1 LEFT IN SHOP
+NEW
+LYKKE STUDIO
+RIBBED MERINO ROLLNECK
+1 LEFT IN SHOP
+SØREN & THORNE
+Visit
+Red Hook · 317 Van Brunt St Brooklyn, NY 11231
++1 (718) 555-0142
+hello@sorenandthorne.com
+@sorenandthorne
+Our shops
+Shop
+New arrivals
+Knitwear
+Outerwear
+Accessories & shoes
+All brands
+Journal
+About
+Service
+Pickup & holds
+Find a reservation
+Fittings
+Returns
+Alterations
+Gift cards
+Hours
+Red Hook, Brooklyn
+SHOP
+Mon
+Closed
+Tue–Sat
+11am–7pm
+Sun
+12pm–6pm
+WINE BAR
+Mon–Tue
+Closed
+Wed–Thu
+4pm–10pm
+Fri–Sat
+4pm–12am
+Sun
+2pm–8pm
+Stay in the loop
+[field: Your email (placeholder)]
+Subscribe
+UNSUBSCRIBE ANY TIME. WE NEVER SHARE YOUR ADDRESS.
+© 2026 Søren & Thorne · Red Hook, Brooklyn
+Privacy
+Terms
+Accessibility
+[English ▾]
+Pickup cart (1)
+PICKUP ONLY · PAY IN THE SHOP
+QUILTED LINER JACKET
+Varde · Chocolate · Size S
+− (disabled)
+1
++ (disabled)
+Remove
+$420
+Subtotal
+$420
+Nothing is charged online. You pay in the shop when you collect.
+COLLECT
+Today (selected)
+after 3pm (selected)
+Tomorrow
+from 11am
+This week
+held 48h
+NAME
+[field: ]
+MOBILE, FOR A TEXT
+[field: ]
+EMAIL (OPTIONAL)
+[field: ]
+LANGUAGE
+[English ▾]
+Reserve for pickup
+
+===== V02-a-cart-lines · localStorage "st-pickup-cart" =====
+[
+  {
+    "slug": "quilted-liner-jacket",
+    "name": "Quilted Liner Jacket",
+    "brand": "Varde",
+    "color": "Chocolate",
+    "price": 420,
+    "image": "/images/products/quilted-liner-jacket.jpg",
+    "size": "S",
+    "storeId": "fort-greene",
+    "qty": 1
+  }
+]

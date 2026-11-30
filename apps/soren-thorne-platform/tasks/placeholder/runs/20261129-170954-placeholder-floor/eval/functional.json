@@ -1,0 +1,81 @@
+{
+  "ran": true,
+  "clocks": {
+    "A": {
+      "ok": true,
+      "seconds": 0.1,
+      "why": null,
+      "checks": [
+        {
+          "id": "example-server-clock",
+          "pass": true,
+          "detail": "server says 2026-11-14T19:00:00.000Z; clock A is 2026-11-14T19:00:00.000Z"
+        },
+        {
+          "id": "example-shop-system-read",
+          "pass": true,
+          "detail": "HTTP 200; 22 open reservations on the first page"
+        }
+      ],
+      "problems": [],
+      "logTail": null
+    },
+    "B": {
+      "ok": true,
+      "seconds": 0.1,
+      "why": null,
+      "checks": [
+        {
+          "id": "example-server-clock",
+          "pass": true,
+          "detail": "server says 2026-11-25T19:00:00.000Z; clock B is 2026-11-25T19:00:00.000Z"
+        },
+        {
+          "id": "example-shop-system-read",
+          "pass": true,
+          "detail": "HTTP 200; 17 open reservations on the first page"
+        }
+      ],
+      "problems": [],
+      "logTail": null
+    },
+    "C": {
+      "ok": true,
+      "seconds": 0.1,
+      "why": null,
+      "checks": [
+        {
+          "id": "example-server-clock",
+          "pass": true,
+          "detail": "server says 2026-12-06T20:00:00.000Z; clock C is 2026-12-06T20:00:00.000Z"
+        },
+        {
+          "id": "example-shop-system-read",
+          "pass": true,
+          "detail": "HTTP 200; 19 open reservations on the first page"
+        }
+      ],
+      "problems": [],
+      "logTail": null
+    },
+    "D": {
+      "ok": true,
+      "seconds": 0.1,
+      "why": null,
+      "checks": [
+        {
+          "id": "example-server-clock",
+          "pass": true,
+          "detail": "server says 2026-11-14T22:30:00.000Z; clock D is 2026-11-14T22:30:00.000Z"
+        },
+        {
+          "id": "example-shop-system-read",
+          "pass": true,
+          "detail": "HTTP 200; 13 open reservations on the first page"
+        }
+      ],
+      "problems": [],
+      "logTail": null
+    }
+  }
+}
