@@ -713,12 +713,12 @@ test('preflight: a CLAUDE.md or .claude/ above the harness, or beside the apps, 
 test('runs with a task-runner come from a session opened in the launcher; a stale launcher stops every plan', async () => {
   const harness = path.join(root, 'harness');
   write(path.join(harness, '.claude', 'settings.json'), JSON.stringify({ hooks: { PreToolUse: [{ matcher: '*', hooks: [{ type: 'command', command: 'python3 -I "$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py" settings' }] }] } }));
-  // As a Claude Code session runs it: no PILOT_NO_GUARD_CHECK, and the guard's heartbeat for the command.
-  const guarded = { ...env };
+  // As a Claude Code session runs it: no PILOT_NO_GUARD_CHECK, the session's id, and the guard's heartbeat for the command.
+  const guarded = { ...env, CLAUDE_CODE_SESSION_ID: 'e2e-session' };
   delete guarded.PILOT_NO_GUARD_CHECK;
-  const beat = (projectDir) => {
-    const key = crypto.createHash('sha1').update('prepare P0').digest('hex').slice(0, 16);
-    write(path.join(harness, '.harness', 'heartbeat', `${key}.e2e-session.json`), JSON.stringify({ session_id: 'e2e-session', time: Date.now() / 1000, project_dir: projectDir }));
+  const beatFile = (session) => path.join(harness, '.harness', 'heartbeat', `${crypto.createHash('sha1').update('prepare P0').digest('hex').slice(0, 16)}.${session}.json`);
+  const beat = (projectDir, session = 'e2e-session', secondsAgo = 0) => {
+    write(beatFile(session), JSON.stringify({ session_id: session, time: Date.now() / 1000 - secondsAgo, project_dir: projectDir }));
   };
   const plan = (...args) => {
     const r = spawnSync(process.execPath, ['tools/pilot.mjs', 'prepare', ...args], { cwd: harness, env: guarded, encoding: 'utf8' });
@@ -749,6 +749,25 @@ test('runs with a task-runner come from a session opened in the launcher; a stal
     const fromLauncher = plan('P0', 'haiku');
     assert.equal(fromLauncher.code, 0, fromLauncher.text);
     ok('drop', runOf(fromLauncher.text), 'only the plan was tested');
+
+    // Another session, opened in harness/, ran the same words 30 seconds before (a floor's
+    // `prepare P0 floor`): this session reads only its own heartbeat, so its plan goes ahead.
+    beat(harness, 'runs-session', 30);
+    beat(launcher);
+    const beside = plan('P0', 'haiku');
+    assert.equal(beside.code, 0, `another session's heartbeat for the same words: ${beside.text}`);
+    ok('drop', runOf(beside.text), 'only the plan was tested');
+    // Without its session's id, it can't tell which of the two is its own.
+    const noId = { ...guarded };
+    delete noId.CLAUDE_CODE_SESSION_ID;
+    const unsure = spawnSync(process.execPath, ['tools/pilot.mjs', 'prepare', 'P0', 'haiku'], { cwd: harness, env: noId, encoding: 'utf8' });
+    assert.equal(unsure.status, 1);
+    assert.match(`${unsure.stdout}${unsure.stderr}`, /Two sessions ran `prepare P0` in the last few minutes, and Claude Code didn't give this command its session's id \(CLAUDE_CODE_SESSION_ID\)/);
+    fs.rmSync(beatFile('runs-session'));
+    // With one session's heartbeat, no id is needed, as before.
+    const alone = spawnSync(process.execPath, ['tools/pilot.mjs', 'prepare', 'P0', 'haiku'], { cwd: harness, env: noId, encoding: 'utf8' });
+    assert.equal(alone.status, 0, `${alone.stdout}${alone.stderr}`);
+    ok('drop', runOf(alone.stdout), 'only the plan was tested');
 
     // The harness's agents change: the launcher no longer matches, and every plan stops until it's made again.
     fs.writeFileSync(agent, 'y');

@@ -64,6 +64,7 @@ import { repoRel, inRepo, head, baseAt, listTree, dirtyPaths, exportTree, showFi
 import { publishRecord, scrubText, slimTrajectory } from './lib/publish.mjs';
 import { aRowsFor, trajectoryFlags, judgeSpreadRow, groupGateSection, typesFromFile } from './lib/gate.mjs';
 import { launcherPath, launcherStatus } from './lib/launcher.mjs';
+import { beatKey, ownBeat } from './lib/heartbeat.mjs';
 import { wordsFor } from './lib/wording.mjs';
 import { captureBrief, judgeBrief, rubricFile, stateExamples } from './lib/briefs.mjs';
 import { checkScore, g1Failed } from './lib/score.mjs';
@@ -123,25 +124,24 @@ const GUARD_MISSING =
   'This happens when the command is run from a plain terminal, or when the Claude Code session started before\n' +
   '.claude/settings.json existed or with hooks turned off. Restart Claude Code in this folder and run /pilot again.';
 
-/** The heartbeats the guard hook left for this command (subcommand and first argument) in the last few minutes. */
-function heartbeats(command, args) {
-  const key = crypto.createHash('sha1').update([command, ...args].slice(0, 2).join(' ')).digest('hex').slice(0, 16);
-  const now = Date.now() / 1000;
-  let names = [];
-  try {
-    names = fs.readdirSync(HEARTBEATS).filter((name) => name.startsWith(`${key}.`) && name.endsWith('.json'));
-  } catch {
-    // no heartbeat folder: the hook has never run here
-  }
-  return names
-    .map((name) => readJson(path.join(HEARTBEATS, name), null))
-    .filter((beat) => beat && now - beat.time < 300 && now - beat.time > -5);
+const twoSessions = (command, args) =>
+  `Two sessions ran \`${[command, ...args].slice(0, 2).join(' ')}\` in the last few minutes, and Claude Code didn't give this command its session's id (CLAUDE_CODE_SESSION_ID), so it can't tell which of the guard's heartbeats is its own. Nothing was started. Run it again in a minute.`;
+
+/**
+ * The heartbeat the guard hook left for this very command (subcommand and first argument) in this
+ * session, not another session's for the same words (lib/heartbeat.mjs). Stops when there is none,
+ * or when it can't tell which is its own.
+ */
+function ownHeartbeat(command, args) {
+  const own = ownBeat({ dir: HEARTBEATS, key: beatKey(command, args) });
+  if (!own.beat) throw new Stop(own.why === 'two' ? twoSessions(command, args) : GUARD_MISSING);
+  return own.beat;
 }
 
 /** Stop unless the guard hook ran for this very command. Without it, a run can't be trusted. */
 function requireGuard(command, args) {
   if (process.env.PILOT_NO_GUARD_CHECK === '1') return;
-  if (!heartbeats(command, args).length) throw new Stop(GUARD_MISSING);
+  ownHeartbeat(command, args);
 }
 
 /**
@@ -151,15 +151,9 @@ function requireGuard(command, args) {
  */
 function sessionOf(command, args) {
   if (process.env.PILOT_NO_GUARD_CHECK === '1') return process.env.PILOT_SESSION_ID || 'no-session';
-  const sessions = [...new Set(heartbeats(command, args).map((beat) => beat.session_id))];
-  if (!sessions.length) throw new Stop(GUARD_MISSING);
-  if (sessions.length === 1) {
-    if (!sessions[0]) throw new Stop("The guard hook ran, but its input carried no session id, so the run can't be tied to this session. Nothing was started.");
-    return sessions[0];
-  }
-  const own = process.env.CLAUDE_CODE_SESSION_ID;
-  if (own && sessions.includes(own)) return own;
-  throw new Stop("Two sessions ran this exact command at the same moment, so it isn't clear which one this is. Run it again.");
+  const beat = ownHeartbeat(command, args);
+  if (!beat.session_id) throw new Stop("The guard hook ran, but its input carried no session id, so the run can't be tied to this session. Nothing was started.");
+  return beat.session_id;
 }
 
 /**
@@ -235,9 +229,11 @@ function requireLauncher(command, args, model) {
       return path.resolve(p);
     }
   };
-  const dirs = [...new Set(heartbeats(command, args).map((beat) => beat.project_dir).filter((d) => typeof d === 'string' && d))];
-  if (!dirs.length || dirs.some((d) => real(d) !== real(launcher))) {
-    throw new Stop(`This session was opened in ${dirs.join(', ') || 'a folder the guard did not report'}, and every agent it starts is told that folder and a scratchpad named after it. Runs with a task-runner come from the launcher: open Claude Code in ${launcher} and run /pilot there. Nothing was started.`);
+  // This session's folder, from its own heartbeat: another session's for the same words (a floor's
+  // `prepare <task> floor` from a session opened elsewhere) says nothing of this one.
+  const dir = ownHeartbeat(command, args).project_dir;
+  if (typeof dir !== 'string' || !dir || real(dir) !== real(launcher)) {
+    throw new Stop(`This session was opened in ${typeof dir === 'string' && dir ? dir : 'a folder the guard did not report'}, and every agent it starts is told that folder and a scratchpad named after it. Runs with a task-runner come from the launcher: open Claude Code in ${launcher} and run /pilot there. Nothing was started.`);
   }
 }
 
