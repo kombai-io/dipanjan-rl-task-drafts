@@ -1739,6 +1739,8 @@ function scoreJudging({ state, judging, scorer, scorerLabel, outDir, judgeModel,
   });
   const models = [...new Set(records.flatMap((r) => r.models))];
   const efforts = [...new Set(records.flatMap((r) => r.efforts))];
+  // The effort each judge call was dispatched with (its Agent call's), for the effort check.
+  const dispatched = [...new Set(records.map((r) => r.dispatchedEffort).filter(Boolean))];
   Object.assign(score, {
     task: state.task, variant: '', mode: judging.mode,
     judge: `${judgeModel} → ${models.join(', ') || 'unresolved'}, effort ${judgeEffort} → ${efforts.join(', ') || 'unresolved'}`,
@@ -1752,7 +1754,7 @@ function scoreJudging({ state, judging, scorer, scorerLabel, outDir, judgeModel,
     md.push(`- **${id}** (${answer.verdict}, ${answer.calls?.join(', ')}): ${String(answer.explanation ?? '').replace(/\n/g, ' ')}`);
   }
   writeText(path.join(outDir, 'score.md'), `${md.join('\n')}\n`);
-  return { score, models, efforts };
+  return { score, models, efforts, dispatched };
 }
 
 async function recordDir(state) {
@@ -1776,8 +1778,8 @@ async function recordDir(state) {
     dispatchJudges([...again, ...fresh], { model: state.judgeModel, effort: state.judgeEffort, then: `when they have all returned:  node tools/pilot.mjs record ${state.run}` });
     return;
   }
-  const { score, models, efforts } = scoreJudging({ state, judging, scorer, scorerLabel: 'eval/task/scorer', outDir: evalDir, judgeModel: state.judgeModel, judgeEffort: state.judgeEffort });
-  state.judge = { models, efforts, dispatchedEffort: null };
+  const { score, models, efforts, dispatched } = scoreJudging({ state, judging, scorer, scorerLabel: 'eval/task/scorer', outDir: evalDir, judgeModel: state.judgeModel, judgeEffort: state.judgeEffort });
+  state.judge = { models, efforts, dispatchedEffort: dispatched.length === 1 ? dispatched[0] : null };
   clearActive(state.run);
   for (const call of judging.calls) fs.rmSync(call.dir, { recursive: true, force: true });
   state.status = 'scored';
@@ -1942,7 +1944,8 @@ async function prepareStack({ args, config, efforts, taskConfig, site, promptFil
   say(`  site       ${site.name} (${site.id}), served as a stack: ${Object.keys(stack.origins).join(', ')}`);
   say(`  task       ${provenance.taskPath}/ at ${provenance.taskDirty ? `the working copy (UNCOMMITTED CHANGES, --dirty: every run is marked)` : `${String(provenance.repoCommit ?? '').slice(0, 7)} (committed)`}${provenance.taskRevision ? `, revision ${provenance.taskRevision}` : ''}: ${task.views.length} views${task.hasCaptureScript ? ', a capture script' : ''}${task.hasFunctional ? ', a functional layer' : ''}`);
   say(`  clocks     ${Object.entries(clocks).map(([k, v]) => `${k} ${v}`).join(' · ')} (one stack each)`);
-  say(`  judging    ${judged ? `${judge.mode ?? 'grouped'} mode; scorer ${repoRel(scorerFrom)} (${scorer.rubric.pointsPossible} points)` : 'none: the run is recorded with its evidence and no score'}`);
+  say(`  judging    ${judged ? `${judge.mode ?? 'grouped'} mode, check-judge on ${judge.model ?? config.judgeModel ?? 'opus'} at ${judge.effort ?? efforts.judge} effort; scorer ${repoRel(scorerFrom)} (${scorer.rubric.pointsPossible} points)` : 'none: the run is recorded with its evidence and no score'}`);
+  say(`  effort     ${floor || oracle ? '' : `task-runner ${args.effort} · `}capture ${efforts.capture}${judged ? ` · judge ${judge.effort ?? efforts.judge}` : ''}`);
   say(`  base       ${site.base ? `${base.ref} @ ${base.commit.slice(0, 7)}: ${base.basePathAtRef}, tree ${base.tree.slice(0, 7)}` : `${base.ref} @ ${base.commit.slice(0, 7)}`}${site.packageCommit ? ', shipped as one packaged commit' : ''}`);
   say(`  runs       ${runs.join('\n             ')}`);
   say(`  records    ${repoRel(recordDirFor(home, runs[0]))}${runs.length > 1 ? ' (and the others beside it)' : ''}; workspaces in ${repoRel(RUNS)}/`);

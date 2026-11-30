@@ -336,7 +336,9 @@
         "builder": "task/tests/build/build_judge_calls.py",
         "helpers": [
           "task/tests/build/build_task.py"
-        ]
+        ],
+        "model": "opus",
+        "effort": "medium"
       },
       "scorer": "task/tests/scorer"
     }
