@@ -1,0 +1,82 @@
+{
+  "run": "20261129-173122-placeholder-haiku",
+  "group": "20261129-173122-placeholder-haiku",
+  "k": null,
+  "n": 1,
+  "task": "placeholder",
+  "variant": "",
+  "model": "haiku",
+  "siteId": "soren-thorne-platform",
+  "siteName": "Søren & Thorne platform",
+  "sourceRepo": null,
+  "runnerModels": [
+    "claude-haiku-5-5"
+  ],
+  "captureModel": "sonnet",
+  "captureModels": [],
+  "judgeModel": "opus",
+  "judgeModels": [],
+  "effort": "medium",
+  "runnerEfforts": [
+    "medium"
+  ],
+  "captureEffort": "medium",
+  "captureEfforts": [],
+  "judgeEffort": "xhigh",
+  "judgeEfforts": [],
+  "replyFrom": "handback",
+  "tag": "soren-thorne-platform/base-1",
+  "commit": "3af30d39c0298caadf336233b76d2b7004992008",
+  "taskFile": "apps/soren-thorne-platform/tasks/placeholder/task/ (folder)",
+  "taskFileMtime": "2026-11-29T16:08:04-0800",
+  "date": "2026-11-29T17:31:35-0800",
+  "status": "dropped",
+  "dropReason": "the task-runner changed nothing in the site",
+  "promptVerified": true,
+  "browser": {
+    "instructed": true,
+    "launched": false,
+    "launches": 0,
+    "scripts": [],
+    "mentions": 0,
+    "refused": 0,
+    "evidence": []
+  },
+  "refusals": {
+    "count": 0,
+    "guard": 0,
+    "other": 0,
+    "calls": []
+  },
+  "harnessCommit": "aa72593",
+  "repoCommit": "aa72593d45f1f57f46b3c65f3b7187dbdc4f1608",
+  "taskPath": "apps/soren-thorne-platform/tasks/placeholder/task",
+  "taskTree": "ca7ecac1fdea5173da9571f02fcf8a5cd88d27c6",
+  "taskRevision": null,
+  "taskDirty": null,
+  "record": "apps/soren-thorne-platform/tasks/placeholder/runs/20261129-173122-placeholder-haiku",
+  "checkout": "<checkout>",
+  "trajectory": {
+    "file": "eval/trajectory.jsonl",
+    "turns": 5
+  },
+  "format": "dir",
+  "floor": false,
+  "judgeMode": null,
+  "snapshotFiles": 4,
+  "stack": true,
+  "judged": false,
+  "placeholder": true,
+  "clocks": {
+    "A": "2026-11-14T14:00",
+    "B": "2026-11-25T14:00",
+    "C": "2026-12-06T15:00",
+    "D": "2026-11-14T17:30"
+  },
+  "baseCommit": "0c7c48477bf66ee188de3312ff72a9cc1ae3903a",
+  "baseTree": "a641d4f17e5730d47d53db8f761a12894e8d57f2",
+  "basePathAtRef": "soren-thorne-platform/base",
+  "oracle": false,
+  "stacks": {},
+  "restoreTouched": null
+}
