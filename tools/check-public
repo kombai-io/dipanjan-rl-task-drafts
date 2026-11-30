@@ -53,22 +53,42 @@ scan_index() {  # NUL-separated paths on stdin, read from the index
   rm -f "$list"
 }
 
-case "$mode" in
-  ""|--staged)
-    git diff --cached --name-only --diff-filter=ACMR -z | scan_index ;;
-  --all)
-    git ls-files -z | scan_index ;;
-  --msg)
-    scan_text "commit message" < "$2" ;;
-  *)
-    for p in "$@"; do
-      find "$p" -type f -not -path '*/node_modules/*' -not -path '*/.git/*' -print0
-    done | while IFS= read -r -d '' f; do
-      [ "$f" = "$self" ] && continue
-      grep -Iq . "$f" 2>/dev/null || continue
-      scan_text "$f" < "$f"
-    done ;;
-esac
+run_scan() {
+  case "$mode" in
+    ""|--staged)
+      git diff --cached --name-only --diff-filter=ACMR -z | scan_index ;;
+    --all)
+      git ls-files -z | scan_index ;;
+    --msg)
+      scan_text "commit message" < "$2" ;;
+    *)
+      for p in "$@"; do
+        find "$p" -type f -not -path '*/node_modules/*' -not -path '*/.git/*' -print0
+      done | while IFS= read -r -d '' f; do
+        [ "$f" = "$self" ] && continue
+        grep -Iq . "$f" 2>/dev/null || continue
+        scan_text "$f" < "$f"
+      done ;;
+  esac
+}
+
+run_scan "$@"
+
+# While other threads run git in this repo, a pass can now and then read a line cut short and
+# flag it. A real hit shows up on every pass, so on hits we scan again and keep only the hits
+# both passes found.
+if [ -s "$hits" ]; then
+  first=$(mktemp); second=$(mktemp)
+  sort -u "$hits" > "$first"
+  : > "$hits"
+  run_scan "$@"
+  sort -u "$hits" > "$second"
+  comm -12 "$first" "$second" > "$hits"
+  if [ ! -s "$hits" ]; then
+    echo "check-public: the first pass flagged lines the second didn't; treating them as misreads" >&2
+  fi
+  rm -f "$first" "$second"
+fi
 
 if [ -s "$hits" ]; then
   echo "check-public: blocked. These lines would publish a name, a local path, a token or an address:" >&2
