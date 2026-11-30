@@ -8,9 +8,8 @@ Each task goes through five stages. QUALITY.md has the gates.
    - Done when a fresh export installs, builds, typechecks, lints and passes its tests, and QUALITY.md A6 and A8 pass.
 2. **Design.** Write the update plan, then the brief, facts, capture, scripted checks, rubric, judge prompt and scorer.
    - Done when a tagged revision, `<task>/rN`, is ready for its first run: the brief has passed its cue scan (A2, A6), and a reviewer has read the brief and rubric for cues and plainly unfair checks.
-3. **Pilot.** Start with single exploratory runs, with the floor alongside, and revise the brief and rubric from what they show. Once the rubric settles, build the reference solution, run the oracle, and pass all of section A. Then run groups of 3-5 runs.
-   - No group of 3-5 runs before section A passes.
-   - Done when sections A and B pass on one revision, and the owner freezes it.
+3. **Pilot.** Run the task as often as we need while the brief and rubric change: single runs with the floor first, then groups of 3-5 runs to measure section B. Once the rubric settles, build the reference solution, run the oracle, and pass all of section A.
+   - Done when sections A and B pass on one revision, and the owner freezes it. From then on, nobody runs the task without section A passing.
 4. **Harbor.** Build the package, validate it, calibrate on Harbor, and collect evaluations with trajectories.
    - Done when section C passes.
 5. **Pull request.** Open a `tasks/<task-name>` branch and a pull request on the team's repo.

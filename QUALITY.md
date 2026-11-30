@@ -1,9 +1,11 @@
 # Quality gate
 
-Every task we hand to the team has to pass this gate:
-- section A before any group of 3-5 runs (single exploratory runs can come first);
+Every finished task has to pass this gate:
+- section A before anyone else runs it, for example a teammate running a task we've shared;
 - sections A and B before Harbor packaging;
 - all three sections before a pull request to the team's repo.
+
+While we design a task and its rubric, we run it as often as we need to learn. The checks guide each revision, and the task has to pass them before we freeze it.
 
 Every run reports against it. "How runs report", at the end, says how.
 
@@ -20,9 +22,9 @@ Each check says where its bar comes from: **Owner** is the repo owner's bar, **L
   - **guard:** a deduction when it fires.
 - **Positive checks:** the binary, 3-level and set checks. B1-B4 are measured on these. A guard that doesn't fire isn't a pass, so we report guards on their own, with how often each one fired.
 
-## A. Before group runs
+## A. The task files, sizes and anchors
 
-We check these once per task revision. A task that fails any of them gets no group runs. Single exploratory runs can start earlier, once the brief has passed A2 and A6.
+We check these once per task revision. During design they guide the next revision. Once the task is finished, a task that fails any of them doesn't get run.
 
 ### A1. Rubric size (Owner, Lab)
 
