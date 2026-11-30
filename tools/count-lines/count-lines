@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""Count a base's strict size, or a change's size (QUALITY.md A8 and A9).
+
+    tools/count-lines base <base>
+    tools/count-lines change <base> <patch>
+
+<base> is a folder, or a git tree-ish of this repo: `<rev>:<path>`, or a base tag
+(`<app>/base-N`), whose folder is found at `apps/<app>/base` or, in older tags, `<app>/base`.
+<patch> is a git diff that applies with `git apply` from the base's root.
+
+What counts: TS, TSX, CSS and SQL, without tests, seeds, lockfiles, generated files or i18n
+JSON (JSON isn't counted at all), on code formatted with Prettier 3 at 100 columns, using the
+tree's own Prettier config otherwise. The base is cloc's code lines. A change is the lines
+added plus removed (git's numstat, renames counted as a removal and an addition), reported
+as is and ignoring whitespace (-w).
+
+Nothing is written inside the repo: the exports and Prettier's output go to a temporary
+folder, and the cache (cloc, and Prettier if it has to be installed) to $COUNT_LINES_CACHE,
+or ~/.cache/count-lines. README.md beside this script says how to supply cloc.
+"""
+
+import argparse
+import collections
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import subprocess
+import sys
+import tempfile
+
+CLOC_VERSION = "2.06"
+CLOC_SHA256 = "ed9fbdd081a2ceb933ea490b3c1cfacc87d3898ae2650d0d6756439695a836c8"
+PRETTIER = "3.10.1"
+PRETTIER_SQL = "0.20.0"
+PRINT_WIDTH = "100"
+
+SUFFIXES = {".ts", ".tsx", ".css", ".sql"}
+SKIP_PARTS = {"node_modules", "dist", "build", "coverage", "seed", "seeds", "generated", ".local"}
+TEST_PARTS = {"tests", "test", "__tests__", "__fixtures__", "fixtures"}
+GENERATED_MARKS = (".generated.", ".gen.", ".min.")
+TEST_MARKS = (".test.", ".spec.")
+TEST_PREFIXES = ("playwright.config.", "vitest.config.")
+
+CACHE = Path(os.environ.get("COUNT_LINES_CACHE")
+             or Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "count-lines")
+REPO = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True,
+                           text=True, cwd=Path(__file__).resolve().parent).stdout.strip())
+
+
+def fail(message):
+    sys.exit("count-lines: " + message)
+
+
+def run(args, **kwargs):
+    return subprocess.run(args, check=True, **kwargs)
+
+
+def kind(path):
+    """'code' if the path counts, 'test' for a test file in a counted language, else None."""
+    p = PurePosixPath(path)
+    if p.suffix.lower() not in SUFFIXES or SKIP_PARTS.intersection(p.parts):
+        return None
+    if any(mark in p.name for mark in GENERATED_MARKS):
+        return None
+    if (TEST_PARTS.intersection(p.parts) or p.name.startswith(TEST_PREFIXES)
+            or any(mark in p.name for mark in TEST_MARKS)):
+        return "test"
+    return "code"
+
+
+def counted(path):
+    return kind(path) == "code"
+
+
+# ---------- Tools ----------
+
+def cloc():
+    path = Path(os.environ.get("CLOC") or CACHE / f"cloc-{CLOC_VERSION}.pl")
+    if not path.is_file():
+        fail(f"cloc {CLOC_VERSION} isn't at {path}. Set CLOC, or put it there "
+             "(see tools/count-lines/README.md).")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != CLOC_SHA256:
+        fail(f"{path} isn't the pinned cloc {CLOC_VERSION} (sha256 {digest}).")
+    return path
+
+
+def prettier_home():
+    """A node_modules folder holding Prettier 3 and prettier-plugin-sql."""
+    given = os.environ.get("COUNT_LINES_NODE_MODULES")
+    home = Path(given) if given else CACHE / "node" / "node_modules"
+    if not (home / "prettier" / "package.json").is_file():
+        if given:
+            fail(f"no Prettier in {home}")
+        print(f"Installing Prettier {PRETTIER} and prettier-plugin-sql {PRETTIER_SQL} "
+              f"into {home.parent}", file=sys.stderr)
+        home.parent.mkdir(parents=True, exist_ok=True)
+        run(["npm", "install", "--silent", "--no-audit", "--no-fund", "--prefix", str(home.parent),
+             f"prettier@{PRETTIER}", f"prettier-plugin-sql@{PRETTIER_SQL}"])
+    version = json.loads((home / "prettier" / "package.json").read_text())["version"]
+    if not version.startswith("3."):
+        fail(f"Prettier in {home} is {version}, not 3.x")
+    if not (home / "prettier-plugin-sql" / "package.json").is_file():
+        fail(f"no prettier-plugin-sql in {home}")
+    return home, version
+
+
+def format_tree(root, paths, home):
+    """Formats the counted files in place, with the tree's config at 100 columns."""
+    paths = [p for p in paths if counted(p) and (root / p).is_file()]
+    for start in range(0, len(paths), 400):
+        result = subprocess.run(
+            ["node", str(home / "prettier" / "bin" / "prettier.cjs"),
+             "--plugin=" + str(home / "prettier-plugin-sql" / "lib" / "index.cjs"),
+             "--language=postgresql", "--print-width", PRINT_WIDTH, "--log-level", "warn",
+             "--write", *paths[start:start + 400]],
+            cwd=root, capture_output=True, text=True)
+        if result.returncode not in (0, 2):
+            fail("Prettier failed:\n" + result.stderr)
+        if result.returncode == 2:
+            print("count-lines: Prettier couldn't parse some files; they're counted as they are:\n"
+                  + result.stderr.strip(), file=sys.stderr)
+
+
+# ---------- Exporting a base ----------
+
+def tree_ish(name):
+    """A git tree-ish for `name`, or None if it isn't one."""
+    def exists(spec):
+        spec = spec if ":" in spec else spec + "^{tree}"
+        found = subprocess.run(["git", "-C", str(REPO), "cat-file", "-t", spec],
+                               capture_output=True, text=True)
+        return found.returncode == 0 and found.stdout.strip() == "tree"
+    if ":" in name:
+        return name if exists(name) else None
+    if not exists(name):
+        return None
+    app = name.split("/")[0]
+    for folder in (f"apps/{app}/base", f"{app}/base"):
+        if exists(f"{name}:{folder}"):
+            return f"{name}:{folder}"
+    fail(f"{name} has no base folder at apps/{app}/base or {app}/base")
+
+
+def export(base, into):
+    """Copies the base's tree into `into` and returns its file paths, relative and POSIX."""
+    into.mkdir(parents=True)
+    folder = Path(base)
+    spec = None if folder.is_dir() else tree_ish(base)
+    if spec:
+        archive = subprocess.Popen(["git", "-C", str(REPO), "archive", "--format=tar", spec],
+                                   stdout=subprocess.PIPE)
+        run(["tar", "-x", "-C", str(into)], stdin=archive.stdout)
+        if archive.wait() != 0:
+            fail(f"git archive {spec} failed")
+        return sorted(str(p.relative_to(into).as_posix()) for p in into.rglob("*") if p.is_file())
+    if not folder.is_dir():
+        fail(f"{base} is neither a folder nor a tree-ish of this repo")
+    listing = subprocess.run(["git", "-C", str(folder), "ls-files", "-z", "--cached", "--others",
+                              "--exclude-standard", "."], capture_output=True)
+    if listing.returncode == 0:
+        names = [n for n in listing.stdout.decode().split("\0") if n]
+    else:
+        names = [str(p.relative_to(folder).as_posix()) for p in folder.rglob("*")
+                 if p.is_file() and not {"node_modules", ".git"}.intersection(p.parts)]
+    for name in names:
+        source = folder / name
+        if source.is_file() and not source.is_symlink():
+            (into / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, into / name)
+    return sorted(n for n in names if (into / n).is_file())
+
+
+def workspaces(root):
+    try:
+        listed = json.loads((root / "package.json").read_text()).get("workspaces", [])
+    except (OSError, ValueError):
+        listed = []
+    if isinstance(listed, dict):
+        listed = listed.get("packages", [])
+    found = set()
+    for pattern in listed:
+        found.update(str(p.relative_to(root).as_posix()) for p in root.glob(pattern) if p.is_dir())
+    return sorted(found, key=lambda w: (-len(w), w))
+
+
+def area(path, spaces):
+    return next((w for w in spaces if path.startswith(w + "/")), "(root)")
+
+
+def area_order(spaces):
+    return sorted(spaces) + ["(root)"]
+
+
+# ---------- Commands ----------
+
+def count_base(args, scratch):
+    root = scratch / "base"
+    paths = export(args.base, root)
+    home, version = prettier_home()
+    format_tree(root, paths, home)
+    files = [p for p in paths if counted(p)]
+    listing = scratch / "sources"
+    listing.write_text("\n".join(files) + "\n")
+    output = subprocess.check_output(
+        ["perl", str(cloc()), "--json", "--quiet", "--timeout=120", "--skip-uniqueness",
+         "--by-file", "--list-file=" + str(listing)],
+        cwd=root, env={**os.environ, "TMPDIR": str(scratch)})
+    report = json.loads(output)
+    spaces = workspaces(root)
+    code = collections.Counter()
+    count = collections.Counter()
+    for name, row in report.items():
+        if name in ("header", "SUM"):
+            continue
+        group = area(name.removeprefix("./"), spaces)
+        code[group] += row["code"]
+        count[group] += 1
+    print(f"Base: {args.base} (Prettier {version}, cloc {CLOC_VERSION})")
+    print(f'{"workspace":<24} {"files":>6} {"strict":>8}')
+    for group in area_order(spaces):
+        if count[group]:
+            print(f"{group:<24} {count[group]:6d} {code[group]:8d}")
+    total = report["SUM"]["code"]
+    print(f'{"total":<24} {sum(count.values()):6d} {total:8d}')
+    if total != sum(code.values()):
+        fail("cloc's total doesn't match its files")
+
+
+def numstat(root, *flags):
+    output = subprocess.check_output(["git", "-C", str(root), "diff", "--cached", "--numstat",
+                                      "--no-renames", "-z", *flags])
+    rows = {}
+    for record in output.decode().split("\0"):
+        if not record:
+            continue
+        added, removed, path = record.split("\t", 2)
+        rows[path] = (0, 0) if added == "-" else (int(added), int(removed))
+    return rows
+
+
+def count_change(args, scratch):
+    patch = Path(args.patch).resolve()
+    if not patch.is_file():
+        fail(f"no patch at {args.patch}")
+    root = scratch / "tree"
+    paths = export(args.base, root)
+    home, version = prettier_home()
+    git = ["git", "-C", str(root), "-c", "user.name=count-lines", "-c",
+           "user.email=count-lines@example.com", "-c", "core.autocrlf=false"]
+    run(git + ["init", "-q"])
+    format_tree(root, paths, home)
+    run(git + ["add", "-A"])
+    run(git + ["commit", "-q", "--no-verify", "-m", "base"])
+    applied = subprocess.run(git + ["apply", "--whitespace=nowarn", str(patch)],
+                             capture_output=True, text=True)
+    if applied.returncode:
+        fail("the patch doesn't apply to the base:\n" + applied.stderr)
+    run(git + ["add", "-A"])
+    touched = subprocess.check_output(git + ["diff", "--cached", "--name-only", "-z",
+                                             "--diff-filter=AM"]).decode().split("\0")
+    format_tree(root, [t for t in touched if t], home)
+    run(git + ["add", "-A"])
+
+    plain, ignoring = numstat(root), numstat(root, "-w")
+    spaces = workspaces(root)
+    totals = {"code": collections.Counter(), "w": collections.Counter()}
+    by_area = collections.defaultdict(collections.Counter)
+    left_out = collections.defaultdict(collections.Counter)
+    for path, (added, removed) in plain.items():
+        what = kind(path)
+        if what != "code":
+            label = ("tests" if what == "test" else
+                     "translations (JSON)" if "/i18n/" in path and path.endswith(".json") else
+                     "other files")
+            left_out[label].update(files=1, added=added, removed=removed)
+            continue
+        w_added, w_removed = ignoring.get(path, (0, 0))
+        group = area(path, spaces)
+        by_area[group].update(files=1, added=added, removed=removed, w_added=w_added,
+                              w_removed=w_removed)
+        totals["code"].update(added=added, removed=removed)
+        totals["w"].update(added=w_added, removed=w_removed)
+
+    def changed(c, prefix=""):
+        return c[prefix + "added"] + c[prefix + "removed"]
+
+    print(f"Change: {args.patch} on {args.base} (Prettier {version})")
+    print(f'{"workspace":<24} {"files":>6} {"added":>7} {"removed":>8} {"changed":>8} '
+          f'{"-w changed":>11}')
+    for group in area_order(spaces):
+        c = by_area.get(group)
+        if c:
+            print(f"{group:<24} {c['files']:6d} {c['added']:7d} {c['removed']:8d} "
+                  f"{changed(c):8d} {changed(c, 'w_'):11d}")
+    code, w = totals["code"], totals["w"]
+    files = sum(c["files"] for c in by_area.values())
+    print(f'{"total":<24} {files:6d} {code["added"]:7d} {code["removed"]:8d} '
+          f'{changed(code):8d} {changed(w):11d}')
+    print(f"\nChanged: {changed(code)} (+{code['added']}/-{code['removed']}); "
+          f"ignoring whitespace: {changed(w)} (+{w['added']}/-{w['removed']}).")
+    if left_out:
+        print("Not counted: " + "; ".join(
+            f"{label} {c['files']} files +{c['added']}/-{c['removed']}"
+            for label, c in sorted(left_out.items())) + ".")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--keep", action="store_true", help="keep the scratch folder")
+    commands = parser.add_subparsers(dest="command", required=True)
+    base = commands.add_parser("base", help="the base's strict size (A8)")
+    base.add_argument("base")
+    change = commands.add_parser("change", help="a patch's change size on a base (A9)")
+    change.add_argument("base")
+    change.add_argument("patch")
+    args = parser.parse_args()
+    if args.command == "base":
+        cloc()  # fail early if it's missing
+    scratch = Path(tempfile.mkdtemp(prefix="count-lines-"))
+    try:
+        (count_base if args.command == "base" else count_change)(args, scratch)
+    finally:
+        if args.keep:
+            print(f"Scratch kept at {scratch}", file=sys.stderr)
+        else:
+            shutil.rmtree(scratch, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()
