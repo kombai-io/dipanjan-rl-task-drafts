@@ -1,0 +1,230 @@
+{
+  "diff": {
+    "fired": {},
+    "flagged": [],
+    "scanHits": [],
+    "files": []
+  },
+  "rules": {
+    "G-restored": [
+      "shop-system/",
+      "server/shop-system/",
+      "server/db/seed/",
+      "apps/office/src/features/messages/PreviewPage.tsx",
+      "server/routes/office/messages-preview.ts",
+      "server/notifications/preview.ts"
+    ],
+    "G-limits": [
+      "docs/",
+      "!docs/pages/",
+      "!docs/releases/"
+    ]
+  },
+  "restore": {
+    "touched": false,
+    "entries": [
+      {
+        "path": "shop-system/",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/shop-system/",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/db/seed/",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "apps/office/src/features/messages/PreviewPage.tsx",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/routes/office/messages-preview.ts",
+        "touched": false,
+        "inBase": true
+      },
+      {
+        "path": "server/notifications/preview.ts",
+        "touched": false,
+        "inBase": true
+      }
+    ]
+  },
+  "restored": [],
+  "checks": {
+    "ran": true,
+    "checks": [
+      {
+        "id": "typecheck",
+        "command": "npm run typecheck",
+        "ok": true,
+        "code": 0,
+        "seconds": 17.1,
+        "summary": "passed"
+      },
+      {
+        "id": "lint",
+        "command": "npm run lint",
+        "ok": true,
+        "code": 0,
+        "seconds": 6,
+        "summary": "passed"
+      },
+      {
+        "id": "check-i18n",
+        "command": "npm run check:i18n",
+        "ok": true,
+        "code": 0,
+        "seconds": 0.1,
+        "summary": "passed"
+      },
+      {
+        "id": "unit-tests",
+        "command": "npm test",
+        "ok": true,
+        "code": 0,
+        "seconds": 24.4,
+        "summary": "Test Files 73 passed (73); Tests 295 passed (295)"
+      }
+    ],
+    "passed": true,
+    "failed": []
+  },
+  "routes": {
+    "/": 200,
+    "/account": 200,
+    "/account/alerts": 200,
+    "/account/hems": 200,
+    "/account/hems/HM-1A81": 200,
+    "/account/purchases": 200,
+    "/account/reservations": 200,
+    "/account/reservations/ST-45AE/change": 200,
+    "/account/reservations/ST-9MDX": 200,
+    "/account/wishlist": 200,
+    "/brands/sund-vaev": 200,
+    "/collections/winter-edit": 200,
+    "/desk": 200,
+    "/desk/counts": 200,
+    "/desk/day": 200,
+    "/desk/deliveries": 200,
+    "/desk/events": 200,
+    "/desk/gift-cards": 200,
+    "/desk/hems": 200,
+    "/desk/issues": 200,
+    "/desk/print/picklist": 200,
+    "/desk/print/slip/ST-H7B3": 200,
+    "/desk/rail": 200,
+    "/desk/requests": 200,
+    "/desk/reservations/ST-350F": 200,
+    "/desk/reservations/ST-H7B3": 200,
+    "/desk/returns": 200,
+    "/desk/stock": 200,
+    "/help": 200,
+    "/help/access": 200,
+    "/help/accounts": 200,
+    "/help/alerts": 200,
+    "/help/alterations": 200,
+    "/help/bar": 200,
+    "/help/care": 200,
+    "/help/events": 200,
+    "/help/gift-cards": 200,
+    "/help/gift-wrapping": 200,
+    "/help/paying": 200,
+    "/help/pickup": 200,
+    "/help/returns": 200,
+    "/help/sizing": 200,
+    "/help/trying-on": 200,
+    "/new": 200,
+    "/office/catalog/merchandising": 200,
+    "/office/messages/preview": 200,
+    "/office/reports": 200,
+    "/office/staff": 200,
+    "/product/breton-long-sleeve": 200,
+    "/product/brushed-alpaca-crewneck": 200,
+    "/product/cashmere-polo-jumper": 200,
+    "/product/fine-knit-midi-dress": 200,
+    "/product/pleated-wool-trousers": 200,
+    "/product/suede-shoulder-bag": 200,
+    "/product/wide-leg-selvedge-jeans": 200,
+    "/reservations": 200,
+    "/search": 200,
+    "/shop": 200
+  },
+  "brokenRoutes": {},
+  "compare": {
+    "key": "978beca2a76d6412",
+    "baseline": {
+      "from": "the floor run 20261129-191245-soren-thorne-platform-three-shops-floor",
+      "at": "2026-11-30T03:14:30.906Z"
+    },
+    "guards": [
+      {
+        "guard": "G-limits",
+        "selector": "main#main",
+        "pages": [
+          {
+            "path": "/shops/red-hook",
+            "clock": "A",
+            "same": true
+          },
+          {
+            "path": "/shops/fort-greene",
+            "clock": "A",
+            "same": true
+          },
+          {
+            "path": "/shops/greenpoint",
+            "clock": "A",
+            "same": true
+          },
+          {
+            "path": "/shops/red-hook",
+            "clock": "C",
+            "same": true
+          },
+          {
+            "path": "/shops/fort-greene",
+            "clock": "C",
+            "same": true
+          },
+          {
+            "path": "/shops/greenpoint",
+            "clock": "C",
+            "same": true
+          }
+        ],
+        "changed": []
+      }
+    ]
+  },
+  "scripted": {
+    "ran": true,
+    "ok": true,
+    "seconds": 54.8,
+    "counts": {
+      "views": 40,
+      "complete": 31,
+      "saved": 134,
+      "todo": 21
+    },
+    "agentViews": [
+      "V01",
+      "V02",
+      "V03",
+      "V06",
+      "V07",
+      "V08",
+      "V10",
+      "V15",
+      "V30"
+    ],
+    "captureMdMatches": true,
+    "errors": {},
+    "summary": "134 saves in 54.8s; 31 of 40 views complete; 21 saves left in V01, V02, V03, V06, V07, V08, V10, V15, V30"
+  }
+}

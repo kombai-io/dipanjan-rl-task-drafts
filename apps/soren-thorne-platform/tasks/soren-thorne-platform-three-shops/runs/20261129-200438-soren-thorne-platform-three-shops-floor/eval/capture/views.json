@@ -1,0 +1,192 @@
+{
+  "V01": {
+    "status": "captured",
+    "notOffered": [
+      "shop menu",
+      "choosing Greenpoint in a menu",
+      "stored shop after choosing"
+    ],
+    "note": "The header shows the selected shop only as plain text, 'Fort Greene, Brooklyn'; clicking it opens nothing. No menu, select or shop button in the header."
+  },
+  "V02": {
+    "status": "captured",
+    "notOffered": [
+      "shop menu"
+    ],
+    "note": "Same header as V01 at clock C; shop name is plain text."
+  },
+  "V03": {
+    "status": "captured",
+    "notOffered": [
+      "shop menu"
+    ],
+    "note": "Same header as V01 at clock B; shop name is plain text."
+  },
+  "V04": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V05": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V06": {
+    "status": "captured",
+    "notOffered": [
+      "control that reveals more pieces"
+    ],
+    "note": "All 47 cards are on the page, which ends '1-47 OF 47'."
+  },
+  "V07": {
+    "status": "captured",
+    "notOffered": [
+      "further pages of the S listing",
+      "wide-leg selvedge jeans card on the S listing"
+    ],
+    "note": "S listing shows 27 cards, '1-27 OF 27'; &page=2 shows the same 27. Only cropped-selvedge-jeans and cotton-drill-wide-trousers are on it; no wide-leg selvedge jeans card, so V07-jeans and V07-jeans-s were not taken."
+  },
+  "V08": {
+    "status": "captured",
+    "notOffered": [
+      "further pages of the S listing"
+    ],
+    "note": "S listing at C shows 16 cards with no page links; &page=2 shows the same 16."
+  },
+  "V09": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V10": {
+    "status": "not-reached",
+    "notOffered": [
+      "alpaca-m-<shop>: the product page shows only the current shop (Fort Greene) and has no shop choice of its own"
+    ],
+    "note": "The four adds could not be done. On each page the 'Add to pickup cart' button is disabled once the stock check has finished: polo XS ('XS isn't on the rail right now.'), jeans S ('S isn't on the rail right now.'), alpaca M ('M isn't on the rail right now.'). The suede bag at red-hook shows no sizes and a disabled 'Sold out' button. No drawer opened, the cart stayed empty, and nothing was saved for add-polo-xs, add-jeans-s, add-bag, add-alpaca-m or their lines."
+  },
+  "V11": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V12": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V13": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V14": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V15": {
+    "status": "captured",
+    "notOffered": [
+      "c3-switched: the drawer has no control to collect a piece at another shop; lines show only size, quantity, Remove and price"
+    ],
+    "note": "Only c3-switched was left for this part; the script's c1-c4 saves were not touched."
+  },
+  "V16": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V17": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V18": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V19": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V20": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V21": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V22": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V23": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V24": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V25": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V26": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V27": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V28": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V29": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V30": {
+    "status": "captured",
+    "notOffered": [
+      "stock-polo-detail: searching 'polo' goes straight to the piece (URL gains piece=cashmere-polo-jumper); the result has no link or button for the polo, so there is no separate own view to open beyond the stock-polo page"
+    ],
+    "note": "No new saves; stock and stock-polo were made by the script."
+  },
+  "V31": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V32": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V33": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V34": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V35": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V36": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V37": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V38": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V39": {
+    "status": "captured",
+    "notOffered": []
+  },
+  "V40": {
+    "status": "captured",
+    "notOffered": []
+  }
+}

@@ -1,0 +1,40 @@
+
+> soren-and-thorne@0.1.0 typecheck
+> npm run typecheck --workspaces
+
+
+> @st/web@0.1.0 typecheck
+> tsc -p tsconfig.json
+
+
+> @st/desk@0.1.0 typecheck
+> tsc -p tsconfig.json
+
+
+> @st/office@0.1.0 typecheck
+> tsc -p tsconfig.json
+
+
+> @st/shared@0.1.0 typecheck
+> tsc -p tsconfig.json
+
+
+> @st/ui@0.1.0 typecheck
+> tsc -p tsconfig.json
+
+
+> @st/legacy-ui@0.1.0 typecheck
+> tsc -p tsconfig.json
+
+
+> @st/server@0.1.0 typecheck
+> tsc -p tsconfig.json
+
+
+> @st/shop-system@0.1.0 typecheck
+> tsc -p tsconfig.json
+
+
+> @st/messaging@0.1.0 typecheck
+> tsc -p tsconfig.json
+

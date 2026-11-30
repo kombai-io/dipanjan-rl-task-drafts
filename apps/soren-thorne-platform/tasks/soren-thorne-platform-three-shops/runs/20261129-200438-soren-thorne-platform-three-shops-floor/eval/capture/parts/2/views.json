@@ -1,0 +1,7 @@
+{
+  "V10": {
+    "status": "not-reached",
+    "notOffered": ["alpaca-m-<shop>: the product page shows only the current shop (Fort Greene) and has no shop choice of its own"],
+    "note": "The four adds could not be done. On each page the 'Add to pickup cart' button is disabled once the stock check has finished: polo XS ('XS isn't on the rail right now.'), jeans S ('S isn't on the rail right now.'), alpaca M ('M isn't on the rail right now.'). The suede bag at red-hook shows no sizes and a disabled 'Sold out' button. No drawer opened, the cart stayed empty, and nothing was saved for add-polo-xs, add-jeans-s, add-bag, add-alpaca-m or their lines."
+  }
+}

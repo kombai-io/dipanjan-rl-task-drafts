@@ -1,0 +1,128 @@
+{
+  "run": "20261129-200438-soren-thorne-platform-three-shops-floor",
+  "group": "20261129-200438-soren-thorne-platform-three-shops-floor",
+  "k": null,
+  "n": 1,
+  "task": "soren-thorne-platform-three-shops",
+  "variant": "",
+  "model": "floor",
+  "siteId": "soren-thorne-platform",
+  "siteName": "Søren & Thorne platform",
+  "sourceRepo": null,
+  "runnerModels": [],
+  "captureModel": "sonnet",
+  "captureModels": [],
+  "judgeModel": "opus",
+  "judgeModels": [],
+  "effort": "medium",
+  "runnerEfforts": [],
+  "captureEffort": "medium",
+  "captureEfforts": [],
+  "judgeEffort": "medium",
+  "judgeEfforts": [],
+  "replyFrom": null,
+  "tag": "soren-thorne-platform/base-1",
+  "commit": "8e9477b7d603cef8a3c5f13db9da49f3bb1c1623",
+  "taskFile": "apps/soren-thorne-platform/tasks/soren-thorne-platform-three-shops/task/ (folder)",
+  "taskFileMtime": "2026-11-29T20:00:19-0800",
+  "date": "2026-11-29T20:04:46-0800",
+  "status": "dropped",
+  "dropReason": "capture failed twice",
+  "promptVerified": null,
+  "browser": null,
+  "refusals": null,
+  "harnessCommit": "e6574fb",
+  "repoCommit": "e6574fb62af17538dbb21126fb406af1d215fbb3",
+  "taskPath": "apps/soren-thorne-platform/tasks/soren-thorne-platform-three-shops/task",
+  "taskTree": "ad0c66b7b0403d7dff58ed1ba67932d62330ef41",
+  "taskRevision": "soren-thorne-platform-three-shops/r1",
+  "taskDirty": null,
+  "record": "apps/soren-thorne-platform/tasks/soren-thorne-platform-three-shops/runs/20261129-200438-soren-thorne-platform-three-shops-floor",
+  "checkout": "<checkout>",
+  "trajectory": null,
+  "format": "dir",
+  "floor": true,
+  "judgeMode": "grouped",
+  "snapshotFiles": 52,
+  "stack": true,
+  "judged": true,
+  "placeholder": false,
+  "clocks": {
+    "A": "2026-11-14T14:00",
+    "B": "2026-11-25T14:00",
+    "C": "2026-12-06T15:00",
+    "D": "2026-11-14T17:30"
+  },
+  "baseCommit": "0c7c48477bf66ee188de3312ff72a9cc1ae3903a",
+  "baseTree": "a641d4f17e5730d47d53db8f761a12894e8d57f2",
+  "basePathAtRef": "soren-thorne-platform/base",
+  "oracle": false,
+  "captureWithoutAgents": null,
+  "stacks": {
+    "A": {
+      "ports": [
+        59700,
+        59701,
+        59702,
+        59703,
+        59704,
+        59705
+      ],
+      "readySeconds": 7.7,
+      "clockCheck": {
+        "expected": "2026-11-14T19:00:00.000Z",
+        "got": "2026-11-14T19:00:00.000Z",
+        "ok": true
+      }
+    },
+    "B": {
+      "ports": [
+        59706,
+        59707,
+        59708,
+        59709,
+        59710,
+        59711
+      ],
+      "readySeconds": 7.7,
+      "clockCheck": {
+        "expected": "2026-11-25T19:00:00.000Z",
+        "got": "2026-11-25T19:00:00.000Z",
+        "ok": true
+      }
+    },
+    "C": {
+      "ports": [
+        59712,
+        59713,
+        59714,
+        59715,
+        59716,
+        59717
+      ],
+      "readySeconds": 7.7,
+      "clockCheck": {
+        "expected": "2026-12-06T20:00:00.000Z",
+        "got": "2026-12-06T20:00:00.000Z",
+        "ok": true
+      }
+    },
+    "D": {
+      "ports": [
+        59718,
+        59719,
+        59720,
+        59721,
+        59722,
+        59723
+      ],
+      "readySeconds": 7.7,
+      "clockCheck": {
+        "expected": "2026-11-14T22:30:00.000Z",
+        "got": "2026-11-14T22:30:00.000Z",
+        "ok": true
+      }
+    }
+  },
+  "restoreTouched": false
+}
