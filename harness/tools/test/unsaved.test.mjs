@@ -1,14 +1,15 @@
 // The saves a capture agent didn't make: each part's views.json lists them ("unsaved"), each with
 // whether the design offers the step and why. A view an agent marked not-reached counts as captured
 // only when every save it didn't make is not offered and has a reason, and every save the task's
-// script still finds missing is among them. Logs written before the list are read from their prose,
-// never without a stated reason.
+// script still finds missing is among them. A save said to be not offered only in a log's prose
+// sends its part back once for the list and evidence; the second time it is taken, never without a
+// stated reason, and flagged.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { mergeCaptureLogs, namesSave, settleView, unsavedOf } from '../lib/v3/scripted.mjs';
+import { mergeCaptureLogs, namesSave, settleView, unsavedOf, writeRetryNote } from '../lib/v3/scripted.mjs';
 import { captureBriefV3 } from '../lib/v3/briefs.mjs';
 
 let base;
@@ -126,14 +127,52 @@ const V10_LEFT = ['V10-alpaca-m-<shop>', 'V10-add-polo-xs', 'V10-add-polo-xs-lin
 test("prose: a notOffered '<save>: <reason>' and a 'Not saved:' line with the view's note read as not offered", () => {
   const unsaved = unsavedOf('V10', V10_LOG, V10_MD);
   assert.deepEqual(unsaved.map((u) => [u.save, u.from]), [['V10-alpaca-m-<shop>', 'notOffered'], ['V10-add-polo-xs', 'prose'], ['V10-add-polo-xs-lines', 'prose'], ['V10-add-bag', 'prose']]);
-  const settled = settleView('V10', V10_LOG, V10_MD, V10_LEFT);
+  // Once the part has been sent back for the list (proseAccepted), they are taken, and named.
+  const settled = settleView('V10', V10_LOG, V10_MD, V10_LEFT, { proseAccepted: true });
   assert.equal(settled.status, 'captured');
+  assert.equal(settled.unsavedProblems, undefined);
   assert.equal(settled.notOffered.length, 4, 'the alpaca entry is not repeated');
   assert.match(settled.notOffered[1], /^V10-add-polo-xs: The four adds could not be done\. .* \(read from the capture log's prose\)$/);
+  assert.deepEqual(settled.proseAccepted, V10_LEFT);
+});
+
+test('prose, the first time: each save said to be not offered only in prose blocks, asking for the unsaved list and evidence', () => {
+  const first = settleView('V10', V10_LOG, V10_MD, V10_LEFT);
+  assert.equal(first.status, 'not-reached');
+  assert.equal(first.statusAsLogged, undefined, 'logged not-reached, and still not-reached');
+  assert.deepEqual(first.unsavedProblems.map((p) => p.split(' ')[0]), V10_LEFT);
+  assert.match(first.unsavedProblems[0], /^V10-alpaca-m-<shop> \(not offered, but said only in the view's notOffered, not in its `unsaved` list: .*evidence \(a screenshot or the page's text saved of that state\)\)$/);
+  assert.match(first.unsavedProblems[1], /^V10-add-polo-xs \(not offered, but said only in your capture\.md's prose, not in its `unsaved` list: /);
+  assert.deepEqual(first.notOffered, V10_LOG.notOffered, 'nothing is added for the judges while it blocks');
+  assert.equal(first.proseAccepted, undefined);
+  // A view logged captured with only prose for its missing saves blocks too.
+  const captured = settleView('V10', { ...V10_LOG, status: 'captured' }, V10_MD, V10_LEFT);
+  assert.equal(captured.status, 'not-reached');
+  assert.equal(captured.statusAsLogged, 'captured');
+  // The part's retry note says so, save by save (stage reads each problem as "<save> (<why>)").
+  const brief = path.join(base, 'prose-retry', 'BRIEF.md');
+  fs.mkdirSync(path.dirname(brief), { recursive: true });
+  fs.writeFileSync(brief, '# Capture part 2\n');
+  const issues = first.unsavedProblems.map((w) => {
+    const [, save, why] = /^(\S+) \((.*)\)$/.exec(w);
+    return `\`${save}\`: ${why}.`;
+  });
+  writeRetryNote(brief, { attempt: 2, issues });
+  const note = fs.readFileSync(brief, 'utf8');
+  assert.match(note, /- `V10-add-bag`: not offered, but said only in your capture\.md's prose, not in its `unsaved` list: list it there with `"offered"`, a reason and evidence \(a screenshot or the page's text saved of that state\)\./);
+  assert.match(note, /# Capture part 2/);
+});
+
+test('prose: a save in the unsaved list is held to the list rule whatever the attempt; only prose is let through after the retry', () => {
+  const listed = { status: 'captured', unsaved: [{ save: 'V10-add-bag', offered: false, reason: 'disabled' }], notOffered: [] };
+  assert.match(settleView('V10', listed, [], ['V10-add-bag'], { proseAccepted: true }).unsavedProblems[0], /no evidence/);
 });
 
 test('prose: a save named with no reason anywhere never counts as not offered', () => {
-  const settled = settleView('V10', { status: 'not-reached', notOffered: [] }, V10_MD, V10_LEFT);
+  const first = settleView('V10', { status: 'not-reached', notOffered: [] }, V10_MD, V10_LEFT);
+  assert.equal(first.status, 'not-reached');
+  assert.ok(first.unsavedProblems.slice(1).every((p) => /said only in your capture\.md's prose/.test(p)));
+  const settled = settleView('V10', { status: 'not-reached', notOffered: [] }, V10_MD, V10_LEFT, { proseAccepted: true });
   assert.equal(settled.status, 'not-reached');
   assert.equal(settled.unsavedProblems.length, 4);
   assert.ok(settled.unsavedProblems.every((p) => /no reason given/.test(p)));
@@ -157,12 +196,19 @@ test("merge: the part's not-reached V10 is captured in eval/capture/views.json w
   write('capture/parts/2/capture.md', `# Log\n\n${V10_MD.join('\n')}\n`);
   write('capture/parts/2/views.json', JSON.stringify({ V10: V10_LOG }));
   const parts = [{ n: 2, views: ['V10'], brief: path.join(evalDir, 'capture', 'parts', '2', 'BRIEF.md') }];
+  const read = () => JSON.parse(fs.readFileSync(path.join(evalDir, 'capture', 'views.json'), 'utf8'));
+  // The first stage: the log's prose isn't the list, so V10 goes back once.
   assert.deepEqual(mergeCaptureLogs(evalDir, parts, ['V10'], { missing: { V10: V10_LEFT } }), []);
-  const statuses = JSON.parse(fs.readFileSync(path.join(evalDir, 'capture', 'views.json'), 'utf8'));
+  assert.equal(read().V10.status, 'not-reached');
+  assert.equal(read().V10.unsavedProblems.length, 4);
+  // After the retry, the same log is taken, and its saves named for the record.
+  assert.deepEqual(mergeCaptureLogs(evalDir, parts, ['V10'], { missing: { V10: V10_LEFT }, proseAccepted: true }), []);
+  const statuses = read();
   assert.equal(statuses.V10.status, 'captured');
   assert.equal(statuses.V10.statusAsLogged, 'not-reached');
+  assert.deepEqual(statuses.V10.proseAccepted, V10_LEFT);
   // One more save left by the script, which the log doesn't name: not reached.
-  mergeCaptureLogs(evalDir, parts, ['V10'], { missing: { V10: [...V10_LEFT, 'V10-add-jeans-s'] } });
+  mergeCaptureLogs(evalDir, parts, ['V10'], { missing: { V10: [...V10_LEFT, 'V10-add-jeans-s'] }, proseAccepted: true });
   const again = JSON.parse(fs.readFileSync(path.join(evalDir, 'capture', 'views.json'), 'utf8'));
   assert.equal(again.V10.status, 'not-reached');
   assert.deepEqual(again.V10.unsavedProblems, ["V10-add-jeans-s (not saved, and not in the view's unsaved list under this name)"]);

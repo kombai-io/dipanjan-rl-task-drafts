@@ -1011,7 +1011,7 @@ function mergeBeforeDrop(state) {
     const files = state.stack ? readStackTaskDir(path.join(snapshot, 'task'), "The run's copy of its task", { judged: state.judged }) : readTaskDir(path.join(snapshot, 'task'), "The run's copy of its task");
     const views = (state.stack ? describeStackTask(files, { apps: stackOf(runSite(loadConfig(), state)).apps }) : describeTask(files)).views.map((v) => v.id);
     putBackScriptSaves(state, evalDir);
-    const noLog = mergeCaptureLogs(evalDir, state.captureParts, views, { missing: missingSaves(snapshot, evalDir, state.stack ? kitEnv(evalDir) : {}) });
+    const noLog = mergeCaptureLogs(evalDir, state.captureParts, views, { missing: missingSaves(snapshot, evalDir, state.stack ? kitEnv(evalDir) : {}), proseAccepted: proseAcceptedAt(state) });
     const cap = captureStatus(evalDir, views);
     state.capture = incompleteCapture(state, { cap, parts: state.captureParts, noLog });
     say(`  capture  merged before the drop: ${state.capture.incomplete.problems.length ? state.capture.incomplete.problems.join('; ') : 'nothing missing'}`);
@@ -1516,8 +1516,8 @@ function scriptedRecord(scripted) {
 const scriptKeepDir = (run) => path.join(stateDir(run), 'script-saves');
 
 /** Put the capture logs together (the scripted capture's and the parts'; see mergeCaptureLogs). Returns the parts with no log. */
-function mergeCaptureParts(evalDir, parts, views, missing = null) {
-  return mergeCaptureLogs(evalDir, parts, views, { missing });
+function mergeCaptureParts(evalDir, parts, views, missing = null, proseAccepted = false) {
+  return mergeCaptureLogs(evalDir, parts, views, { missing, proseAccepted });
 }
 
 /**
@@ -1528,6 +1528,18 @@ function mergeCaptureParts(evalDir, parts, views, missing = null) {
 function missingSaves(snapshot, evalDir, env = {}) {
   const check = checkScripted({ snapshot, evalDir, env });
   return check?.views ? Object.fromEntries(Object.entries(check.views).map(([v, e]) => [v, (e.todo ?? []).map((t) => t.base)])) : null;
+}
+
+/**
+ * Whether a save logged as not offered only in prose (not in the unsaved list, so with no evidence)
+ * is taken: once the run's parts have gone back once (the first stage that stops counts the
+ * attempt), with each part's retry note asking for the list. It never stops a run twice.
+ */
+const proseAcceptedAt = (state) => (state.captureAttempt ?? 1) > 1;
+
+/** The saves taken from a log's prose after the retry, with no list or evidence: { view: [save] }. */
+function proseAcceptedViews(statuses) {
+  return Object.fromEntries(Object.entries(statuses ?? {}).filter(([, s]) => s?.proseAccepted?.length).map(([v, s]) => [v, s.proseAccepted]));
 }
 
 /** The views whose logged status the harness changed from their unsaved saves: { view: { from, to, prose } }. */
@@ -1612,7 +1624,7 @@ function incompleteCapture(state, { cap, parts, noLog }) {
   return {
     ...cap.counts, parts: parts.length,
     notOffered: Object.fromEntries(Object.entries(cap.statuses).filter(([, s]) => s?.notOffered?.length).map(([v, s]) => [v, s.notOffered])),
-    settled: settledViews(cap.statuses),
+    settled: settledViews(cap.statuses), proseAccepted: proseAcceptedViews(cap.statuses),
     incomplete: { attempt: state.captureAttempt ?? 1, problems: [...(noLog.length ? [`no log from part${noLog.length === 1 ? '' : 's'} ${noLog.map((p) => p.n).join(', ')}`] : []), ...cap.problems] },
   };
 }
@@ -1711,7 +1723,7 @@ async function stageDir(state, session) {
   const views = task.views.map((v) => v.id);
   const parts = state.captureParts ?? [{ n: 1, views, brief: path.join(evalDir, 'capture', 'BRIEF.md') }];
   const putBack = putBackScriptSaves(state, evalDir);
-  const noLog = mergeCaptureParts(evalDir, parts, views, missingSaves(snapshot, evalDir));
+  const noLog = mergeCaptureParts(evalDir, parts, views, missingSaves(snapshot, evalDir), proseAcceptedAt(state));
   const cap = captureStatus(evalDir, views);
   if (noLog.length || cap.problems.length) {
     // Only the parts that came back short go again.
@@ -1752,7 +1764,7 @@ async function stageDir(state, session) {
     ...cap.counts, parts: parts.length,
     models: [...new Set(captureRuns.flatMap((r) => r.models ?? []))], efforts: [...new Set(captureRuns.flatMap((r) => r.efforts ?? []))],
     dispatchedEffort: captureRuns[0]?.dispatchedEffort ?? null, notOffered: Object.fromEntries(Object.entries(cap.statuses).filter(([, s]) => s?.notOffered?.length).map(([v, s]) => [v, s.notOffered])),
-    settled: settledViews(cap.statuses) };
+    settled: settledViews(cap.statuses), proseAccepted: proseAcceptedViews(cap.statuses) };
   state.v3.broken = broken;
 
   if (state.judgeMode !== 'grouped') {
@@ -1776,6 +1788,8 @@ async function stageDir(state, session) {
   if (offered.length) say(`  steps the design doesn't offer: ${offered.map(([v, s]) => `${v} (${s.length})`).join(', ')}`);
   const settled = Object.entries(state.capture.settled ?? {});
   if (settled.length) say(`  settled  ${settled.map(([v, x]) => `${v} logged ${x.from}, counted ${x.to}${x.prose ? ' (read from the log\'s prose)' : ''}`).join('; ')}: every save it didn't make is logged as not offered, with a reason`);
+  const fromProse = Object.entries(state.capture.proseAccepted ?? {});
+  if (fromProse.length) say(`  prose    taken as not offered from the log's prose after one retry, with no unsaved list or evidence: ${fromProse.map(([v, s]) => `${v} (${s.join(', ')})`).join('; ')}. RUN.md flags them.`);
   if (Object.keys(broken).length) say(`  G1       broken: ${Object.entries(broken).map(([v, r]) => `${v} (${r})`).join('; ')}`);
   sayEffort('effort   ', 'the capture agent', state.captureEffort, state.capture);
   say(`  judging  grouped mode: ${calls.length} calls (${calls.map((c) => `${c.call} ${c.items.length}`).join(', ')})`);
@@ -2458,7 +2472,7 @@ async function stageStackRun(state, session, options = []) {
   const views = task.views.map((v) => v.id);
   const parts = state.captureParts ?? [];
   const putBack = putBackScriptSaves(state, evalDir);
-  const noLog = mergeCaptureLogs(evalDir, parts, views, { missing: missingSaves(snapshot, evalDir, kitEnv(evalDir)) });
+  const noLog = mergeCaptureLogs(evalDir, parts, views, { missing: missingSaves(snapshot, evalDir, kitEnv(evalDir)), proseAccepted: proseAcceptedAt(state) });
   const cap = captureStatus(evalDir, views);
   if (withoutAgents) state.captureWithoutAgents = { parts: noLog.map((p) => ({ n: p.n, views: p.views })), problems: cap.problems };
   if ((noLog.length || cap.problems.length) && !withoutAgents) {
@@ -2549,7 +2563,7 @@ async function stageStackRun(state, session, options = []) {
     models: [...new Set(captureRuns.flatMap((r) => r.models ?? []))], efforts: [...new Set(captureRuns.flatMap((r) => r.efforts ?? []))],
     dispatchedEffort: captureRuns[0]?.dispatchedEffort ?? null,
     notOffered: Object.fromEntries(Object.entries(cap.statuses).filter(([, s]) => s?.notOffered?.length).map(([v, s]) => [v, s.notOffered])),
-    settled: settledViews(cap.statuses),
+    settled: settledViews(cap.statuses), proseAccepted: proseAcceptedViews(cap.statuses),
   };
   state.v3.broken = broken;
   saveState(state);
@@ -2560,6 +2574,7 @@ async function stageStackRun(state, session, options = []) {
   if (state.captureWithoutAgents) say(`  capture     no capture agent ran (--without-agents): ${state.captureWithoutAgents.parts.length ? `part${state.captureWithoutAgents.parts.length === 1 ? '' : 's'} ${state.captureWithoutAgents.parts.map((p) => p.n).join(', ')} left uncaptured` : 'nothing was left for one'}; ${stillMissing?.length ?? 0} save${stillMissing?.length === 1 ? '' : 's'} not made`);
   else if (stillMissing?.length) say(`  check       capture: saves still missing after the agents: ${stillMissing.join(', ')}. RUN.md lists them.`);
   for (const [v, x] of Object.entries(state.capture.settled ?? {})) say(`  settled     ${v}: logged ${x.from}, counted ${x.to}; every save it didn't make is logged as not offered, with a reason${x.prose ? ' (read from the log\'s prose)' : ''}`);
+  for (const [v, s] of Object.entries(state.capture.proseAccepted ?? {})) say(`  prose       ${v}: ${s.join(', ')} taken as not offered from the log's prose after one retry, with no unsaved list or evidence. RUN.md flags them.`);
   if (Object.keys(broken).length) say(`  G1          broken: ${Object.entries(broken).map(([v, r]) => `${v} (${r})`).join('; ')}`);
   say(`  functional  ${functionalSummary(state.v3.functional)}`);
   say('  stacks      stopped, ports given back');
