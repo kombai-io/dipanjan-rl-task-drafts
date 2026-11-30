@@ -61,6 +61,7 @@ import { findTranscript } from './lib/transcripts.mjs';
 import { siteIdOf, taskSite, runSite, siteFields, captureSettings, taskRoot, taskHome } from './lib/sites.mjs';
 import { repoRel, inRepo, head, baseAt, listTree, dirtyPaths, exportTree, showFile, agentFiles, agentFilesIn, taskRevision } from './lib/repo.mjs';
 import { publishRecord, scrubText, slimTrajectory } from './lib/publish.mjs';
+import { aRowsFor, trajectoryFlags, judgeSpreadRow, groupGateSection } from './lib/gate.mjs';
 import { wordsFor } from './lib/wording.mjs';
 import { captureBrief, judgeBrief, rubricFile, stateExamples } from './lib/briefs.mjs';
 import { checkScore, g1Failed } from './lib/score.mjs';
@@ -77,7 +78,7 @@ import { planCalls, stageCalls, criticalCall, writeReaskNote } from './lib/v3/ju
 import { v3ScoreLines, headline, hasScorer, snapshotScorer, loadTaskScorer } from './lib/v3/scorer.mjs';
 import {
   hasStack, stackOf, runClocks, claimPorts, releasePorts, stackEnv, stackOrigins, startStack, waitReady,
-  probeClock, stopStack, packageCommit, exportBase, installStack, buildStack, restoreFromBase,
+  probeClock, stopStack, packageCommit, exportBase, installStack, buildStack, restoreFromBase, runChecks, checksText,
 } from './lib/stack.mjs';
 import { readStackTaskDir, describeStackTask } from './lib/atscale/task.mjs';
 import { captureBriefStack } from './lib/atscale/briefs.mjs';
@@ -304,6 +305,21 @@ function publishFile(file, message) {
   return { sha: commit(message, [file]) };
 }
 
+/**
+ * The task revision's A rows for RUN.md's gate table: from design/gate_rN.md beside the task, for the
+ * revision the run's task files are (a <task>/rN tag), as committed at that tag.
+ */
+function gateInputs(state) {
+  const rel = state.taskPath && !path.isAbsolute(state.taskPath) ? state.taskPath : null;
+  if (!rel) return { aRows: null, aSource: null };
+  const designRel = `${path.posix.dirname(rel)}/design`;
+  const revision = state.taskRevision ? state.taskRevision.split('/').at(-1) : null;
+  if (!revision) return { aRows: null, aSource: `the task files aren't a tagged revision (<task>/rN), so there's no design/gate_rN.md to read` };
+  const file = `${designRel}/gate_${revision}.md`;
+  const text = showFile(state.taskRevision, file)?.toString('utf8') ?? null;
+  return { aRows: aRowsFor(text), aSource: text ? `\`${file}\` at ${state.taskRevision}` : `\`${file}\`, which ${state.taskRevision} doesn't have` };
+}
+
 /** Write RUN.md and eval/run.json, commit both with eval/, and report. */
 function finish(state, score, warnings = []) {
   const evalDir = path.join(state.runDir, 'eval');
@@ -322,9 +338,14 @@ function finish(state, score, warnings = []) {
     // A folder-format task: its whole snapshot (task/, the judge-call builder in build/, and the scorer in scorer/).
     if (state.snapshot && fs.existsSync(state.snapshot)) fs.cpSync(state.snapshot, path.join(evalDir, 'task'), { recursive: true });
   } else if (fs.existsSync(snapshot)) fs.copyFileSync(snapshot, ensureDir(evalDir, state.taskFile));
+  // B9's first pass: the trajectory's passages to read first.
+  if (state.runner?.trajectory && fs.existsSync(path.join(state.runDir, state.runner.trajectory.file))) {
+    state.trajectoryFlags = trajectoryFlags(fs.readFileSync(path.join(state.runDir, state.runner.trajectory.file), 'utf8'));
+    writeJson(path.join(evalDir, 'trajectory-flags.json'), state.trajectoryFlags);
+  }
   writeJson(path.join(evalDir, 'run.json'), runMeta(state));
   if (state.format === 'dir' && state.v3) writeJson(path.join(evalDir, 'v3.json'), state.v3);
-  writeText(path.join(state.runDir, 'RUN.md'), runMd(state, { score, warnings }));
+  writeText(path.join(state.runDir, 'RUN.md'), runMd(state, { score, warnings, gate: gateInputs(state) }));
   saveState(state);
   const { sha } = publish(state, `Run ${state.run}`);
   say('', `${state.status === 'dropped' ? 'DROPPED' : 'RECORDED'} ${state.run}`);
@@ -338,6 +359,7 @@ function finish(state, score, warnings = []) {
     say(`  evidence   recorded, not judged: ${score.reason}`);
     if (score.restoreTouched !== undefined) say(`  restored   ${score.restoreTouched ? 'the run touched files the harness restores (one deduction flag)' : 'the run touched none of the files the harness restores'}`);
     if (score.functional) say(`  functional ${score.functional}`);
+    if (score.checks) say(`  checks     ${score.checks.map((c) => `${c.id} ${c.ok ? 'passed' : 'FAILED'}`).join(' · ')}`);
   } else if (score && typeof score.total === 'number') say(...scoreSummary(score).map((line) => `  ${line}`));
   const checks = [...effortProblems(state), browserProblem(state.runner?.browser), refusalsProblem(state.runner?.refusals), ...warnings].filter(Boolean);
   for (const check of checks) say(`  check      ${check}`);
@@ -928,7 +950,10 @@ async function summary([arg]) {
     const meta =
       readJson(path.join(evalOf(name), 'run.json'), null) ??
       { ...runMeta(readJson(stateFile(name), { run: name })), run: name, status: 'not finished', dropReason: 'the run never finished' };
-    return { meta, score: readJson(path.join(evalOf(name), 'score.json'), null), evalDir: evalOf(name) };
+    const rejudged = fs.existsSync(evalOf(name))
+      ? fs.readdirSync(evalOf(name)).filter((n) => /^rejudge-\d+$/.test(n)).map((n) => readJson(path.join(evalOf(name), n, 'score.json'), null)).filter(Boolean)
+      : [];
+    return { meta, score: readJson(path.join(evalOf(name), 'score.json'), null), evalDir: evalOf(name), rejudged };
   });
   // The summary sits next to its runs' records: <task>/runs/<group>-SUMMARY.md.
   const file = path.join(path.dirname(recordOfName(names[0] ?? group)), `${group}-SUMMARY.md`);
@@ -938,7 +963,9 @@ async function summary([arg]) {
   } catch {
     // Only runs recorded before sites existed need it, for their site's name and repo.
   }
-  writeText(file, scrubText(summaryMd(group, runs, { sites })));
+  // Every group's SUMMARY.md ends with B1–B4, B7 and B8, and the reads to do (QUALITY.md).
+  const gate = groupGateSection(runs, { link: (run) => path.relative(path.dirname(file), path.join(recordOfName(run), 'RUN.md')).split(path.sep).join('/') });
+  writeText(file, scrubText(`${summaryMd(group, runs, { sites }).trimEnd()}\n\n${gate.join('\n')}`));
   const { sha } = publishFile(file, `Summary ${group}`);
   say(`SUMMARY  ${repoRel(file)}, committed as ${sha}`);
   // A median over runs at different efforts compares unlike runs. Say so here as well as in the file.
@@ -1048,6 +1075,7 @@ async function rejudgeRecord([arg]) {
   if (existing.test(text)) text = text.replace(existing, () => section);
   else if (/^## Files$/m.test(text)) text = text.replace(/^## Files$/m, () => `${section}## Files`);
   else text = `${text.trimEnd()}\n\n${section}`;
+  text = text.replace(/^\| Judge spread \(B7\) \|.*$/m, () => judgeSpreadRow(original, all.map((r) => r.score)));
   writeText(runMdFile, text);
   const { sha } = publishRecord({ runDir, recordDir: recordDirOf(meta), message: `Rejudge ${run} #${k}` });
 
@@ -1637,7 +1665,7 @@ function scoreJudging({ state, judging, scorer, scorerLabel, outDir, judgeModel,
     rubric: scorer.rubric, schemas: scorer.schemas, calls: scorer.readJudging(path.join(outDir, 'judging')),
     diff: state.v3?.diff ?? { fired: {} }, broken: state.v3?.broken ?? {}, maxAsks: MAX_ASKS,
     // Stack tasks: the functional layer's results and the restore flag, for the task's scorer.
-    ...(state.stack ? { functional: state.v3?.functional ?? null, restore: state.v3?.restore ?? null } : {}),
+    ...(state.stack ? { functional: state.v3?.functional ?? null, restore: state.v3?.restore ?? null, checks: state.v3?.checks ?? null } : {}),
   });
   const models = [...new Set(records.flatMap((r) => r.models))];
   const efforts = [...new Set(records.flatMap((r) => r.efforts))];
@@ -1928,7 +1956,7 @@ async function brokenStackRun(state, task, why, evalDir) {
   state.v3.broken = Object.fromEntries(task.views.map((v) => [v.id, why]));
   if (!state.judged) return finishEvidence(state, `${why}, so every view counts as broken (G1)`);
   const scorer = await runScorer(state.snapshot, null, state.task);
-  const { score } = scorer.grade({ rubric: scorer.rubric, schemas: scorer.schemas, calls: [], diff: state.v3.diff, broken: state.v3.broken, functional: null, restore: state.v3.restore ?? null });
+  const { score } = scorer.grade({ rubric: scorer.rubric, schemas: scorer.schemas, calls: [], diff: state.v3.diff, broken: state.v3.broken, functional: null, restore: state.v3.restore ?? null, checks: state.v3.checks ?? null });
   Object.assign(score, { task: state.task, variant: '', mode: `none: ${why}`, calls: [], scorer: { dir: 'eval/task/scorer', rubric_sha256: scorer.rubric.sha256 } });
   writeJson(path.join(evalDir, 'score.json'), score);
   writeText(path.join(evalDir, 'score.md'), `# Score\n\n${v3ScoreLines(score).join('\n')}\n`);
@@ -1948,6 +1976,7 @@ function finishEvidence(state, note = null) {
     format: 'evidence', task: state.task, variant: '', judged: false, total: null, reason,
     restoreTouched: state.v3?.restore?.touched ?? null,
     functional: state.v3?.functional ? functionalSummary(state.v3.functional) : null,
+    checks: state.v3?.checks?.ran ? state.v3.checks.checks.map(({ id, ok, summary }) => ({ id, ok, summary })) : null,
     broken: state.v3?.broken ?? {},
   };
   writeJson(path.join(state.runDir, 'eval', 'score.json'), score);
@@ -2002,6 +2031,12 @@ async function buildStackRun(state, session, config) {
   state.build = { ok: built.ok, seconds: built.seconds, logTail: built.ok ? null : tail(built.log, 40) };
   saveState(state);
   if (!built.ok) return brokenStackRun(state, task, `${stack.build.join(' ')} failed`, evalDir);
+
+  // The repo's own checks (typecheck, unit tests) on the result, before any stack starts, so nothing
+  // else runs beside them. Reported, and passed to the task's scorer; a failure doesn't stop the run.
+  state.v3.checks = runChecks({ site: state.site, stack, evalDir, timeoutSec: stack.checksTimeoutSec ?? 900 });
+  writeJson(path.join(evalDir, 'checks.json'), state.v3.checks);
+  saveState(state);
 
   try {
     await startClockStacks(state, { site, stack, taskConfig, evalDir });
@@ -2074,6 +2109,7 @@ async function buildStackRun(state, session, config) {
   if (restore.entries.some((e) => e.touched && !e.ok)) say(`  RESTORE CHECK  putting back failed for ${restore.entries.filter((e) => e.touched && !e.ok).map((e) => `${e.path} (${e.note})`).join('; ')}. RUN.md says so; tell the user.`);
   if (state.reinstalled) say(`  reinstalled   ${state.reinstalled} (the run changed dependencies)`);
   say(`  build         passed in ${built.seconds}s`);
+  say(`  repo checks   ${checksText(state.v3.checks).replaceAll('**', '')}`);
   for (const k of letters) {
     const s = state.stacks[k];
     say(`  stack ${k}       ${s.clock}: web ${s.origins.web}, desk ${s.origins.desk ?? '-'}, office ${s.origins.office ?? '-'}; ready in ${s.readySeconds}s; server clock ${s.clockCheck.ok === null ? 'not probed' : s.clockCheck.ok ? 'agrees' : `DISAGREES (${s.clockCheck.got}, expected ${s.clockCheck.expected})`}`);
@@ -2337,6 +2373,7 @@ async function rejudgeRecordDir(run, pending) {
   if (existing.test(text)) text = text.replace(existing, () => `${section}\n`);
   else if (/^## Files$/m.test(text)) text = text.replace(/^## Files$/m, () => `${section}\n## Files`);
   else text = `${text.trimEnd()}\n\n${section}`;
+  text = text.replace(/^\| Judge spread \(B7\) \|.*$/m, () => judgeSpreadRow(original, all));
   writeText(runMdFile, text);
   const { sha } = publishRecord({ runDir, recordDir: recordDirOf(meta), message: `Rejudge ${run} #${k}` });
   say(`REJUDGED  ${run} (#${k})`);

@@ -168,6 +168,10 @@ before(() => {
           portBase: 58900, portMax: 58999, readyTimeoutSec: 20,
           apps: { desk: { prefix: '/desk' }, office: { prefix: '/office' } },
           shopSystem: { header: 'x-shop-api-key', key: 'local-key' },
+          checks: [
+            { id: 'typecheck', command: ['node', '-e', "process.exit(require('fs').existsSync('break-types.txt') ? 1 : 0)"] },
+            { id: 'unit-tests', command: ['node', '-e', "console.log(' Test Files  1 passed (1)\\n      Tests  2 passed (2)')"] },
+          ],
         },
       },
     },
@@ -275,6 +279,7 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
   assert.match(built, /stack B {7}2026-11-25T14:00: .*server clock agrees/, 'the inherited ST_CLOCK is replaced by each stack\'s own');
   assert.match(built, /capture script 3 saves/);
   assert.match(built, /capture agents none/);
+  assert.match(built, /repo checks {3}typecheck passed \([\d.]+s\) · unit-tests passed: Test Files 1 passed \(1\); Tests 2 passed \(2\) \([\d.]+s\)/);
   const state = stateOf(run);
   const ports = Object.values(state.stacks).flatMap((s) => s.ports);
   assert.equal(new Set(ports).size, 12, 'two stacks, six ports each, none shared');
@@ -313,6 +318,18 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
   assert.match(md, /Not judged or scored: a placeholder task/);
   assert.match(md, /Capture: the task's script, no capture agent · Judge: none/);
   assert.match(md, new RegExp(`- Screenshots \\(3\\): local only, in \`_runs/${run}/eval/screens/\`; not committed`));
+  // The repo's own checks, and the gate table RUN.md ends with.
+  assert.match(md, /## Repo checks\n\nThe repo's own checks, on the result after the build/);
+  assert.match(md, /\| unit-tests \| `node -e .*` \| passed: Test Files 1 passed \(1\); Tests 2 passed \(2\) \| [\d.]+s \| \[eval\/checks\/unit-tests\.log\]\(eval\/checks\/unit-tests\.log\) \|/);
+  const gate = md.slice(md.indexOf('## Quality gate'));
+  assert.ok(md.indexOf('## Quality gate') > md.indexOf('## Files'), 'RUN.md ends with the gate table');
+  assert.match(gate, /^\| Score \| not scored: no rubric: the task is recorded with its evidence \| Not measured \|$/m);
+  assert.match(gate, /^\| Scripted checks at each clock \| A 3 of 3 · B 3 of 3 \| — \|$/m);
+  assert.match(gate, /^\| Repo checks \(typecheck, unit tests\) \| typecheck passed · unit-tests passed \(Test Files 1 passed \(1\); Tests 2 passed \(2\)\) \| — \|$/m);
+  assert.match(gate, /^\| Protected files touched \| no \(2 paths checked\) \| — \|$/m);
+  assert.match(gate, /^\| Environment \(B8\) \| clean \| Ideal \|$/m);
+  assert.match(gate, /^\| Trajectory scan \(B9\) \| no trajectory \(floor run\) \| Not measured \|$/m);
+  assert.match(gate, /A placeholder task has no rubric, so no A row is measured\./);
   assert.ok(!md.includes(base), 'no local path in the record');
   const files = git(root, 'ls-files', '--', `apps/platform/tasks/p0/runs/${run}`).split('\n');
   assert.ok(files.includes(`apps/platform/tasks/p0/runs/${run}/RUN.md`));
@@ -331,6 +348,16 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
   assert.equal(readJson(path.join(record(run), 'eval', 'score.json')).format, 'evidence');
   assert.match(git(root, 'log', '-1', '--format=%s'), new RegExp(`^Run ${run}$`));
   assert.ok(fs.existsSync(path.join(work(run), 'eval', 'screens', 'V01-a-open.png')), 'the screenshots stay in the workspace');
+
+  // A group's summary sits beside its runs' records, with the group's gate rows.
+  const summarized = ok('summary', run);
+  assert.match(summarized, new RegExp(`SUMMARY {2}apps/platform/tasks/p0/runs/${run}-SUMMARY\\.md, committed as \\w+`));
+  const summary = fs.readFileSync(path.join(root, 'apps', 'platform', 'tasks', 'p0', 'runs', `${run}-SUMMARY.md`), 'utf8');
+  assert.match(summary, /^\| B1 \| Score \| no rubric: the runs are recorded with their evidence \| \| Not measured \|$/m);
+  assert.match(summary, /^\| B8 \| Runs run cleanly \| 0 of 1 dropped for build or environment failures \| under 5% \| Ideal \|$/m);
+  assert.match(summary, new RegExp(`\\[${run}\\]\\(${run}/RUN\\.md\\)`), 'reads to do, linked to the record');
+  assert.ok(!summary.includes(base), 'no local path in the summary');
+  assert.ok(git(root, 'ls-files', '--', `apps/platform/tasks/p0/runs/${run}-SUMMARY.md`));
 });
 
 test('a run that touches the off-limits paths: put back from the base before the build, one flag, the rest of its change kept; its trajectory is kept, scrubbed', () => {
@@ -388,12 +415,20 @@ test('a build that fails, or a platform that does not start, leaves every view b
     ok('start', run);
     write(path.join(work(run), 'site', file), 'x\n');
     write(path.join(root, 'harness', '.harness', 'runs', run, 'reply.md'), 'Done.\n');
+    if (file === 'broken.txt') write(path.join(work(run), 'site', 'break-types.txt'), 'x\n');
     const out = ok('build', run);
     assert.match(out, /RECORDED /);
     assert.match(out, why);
     const score = readJson(path.join(record(run), 'eval', 'score.json'));
     assert.deepEqual(Object.keys(score.broken), ['V01', 'V02']);
     assert.equal(stateOf(run).status, 'recorded');
+    const md = fs.readFileSync(path.join(record(run), 'RUN.md'), 'utf8');
+    if (file === 'break-build.txt') assert.match(md, /## Repo checks\n\nNot run: the build failed\./);
+    else {
+      // The checks ran on the built result before the platform failed to start: a failed typecheck is reported, not fatal.
+      assert.match(md, /\| typecheck \| `node -e .*` \| \*\*failed\*\* \(exit 1\)/);
+      assert.match(md, /^\| Environment \(B8\) \| clean \(the build failed|^\| Environment \(B8\) \| clean \| Ideal \|$/m);
+    }
     assert.equal(fs.readdirSync(portsDir()).length, 0, 'no port left claimed');
   }
 });

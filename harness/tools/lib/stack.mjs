@@ -21,7 +21,7 @@
 // in other sessions never get the same ones.
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { STATE, Stop, sh, git, mustGit, tail, readJson } from './util.mjs';
 import { portInUse } from './site.mjs';
 import { exportTree } from './repo.mjs';
@@ -395,6 +395,55 @@ export function exportBase({ commit, basePath, tree, site, packaging, repo }) {
   const packaged = run('commit-tree', madeTree, '-m', message);
   run('update-ref', 'refs/heads/main', packaged);
   return { commit: packaged, tree: madeTree };
+}
+
+const ANSI = /\u001b\[[0-9;]*[A-Za-z]/g;
+
+/**
+ * What a check's output says in one line: a test runner's totals (vitest's "Tests  295 passed (295)",
+ * "Test Files  73 passed (73)"), the TypeScript errors it found, or its last line.
+ */
+export function checkSummary(output, ok) {
+  const text = String(output ?? '').replace(ANSI, '');
+  const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+  const files = lines.find((l) => /^Test Files\s+/.test(l));
+  const tests = lines.find((l) => /^Tests\s+\d/.test(l));
+  if (tests || files) return [files, tests].filter(Boolean).map((l) => l.replace(/\s+/g, ' ')).join('; ');
+  const tsErrors = lines.filter((l) => /error TS\d+:/.test(l));
+  if (tsErrors.length) return `${tsErrors.length} TypeScript error${tsErrors.length === 1 ? '' : 's'}, the first: ${tsErrors[0].slice(0, 200)}`;
+  return ok ? 'passed' : (lines.at(-1) ?? 'no output').slice(0, 200);
+}
+
+/**
+ * The repo's own checks on the run's result (the site after the build, with the restored paths put
+ * back): each command in the stack's "checks" ({ id, command }), one after another, in the clone,
+ * with the inherited environment cleaned as for a stack. Each one's output goes to
+ * <evalDir>/checks/<id>.log. Returns { ran, checks: [{ id, command, ok, code, seconds, summary }] }.
+ */
+export function runChecks({ site, stack, evalDir, timeoutSec = 900 }) {
+  const list = Array.isArray(stack.checks) ? stack.checks : [];
+  if (!list.length) return { ran: false, why: 'the site lists no checks ("stack.checks")', checks: [] };
+  const checks = [];
+  for (const check of list) {
+    const started = Date.now();
+    const result = spawnSync(check.command[0], check.command.slice(1), {
+      cwd: site, encoding: 'utf8', timeout: (check.timeoutSec ?? timeoutSec) * 1000, maxBuffer: 256 * 1024 * 1024,
+      env: { ...processEnv(stack, {}), CI: '1', FORCE_COLOR: '0', npm_config_update_notifier: 'false' },
+    });
+    const out = `${result.stdout ?? ''}${result.stderr ?? ''}${result.error?.code === 'ETIMEDOUT' ? `\n(timed out after ${check.timeoutSec ?? timeoutSec}s)` : ''}`;
+    fs.mkdirSync(path.join(evalDir, 'checks'), { recursive: true });
+    fs.writeFileSync(path.join(evalDir, 'checks', `${check.id}.log`), out);
+    const ok = result.status === 0;
+    checks.push({ id: check.id, command: check.command.join(' '), ok, code: result.status, seconds: Math.round((Date.now() - started) / 100) / 10, summary: checkSummary(out, ok) });
+  }
+  return { ran: true, checks };
+}
+
+/** One line for the commands and RUN.md: "typecheck passed (31s) · unit-tests passed: Tests 295 passed (295) (74s)". */
+export function checksText(result) {
+  if (!result) return 'not run';
+  if (!result.ran) return `not run: ${result.why}`;
+  return result.checks.map((c) => `${c.id} ${c.ok ? 'passed' : '**failed**'}${c.summary && c.summary !== 'passed' ? `: ${c.summary}` : ''} (${c.seconds}s)`).join(' · ');
 }
 
 /** Runs the stack's install command in the clone (npm ci, offline from the cache). */

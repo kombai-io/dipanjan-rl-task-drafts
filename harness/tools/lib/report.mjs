@@ -10,6 +10,7 @@ import { NO_BROWSER } from './prompt.mjs';
 import { browserText, browserSection } from './browser.mjs';
 import { refusalsText, refusalsSection } from './refusals.mjs';
 import { siteIdOf } from './sites.mjs';
+import { runGateSection } from './gate.mjs';
 
 const fence = (text, lang = 'text') => {
   const ticks = '`'.repeat(Math.max(3, ...(text.match(/`+/g) ?? []).map((run) => run.length + 1)));
@@ -153,7 +154,7 @@ function platformSection(state) {
   return out;
 }
 
-export function runMd(state, { score, warnings = [] }) {
+export function runMd(state, { score, warnings = [], gate = null }) {
   const id = `${state.task}${state.variant}`;
   const evalDir = path.join(state.runDir, 'eval');
   const out = [];
@@ -258,6 +259,18 @@ export function runMd(state, { score, warnings = [] }) {
   if (state.stoppedServers?.length) out.push('', `Stopped after the task-runner returned: ${state.stoppedServers.join(', ')}.`);
   if (state.reinstalled) out.push('', `The run changed its dependencies, so they were installed again first: ${state.reinstalled}.`);
   out.push('');
+  if (state.stack) {
+    out.push('## Repo checks', '');
+    const checks = state.v3?.checks;
+    if (!checks) out.push(state.build && !state.build.ok ? 'Not run: the build failed.' : 'Not run.');
+    else if (!checks.ran) out.push(`Not run: ${checks.why}.`);
+    else {
+      out.push("The repo's own checks, on the result after the build (the restored paths put back), before any stack started:", '');
+      out.push('| Check | Command | Result | Time | Log |', '| --- | --- | --- | --- | --- |');
+      for (const c of checks.checks) out.push(`| ${c.id} | \`${c.command}\` | ${c.ok ? 'passed' : `**failed** (exit ${c.code})`}${c.summary && c.summary !== 'passed' ? `: ${String(c.summary).replace(/\|/g, '\\|')}` : ''} | ${c.seconds}s | [eval/checks/${c.id}.log](eval/checks/${c.id}.log) |`);
+    }
+    out.push('');
+  }
   if (state.stack) out.push(...platformSection(state));
 
   out.push('## Capture', '');
@@ -334,6 +347,8 @@ export function runMd(state, { score, warnings = [] }) {
   if (local.length) out.push(`- Screenshots (${local.length}): local only, in \`${state.workspace ?? `_runs/${state.run}`}/eval/screens/\`; not committed`);
   if (!files.length) out.push('- (nothing in eval/)');
   out.push('');
+  // Every RUN.md ends with its quality gate table (QUALITY.md, "How runs report").
+  if (gate) out.push(...runGateSection(state, score, gate));
   return out.join('\n');
 }
 

@@ -811,7 +811,10 @@ test('/rejudge on a run whose task, and even site, is no longer in harness.json,
     assert.equal(git(root, 'log', '-1', '--format=%s'), `Rejudge ${runs.tollivers} #1`);
     const after = runMd(runs.tollivers);
     assert.match(after, /^## Re-judgments$/m);
-    assert.equal(after.replace(/^## Re-judgments\n[\s\S]*?(?=^## Files$)/m, ''), before, 'and RUN.md is otherwise as it was');
+    // The gate table's B7 row now has two judgments to compare: 80 and 100, 20 points apart.
+    assert.match(after, /^\| Judge spread \(B7\) \| 20 points over 2 judgments \| Fail \|$/m);
+    const b7 = /^\| Judge spread \(B7\) \|.*$/m;
+    assert.equal(after.replace(/^## Re-judgments\n[\s\S]*?(?=^## Files$)/m, '').replace(b7, ''), before.replace(b7, ''), 'and RUN.md is otherwise as it was');
 
     // A run recorded before sites existed: its run.json names none, and its task has left harness.json.
     const { siteId, siteName, sourceRepo, ...older } = JSON.parse(fs.readFileSync(sorenMeta, 'utf8'));

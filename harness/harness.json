@@ -143,7 +143,25 @@
         "shopSystem": {
           "header": "x-shop-api-key",
           "key": "soren-thorne-local-shop-system"
-        }
+        },
+        "checks": [
+          {
+            "id": "typecheck",
+            "command": [
+              "npm",
+              "run",
+              "typecheck"
+            ]
+          },
+          {
+            "id": "unit-tests",
+            "command": [
+              "npm",
+              "test"
+            ]
+          }
+        ],
+        "checksTimeoutSec": 900
       }
     }
   },
