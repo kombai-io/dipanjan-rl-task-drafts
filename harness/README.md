@@ -2,7 +2,7 @@
 
 Runs the design tasks of this repo's apps against Claude models and scores what they build. A task lives in `apps/<app>/tasks/<task>/task/`; its app's frozen base is `apps/<app>/base/`. One pilot run:
 
-1. exports the base from this repo at the commit the task pins (a tag such as `soren-thorne-platform/base-1`), packaged as one commit with a neutral message and author, into its workspace, `_runs/<run>/site/`;
+1. exports the base from this repo at the commit the task pins (a tag such as `soren-thorne-platform/base-1`), packaged as one commit with a neutral message and author, into a working copy outside the repo whose path names nothing of the run (`/tmp/code/<random id>/soren-thorne`);
 2. gives the task's prompt, `instruction.md` from the committed task folder, to one model on a bare subagent (no skills, no design tooling, no instruction files);
 3. builds the result, runs the repo's own checks (typecheck, unit tests), and starts the platform once per capture clock;
 4. captures every view the task lists, with the task's own script and, for what it leaves, capture agents;
@@ -115,7 +115,7 @@ The V3 platform isn't one preview server: it is a storefront, a Shop Desk and a 
 | Step | What it does |
 | --- | --- |
 | `prepare` | the preflight ([Isolation](#isolation)); the task folder from committed state; the base at `baseRef`, refused if it holds a CLAUDE.md, AGENTS.md or `.claude/`; every restore path checked in that base; the clocks from the site's `capture.clocks` (the task's `clocks`, else every clock its views name); the runs claimed in `_runs/` |
-| `start` | exports the base into `_runs/<run>/site/` and packages it as one commit, its tree checked; checks again for agent instruction files; `npm ci --offline`; for an oracle run, applies `task/solution/solution.patch` |
+| `start` | claims the run's working copy (`/tmp/code/<random id>/<checkoutName>`), exports the base into it and packages it as one commit, its tree checked; checks again for agent instruction files; `npm ci --offline`; for an oracle run, applies `task/solution/solution.patch` |
 | `build` | the diff guard; puts back `restoreBeforeCapture` from the base (folders whole, git-ignored files too) with **one flag** for whether the run touched any; installs again if the run changed dependencies; `npm run build`; **the repo's checks** (`stack.checks`: typecheck and unit tests, logs in `eval/checks/`), before any stack starts; then **one stack per clock**, side by side, each with its own ports (claimed in `.harness/ports/` from 59700), its own data folder, `ST_CLOCK` set and checked against the API; then the task's scripted capture, and capture agents for what it leaves |
 | `stage` | merges the capture logs; the **functional layer** (`tests/functional/run.mjs`) once per clock on stacks started again from the seed; stops the stacks; then records the evidence (a task without a judge) or stages grouped judging |
 | `record` | for a judged task: the task's scorer checks each answer, re-asks where owed, and scores the saved calls, given the functional results, the restore flag and the repo checks |
@@ -127,8 +127,9 @@ A build that fails, or a platform that doesn't start, makes every view broken (G
 ## What a run leaves behind
 
 ```text
+/tmp/code/<random id>/soren-thorne/   the working copy: the base as the agent got it, and what it changed;
+                                      removed when the run is recorded (PILOT_KEEP_CHECKOUTS=1 keeps it)
 _runs/<run>/                       the workspace: ignored, local only
-  site/                            the base as the agent got it, and what it changed
   RUN.md, eval/                    as below, plus eval/screens/ (every screenshot)
 apps/<app>/tasks/<task>/runs/
   <run>/                           the record: committed
@@ -147,7 +148,9 @@ apps/<app>/tasks/<task>/runs/
   <group>-SUMMARY.md               a group's figures and its quality-gate rows
 ```
 
-**Publishing a record** ([tools/lib/publish.mjs](tools/lib/publish.mjs)): after `record`, `drop`, `rejudge-record` and `summary`, RUN.md and `eval/` are copied from the workspace without screenshots or other pictures, and every local path in the text files is rewritten: the workspace to `_runs/<run>`, anything else in the repo to its repo-relative path, the home folder to `~`, temporary and scratch folders to `<tmp>`. The repo's public scan (`tools/check-public`) then reads the copy; if it finds anything, the record is left uncommitted and the command stops with `PUBLISH BLOCKED` and the lines it found. Once the cause is fixed, `node tools/pilot.mjs publish <run>` sends it. Only the record's own folder is committed (`git commit -- <record>`), as "Run <run>", "Rejudge <run> #k" or "Summary <group>".
+**The working copy** is outside the repo so that nothing the task-runner is told names the repo, a run, the task or a model (QUALITY.md A6): `/tmp/code/<8 hex digits>/<checkoutName>`, a new folder for each run, claimed with `mkdir`. The prompt's closing line names that path and nothing else. Its parent folders are checked for instruction files like the harness's (see [Isolation](#isolation)), and the guard keeps each run out of the others' copies. `PILOT_CHECKOUT_ROOT` moves the root (the tests use their own); `PILOT_KEEP_CHECKOUTS=1` keeps a copy after its run, for a look at what was built (the change is always in `eval/changes.patch`).
+
+**Publishing a record** ([tools/lib/publish.mjs](tools/lib/publish.mjs)): after `record`, `drop`, `rejudge-record` and `summary`, RUN.md and `eval/` are copied from the workspace without screenshots or other pictures, and every local path in the text files is rewritten: the working copy to `<checkout>`, the workspace to `_runs/<run>`, anything else in the repo to its repo-relative path, the home folder to `~`, temporary and scratch folders to `<tmp>`. The repo's public scan (`tools/check-public`) then reads the copy; if it finds anything, the record is left uncommitted and the command stops with `PUBLISH BLOCKED` and the lines it found. Once the cause is fixed, `node tools/pilot.mjs publish <run>` sends it. Only the record's own folder is committed (`git commit -- <record>`), as "Run <run>", "Rejudge <run> #k" or "Summary <group>".
 
 **The trajectory** is the task-runner's Claude Code transcript, slimmed to its user and assistant turns, with each refusal's decision. Claude Code's session context (environment, git status, memory and instruction files, the system prompt, API request copies) and thinking signatures are left out.
 
@@ -176,7 +179,7 @@ Also: `drop <run> <reason>`, `rejudge <run>` and `rejudge-record <run>`, `publis
 The task-runner's prompt is the task's `instruction.md`, a blank line, and a closing paragraph that is the same in every run apart from the path, from [tools/lib/prompt.mjs](tools/lib/prompt.mjs) (a task can end it sooner with `promptClosing`):
 
 ```text
-The repo is at <workspace>/site. Work only inside it. Don't open a browser or take screenshots to check your work; build it and read the code instead. We'll look at the pages ourselves.
+The repo is at /tmp/code/3f9a2c1d/soren-thorne. Work only inside it. Don't open a browser or take screenshots to check your work; build it and read the code instead. We'll look at the pages ourselves.
 ```
 
 RUN.md shows the prompt as it appears in the task-runner's own transcript, and says whether it matches what was prepared.
@@ -216,6 +219,7 @@ Everything adjustable is in [harness.json](harness.json):
 | Key | Meaning |
 | --- | --- |
 | `sites.<id>.base` | the app's frozen base, a folder of this repo |
+| `sites.<id>.checkoutName` | the name of the run's working copy (`soren-thorne`): the last part of the path the task-runner is told |
 | `sites.<id>.capture` | `now`, `timezone` and `locale` for the browser; `nowParam: true` adds `?now=` to every URL; `clocks`, the capture clocks by letter |
 | `sites.<id>.packageCommit` | the message, name and email of the one commit the agent's repo starts from |
 | `sites.<id>.stack` | how to install, build, start and check the platform: `install`, `build`, `start`, `checks`, `portVars`, `origins`, `ready`, `env`, `unsetEnv`, `dataEnv`, `clockEnv`, `clockProbe`, `portBase`, `portMax`, `readyTimeoutSec`, `checksTimeoutSec`, `apps`, `logins`, `storage`, `shopSystem` |
@@ -233,11 +237,11 @@ A site may instead name a `sourceRepo` and `taskDir` (absolute, or relative to t
 The task-runner's output has to reflect the model alone, and it must never see the rubric.
 
 - **No tools to reach skills or plugins.** The agents have only Read, Write, Edit and Bash (the judges: Read, Write, Bash), plus `SubagentHandback`, which Claude Code gives every background agent to return its report.
-- **No instruction files.** No CLAUDE.md and no `.claude/` at the repo's root, in `apps/`, or anywhere above `harness/` (STRUCTURE.md). `prepare` checks every folder above `harness/`, and the folders that hold the apps, and refuses to plan a run when it finds a CLAUDE.md, CLAUDE.local.md or `.claude/` (the home folder's own `.claude/` aside). The base is refused when it holds a CLAUDE.md, AGENTS.md or `.claude/`, both in the pinned tree and in the exported site. The agents are defined with `omitClaudeMd: true`, and [.claude/settings.json](.claude/settings.json) turns off auto memory and the git-status snapshot for sessions opened here, so the user's CLAUDE.md, this project's memory and the repo's recent commits don't reach the task-runner.
+- **No instruction files.** No CLAUDE.md and no `.claude/` at the repo's root, in `apps/`, or anywhere above `harness/` (STRUCTURE.md). `prepare` checks every folder above `harness/`, the folders that hold the apps, and the checkout root and the folders above it, and refuses to plan a run when it finds a CLAUDE.md, CLAUDE.local.md or `.claude/` (the home folder's own `.claude/` aside). The base is refused when it holds a CLAUDE.md, AGENTS.md or `.claude/`, both in the pinned tree and in the exported site. The agents are defined with `omitClaudeMd: true`, and [.claude/settings.json](.claude/settings.json) turns off auto memory and the git-status snapshot for sessions opened here, so the user's CLAUDE.md, this project's memory and the repo's recent commits don't reach the task-runner.
 - **A guard on every tool call.** [.claude/settings.json](.claude/settings.json) runs [.claude/hooks/guard.py](.claude/hooks/guard.py) before each tool call and enforces it for the agents:
   - all of them: no `~/.claude`, `~/.agents`, any `.claude` folder, `SKILL.md`, or starting `claude`; the hand-back is always allowed;
-  - `task-runner`: files only inside its run's `site/`; shell commands must start with `cd` into it, and may not name the home folder, the harness, **the repo it lives in** or any site's folders, climb out with `..`, or name the repo's own folders (the repo's, `_runs`, each app's, each task's, `base-notes`), the task files, `judging`, `.harness`, `harness.json` or the session's scratchpad;
-  - `capture`: its run's `site/` (to read) and `eval/` (to write), and the capture kit; the same shell rules;
+  - `task-runner`: files only inside its run's working copy; shell commands must start with `cd` into it, and may not name the home folder, the harness, **the repo it lives in**, **the checkout root** (where other runs' copies are) or any site's folders, climb out with `..`, or name the repo's own folders (the repo's, `_runs`, each app's, each task's, `base-notes`), the task files, `judging`, `.harness`, `harness.json` or the session's scratchpad;
+  - `capture`: its run's working copy (to read) and `eval/` (to write), and the capture kit; the same shell rules;
   - both: no search of the whole machine (`find /`, `grep -r … /`, `mdfind`, `locate`);
   - `judge` and `check-judge`: only their own `judging/<id>/` folder, and shell only for `ls` and `find` there.
   - "Its run" is decided by `.harness/active/<run>.json`: the run's session id has to equal the tool call's, and the run has to be at that agent's step. With no matching file, or no session id, the agent can do nothing.
@@ -248,8 +252,8 @@ The task-runner's output has to reflect the model alone, and it must never see t
 
 What still leaks:
 
-- **The workspace's path.** The task-runner is told its repo is at `…/_RLEnvironments/_runs/<time>-<task>-<model>/site`, which names the repo, the task and the model.
-- **`~/node_modules`.** Node looks for packages in every parent folder, so anything installed in the home folder can be imported by a run without installing it. The repo's root has no `node_modules` or `package.json`.
+- **Claude Code's own context for the agents.** Every subagent is told the session's working directory and scratchpad, both named after `…/_RLEnvironments/harness`, because the dispatching session has to be opened here for the agents and the guard to load. The harness can't change that text.
+- **`/tmp/code` as a working directory.** [.claude/settings.json](.claude/settings.json) adds the checkout root to the session's working directories (`permissions.additionalDirectories`), so the task-runner's file edits there need no extra permission. The agents may see it listed; it names nothing of the run.
 - **Dev-server ports.** The site's README names its ports; another run's stacks or a dev server may hold them.
 - **Plugin hooks** also fire inside the agents. Check after installing a plugin.
 
@@ -261,9 +265,10 @@ Set `GUARD_LOG=<file>` before starting Claude Code to log every hook input the g
 cd tools && npm test
 ```
 
-- `stack-e2e.test.mjs` takes stack runs from `prepare` to their committed records in a throwaway repo laid out as this one (the harness in `harness/`, a stand-in platform as `apps/platform/base/` tagged before the app moved under `apps/`, its task, a stand-in public scan): a floor run (the base exported at its tag, packaged and checked; the repo checks; a stack per clock; capture and the functional layer; the record committed without screenshots and with no local path; the gate table; a summary beside the records), a run that touches the restored paths with a transcript (its trajectory kept, scrubbed), a failed build and a failed start, the committed-state check and `--dirty`, a base that ships agent instructions, an oracle run and a task without a solution, a record the scan blocks and `publish`, and the preflight.
+- `stack-e2e.test.mjs` takes stack runs from `prepare` to their committed records in a throwaway repo laid out as this one (the harness in `harness/`, a stand-in platform as `apps/platform/base/` tagged before the app moved under `apps/`, its task, a stand-in public scan): a floor run (the working copy outside the repo, its path free of cues, and removed at the end; the base exported at its tag, packaged and checked; the repo checks; a stack per clock; capture and the functional layer; the record committed without screenshots and with no local path; the gate table; a summary beside the records), a run that touches the restored paths with a transcript (the prompt's added words and the dispatch free of cues; its trajectory kept, scrubbed), a failed build and a failed start, the committed-state check and `--dirty`, a base that ships agent instructions, an oracle run and a task without a solution, a record the scan blocks and `publish`, and the preflight.
+- `checkout.test.mjs`: the working copy's root and path name nothing of the run, and a run's end removes only its own checkout.
 - `stack.test.mjs`: the V3 site's harness.json entry and the placeholder task, the clocks, each stack's env, port claims, the restore, the packaged commit, the functional hook and the capture brief. `stack-kit.test.mjs` runs the capture kit in Chromium on three origins.
-- `guard.test.mjs` pipes sample hook inputs through the guard: what each agent may and may not touch, the hand-back, two sessions at once, two sites, and the harness inside the repo (the base, the tasks, the base notes, other runs and machine-wide searches refused; the base's own names allowed).
+- `guard.test.mjs` pipes sample hook inputs through the guard: what each agent may and may not touch, the hand-back, two sessions at once, two sites, and the harness inside the repo (the base, the tasks, the base notes, other runs' workspaces and working copies, and machine-wide searches refused; the base's own names allowed).
 - `gate.test.mjs`: RUN.md's gate table, the B7 row, SUMMARY.md's B rows and marks, and the trajectory's flags.
 - `pilot.test.mjs` takes task-file runs from `prepare` to `record`, `rejudge` and `summary` in a throwaway project, playing the dispatcher and the agents: dispatches, efforts, prompts, browser use, refused calls, records and summaries. `effort`, `transcripts`, `browser`, `refusals`, `parsers`, `briefs`, `sites`, `kit`, `scripted`, `v3` and `concurrency` cover the pieces underneath.
 
@@ -276,7 +281,7 @@ harness.json              the sites (apps), their tasks, models and efforts
   commands/rejudge.md     /rejudge
   agents/                 task-runner, capture, judge, check-judge
   hooks/guard.py          the guard
-  settings.json           registers the guard; no auto memory, no git-status snapshot
+  settings.json           registers the guard; no auto memory, no git-status snapshot; /tmp/code as a working directory
 tools/
   pilot.mjs               the steps of a run
   capture-kit.mjs         Playwright with the run's settings, for the capture script and agents

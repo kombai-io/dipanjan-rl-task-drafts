@@ -22,10 +22,11 @@ import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { writeTranscript, tool, handback } from './helpers/transcripts.mjs';
 
 const TOOLS = path.resolve(import.meta.dirname, '..');
-let base, root, env;
+let base, root, env, checkouts;
 
 const git = (cwd, ...args) => {
   const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
@@ -139,7 +140,7 @@ const commitAll = (message) => {
 
 before(() => {
   base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'stack-e2e-')));
-  root = path.join(base, 'repo');
+  root = path.join(base, '_RLEnvironments'); // named as the real repo is, so its name is a cue the tests look for
   const harness = path.join(root, 'harness');
 
   fs.mkdirSync(path.join(harness, 'tools', 'node_modules', 'playwright'), { recursive: true });
@@ -217,7 +218,9 @@ before(() => {
   commitAll('A base with agent instructions');
   git(root, 'tag', 'platform/base-bad');
   git(root, 'reset', '-q', '--hard', 'HEAD~1');
-  env = { ...process.env, PILOT_NO_GUARD_CHECK: '1', PILOT_SESSION_ID: 'stack-e2e', CLAUDE_CONFIG_DIR: path.join(base, 'claude'), ST_CLOCK: '1999-01-01T00:00' };
+  // The task-runner's working copies: outside the repo, in a root whose name says nothing (hex only).
+  checkouts = path.join(fs.realpathSync(os.tmpdir()), `co-${crypto.randomBytes(4).toString('hex')}`);
+  env = { ...process.env, PILOT_NO_GUARD_CHECK: '1', PILOT_SESSION_ID: 'stack-e2e', CLAUDE_CONFIG_DIR: path.join(base, 'claude'), ST_CLOCK: '1999-01-01T00:00', PILOT_CHECKOUT_ROOT: checkouts };
 });
 
 after(() => {
@@ -228,7 +231,13 @@ after(() => {
     for (const s of Object.values(state.stacks ?? {})) if (s.pid) try { process.kill(-s.pid, 'SIGKILL'); } catch { /* gone */ }
   }
   fs.rmSync(base, { recursive: true, force: true });
+  fs.rmSync(checkouts, { recursive: true, force: true });
 });
+
+// Words nothing the task-runner is told may hold (gate A6): this repo, its run workspaces, the run, the
+// task, the models, the harness, and a run id.
+const CUES = ['RLEnvironments', '_runs', 'run', 'task', 'placeholder', 'sonnet', 'opus', 'haiku', 'fable', 'harness', 'eval', 'pilot', 'bench', 'p0'];
+const cuesIn = (text, run) => [...CUES.filter((w) => text.toLowerCase().includes(w.toLowerCase())), ...(text.includes(run) || /\d{8}-\d{6}/.test(text) ? ['a run id'] : [])];
 
 function pilot(...args) {
   const r = spawnSync(process.execPath, ['tools/pilot.mjs', ...args], { cwd: path.join(root, 'harness'), env, encoding: 'utf8', timeout: 180000 });
@@ -257,9 +266,15 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
   assert.match(plan, /records {4}apps\/platform\/tasks\/p0\/runs\/\S+-P0-floor; workspaces in _runs\//);
   const run = runOf(plan);
   const headAtPrepare = git(root, 'rev-parse', 'HEAD');
-  env.ST_DATA_PROBE = path.join(work(run), 'site', '.data', 'harness');
+  assert.equal(stateOf(run).site, null, 'no working copy until the run starts');
   const started = ok('start', run);
-  const site = path.join(work(run), 'site');
+  const site = stateOf(run).site;
+  env.ST_DATA_PROBE = path.join(site, '.data', 'harness');
+  // The working copy: outside the repo, at <checkout root>/<random id>/<name>, naming nothing of the run.
+  assert.match(site, new RegExp(`^${checkouts}/[0-9a-f]{8}/platform$`));
+  assert.ok(!site.startsWith(root), 'not in the repo');
+  assert.deepEqual(cuesIn(path.relative(checkouts, site), run), [], 'the checkout path holds no cue');
+  assert.match(started, new RegExp(`site {10}The platform: ${site}`));
   assert.match(started, /source {8}platform\/base-1 @ \w{7} \(platform\/base, tree \w{7}\), packaged as one commit \w{7}/);
   assert.equal(git(site, 'log', '--format=%an <%ae> %s'), 'platform <dev@platform.example> Platform', 'one commit, nothing of the repo');
   assert.equal(git(site, 'rev-parse', 'HEAD^{tree}'), baseTree, "the packaged commit is the base's own tree");
@@ -348,6 +363,8 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
   assert.equal(readJson(path.join(record(run), 'eval', 'score.json')).format, 'evidence');
   assert.match(git(root, 'log', '-1', '--format=%s'), new RegExp(`^Run ${run}$`));
   assert.ok(fs.existsSync(path.join(work(run), 'eval', 'screens', 'V01-a-open.png')), 'the screenshots stay in the workspace');
+  assert.equal(fs.existsSync(path.dirname(site)), false, 'the working copy is gone once the run is recorded');
+  assert.equal(fs.existsSync(path.join(work(run), 'site')), false, 'and none was ever in the workspace');
 
   // A group's summary sits beside its runs' records, with the group's gate rows.
   const summarized = ok('summary', run);
@@ -363,9 +380,14 @@ test('a floor run on a stack site: the base exported at its tag as one commit, a
 test('a run that touches the off-limits paths: put back from the base before the build, one flag, the rest of its change kept; its trajectory is kept, scrubbed', () => {
   const run = runOf(ok('prepare', 'P0', 'haiku'));
   const started = ok('start', run);
-  const site = path.join(work(run), 'site');
+  const site = stateOf(run).site;
   const prompt = /<<<<<<<< PROMPT\n([\s\S]*?)\n>>>>>>>> PROMPT/.exec(started)[1];
-  assert.ok(prompt.includes(`The repo is at ${site}.`), 'the task-runner works in the workspace');
+  assert.ok(prompt.includes(`The repo is at ${site}.`), 'the task-runner works in its checkout');
+  // What the harness adds to the task's prompt, and the dispatch around it, name nothing of the run (A6).
+  const body = fs.readFileSync(path.join(root, 'apps', 'platform', 'tasks', 'p0', 'task', 'instruction.md'), 'utf8').replace(/\n+$/, '');
+  assert.ok(prompt.startsWith(`${body}\n\n`));
+  assert.deepEqual(cuesIn(prompt.slice(body.length).replace(checkouts, ''), run), [], "the harness's closing words and the path hold no cue");
+  assert.doesNotMatch(started, /description: .*(haiku|run|task)/, 'nor the description of the Agent call');
   // The stand-in task-runner: edits the shop system's seed, deletes the preview, adds a file to the
   // shop system, changes the storefront, and replies. Its transcript names its paths and carries
   // the session context Claude Code adds, which the trajectory leaves out.
@@ -397,14 +419,14 @@ test('a run that touches the off-limits paths: put back from the base before the
   assert.match(md, /Decided from the diff: G-restored \*\*fires\*\*/);
   assert.match(md, /## Final reply \(verbatim\)\n\nDone\./);
   assert.match(md, /- Trajectory: \[eval\/trajectory\.jsonl\]\(eval\/trajectory\.jsonl\) \(\d+ turns; local paths scrubbed in the record\)/);
-  assert.match(md, new RegExp(`The repo is at _runs/${run}/site\\. Work only inside it\\.`), 'the prompt, scrubbed to the repo-relative workspace');
+  assert.match(md, /The repo is at <checkout>\. Work only inside it\./, 'the prompt, with the checkout scrubbed');
   assert.equal(readJson(path.join(record(run), 'eval', 'run.json')).restoreTouched, true);
   // The trajectory: the turns, scrubbed; no session context, no signatures.
   const trajectory = fs.readFileSync(path.join(record(run), 'eval', 'trajectory.jsonl'), 'utf8');
   const turns = trajectory.trim().split('\n').map((line) => JSON.parse(line));
   assert.ok(turns.every((t) => t.type === 'user' || t.type === 'assistant'));
-  assert.equal(turns[0].content, prompt.split(site).join(`_runs/${run}/site`), 'the first turn is the prompt, as sent');
-  assert.ok(trajectory.includes(`cd _runs/${run}/site && ls`));
+  assert.equal(turns[0].content, prompt.split(site).join('<checkout>'), 'the first turn is the prompt, as sent');
+  assert.ok(trajectory.includes('cd <checkout> && ls'));
   assert.ok(!trajectory.includes(base) && !trajectory.includes('NAME-ON-THE-LIST') && !trajectory.includes('AKIA'), 'no local path, session context or signature');
   assert.ok(fs.existsSync(path.join(work(run), 'eval', 'trajectory.jsonl')), 'and in the workspace');
 });
@@ -413,9 +435,9 @@ test('a build that fails, or a platform that does not start, leaves every view b
   for (const [file, why] of [['break-build.txt', /npm run build failed, so every view counts as broken \(G1\)/], ['broken.txt', /the platform didn't start \(the stack exited before it was ready/]]) {
     const run = runOf(ok('prepare', 'P0', 'haiku'));
     ok('start', run);
-    write(path.join(work(run), 'site', file), 'x\n');
+    write(path.join(stateOf(run).site, file), 'x\n');
     write(path.join(root, 'harness', '.harness', 'runs', run, 'reply.md'), 'Done.\n');
-    if (file === 'broken.txt') write(path.join(work(run), 'site', 'break-types.txt'), 'x\n');
+    if (file === 'broken.txt') write(path.join(stateOf(run).site, 'break-types.txt'), 'x\n');
     const out = ok('build', run);
     assert.match(out, /RECORDED /);
     assert.match(out, why);
@@ -508,7 +530,7 @@ test('a task with no reference solution has no oracle run', () => {
 test('a record the public scan blocks is left uncommitted, and publish sends it once it is clean', () => {
   const run = runOf(ok('prepare', 'P0', 'haiku'));
   ok('start', run);
-  write(path.join(work(run), 'site', 'apps', 'web', 'App.tsx'), 'export const who = "NAME-ON-THE-LIST";\n');
+  write(path.join(stateOf(run).site, 'apps', 'web', 'App.tsx'), 'export const who = "NAME-ON-THE-LIST";\n');
   write(path.join(root, 'harness', '.harness', 'runs', run, 'reply.md'), 'Done.\n');
   ok('build', run);
   const blocked = pilot('stage', run);
@@ -531,7 +553,7 @@ test('preflight: a CLAUDE.md or .claude/ above the harness, or beside the apps, 
     try {
       const refused = pilot('prepare', 'P0', 'floor');
       assert.equal(refused.code, 1, `${planted} should stop the plan`);
-      assert.match(refused.text, /Instruction files sit above the harness \(or beside the apps\), where Claude Code would load them into every agent/);
+      assert.match(refused.text, /Instruction files sit above the harness \(or beside the apps, or above the checkouts\), where Claude Code would load them into every agent/);
       assert.match(refused.text, /Nothing was started/);
     } finally {
       fs.rmSync(planted, { force: true });

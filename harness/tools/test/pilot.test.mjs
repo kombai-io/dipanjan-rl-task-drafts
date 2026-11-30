@@ -183,7 +183,9 @@ before(() => {
   write(path.join(taskDir, 'T1-sample.md'), TASK_FILE);
   write(path.join(taskDir, 'T9-sample.md'), TASK_FILE_NO_VARIANTS);
   write(path.join(tolliversTaskDir, 'T4-sample.md'), TOLLIVERS_TASK_FILE);
-  env = { ...process.env, PILOT_NO_GUARD_CHECK: '1', PILOT_SESSION_ID: SESSION, CLAUDE_CONFIG_DIR: configDir };
+  // The task-runner's working copies go in a checkout root of this test's own; they're kept after a run
+  // here, because the tests look at what each clone holds.
+  env = { ...process.env, PILOT_NO_GUARD_CHECK: '1', PILOT_SESSION_ID: SESSION, CLAUDE_CONFIG_DIR: configDir, PILOT_CHECKOUT_ROOT: path.join(base, 'code'), PILOT_KEEP_CHECKOUTS: '1' };
 });
 
 after(() => {

@@ -1,4 +1,4 @@
-// A run's record: what's committed. The run works in its workspace, _runs/<run>/ (site/, eval/ with
+// A run's record: what's committed. The run works in its workspace, _runs/<run>/ (eval/ with
 // the screenshots, RUN.md), which is never committed. After each step that changes the record
 // (record, drop, rejudge-record), publish() copies RUN.md and eval/ without screenshots into the
 // task's runs/<run>/, rewrites every local path in the text files to a repo-relative path or a
@@ -30,12 +30,14 @@ const forms = (p) => {
 };
 
 /**
- * The local paths in a text, rewritten: the run's workspace becomes `_runs/<run>`, anything else in
+ * The local paths in a text, rewritten: the run's checkout (its working copy) becomes `<checkout>`, the
+ * run's workspace `_runs/<run>`, anything else in
  * the repo its repo-relative path, the home folder `~`, temporary and scratch folders `<tmp>`, and
  * any other user's home `~`. What's left can't name this machine's folders or its user.
  */
-export function scrubText(text, { runDir = null } = {}) {
+export function scrubText(text, { runDir = null, checkout = null } = {}) {
   const pairs = [];
+  if (checkout) for (const f of forms(checkout)) pairs.push([f, '<checkout>']);
   if (runDir) for (const f of forms(runDir)) pairs.push([f, path.relative(REPO, path.resolve(runDir)) || '.']);
   for (const f of forms(REPO)) pairs.push([`${f}/`, ''], [f, '.']);
   for (const f of forms(os.homedir())) pairs.push([f, '~']);
@@ -61,7 +63,7 @@ const scanTool = () => {
  * scan the copy, and commit it. Returns { sha, files, scanned }. Stops, leaving the copy
  * uncommitted, when the scan finds something.
  */
-export function publishRecord({ runDir, recordDir, message, also = [] }) {
+export function publishRecord({ runDir, recordDir, message, also = [], checkout = null }) {
   fs.rmSync(recordDir, { recursive: true, force: true });
   const sources = [['RUN.md', path.join(runDir, 'RUN.md')], ...listFiles(path.join(runDir, 'eval')).map((rel) => [`eval/${rel}`, path.join(runDir, 'eval', rel)])];
   let files = 0;
@@ -70,7 +72,7 @@ export function publishRecord({ runDir, recordDir, message, also = [] }) {
     const to = path.join(recordDir, rel);
     fs.mkdirSync(path.dirname(to), { recursive: true });
     const bytes = fs.readFileSync(from);
-    if (isText(bytes)) fs.writeFileSync(to, scrubText(bytes.toString('utf8'), { runDir }));
+    if (isText(bytes)) fs.writeFileSync(to, scrubText(bytes.toString('utf8'), { runDir, checkout }));
     else fs.copyFileSync(from, to);
     files += 1;
   }

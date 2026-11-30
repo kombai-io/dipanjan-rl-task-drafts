@@ -1,6 +1,11 @@
 {
   "autoMemoryEnabled": false,
   "includeGitInstructions": false,
+  "permissions": {
+    "additionalDirectories": [
+      "/tmp/code"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {

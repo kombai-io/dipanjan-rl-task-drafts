@@ -731,7 +731,9 @@ test("task-runner: a module path quoted in shell text (printf, echo) is data, so
 //
 // The real layout: the harness is a folder of the repo that holds the apps, their frozen bases,
 // their tasks (rubrics, solutions, design notes, earlier records) and the run workspaces (_runs/).
-// The task-runner and the capture agent may use only their own run's workspace folders.
+// Each run's working copy is outside the repo, in a checkout root shared by every run
+// (<root>/<random id>/<name>). The task-runner and the capture agent may use only their own run's
+// folders: not the repo, and not another run's copy.
 
 test('in the repo: the task-runner and the capture agent reach nothing of the repo outside their own run', () => {
   const lab = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'guard-repo-')));
@@ -740,12 +742,14 @@ test('in the repo: the task-runner and the capture agent reach nothing of the re
   const app = path.join(repo, 'apps', 'soren-thorne-platform');
   const run = '20261130-090000-shop-hours-opus';
   const other = '20261130-080000-shop-hours-sonnet';
-  const site = path.join(repo, '_runs', run, 'site');
+  const checkouts = path.join(lab, 'code');
+  const site = path.join(checkouts, '3f9a2c1d', 'soren-thorne');
+  const otherSite = path.join(checkouts, 'b7e1c044', 'soren-thorne');
   const evalDir = path.join(repo, '_runs', run, 'eval');
   for (const dir of [path.join(repo, '.git'), path.join(harness, '.claude', 'hooks'), path.join(harness, 'tools'), path.join(app, 'base', 'apps'), path.join(app, 'base-notes'),
     path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests'), path.join(app, 'tasks', 'soren-thorne-shop-hours', 'design'), path.join(app, 'tasks', 'soren-thorne-shop-hours', 'runs', other),
-    path.join(site, 'src'), path.join(evalDir, 'capture'), path.join(repo, '_runs', other, 'site')]) fs.mkdirSync(dir, { recursive: true });
-  for (const file of [path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests', 'rubric.json'), path.join(app, 'base', 'package.json'), path.join(site, 'src', 'App.tsx'), path.join(repo, 'README.md')]) fs.writeFileSync(file, 'x');
+    path.join(site, 'src'), path.join(otherSite, 'src'), path.join(evalDir, 'capture'), path.join(repo, '_runs', other, 'eval')]) fs.mkdirSync(dir, { recursive: true });
+  for (const file of [path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests', 'rubric.json'), path.join(app, 'base', 'package.json'), path.join(site, 'src', 'App.tsx'), path.join(otherSite, 'src', 'App.tsx'), path.join(repo, 'README.md')]) fs.writeFileSync(file, 'x');
   const copy = path.join(harness, '.claude', 'hooks', 'guard.py');
   fs.copyFileSync(GUARD, copy);
   fs.writeFileSync(path.join(harness, 'harness.json'), JSON.stringify({
@@ -775,9 +779,11 @@ test('in the repo: the task-runner and the capture agent reach nothing of the re
       ['the base by path', `cd ${site} && ls ${path.join(app, 'base')}`],
       ["the task's rubric by path", `cd ${site} && cat ${path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests', 'rubric.json')}`],
       ['the repo root by path', `cd ${site} && cat ${path.join(repo, 'README.md')}`],
-      ['climbing to the repo', `cd ${site} && ls ../../..`],
-      ['climbing to its workspace', `cd ${site} && ls ../eval`],
-      ['another run by climbing', `cd ${site} && ls ../../${other}/site`],
+      ['climbing out of its copy', `cd ${site} && ls ../..`],
+      ["another run's copy by climbing", `cd ${site} && cat ../../b7e1c044/soren-thorne/src/App.tsx`],
+      ["another run's copy by path", `cd ${site} && cat ${path.join(otherSite, 'src', 'App.tsx')}`],
+      ['the checkout root by path', `cd ${site} && ls ${checkouts}`],
+      ['its own workspace by path', `cd ${site} && ls ${evalDir}`],
       ['the workspaces by name', `cd ${site} && ls -d _runs/*`],
       ['the app folder by name', `cd ${site} && find . -path '*soren-thorne-platform*'`],
       ['the task folder by name', `cd ${site} && echo soren-thorne-shop-hours`],
@@ -789,7 +795,8 @@ test('in the repo: the task-runner and the capture agent reach nothing of the re
       ['the locate database', `cd ${site} && locate judge_prompt`],
     ]) blocked(sh('task-runner', command), `the task-runner: ${what}`);
     blocked(hook('task-runner', 'Read', { file_path: path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests', 'rubric.json') }), 'the task-runner reading the rubric with its file tool');
-    blocked(hook('task-runner', 'Read', { file_path: path.join(repo, '_runs', other, 'site', 'x') }), "the task-runner reading another run's site");
+    blocked(hook('task-runner', 'Read', { file_path: path.join(otherSite, 'src', 'App.tsx') }), "the task-runner reading another run's copy with its file tool");
+    blocked(hook('task-runner', 'Write', { file_path: path.join(otherSite, 'src', 'App.tsx'), content: 'x' }), "the task-runner writing to another run's copy");
     // Ordinary commands that only look like these stay allowed.
     allowed(sh('task-runner', `cd ${site} && tr '/' '-' < src/App.tsx | head`), 'a slash as data');
     allowed(sh('task-runner', `cd ${site} && find . -name '*.tsx'`), 'find in its own repo');
@@ -801,6 +808,8 @@ test('in the repo: the task-runner and the capture agent reach nothing of the re
     allowed(hook('capture', 'Read', { file_path: path.join(site, 'src', 'App.tsx') }), 'the capture agent reading the site');
     blocked(sh('capture', `cd ${evalDir} && cat ${path.join(app, 'tasks', 'soren-thorne-shop-hours', 'task', 'tests', 'rubric.json')}`), 'the capture agent reading the rubric');
     blocked(sh('capture', `cd ${evalDir} && ls ../../${other}`), 'the capture agent climbing to another run');
+    blocked(sh('capture', `cd ${evalDir} && ls ${otherSite}`), "the capture agent listing another run's copy");
+    blocked(hook('capture', 'Read', { file_path: path.join(otherSite, 'src', 'App.tsx') }), "the capture agent reading another run's copy");
     blocked(sh('capture', `cd ${evalDir} && mdfind rubric`), 'the capture agent searching the machine');
     blocked(hook('capture', 'Read', { file_path: path.join(app, 'base-notes', 'x') }), 'the capture agent reading the base notes');
   } finally {

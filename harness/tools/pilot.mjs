@@ -39,7 +39,8 @@
 // run's own folder.
 //
 // The harness lives in a repo with the apps (util.mjs REPO). A run works in
-// _runs/<run>/ at the repo's root (ignored: site/, eval/ with screenshots), and
+// _runs/<run>/ at the repo's root (ignored: eval/ with screenshots), its working
+// copy is outside the repo (util.mjs CHECKOUTS), and
 // its record (RUN.md and eval/ without screenshots, local paths scrubbed, the
 // public scan passed) is committed to its task's runs/<run>/ (lib/publish.mjs).
 // A site with a "base" gets it exported from the repo at the commit the task
@@ -48,7 +49,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  ROOT, REPO, RUNS, RECORDS_ELSEWHERE, JUDGING, STATE, HEARTBEATS, KIT,
+  ROOT, REPO, RUNS, RECORDS_ELSEWHERE, CHECKOUTS, JUDGING, STATE, HEARTBEATS, KIT, claimCheckout, removeCheckout,
   Stop, loadConfig, readJson, writeJson, writeText, git, sh, stamp, localIso, tail,
   setActive, getActive, clearActive, listActive, listFiles, num,
 } from './lib/util.mjs';
@@ -178,6 +179,9 @@ function preflight(config) {
     look(dir);
     if (path.dirname(dir) === dir) break;
   }
+  // The folders above the checkouts, where the task-runner works: Claude Code reads a CLAUDE.md beside
+  // files it opens there.
+  for (let dir = CHECKOUTS; path.dirname(dir) !== dir; dir = path.dirname(dir)) look(dir);
   const containers = new Set();
   for (const site of Object.values(config.sites ?? {})) {
     const parts = typeof site?.base === 'string' ? site.base.split('/').filter(Boolean) : [];
@@ -186,7 +190,7 @@ function preflight(config) {
   for (const dir of containers) look(dir);
   if (found.length) {
     throw new Stop(
-      `Instruction files sit above the harness (or beside the apps), where Claude Code would load them into every agent, the task-runner included:\n${found.map((f) => `  ${f.startsWith(REPO) ? repoRel(f) : f}`).join('\n')}\n` +
+      `Instruction files sit above the harness (or beside the apps, or above the checkouts), where Claude Code would load them into every agent, the task-runner included:\n${found.map((f) => `  ${f.startsWith(REPO) ? repoRel(f) : f}`).join('\n')}\n` +
         'Move them out (STRUCTURE.md, "CLAUDE.md files"). Nothing was started.',
     );
   }
@@ -248,6 +252,7 @@ function runMeta(state) {
     repoCommit: state.repoCommit ?? null, taskPath: state.taskPath ?? null, taskTree: state.taskTree ?? null,
     taskRevision: state.taskRevision ?? null, taskDirty: state.taskDirty ?? null,
     record: state.recordDir ? repoRel(state.recordDir) : null,
+    checkout: state.site ?? null,
     trajectory: state.runner?.trajectory ?? null,
     // Folder-format tasks only: the format, a floor run (no task-runner), and how it was judged.
     ...(state.format === 'dir'
@@ -292,7 +297,7 @@ const recordDirOf = (record) => record.recordDir ?? (record.record ? path.resolv
 
 /** Copy the workspace's record into the run's record folder (scrubbed, scanned) and commit it. */
 function publish(state, message) {
-  return publishRecord({ runDir: state.runDir, recordDir: recordDirOf(state), message });
+  return publishRecord({ runDir: state.runDir, recordDir: recordDirOf(state), message, checkout: state.site });
 }
 
 /** One file (a group's SUMMARY.md), already scrubbed: scanned like a record, then committed alone. */
@@ -348,6 +353,11 @@ function finish(state, score, warnings = []) {
   writeText(path.join(state.runDir, 'RUN.md'), runMd(state, { score, warnings, gate: gateInputs(state) }));
   saveState(state);
   const { sha } = publish(state, `Run ${state.run}`);
+  // The run is over: its working copy goes (PILOT_KEEP_CHECKOUTS=1 keeps it). The change is in eval/changes.patch.
+  if (removeCheckout(state.site)) {
+    state.checkoutRemoved = true;
+    saveState(state);
+  }
   say('', `${state.status === 'dropped' ? 'DROPPED' : 'RECORDED'} ${state.run}`);
   if (state.status === 'dropped') say(`  reason     ${state.dropReason}`);
   if (score?.format === 'v3' && typeof score.total === 'number') {
@@ -515,7 +525,7 @@ async function prepare(argv) {
       tag: taskConfig.tag, commit: commitHash,
       taskFile: taskConfig.file, taskFileMtime,
       promptBody, promptHow,
-      runDir: path.join(RUNS, run), site: path.join(RUNS, run, 'site'), recordDir: recordDirFor(site.taskDir, run),
+      runDir: path.join(RUNS, run), site: null, recordDir: recordDirFor(site.taskDir, run),
       status: 'planned', createdAt: localIso(),
     });
   }
@@ -570,6 +580,12 @@ async function start(argv) {
   expect(state, 'planned', 'start');
   const config = loadConfig();
   settleSite(state, config);
+  // The working copy: outside this repo, at a path that names no run, task or model (util.mjs CHECKOUTS).
+  if (!state.site) {
+    const site = runSite(config, state);
+    state.site = claimCheckout(site.checkoutName ?? site.packageCommit?.name ?? 'repo');
+    saveState(state);
+  }
   // A run planned before efforts were recorded gets today's default here. (The same goes for the
   // capture agent in `build` and the judge in `stage`: each is settled when its agent is dispatched.)
   state.effort ??= configEfforts(config).task;
@@ -626,7 +642,7 @@ async function start(argv) {
     state.startedMs = Date.now();
     saveState(state);
     say(`STARTED  ${state.run} (${state.floor ? 'floor: the untouched base' : 'oracle: the reference solution applied'}, no task-runner)`);
-    say(`  site          ${state.siteName}: ${repoRel(state.site)}`);
+    say(`  site          ${state.siteName}: ${state.site}`);
     say(`  source        ${sourceText(state)}`);
     if (state.oracle) say(`  solution      task/solution/solution.patch applied: ${state.oracleApplied.files} files`);
     say(`  dependencies  ${state.deps}`);
@@ -653,7 +669,7 @@ async function start(argv) {
   say(`  dependencies  ${state.deps}`);
   if (state.devPortBusy) say(`  note          port ${state.devPortBusy}, where the site's README says its dev server runs, is already in use; this run's will get another port`);
   dispatch({
-    agent: 'task-runner', model: state.model, effort: state.effort, description: `site task (${state.model})`,
+    agent: 'task-runner', model: state.model, effort: state.effort, description: 'repo work',
     prompt: state.prompt, promptIsBlock: true,
     then:
       `when it returns:  node tools/pilot.mjs build ${state.run}\n` +
@@ -779,7 +795,8 @@ async function build(argv) {
 // ------------------------------------------------------------------- stage
 
 const scrub = (text, state) =>
-  text.split(state.runDir).join('<run>').split(ROOT).join('<project>').split(state.run).join('<run>').split(state.group).join('<run>');
+  (state.site ? text.split(state.site).join('<site>') : text)
+    .split(state.runDir).join('<run>').split(ROOT).join('<project>').split(state.run).join('<run>').split(state.group).join('<run>');
 
 /**
  * Copy what the judge may see into judging/<random id>/. Nothing in it names the run or the model.
@@ -996,7 +1013,7 @@ async function rejudge(argv) {
   const judgeEffort = configEfforts(config).judge;
 
   // One judgment of a run at a time: the run's active file is the lock.
-  const state = { ...meta, runDir, site: path.join(runDir, 'site'), group: meta.group ?? run };
+  const state = { ...meta, runDir, site: meta.checkout ?? null, group: meta.group ?? run };
   const holder = getActive(run);
   if (holder && holder.session_id !== session) {
     throw new Stop(
@@ -1077,7 +1094,7 @@ async function rejudgeRecord([arg]) {
   else text = `${text.trimEnd()}\n\n${section}`;
   text = text.replace(/^\| Judge spread \(B7\) \|.*$/m, () => judgeSpreadRow(original, all.map((r) => r.score)));
   writeText(runMdFile, text);
-  const { sha } = publishRecord({ runDir, recordDir: recordDirOf(meta), message: `Rejudge ${run} #${k}` });
+  const { sha } = publishRecord({ runDir, recordDir: recordDirOf(meta), message: `Rejudge ${run} #${k}`, checkout: meta.checkout });
 
   const totals = [original.total, ...all.map((r) => r.score.total)];
   say(`REJUDGED  ${run} (#${k})`);
@@ -1163,7 +1180,7 @@ async function prepareDir({ args, config, efforts, taskConfig, site, promptFile 
       taskFile: `${taskConfig.dir}/ (folder)`, taskFileMtime,
       promptBody: files['instruction.md'].replace(/\n+$/, ''), promptHow: 'instruction.md as written',
       states: task.views.map((v) => v.id),
-      runDir: path.join(RUNS, run), site: path.join(RUNS, run, 'site'), recordDir: recordDirFor(taskHome(site, taskConfig), run),
+      runDir: path.join(RUNS, run), site: null, recordDir: recordDirFor(taskHome(site, taskConfig), run),
       status: 'planned', createdAt: localIso(),
     });
   }
@@ -1452,7 +1469,7 @@ function stageV3Calls({ state, evalDir, snapshot, calls, jobName }) {
     call.attempts = 1;
     call.answers = null;
   }
-  const scrubPairs = [[state.runDir, '<run>'], [ROOT, '<project>'], [state.run, '<run>'], [state.group ?? state.run, '<run>']];
+  const scrubPairs = [...(state.site ? [[state.site, '<site>']] : []), [state.runDir, '<run>'], [ROOT, '<project>'], [state.run, '<run>'], [state.group ?? state.run, '<run>']];
   const metas = stageCalls({
     snapshot, evalDir, calls: calls.map(({ call, group, items, mode, dir }) => ({ call, group, items, mode, dir })),
     scrub: scrubPairs, jobFile: path.join(stateDir(state.run), `${jobName}.json`),
@@ -1862,7 +1879,7 @@ async function prepareStack({ args, config, efforts, taskConfig, site, promptFil
       taskFile: `${provenance.taskPath}/ (folder)`, taskFileMtime,
       promptBody: files['instruction.md'].replace(/\n+$/, ''), promptHow: 'instruction.md as written',
       states: task.views.map((v) => v.id),
-      runDir: path.join(RUNS, run), site: path.join(RUNS, run, 'site'), recordDir: recordDirFor(home, run),
+      runDir: path.join(RUNS, run), site: null, recordDir: recordDirFor(home, run),
       status: 'planned', createdAt: localIso(),
     });
   }
@@ -2286,7 +2303,7 @@ async function rejudgeDir({ session, run, runDir, evalDir, meta, argv }) {
     for (const call of readJson(rejudgeFile(run), null)?.judging?.calls ?? []) fs.rmSync(call.dir, { recursive: true, force: true });
     clearActive(run);
   }
-  const state = { ...meta, runDir, site: path.join(runDir, 'site'), group: meta.group ?? run, v3: readJson(path.join(evalDir, 'v3.json'), {}) };
+  const state = { ...meta, runDir, site: meta.checkout ?? null, group: meta.group ?? run, v3: readJson(path.join(evalDir, 'v3.json'), {}) };
   if (!setActive(activeEntry(state, session, 'staging'), { exclusive: true })) throw new Stop(`${run} was just taken by another session. Try again when it has finished.`);
   const taskConfig = config.tasks[meta.task] ?? {};
   const judgeModel = taskConfig.judge?.model ?? config.judgeModel ?? 'opus';
@@ -2325,7 +2342,7 @@ async function rejudgeRecordDir(run, pending) {
   const evalDir = path.join(runDir, 'eval');
   const meta = readJson(path.join(evalDir, 'run.json'));
   const original = readJson(path.join(evalDir, 'score.json'));
-  const state = { ...meta, runDir, site: path.join(runDir, 'site'), group: meta.group ?? run, session: pending.session, v3: readJson(path.join(evalDir, 'v3.json'), {}) };
+  const state = { ...meta, runDir, site: meta.checkout ?? null, group: meta.group ?? run, session: pending.session, v3: readJson(path.join(evalDir, 'v3.json'), {}) };
   const k = pending.k ?? nextRejudgment(evalDir);
   const out = path.join(evalDir, `rejudge-${k}`);
   const scorerDir = pending.scorer ?? scorerFor(pending.snapshot, meta.task, path.join(STATE, 'rejudge', `${run}-scorer`)).dir;
@@ -2375,7 +2392,7 @@ async function rejudgeRecordDir(run, pending) {
   else text = `${text.trimEnd()}\n\n${section}`;
   text = text.replace(/^\| Judge spread \(B7\) \|.*$/m, () => judgeSpreadRow(original, all));
   writeText(runMdFile, text);
-  const { sha } = publishRecord({ runDir, recordDir: recordDirOf(meta), message: `Rejudge ${run} #${k}` });
+  const { sha } = publishRecord({ runDir, recordDir: recordDirOf(meta), message: `Rejudge ${run} #${k}`, checkout: meta.checkout });
   say(`REJUDGED  ${run} (#${k})`);
   say(`  this judgment  ${headline(score)}; the original was ${pct(original.total)}`);
   say(`  judge          ${score.judge}`);
@@ -2457,7 +2474,7 @@ async function republish([arg]) {
   const runDir = path.join(RUNS, run);
   const meta = readJson(path.join(runDir, 'eval', 'run.json'), null);
   if (!meta) throw new Stop(`${repoRel(runDir)}/eval/run.json isn't there, so there's no finished run to publish.`);
-  const { sha, files } = publishRecord({ runDir, recordDir: recordDirOf(meta), message: `Run ${run}` });
+  const { sha, files } = publishRecord({ runDir, recordDir: recordDirOf(meta), message: `Run ${run}`, checkout: meta.checkout });
   say(`PUBLISHED  ${repoRel(recordDirOf(meta))}: ${files} files, committed as ${sha}`);
 }
 

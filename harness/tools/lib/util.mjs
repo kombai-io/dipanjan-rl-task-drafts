@@ -1,4 +1,5 @@
 // Paths, config and small helpers shared by the pilot scripts.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -14,12 +15,45 @@ export const REPO = (() => {
 })();
 /** A path from harness.json: absolute as it is, or relative to the repo. */
 export const repoPath = (value) => (typeof value === 'string' ? path.resolve(REPO, value) : value);
-// Run workspaces (each run's site/ and eval/, screenshots included) live in the repo's ignored
+// Run workspaces (each run's eval/, screenshots included, and RUN.md) live in the repo's ignored
 // _runs/. A run's record, without screenshots, is copied to its task's runs/ folder and committed
 // there (lib/publish.mjs): <app>/tasks/<task>/runs/<run>/ for a task in this repo, else the
 // harness's own runs/.
 export const RUNS = path.join(REPO, '_runs');
 export const RECORDS_ELSEWHERE = path.join(ROOT, 'runs');
+
+// The working copy the task-runner is given lives outside this repo, at a path that reads like any
+// developer's checkout and says nothing about runs, tasks, models or this repo:
+// <checkout root>/<random id>/<name> (the site's checkoutName, e.g. /tmp/code/3f9a2c1d/soren-thorne).
+// Everything else of a run stays in _runs/<run>/. PILOT_CHECKOUT_ROOT moves the root (tests do).
+export const CHECKOUTS = path.resolve(process.env.PILOT_CHECKOUT_ROOT || '/tmp/code');
+const CHECKOUT_ID = /^[0-9a-f]{8}$/;
+
+/** A new, empty checkout folder for one run: <root>/<random id>/, claimed with mkdir. Returns <root>/<id>/<name>. */
+export function claimCheckout(name) {
+  fs.mkdirSync(CHECKOUTS, { recursive: true });
+  for (let attempt = 0; attempt < 200; attempt += 1) {
+    const id = crypto.randomBytes(4).toString('hex');
+    if (/^\d+$/.test(id)) continue; // all digits could read as a date
+    try {
+      fs.mkdirSync(path.join(CHECKOUTS, id));
+      return path.join(CHECKOUTS, id, name);
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+    }
+  }
+  throw new Error(`Couldn't claim a checkout folder in ${CHECKOUTS}.`);
+}
+
+/** True when a path is a checkout this harness claimed: <checkout root>/<8 hex>/<name>. */
+export const isCheckout = (site) => typeof site === 'string' && path.dirname(path.dirname(site)) === CHECKOUTS && CHECKOUT_ID.test(path.basename(path.dirname(site)));
+
+/** Removes a run's checkout (its <id>/ folder), and only a checkout. Returns whether it did. */
+export function removeCheckout(site) {
+  if (!isCheckout(site) || process.env.PILOT_KEEP_CHECKOUTS === '1') return false;
+  fs.rmSync(path.dirname(site), { recursive: true, force: true });
+  return true;
+}
 export const JUDGING = path.join(ROOT, 'judging');
 export const STATE = path.join(ROOT, '.harness');
 export const ACTIVE = path.join(STATE, 'active');

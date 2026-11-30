@@ -6,10 +6,12 @@ It keeps each agent inside the files it is meant to see:
   all three     no Claude Code config, skills or plugins (~/.claude, ~/.agents,
                 any .claude directory, SKILL.md files), and no starting `claude`.
                 Each may hand its final report back (SubagentHandback, below).
-  task-runner   only its run's site/ (_runs/<run>/site). Read, Write and Edit paths
-                must be inside it, and every shell command must start there
-                (`cd <site>`) and mention nothing else under the home directory,
-                this project or the repo it is in.
+  task-runner   only its run's site: the working copy it was given, which lives
+                outside the repo (<checkout root>/<id>/<name>). Read, Write and
+                Edit paths must be inside it, and every shell command must start
+                there (`cd <site>`) and mention nothing else under the home
+                directory, this project, the repo it is in, or the checkout root
+                (where other runs' copies are).
   capture       only its run's site/ (to read) and eval/ (to write), and the
                 capture kit. Same shell rule.
   judge         only its own judging/<id>/ folder. Shell is limited to `ls` and
@@ -316,6 +318,13 @@ def protected_roots(config):
     for repo in site_folders(config, "sourceRepo"):
         paths += [repo, os.path.dirname(repo.rstrip(os.sep))]
     return [p for p in roots_of(paths) if p not in ("", os.sep)]
+
+
+def checkout_roots(sites):
+    """The folders that hold the runs' working copies: each site's grandparent
+    (<checkout root>/<id>/<name>). Another run's copy is in the same root, so no
+    guarded agent may name the root outside its own site."""
+    return roots_of([os.path.dirname(os.path.dirname(s.rstrip(os.sep))) for s in sites if s])
 
 
 # ------------------------------------------------------------ shell commands
@@ -656,7 +665,7 @@ def check_task_runner(tool, tool_input, cwd, config, session_id):
         hint = HINT.format(where="the repo", path=path)
         return shell_blocked(
             tool_input.get("command"), cwd, sites, [],
-            hidden_patterns(config) + EVAL_PATTERNS, protected_roots(config), hint,
+            hidden_patterns(config) + EVAL_PATTERNS, protected_roots(config) + checkout_roots(sites), hint,
         )
     if tool in ("Read", "Write", "Edit"):
         value = file_path_of(tool_input)
@@ -680,7 +689,8 @@ def check_capture(tool, tool_input, cwd, config, session_id):
         hidden = hidden_patterns(config)
         hidden += [re.compile(r"score\.(?:json|md)", re.IGNORECASE), re.compile(r"\bRUN\.md\b")]
         return shell_blocked(
-            tool_input.get("command"), cwd, readable, kit, hidden, protected_roots(config), hint
+            tool_input.get("command"), cwd, readable, kit, hidden,
+            protected_roots(config) + checkout_roots(paths_of(runs, "site")), hint,
         )
     value = file_path_of(tool_input)
     if not value:

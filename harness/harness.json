@@ -3,6 +3,7 @@
     "soren-thorne-platform": {
       "name": "Søren & Thorne platform",
       "base": "apps/soren-thorne-platform/base",
+      "checkoutName": "soren-thorne",
       "devPort": 5173,
       "capture": {
         "now": "2026-11-14T14:00",
