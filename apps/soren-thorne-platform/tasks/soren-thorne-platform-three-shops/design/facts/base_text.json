@@ -1,0 +1,108 @@
+{
+ "source": "the base's prerendered pages (dist/client) and templates, release-2026-11-20",
+ "home": {
+  "Category tiles": "Knitwear Outerwear Trousers & Denim Skirts & Dresses",
+  "This month": "This month Program AW26 november 11.12 Natural Wine 101: skin contact Red Hook 7pm 11.13 Records at the bar w/ Hanne Vik Red Hook 8pm 11.14 Trunk show: Fjeld AW26 Red Hook 12–6pm 11.19 Mending circle w/ Ingrid Moe Greenpoint 6pm 11.20 Jura night: a five-glass flight Red Hook 7pm 11.21 Styling hour w/ Maren Aas Greenpoint 2pm 11.26 Closed for Thanksgiving All shops 11.28 Small Business Saturday: first glass on us Red Hook from 4pm søren & thorne Brooklyn NY Trunk show Fjeld 11.14 Sat · 12–6pm · Red Hook The full AW26 knitwear collection, over from Oslo for the day. Mulled wine from 3pm. søren & thorne Brooklyn NY",
+  "Manifesto (Clothes at the front. Wine at the back.)": "Clothes at the front. Wine at the back. Our Red Hook shop carries independent womenswear, mostly from the Nordics, and the bar at the back pours a short list of low-intervention, small-production wine. Try something on, then stay for a glass.",
+  "By the glass this week": "By the glass this week Pét-nat Blanc de Blancs Loire, FR 15 Skin-contact Grüner Veltliner Kamptal, AT 16 Albariño Rías Baixas, ES 14 Gamay, chilled Beaujolais, FR 15 Zweigelt Burgenland, AT 13 Mencía Ribeira Sacra, ES 16 Bread & cultured butter · Castelvetrano olives · Aged Gouda",
+  "Events": "Events Tastings, trunk shows, records and a monthly mending circle. Follow @sorenandthorne for the full program. This month’s program Thu 11.12 · 7pm · Red Hook Natural Wine 101: skin contact Records at the bar Hanne Vik Ambient & jazz, vinyl only Fri 11.13 · 8pm · Red Hook Records at the bar w/ Hanne Vik Sat 11.21 · 2pm · Greenpoint Styling hour w/ Maren Aas",
+  "Newsletter": "Stay in the loop Event invites and new arrivals, twice a month. Email Subscribe Unsubscribe any time. We never share your address."
+ },
+ "help": {
+  "Sizing": "Sizing Most of our labels are Scandinavian and cut a little long in the body and sleeve. If you’re between sizes in knitwear, take the smaller one; in coats, the larger. XS S M L US 0–2 4–6 8–10 12 Bust (cm) 82 88 94 100 Waist (cm) 66 72 78 84 Shoes are in EU sizes: 37 is a US 6.5, 38 a 7.5, 39 an 8.5 and 40 a 9.5.",
+  "Caring for wool, cashmere and silk": "Caring for wool, cashmere and silk Wash knitwear less than you think. Air it overnight instead, and brush off any pilling with a cashmere comb. When it does need a wash, use cold water and wool detergent, then dry it flat. Silk can be hand washed cold, but dry clean it if you’re unsure. Fold knitwear rather than hanging it, and keep cedar in the drawer for moths.",
+  "Alterations": "Alterations We take up trouser hems for free on anything bought from us. It takes about a week, and we text you when they’re done.",
+  "Gift wrapping": "Gift wrapping Free, in our oat paper and cotton tape. Just ask when you collect.",
+  "Gift cards": "Gift cards From $50, and they don’t expire. More about gift cards ."
+ },
+ "product": {
+  "cashmere-polo-jumper": {
+   "gallery": [
+    "Cashmere Polo Jumper in bordeaux by Atelier Holm",
+    "The jumper worn at the bar with a glass of red wine"
+   ],
+   "size guide": "XS S M L US 0–2 4–6 8–10 12 Bust (cm) 82 88 94 100 Waist (cm) 66 72 78 84 Between sizes? Come in and try both. That’s what the fitting rooms are for.",
+   "Product details": "A brushed cashmere jumper with a soft polo collar and a short three-button placket. Atelier Holm knits it slightly boxy with a dropped shoulder, then brushes the yarn for a hazy, lofty hand. Relaxed fit with dropped shoulders Polo collar with three tonal horn buttons Ribbed cuffs and hem Model is 175 cm and wears size S",
+   "Materials and care": "Composition 100% Grade-A Mongolian cashmere Care Hand wash cold with wool detergent. Dry flat, away from heat. Store folded. Made Knitted in Scotland for Atelier Holm, Copenhagen",
+   "About Atelier Holm": "Atelier Holm is a Copenhagen studio working almost entirely in cashmere. Every season is a short run of the same few shapes, re-dyed in a new palette. Shop all Atelier Holm",
+   "heart button": "Save for later"
+  },
+  "brushed-alpaca-crewneck": {
+   "gallery": [
+    "Brushed Alpaca Crewneck in oat by Fjeld"
+   ],
+   "size guide": "XS S M L US 0–2 4–6 8–10 12 Bust (cm) 82 88 94 100 Waist (cm) 66 72 78 84 Between sizes? Come in and try both. That’s what the fitting rooms are for.",
+   "Product details": "A soft, airy crewneck in brushed baby alpaca and merino, cut generous through the shoulder. It falls just past the hip and tucks loosely into trousers. Relaxed fit with dropped shoulders Ribbed crew neck, cuffs and hem Hand-finished seams Model is 177 cm and wears size S",
+   "Materials and care": "Composition 62% baby alpaca, 30% merino wool, 8% polyamide Care Hand wash cold or dry clean. Dry flat. Made Knitted in Peru for Fjeld, Oslo",
+   "About Fjeld": "Founded in Oslo in 2016 by two former knitwear technicians, Fjeld makes heavy knits and scarves from alpaca and lambswool sourced from small farms. Shop all Fjeld",
+   "heart button": "Save for later"
+  },
+  "pleated-wool-trousers": {
+   "gallery": [
+    "Pleated Wool Trousers in charcoal by Nord & Vale"
+   ],
+   "size guide": "XS S M L US 0–2 4–6 8–10 12 Bust (cm) 82 88 94 100 Waist (cm) 66 72 78 84 Between sizes? Come in and try both. That’s what the fitting rooms are for.",
+   "Product details": "High-waisted trousers with double front pleats and a wide straight leg, cut from a dense Italian wool flannel. The crease is pressed in and stays put. High rise, wide straight leg Double forward pleats Hook and zip fly, slant pockets Model is 176 cm and wears size S",
+   "Materials and care": "Composition 100% wool flannel from Biella, Italy Care Dry clean. Steam to refresh. Made Made in Poland for Nord & Vale, Helsinki",
+   "About Nord & Vale": "Nord & Vale, from Helsinki, makes trousers and only trousers, cut from Italian mill fabrics in three rises and four leg shapes. Shop all Nord & Vale",
+   "heart button": "Save for later"
+  },
+  "fine-knit-midi-dress": {
+   "gallery": [
+    "Fine-Knit Midi Dress in black by Tove Mira"
+   ],
+   "size guide": "XS S M L US 0–2 4–6 8–10 12 Bust (cm) 82 88 94 100 Waist (cm) 66 72 78 84 Between sizes? Come in and try both. That’s what the fitting rooms are for.",
+   "Product details": "A long-sleeved column dress in a fine merino rib that follows the body without clinging. It works with boots in the daytime and with nothing else at night. Slim column silhouette to mid-calf Crew neck, long sleeves Fully fashioned knit Model is 179 cm and wears size S",
+   "Materials and care": "Composition 80% merino wool, 20% silk Care Hand wash cold. Dry flat. Made Knitted in Italy for Tove Mira, Stockholm",
+   "About Tove Mira": "Tove Mira knits fully fashioned dresses in merino and silk in Italy, in simple column shapes with no seams to the side. Shop all Tove Mira",
+   "heart button": "Save for later"
+  },
+  "breton-long-sleeve": {
+   "gallery": [
+    "Breton Long-Sleeve Top in ecru / navy by Lykke Studio"
+   ],
+   "size guide": "XS S M L US 0–2 4–6 8–10 12 Bust (cm) 82 88 94 100 Waist (cm) 66 72 78 84 Between sizes? Come in and try both. That’s what the fitting rooms are for.",
+   "Product details": "A boat-neck top in heavyweight cotton jersey with a navy stripe on ecru. The fabric is thick enough to hold its shape and softens a little with each wash. Regular fit Boat neck, long sleeves Side vents at hem Model is 171 cm and wears size S",
+   "Materials and care": "Composition 100% organic cotton jersey, 260 gsm Care Machine wash at 30°C. Line dry. Made Made in Portugal for Lykke Studio, Aarhus",
+   "About Lykke Studio": "Lykke Studio, from Aarhus, makes the pieces that sit under everything else: merino rib, heavy jersey and stripes, all knitted in Portugal. Shop all Lykke Studio",
+   "heart button": "Save for later"
+  },
+  "suede-shoulder-bag": {
+   "gallery": [
+    "Suede Shoulder Bag in chocolate by Kaare"
+   ],
+   "size guide": null,
+   "Product details": "A slouchy shoulder bag in soft Italian calf suede with an adjustable strap. It has no structure, so it slumps against you, and it holds a laptop, a book and a scarf. Magnetic top closure Adjustable leather strap Inner zip pocket W 38 × H 30 × D 10 cm",
+   "Materials and care": "Composition Calf suede, cotton twill lining, brass hardware Care Brush with a suede brush. Treat with protector spray. Made Made in Italy for Kaare, Copenhagen",
+   "About Kaare": "Kaare is a Copenhagen leather goods label. Its bags are soft and unstructured, in suede and vegetable-tanned leather. Shop all Kaare",
+   "heart button": "Save for later"
+  }
+ },
+ "negative_controls": {
+  "Breton page (V08), Fort Greene selected": [
+   "Every size is selectable; the button reads \"Add to pickup cart\".",
+   "Perks under the button: \"Pickup only · no shipping\", \"Ready in 2 hours\", \"Pay in the shop\".",
+   "Pickup box: \"Collect at Fort Greene\", \"212 DeKalb Avenue, Brooklyn, NY 11205\", \"Shop open Mon–Sat 10am–6pm, closed Sun. We hold your pieces for 48 hours at the counter.\"",
+   "It names no other shop, no travel time and no choice of shop."
+  ],
+  "Breton card on the listing (V03)": [
+   "Picture, brand, name and price. Fort Greene has five, so no low-stock label. No shop named."
+  ],
+  "Cart C1 (V11), the Breton in S from Fort Greene": [
+   "One line: the piece's name, brand, colour, size S and price, with no shop named.",
+   "Under the heading: \"Pickup only · pay in the shop\". Above the form: \"Nothing is charged online. You pay in the shop when you collect.\"",
+   "\"Collect\" choices: \"Today, after 3pm\", \"Tomorrow, from 11am\", \"This week, held 48h\". Then name, mobile and \"Reserve for pickup\"."
+  ],
+  "ST-4KQ2's lookup (V17), at A": [
+   "Status \"Ready to collect\": \"It's steamed, tagged and waiting at the counter, with a fitting room set aside.\"",
+   "Where: \"Søren & Thorne, 317 Van Brunt Street, Brooklyn, NY 11231\"; Red Hook's hours; its getting-there line.",
+   "Collect by Sunday November 15, 6pm. \"Nothing is charged online. Pay when you collect, by card, Apple Pay or cash.\"",
+   "That's right for this one-shop reservation, which is at Red Hook."
+  ],
+  "ST-4KQ2's messages (V20)": [
+   "Confirmation email: \"Where: our shop at 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231\"; a ready time; the 48-hour hold; \"You pay when you collect, by card, Apple Pay or cash. There's a fitting room set aside for you, so you can try everything on first.\"",
+   "Ready text: \"Søren & Thorne: your pieces are ready at 317 Van Brunt St (ref ST-4KQ2).\" with Red Hook's closing time and the last day to collect.",
+   "All right for this one-shop reservation at Red Hook."
+  ]
+ }
+}

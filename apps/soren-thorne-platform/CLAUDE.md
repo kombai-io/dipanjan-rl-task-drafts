@@ -44,4 +44,4 @@ The harness restores these before capture, and touching them costs one deduction
 | Task | Base | State |
 |---|---|---|
 | `tasks/placeholder/` | base-1 | The harness's smoke task. Never ships |
-| (first task, name to come) | base-1 | In design |
+| `tasks/soren-thorne-platform-three-shops/` (name provisional) | base-1 | Seeded from Task 1 v3 revision 13; update plan next |

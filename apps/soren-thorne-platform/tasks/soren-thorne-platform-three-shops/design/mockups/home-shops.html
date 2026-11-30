@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Home shops</title><style>
+@font-face { font-family: 'Schibsted Grotesk Variable'; font-weight: 400 900; src: url('../../../../base/node_modules/%40fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 400; src: url('../../../../base/node_modules/%40fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 500; src: url('../../../../base/node_modules/%40fontsource/dm-mono/files/dm-mono-latin-500-normal.woff2') format('woff2'); }
+:root {
+  --bg: #ffffff; --ink: #111111; --ink-2: #3a3835; --muted: #76726c; --hair: #e2ded8; --field: #f3f2ef;
+  --surface: #e7e3de; --paper: #f3efe8; --tag: #efe6d1; --wine: #5a1d28; --wine-ink: #f5ebe6; --sold: #b9b4ad;
+  --sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --gutter: 28px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; width: 1440px; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
+ul, ol, dl { margin: 0; padding: 0; list-style: none; }
+dd { margin: 0; }
+.micro { font-family: var(--mono); font-size: 10.5px; line-height: 1.45; letter-spacing: 0.04em; text-transform: uppercase; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.01em; }
+.muted { color: var(--muted); }
+.display { font-size: 92px; line-height: 0.95; font-weight: 450; letter-spacing: -0.03em; text-transform: uppercase; }
+.wrap { padding-inline: var(--gutter); }
+.link-under { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 1px; }
+
+.visit { padding-block: 96px 96px; }
+.visit-head { margin-bottom: 28px; display: grid; gap: 12px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+figure { margin: 0; }
+.img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface); }
+.img img { width: 100%; height: 100%; object-fit: cover; }
+figcaption { padding-top: 14px; display: grid; gap: 2px; font-size: 12px; line-height: 1.6; }
+figcaption .name { font-weight: 500; }
+dl { margin-top: 8px; font-size: 12px; line-height: 1.6; min-height: calc(3 * 1.6em); }
+dl div { display: flex; gap: 1.2ch; }
+dt { min-width: 8ch; }
+.facts { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hair); }
+.facts li { line-height: 1.7; }
+.more { justify-self: start; margin-top: 12px; }
+</style></head>
+<body>
+<section class="visit wrap">
+  <div class="visit-head">
+    <h2 class="display">Visit us</h2>
+    <p class="mono">Three shops in Brooklyn.</p>
+  </div>
+  <div class="grid">
+      <figure>
+        <div class="img"><img src="../../../../base/public/images/shops/red-hook.jpg" alt=""></div>
+        <figcaption>
+          <p class="mono name">RED HOOK</p>
+          <p class="mono">317 VAN BRUNT ST</p>
+          <dl class="mono"><div><dt>Mon</dt><dd>Closed</dd></div><div><dt>Tue–Sat</dt><dd>11am–7pm</dd></div><div><dt>Sun</dt><dd>12pm–6pm</dd></div></dl>
+          <ul class="mono facts"><li>Natural wine bar at the back</li><li>Step-free from the street</li></ul>
+          <a class="mono link-under more">Visit the shop</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="img"><img src="../../../../base/public/images/shops/fort-greene.jpg" alt=""></div>
+        <figcaption>
+          <p class="mono name">FORT GREENE</p>
+          <p class="mono">212 DEKALB AVE</p>
+          <dl class="mono"><div><dt>Mon–Sat</dt><dd>10am–6pm</dd></div><div><dt>Sun</dt><dd>Closed</dd></div></dl>
+          <ul class="mono facts"><li>C to Lafayette Av, 4 min walk</li><li>Two steps at the door</li></ul>
+          <a class="mono link-under more">Visit the shop</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="img"><img src="../../../../base/public/images/shops/greenpoint.jpg" alt=""></div>
+        <figcaption>
+          <p class="mono name">GREENPOINT</p>
+          <p class="mono">96 FRANKLIN ST</p>
+          <dl class="mono"><div><dt>Mon</dt><dd>Closed</dd></div><div><dt>Tue–Sun</dt><dd>12pm–9pm</dd></div></dl>
+          <ul class="mono facts"><li>Card and Apple Pay only</li><li>No fitting room yet</li></ul>
+          <a class="mono link-under more">Visit the shop</a>
+        </figcaption>
+      </figure></div>
+</section>
+</body></html>

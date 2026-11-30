@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Shop menu</title><style>
+@font-face { font-family: 'Schibsted Grotesk Variable'; font-weight: 400 900; src: url('../../../../base/node_modules/%40fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 400; src: url('../../../../base/node_modules/%40fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 500; src: url('../../../../base/node_modules/%40fontsource/dm-mono/files/dm-mono-latin-500-normal.woff2') format('woff2'); }
+:root {
+  --bg: #ffffff; --ink: #111111; --ink-2: #3a3835; --muted: #76726c; --hair: #e2ded8; --field: #f3f2ef;
+  --surface: #e7e3de; --paper: #f3efe8; --tag: #efe6d1; --wine: #5a1d28; --wine-ink: #f5ebe6; --sold: #b9b4ad;
+  --sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --gutter: 28px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; width: 1440px; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
+ul, ol, dl { margin: 0; padding: 0; list-style: none; }
+dd { margin: 0; }
+.micro { font-family: var(--mono); font-size: 10.5px; line-height: 1.45; letter-spacing: 0.04em; text-transform: uppercase; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.01em; }
+.muted { color: var(--muted); }
+.display { font-size: 92px; line-height: 0.95; font-weight: 450; letter-spacing: -0.03em; text-transform: uppercase; }
+.wrap { padding-inline: var(--gutter); }
+.link-under { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 1px; }
+
+.announce { border-bottom: 1px solid var(--hair); }
+.announce-bar { position: relative; display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 48px; text-align: center; font-size: 13px; }
+.announce-toggle { position: absolute; right: 24px; top: 50%; translate: 0 -50%; width: 28px; height: 28px; display: grid; place-items: center; }
+.hdr { position: relative; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--ink); }
+.hdr-top { display: grid; grid-template-columns: 1fr minmax(240px, 580px) 1fr; align-items: center; gap: 24px; height: 64px; padding-inline: var(--gutter); }
+.logo { font-size: 27px; line-height: 1; letter-spacing: -0.012em; white-space: nowrap; justify-self: start; }
+.logo i { font-style: normal; font-weight: 300; }
+.hdr-search { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; background: var(--field); border-radius: 2px; color: var(--muted); font-size: 14px; }
+.hdr-icons { justify-self: end; display: flex; align-items: center; gap: 18px; }
+.hdr-icon { display: grid; place-items: center; width: 30px; height: 30px; }
+.hdr-nav { display: flex; justify-content: space-between; align-items: center; height: 36px; padding-inline: var(--gutter); }
+.hdr-nav ul { display: flex; gap: 26px; align-items: center; }
+.hdr-nav a { font-size: 14px; }
+.hdr-loc { padding-left: 18px; border-left: 1px solid var(--hair); position: relative; }
+
+.loc-btn { display: inline-flex; align-items: center; gap: 6px; }
+.loc-btn svg { rotate: 180deg; }
+.page { position: relative; height: 420px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.page img { width: 100%; height: 100%; object-fit: cover; }
+.panel { position: absolute; top: 137px; right: 28px; width: 360px; background: var(--bg); border: 1px solid var(--ink); z-index: 50; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 10px; border-bottom: 1px solid var(--hair); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--hair); }
+.row-name { font-size: 15px; line-height: 1.3; margin-bottom: 3px; }
+.row-mark { width: 18px; height: 18px; display: grid; place-items: center; }
+.panel-foot { padding: 12px 18px 14px; }
+</style></head>
+<body>
+
+<div class="announce"><div class="announce-bar"><p>Reserve online, pick up in the shop. We don’t ship.</p>
+<span class="announce-toggle"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span></div></div>
+<header class="hdr">
+  <div class="hdr-top">
+    <span class="logo">S<span>Ø</span>REN <i>&amp;</i> THORNE</span>
+    <span class="hdr-search"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/></svg><span>Search</span></span>
+    <span class="hdr-icons"><span class="hdr-icon"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M10 17.5s-5.5-5-5.5-9a5.5 5.5 0 0 1 11 0c0 4-5.5 9-5.5 9Z"/><circle cx="10" cy="8.5" r="1.8"/></svg></span><span class="hdr-icon"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M4 7h12l-.8 10H4.8L4 7Z"/><path d="M7 7V5.8a3 3 0 0 1 6 0V7"/></svg></span></span>
+  </div>
+  <nav class="hdr-nav">
+    <ul><li><a>New in</a></li><li><a>Knitwear</a></li><li><a>Outerwear</a></li><li><a>Trousers &amp; Denim</a></li><li><a>Accessories</a></li><li><a>Brands</a></li></ul>
+    <ul class="hdr-nav-right"><li><a>The Wine Bar</a></li><li><a>Events</a></li><li><a>Pickup info</a></li>
+      <li class="hdr-loc"><span class="loc-btn micro">Red Hook, Brooklyn <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></span></li></ul>
+  </nav>
+</header>
+<div class="page"><img src="../../../../base/public/images/editorial/hero-coat.jpg" alt=""><img src="../../../../base/public/images/editorial/hero-interior.jpg" alt=""></div>
+<div class="panel">
+  <div class="panel-head"><span class="micro">Your shop</span></div>
+  <ul>
+      <li class="row is-selected">
+        <div><p class="row-name">Red Hook</p>
+          <p class="micro muted">317 Van Brunt St · Today 11am–7pm</p></div><span class="row-mark"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg></span>
+      </li>
+      <li class="row">
+        <div><p class="row-name">Fort Greene</p>
+          <p class="micro muted">212 DeKalb Ave · Today 10am–6pm</p></div><span class="row-mark"></span>
+      </li>
+      <li class="row">
+        <div><p class="row-name">Greenpoint</p>
+          <p class="micro muted">96 Franklin St · Today 12pm–9pm</p></div><span class="row-mark"></span>
+      </li></ul>
+  <div class="panel-foot"><a class="mono link-under">About our shops</a></div>
+</div>
+</body></html>

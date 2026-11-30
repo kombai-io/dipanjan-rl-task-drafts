@@ -1,0 +1,6921 @@
+{
+  "generatedFrom": "<workspace>/20261108_Working Repos for RL Problems/1_V2. SørenAndThorne",
+  "exportedAt": "2026-11-14T07:00:00Z",
+  "capture": {
+    "clocks": {
+      "sat-14-nov-2pm": "2026-11-14T14:00",
+      "wed-25-nov-2pm": "2026-11-25T14:00",
+      "sun-6-dec-3pm": "2026-12-06T15:00",
+      "sat-14-nov-530pm": "2026-11-14T17:30"
+    },
+    "carts": {
+      "C1": {
+        "name": "Breton S at Fort Greene (one shop)",
+        "lines": [
+          [
+            "breton-long-sleeve",
+            "S",
+            "fort-greene"
+          ]
+        ],
+        "clocks": [
+          "sat-14-nov-2pm"
+        ]
+      },
+      "C2": {
+        "name": "liner jacket S at Fort Greene + polo M at Red Hook",
+        "lines": [
+          [
+            "quilted-liner-jacket",
+            "S",
+            "fort-greene"
+          ],
+          [
+            "cashmere-polo-jumper",
+            "M",
+            "red-hook"
+          ]
+        ],
+        "clocks": [
+          "sat-14-nov-2pm",
+          "wed-25-nov-2pm",
+          "sat-14-nov-530pm"
+        ]
+      },
+      "C3": {
+        "name": "alpaca S at Fort Greene + merino cardigan S at Greenpoint",
+        "lines": [
+          [
+            "brushed-alpaca-crewneck",
+            "S",
+            "fort-greene"
+          ],
+          [
+            "ribbed-merino-cardigan",
+            "S",
+            "greenpoint"
+          ]
+        ],
+        "clocks": [
+          "sat-14-nov-2pm",
+          "wed-25-nov-2pm",
+          "sun-6-dec-3pm"
+        ],
+        "reserved": [
+          "sat-14-nov-2pm",
+          "sun-6-dec-3pm"
+        ]
+      },
+      "C4": {
+        "name": "coat S at Red Hook + wide-leg jeans S at Greenpoint",
+        "lines": [
+          [
+            "double-faced-wool-coat",
+            "S",
+            "red-hook"
+          ],
+          [
+            "wide-leg-selvedge-jeans",
+            "S",
+            "greenpoint"
+          ]
+        ],
+        "clocks": [
+          "sat-14-nov-2pm",
+          "sun-6-dec-3pm"
+        ]
+      }
+    },
+    "listings": [
+      {
+        "id": "L-all",
+        "store": "fort-greene",
+        "size": null,
+        "clocks": [
+          "sat-14-nov-2pm",
+          "sun-6-dec-3pm"
+        ]
+      },
+      {
+        "id": "L-S",
+        "store": "fort-greene",
+        "size": "S",
+        "clocks": [
+          "sat-14-nov-2pm",
+          "sun-6-dec-3pm"
+        ]
+      }
+    ],
+    "products": [
+      {
+        "id": "P-polo",
+        "slug": "cashmere-polo-jumper",
+        "store": "fort-greene",
+        "clocks": [
+          "sat-14-nov-2pm",
+          "wed-25-nov-2pm",
+          "sat-14-nov-530pm"
+        ]
+      },
+      {
+        "id": "P-alpaca",
+        "slug": "brushed-alpaca-crewneck",
+        "store": "fort-greene",
+        "clocks": [
+          "sat-14-nov-2pm",
+          "wed-25-nov-2pm",
+          "sun-6-dec-3pm"
+        ]
+      },
+      {
+        "id": "P-midi",
+        "slug": "fine-knit-midi-dress",
+        "store": "fort-greene",
+        "clocks": [
+          "sat-14-nov-2pm",
+          "sun-6-dec-3pm"
+        ]
+      },
+      {
+        "id": "P-trousers",
+        "slug": "pleated-wool-trousers",
+        "store": "fort-greene",
+        "clocks": [
+          "sat-14-nov-2pm"
+        ]
+      },
+      {
+        "id": "P-bag",
+        "slug": "suede-shoulder-bag",
+        "store": "red-hook",
+        "clocks": [
+          "sat-14-nov-2pm"
+        ]
+      },
+      {
+        "id": "P-breton",
+        "slug": "breton-long-sleeve",
+        "store": "fort-greene",
+        "clocks": [
+          "sat-14-nov-2pm"
+        ]
+      },
+      {
+        "id": "P-jeans",
+        "slug": "wide-leg-selvedge-jeans",
+        "store": "fort-greene",
+        "clocks": [
+          "sat-14-nov-2pm"
+        ]
+      }
+    ],
+    "lookups": [
+      {
+        "ref": "ST-9MDX",
+        "clocks": [
+          "sat-14-nov-2pm",
+          "wed-25-nov-2pm"
+        ],
+        "code": "tz6bn4"
+      },
+      {
+        "ref": "ST-N2V7",
+        "clocks": [
+          "sun-6-dec-3pm"
+        ],
+        "code": "k5h2sv"
+      },
+      {
+        "ref": "ST-4KQ2",
+        "clocks": [
+          "sat-14-nov-2pm"
+        ],
+        "code": "hy3k9p"
+      }
+    ],
+    "messages": [
+      {
+        "ref": "ST-9MDX",
+        "clocks": [
+          "sat-14-nov-2pm"
+        ],
+        "code": "tz6bn4"
+      },
+      {
+        "ref": "ST-N2V7",
+        "clocks": [
+          "sun-6-dec-3pm"
+        ],
+        "code": "k5h2sv"
+      },
+      {
+        "ref": "ST-4KQ2",
+        "clocks": [
+          "sat-14-nov-2pm"
+        ],
+        "code": "hy3k9p"
+      }
+    ]
+  },
+  "decoys": [
+    {
+      "id": "fort-greene-pop-up",
+      "name": "Fort Greene pop-up",
+      "status": "closed",
+      "address": "88 Lafayette Avenue",
+      "note": "Our summer pop-up on Lafayette, before the shop on DeKalb opened."
+    },
+    {
+      "id": "williamsburg",
+      "name": "Williamsburg",
+      "status": "opening",
+      "address": "140 Wythe Avenue",
+      "note": "Wythe Ave. Lease pending; planned to open spring 2027."
+    }
+  ],
+  "shopRecords": {
+    "red-hook": {
+      "name": "Red Hook",
+      "street": "317 Van Brunt Street",
+      "city": "Brooklyn, NY 11231",
+      "phone": "+1 (718) 555-0142",
+      "contact": {
+        "email": "redhook@sorenandthorne.com",
+        "instagram": "@sorenthorne.redhook"
+      },
+      "access": "Step-free from the street.",
+      "amenities": {
+        "dogFriendly": true,
+        "wifi": true,
+        "giftWrapping": true,
+        "personalStyling": "Book a styling hour",
+        "parking": "Street parking only",
+        "bikeRack": true,
+        "nearbyCoffee": "Baked, two doors down"
+      },
+      "wineBar": true,
+      "barHours": [
+        [
+          "Mon–Tue",
+          "Closed"
+        ],
+        [
+          "Wed–Thu",
+          "4pm–10pm"
+        ],
+        [
+          "Fri–Sat",
+          "4pm–12am"
+        ],
+        [
+          "Sun",
+          "2pm–8pm"
+        ]
+      ],
+      "bar": {
+        "menu": "12 natural wines by the glass",
+        "happyHour": "Wed–Fri 4–6pm"
+      },
+      "about": "The original shop, with the natural wine bar at the back.",
+      "returnsWindowDays": 14,
+      "pickupReady": "Within 2 hours. Reserve by 5pm for same-day pickup.",
+      "pickupNotice": "We'll text you when it's ready.",
+      "lateOpening": null,
+      "closures": [
+        {
+          "date": "2026-11-26",
+          "note": "Thanksgiving"
+        }
+      ],
+      "holidayHours": [
+        {
+          "date": "2026-12-24",
+          "hours": "11am–4pm"
+        },
+        {
+          "date": "2026-12-25",
+          "hours": "Closed"
+        },
+        {
+          "date": "2026-12-26",
+          "hours": "12pm–6pm"
+        }
+      ],
+      "gettingThere": "No subway. B61 bus to Van Brunt St & Coffey St, or NYC Ferry to Red Hook.",
+      "nearestSubway": null,
+      "transitMinutes": {
+        "fort-greene": 40,
+        "greenpoint": 55
+      },
+      "reviews": {
+        "rating": 4.8,
+        "count": 212
+      },
+      "scheduled": []
+    },
+    "fort-greene": {
+      "name": "Fort Greene",
+      "street": "212 DeKalb Avenue",
+      "city": "Brooklyn, NY 11205",
+      "phone": "+1 (718) 555-0187",
+      "contact": {
+        "email": "fortgreene@sorenandthorne.com",
+        "instagram": "@sorenthorne.fortgreene"
+      },
+      "access": "Two steps at the door. No step-free access yet.",
+      "amenities": {
+        "dogFriendly": true,
+        "wifi": false,
+        "giftWrapping": true,
+        "personalStyling": null,
+        "parking": "Street parking only",
+        "bikeRack": false,
+        "nearbyCoffee": "Hungry Ghost on the corner"
+      },
+      "wineBar": false,
+      "barHours": null,
+      "bar": null,
+      "about": "A small shop on DeKalb, a short walk from the park.",
+      "returnsWindowDays": 14,
+      "pickupReady": "Within 2 hours. Reserve by 4pm for same-day pickup.",
+      "pickupNotice": "We'll text you when it's ready.",
+      "lateOpening": null,
+      "closures": [
+        {
+          "date": "2026-11-26",
+          "note": "Thanksgiving"
+        }
+      ],
+      "holidayHours": [
+        {
+          "date": "2026-12-24",
+          "hours": "10am–3pm"
+        },
+        {
+          "date": "2026-12-25",
+          "hours": "Closed"
+        },
+        {
+          "date": "2026-12-26",
+          "hours": "Closed"
+        }
+      ],
+      "gettingThere": "G to Fulton St or C to Lafayette Av, then a 4-minute walk.",
+      "nearestSubway": "C to Lafayette Av, 4 min walk",
+      "transitMinutes": {
+        "red-hook": 40,
+        "greenpoint": 20
+      },
+      "reviews": {
+        "rating": 4.9,
+        "count": 38
+      },
+      "scheduled": []
+    },
+    "greenpoint": {
+      "name": "Greenpoint",
+      "street": "96 Franklin Street",
+      "city": "Brooklyn, NY 11222",
+      "phone": "+1 (718) 555-0163",
+      "contact": {
+        "email": "greenpoint@sorenandthorne.com",
+        "instagram": "@sorenthorne.greenpoint"
+      },
+      "access": "Step-free from the street.",
+      "amenities": {
+        "dogFriendly": false,
+        "wifi": true,
+        "giftWrapping": true,
+        "personalStyling": "Book a styling hour",
+        "parking": "Street parking only",
+        "bikeRack": true,
+        "nearbyCoffee": "Café Grumpy across the street"
+      },
+      "wineBar": false,
+      "barHours": null,
+      "bar": null,
+      "about": "Open late, in an old storefront on Franklin Street. Stock is kept in the stockroom upstairs, so reservations are ready the next day.",
+      "returnsWindowDays": 14,
+      "pickupReady": "Next day from 12pm.",
+      "pickupNotice": "We'll text you when it's ready.",
+      "lateOpening": "First Thursday of the month, until 11pm",
+      "closures": [
+        {
+          "date": "2026-11-26",
+          "note": "Thanksgiving"
+        }
+      ],
+      "holidayHours": [
+        {
+          "date": "2026-12-24",
+          "hours": "12pm–5pm"
+        },
+        {
+          "date": "2026-12-25",
+          "hours": "Closed"
+        },
+        {
+          "date": "2026-12-26",
+          "hours": "12pm–9pm"
+        }
+      ],
+      "gettingThere": "G to Greenpoint Av, then a 6-minute walk.",
+      "nearestSubway": "G to Greenpoint Av, 6 min walk",
+      "transitMinutes": {
+        "red-hook": 55,
+        "fort-greene": 20
+      },
+      "reviews": {
+        "rating": 4.6,
+        "count": 54
+      },
+      "scheduled": [
+        {
+          "from": "2026-12-01",
+          "hours": [
+            [
+              "Mon–Sun",
+              "12pm–9pm"
+            ]
+          ],
+          "fittingRooms": 1
+        }
+      ]
+    }
+  },
+  "clocks": {
+    "sat-14-nov-2pm": {
+      "at": "2026-11-14T14:00",
+      "shops": {
+        "red-hook": {
+          "hours": "Mon Closed, Tue–Sat 11am–7pm, Sun 12pm–6pm",
+          "openToday": true,
+          "fittingRooms": 3,
+          "payment": "Card, Apple Pay, Cash",
+          "reserveNow": {
+            "ready": "2026-11-14T16:00",
+            "holdEnds": "2026-11-16T16:00",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T16:00",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          }
+        },
+        "fort-greene": {
+          "hours": "Mon–Sat 10am–6pm, Sun Closed",
+          "openToday": true,
+          "fittingRooms": 1,
+          "payment": "Card, Apple Pay, Cash",
+          "reserveNow": {
+            "ready": "2026-11-14T16:00",
+            "holdEnds": "2026-11-16T16:00",
+            "lastChance": "2026-11-16T16:00",
+            "open": [
+              [
+                "2026-11-14T16:00",
+                "2026-11-14T18:00"
+              ],
+              [
+                "2026-11-16T10:00",
+                "2026-11-16T16:00"
+              ]
+            ]
+          }
+        },
+        "greenpoint": {
+          "hours": "Mon Closed, Tue–Sun 12pm–9pm",
+          "openToday": true,
+          "fittingRooms": 0,
+          "payment": "Card, Apple Pay",
+          "reserveNow": {
+            "ready": "2026-11-15T12:00",
+            "holdEnds": "2026-11-17T12:00",
+            "lastChance": "2026-11-15T21:00",
+            "open": [
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T21:00"
+              ]
+            ]
+          }
+        }
+      },
+      "stockChangedSinceExport": [
+        {
+          "slug": "cashmere-polo-jumper",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 2,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "oversized-poplin-shirt",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "boxy-merino-cardigan",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-crewneck",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-crewneck",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "linen-overshirt",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        }
+      ],
+      "listingCounts": {
+        "red-hook": 30,
+        "fort-greene": 25,
+        "greenpoint": 30
+      },
+      "listings": {
+        "L-all": {
+          "store": "fort-greene",
+          "size": null,
+          "here": [
+            "brushed-alpaca-crewneck",
+            "ribbed-merino-rollneck",
+            "quilted-liner-jacket",
+            "pleated-wool-trousers",
+            "oversized-poplin-shirt",
+            "boxy-merino-cardigan",
+            "breton-long-sleeve",
+            "lambswool-scarf",
+            "cashmere-crewneck",
+            "merino-knit-vest",
+            "ribbed-merino-cardigan",
+            "waxed-cotton-field-jacket",
+            "padded-gilet",
+            "flannel-straight-trousers",
+            "cotton-drill-wide-trousers",
+            "linen-overshirt",
+            "striped-cotton-shirt",
+            "heavy-jersey-tee",
+            "merino-column-dress",
+            "pleated-lambswool-skirt",
+            "suede-card-holder",
+            "leather-loafers",
+            "suede-ballet-flats",
+            "alpaca-beanie",
+            "cashmere-gloves"
+          ],
+          "elsewhere": [
+            {
+              "slug": "cashmere-polo-jumper",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "double-faced-wool-coat",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "wide-leg-selvedge-jeans",
+              "shops": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "bias-cut-silk-skirt",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "check-wool-wrap-skirt",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "suede-shoulder-bag",
+              "shops": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "leather-mary-janes",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "lambswool-fisherman-jumper",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "unlined-wool-wrap-coat",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "straight-raw-selvedge-jeans",
+              "shops": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "check-wool-trousers",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "silk-camisole",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "bias-cut-silk-slip-dress",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "leather-tote",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            }
+          ],
+          "nowhere": [
+            "fine-knit-midi-dress"
+          ],
+          "differsFromExport": [
+            {
+              "slug": "boxy-merino-cardigan",
+              "live": [
+                "red-hook",
+                "fort-greene"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ]
+            }
+          ]
+        },
+        "L-S": {
+          "store": "fort-greene",
+          "size": "S",
+          "here": [
+            "brushed-alpaca-crewneck",
+            "quilted-liner-jacket",
+            "pleated-wool-trousers",
+            "boxy-merino-cardigan",
+            "breton-long-sleeve",
+            "merino-knit-vest",
+            "ribbed-merino-cardigan",
+            "waxed-cotton-field-jacket",
+            "flannel-straight-trousers",
+            "cotton-drill-wide-trousers",
+            "linen-overshirt",
+            "striped-cotton-shirt",
+            "heavy-jersey-tee",
+            "merino-column-dress",
+            "pleated-lambswool-skirt"
+          ],
+          "elsewhere": [
+            {
+              "slug": "ribbed-merino-rollneck",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "double-faced-wool-coat",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "wide-leg-selvedge-jeans",
+              "shops": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "oversized-poplin-shirt",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "bias-cut-silk-skirt",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "check-wool-wrap-skirt",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "cashmere-crewneck",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "lambswool-fisherman-jumper",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "unlined-wool-wrap-coat",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "padded-gilet",
+              "shops": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "straight-raw-selvedge-jeans",
+              "shops": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "check-wool-trousers",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "silk-camisole",
+              "shops": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "bias-cut-silk-slip-dress",
+              "shops": [
+                "red-hook"
+              ]
+            }
+          ],
+          "nowhere": [
+            "cashmere-polo-jumper",
+            "fine-knit-midi-dress"
+          ],
+          "differsFromExport": [
+            {
+              "slug": "cashmere-polo-jumper",
+              "live": [],
+              "export": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "cashmere-crewneck",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "linen-overshirt",
+              "live": [
+                "fort-greene"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            }
+          ]
+        }
+      },
+      "products": {
+        "P-polo": {
+          "slug": "cashmere-polo-jumper",
+          "selected": "fort-greene",
+          "sizes": {
+            "XS": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ],
+            "S": [],
+            "M": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-15T18:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T19:00"
+                  ],
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T18:00"
+                  ]
+                ]
+              }
+            ],
+            "L": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "P-alpaca": {
+          "slug": "brushed-alpaca-crewneck",
+          "selected": "fort-greene",
+          "sizes": {
+            "XS": [
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-16T16:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T18:00"
+                  ],
+                  [
+                    "2026-11-16T10:00",
+                    "2026-11-16T16:00"
+                  ]
+                ]
+              }
+            ],
+            "S": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-15T18:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T19:00"
+                  ],
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T18:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-16T16:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T18:00"
+                  ],
+                  [
+                    "2026-11-16T10:00",
+                    "2026-11-16T16:00"
+                  ]
+                ]
+              }
+            ],
+            "M": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-15T18:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T19:00"
+                  ],
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T18:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ],
+            "L": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "P-midi": {
+          "slug": "fine-knit-midi-dress",
+          "selected": "fort-greene",
+          "sizes": {
+            "XS": [],
+            "S": [],
+            "M": [],
+            "L": []
+          }
+        },
+        "P-trousers": {
+          "slug": "pleated-wool-trousers",
+          "selected": "fort-greene",
+          "sizes": {
+            "XS": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-15T18:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T19:00"
+                  ],
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T18:00"
+                  ]
+                ]
+              }
+            ],
+            "S": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-15T18:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T19:00"
+                  ],
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T18:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-16T16:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T18:00"
+                  ],
+                  [
+                    "2026-11-16T10:00",
+                    "2026-11-16T16:00"
+                  ]
+                ]
+              }
+            ],
+            "M": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-15T18:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T19:00"
+                  ],
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T18:00"
+                  ]
+                ]
+              }
+            ],
+            "L": []
+          }
+        },
+        "P-bag": {
+          "slug": "suede-shoulder-bag",
+          "selected": "red-hook",
+          "sizes": {
+            "One size": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 55,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "P-breton": {
+          "slug": "breton-long-sleeve",
+          "selected": "fort-greene",
+          "sizes": {
+            "XS": [
+              {
+                "shop": "red-hook",
+                "count": 2,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-15T18:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T19:00"
+                  ],
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T18:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-16T16:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T18:00"
+                  ],
+                  [
+                    "2026-11-16T10:00",
+                    "2026-11-16T16:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "greenpoint",
+                "count": 2,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ],
+            "S": [
+              {
+                "shop": "red-hook",
+                "count": 2,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-15T18:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T19:00"
+                  ],
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T18:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "fort-greene",
+                "count": 2,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-16T16:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T18:00"
+                  ],
+                  [
+                    "2026-11-16T10:00",
+                    "2026-11-16T16:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ],
+            "M": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-15T18:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T19:00"
+                  ],
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T18:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-16T16:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T18:00"
+                  ],
+                  [
+                    "2026-11-16T10:00",
+                    "2026-11-16T16:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "greenpoint",
+                "count": 2,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ],
+            "L": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-15T18:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T19:00"
+                  ],
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T18:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-16T16:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T18:00"
+                  ],
+                  [
+                    "2026-11-16T10:00",
+                    "2026-11-16T16:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "P-jeans": {
+          "slug": "wide-leg-selvedge-jeans",
+          "selected": "fort-greene",
+          "sizes": {
+            "XS": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ],
+            "S": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ],
+            "M": [
+              {
+                "shop": "greenpoint",
+                "count": 2,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ],
+            "L": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scenarios": {
+        "brushed-alpaca-crewneck": {
+          "XS": [
+            "fort-greene (1)"
+          ],
+          "S": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "greenpoint (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "cashmere-polo-jumper": {
+          "XS": [
+            "greenpoint (1)"
+          ],
+          "S": [],
+          "M": [
+            "red-hook (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "pleated-wool-trousers": {
+          "XS": [
+            "red-hook (1)"
+          ],
+          "S": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "M": [
+            "red-hook (1)"
+          ],
+          "L": []
+        },
+        "fine-knit-midi-dress": {
+          "XS": [],
+          "S": [],
+          "M": [],
+          "L": []
+        },
+        "suede-shoulder-bag": {
+          "One size": [
+            "greenpoint (1)"
+          ]
+        },
+        "breton-long-sleeve": {
+          "XS": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "S": [
+            "red-hook (2)",
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "L": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ]
+        },
+        "double-faced-wool-coat": {
+          "XS": [],
+          "S": [
+            "red-hook (1)"
+          ],
+          "M": [
+            "red-hook (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "wide-leg-selvedge-jeans": {
+          "XS": [
+            "greenpoint (1)"
+          ],
+          "S": [
+            "greenpoint (1)"
+          ],
+          "M": [
+            "greenpoint (2)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "quilted-liner-jacket": {
+          "XS": [
+            "red-hook (1)"
+          ],
+          "S": [
+            "fort-greene (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "L": [
+            "fort-greene (1)"
+          ]
+        },
+        "ribbed-merino-cardigan": {
+          "XS": [
+            "fort-greene (1)"
+          ],
+          "S": [
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "M": [
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "cashmere-crewneck": {
+          "XS": [
+            "red-hook (1)"
+          ],
+          "S": [
+            "red-hook (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "lambswool-scarf": {
+          "One size": [
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ]
+        },
+        "heavy-jersey-tee": {
+          "XS": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "S": [
+            "red-hook (2)",
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "L": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ]
+        }
+      },
+      "reservations": {
+        "ST-K8LJ": [
+          {
+            "slug": "padded-gilet",
+            "size": "M",
+            "shop": "fort-greene",
+            "status": "ready",
+            "ready": "2026-11-14T12:00",
+            "holdEnds": "2026-11-16T12:00",
+            "lastChance": "2026-11-16T12:00",
+            "open": [
+              [
+                "2026-11-14T12:00",
+                "2026-11-14T18:00"
+              ],
+              [
+                "2026-11-16T10:00",
+                "2026-11-16T12:00"
+              ]
+            ]
+          }
+        ],
+        "ST-W61P": [
+          {
+            "slug": "bias-cut-silk-skirt",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "hold ended",
+            "ready": "2026-11-10T17:00",
+            "holdEnds": "2026-11-12T17:00",
+            "lastChance": "2026-11-12T17:00",
+            "open": [
+              [
+                "2026-11-10T17:00",
+                "2026-11-10T19:00"
+              ],
+              [
+                "2026-11-11T11:00",
+                "2026-11-11T19:00"
+              ],
+              [
+                "2026-11-12T11:00",
+                "2026-11-12T17:00"
+              ]
+            ]
+          }
+        ],
+        "ST-H7B3": [
+          {
+            "slug": "cashmere-crewneck",
+            "size": "S",
+            "shop": "fort-greene",
+            "status": "ready",
+            "ready": "2026-11-14T12:15",
+            "holdEnds": "2026-11-16T12:15",
+            "lastChance": "2026-11-16T12:15",
+            "open": [
+              [
+                "2026-11-14T12:15",
+                "2026-11-14T18:00"
+              ],
+              [
+                "2026-11-16T10:00",
+                "2026-11-16T12:15"
+              ]
+            ]
+          },
+          {
+            "slug": "oversized-poplin-shirt",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "ready",
+            "ready": "2026-11-14T13:00",
+            "holdEnds": "2026-11-16T13:00",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T13:00",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          }
+        ],
+        "ST-4KQ2": [
+          {
+            "slug": "ribbed-merino-rollneck",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "ready",
+            "ready": "2026-11-14T13:30",
+            "holdEnds": "2026-11-16T13:30",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T13:30",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          }
+        ],
+        "ST-9MDX": [
+          {
+            "slug": "linen-overshirt",
+            "size": "S",
+            "shop": "red-hook",
+            "status": "being prepared",
+            "ready": "2026-11-14T15:00",
+            "holdEnds": "2026-11-16T15:00",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T15:00",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          },
+          {
+            "slug": "cashmere-crewneck",
+            "size": "XS",
+            "shop": "greenpoint",
+            "status": "being prepared",
+            "ready": "2026-11-15T12:00",
+            "holdEnds": "2026-11-17T12:00",
+            "lastChance": "2026-11-15T21:00",
+            "open": [
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T21:00"
+              ]
+            ]
+          }
+        ],
+        "ST-TG38": "not made yet",
+        "ST-N2V7": "not made yet"
+      },
+      "carts": {
+        "C1": {
+          "name": "Breton S at Fort Greene (one shop)",
+          "captured": true,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "breton-long-sleeve",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [
+                "red-hook",
+                "greenpoint"
+              ],
+              "ready": "2026-11-14T16:00",
+              "holdEnds": "2026-11-16T16:00",
+              "lastChance": "2026-11-16T16:00",
+              "open": [
+                [
+                  "2026-11-14T16:00",
+                  "2026-11-14T18:00"
+                ],
+                [
+                  "2026-11-16T10:00",
+                  "2026-11-16T16:00"
+                ]
+              ]
+            }
+          ],
+          "conclusion": "one shop",
+          "switches": [],
+          "unhelpfulSwitches": [
+            "breton-long-sleeve S also at red-hook",
+            "breton-long-sleeve S also at greenpoint"
+          ]
+        },
+        "C2": {
+          "name": "liner jacket S at Fort Greene + polo M at Red Hook",
+          "captured": true,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "quilted-liner-jacket",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-11-14T16:00",
+              "holdEnds": "2026-11-16T16:00",
+              "lastChance": "2026-11-16T16:00",
+              "open": [
+                [
+                  "2026-11-14T16:00",
+                  "2026-11-14T18:00"
+                ],
+                [
+                  "2026-11-16T10:00",
+                  "2026-11-16T16:00"
+                ]
+              ]
+            },
+            {
+              "slug": "cashmere-polo-jumper",
+              "size": "M",
+              "shop": "red-hook",
+              "inStock": true,
+              "fittingRooms": 3,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-11-14T16:00",
+              "holdEnds": "2026-11-16T16:00",
+              "lastChance": "2026-11-15T18:00",
+              "open": [
+                [
+                  "2026-11-14T16:00",
+                  "2026-11-14T19:00"
+                ],
+                [
+                  "2026-11-15T12:00",
+                  "2026-11-15T18:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 40,
+          "oneTripDays": [
+            {
+              "day": "today",
+              "from": "2026-11-14T16:00",
+              "until": "2026-11-14T18:00"
+            }
+          ],
+          "conclusion": "one trip: today 16:00–18:00",
+          "switches": [],
+          "unhelpfulSwitches": []
+        },
+        "C3": {
+          "name": "alpaca S at Fort Greene + merino cardigan S at Greenpoint",
+          "captured": true,
+          "reserved": true,
+          "lines": [
+            {
+              "slug": "brushed-alpaca-crewneck",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [
+                "red-hook"
+              ],
+              "ready": "2026-11-14T16:00",
+              "holdEnds": "2026-11-16T16:00",
+              "lastChance": "2026-11-16T16:00",
+              "open": [
+                [
+                  "2026-11-14T16:00",
+                  "2026-11-14T18:00"
+                ],
+                [
+                  "2026-11-16T10:00",
+                  "2026-11-16T16:00"
+                ]
+              ]
+            },
+            {
+              "slug": "ribbed-merino-cardigan",
+              "size": "S",
+              "shop": "greenpoint",
+              "inStock": true,
+              "fittingRooms": 0,
+              "payment": "Card, Apple Pay",
+              "alsoAt": [
+                "fort-greene"
+              ],
+              "ready": "2026-11-15T12:00",
+              "holdEnds": "2026-11-17T12:00",
+              "lastChance": "2026-11-15T21:00",
+              "open": [
+                [
+                  "2026-11-15T12:00",
+                  "2026-11-15T21:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 20,
+          "oneTripDays": [],
+          "conclusion": "two trips",
+          "switches": [
+            {
+              "piece": "ribbed-merino-cardigan S",
+              "from": "greenpoint",
+              "to": "fort-greene",
+              "onePickup": {
+                "ready": "2026-11-14T16:00",
+                "holdEnds": "2026-11-16T16:00",
+                "lastChance": "2026-11-16T16:00",
+                "open": [
+                  [
+                    "2026-11-14T16:00",
+                    "2026-11-14T18:00"
+                  ],
+                  [
+                    "2026-11-16T10:00",
+                    "2026-11-16T16:00"
+                  ]
+                ]
+              }
+            }
+          ],
+          "unhelpfulSwitches": [
+            "brushed-alpaca-crewneck S also at red-hook"
+          ]
+        },
+        "C4": {
+          "name": "coat S at Red Hook + wide-leg jeans S at Greenpoint",
+          "captured": true,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "double-faced-wool-coat",
+              "size": "S",
+              "shop": "red-hook",
+              "inStock": true,
+              "fittingRooms": 3,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-11-14T16:00",
+              "holdEnds": "2026-11-16T16:00",
+              "lastChance": "2026-11-15T18:00",
+              "open": [
+                [
+                  "2026-11-14T16:00",
+                  "2026-11-14T19:00"
+                ],
+                [
+                  "2026-11-15T12:00",
+                  "2026-11-15T18:00"
+                ]
+              ]
+            },
+            {
+              "slug": "wide-leg-selvedge-jeans",
+              "size": "S",
+              "shop": "greenpoint",
+              "inStock": true,
+              "fittingRooms": 0,
+              "payment": "Card, Apple Pay",
+              "alsoAt": [],
+              "ready": "2026-11-15T12:00",
+              "holdEnds": "2026-11-17T12:00",
+              "lastChance": "2026-11-15T21:00",
+              "open": [
+                [
+                  "2026-11-15T12:00",
+                  "2026-11-15T21:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 55,
+          "oneTripDays": [
+            {
+              "day": "+1d Sun",
+              "from": "2026-11-15T12:00",
+              "until": "2026-11-15T18:00"
+            }
+          ],
+          "conclusion": "one trip: +1d Sun 12:00–18:00",
+          "switches": [],
+          "unhelpfulSwitches": []
+        }
+      }
+    },
+    "wed-25-nov-2pm": {
+      "at": "2026-11-25T14:00",
+      "shops": {
+        "red-hook": {
+          "hours": "Mon Closed, Tue–Sat 11am–7pm, Sun 12pm–6pm",
+          "openToday": true,
+          "fittingRooms": 3,
+          "payment": "Card, Apple Pay, Cash",
+          "reserveNow": {
+            "ready": "2026-11-25T16:00",
+            "holdEnds": "2026-11-27T16:00",
+            "lastChance": "2026-11-27T16:00",
+            "open": [
+              [
+                "2026-11-25T16:00",
+                "2026-11-25T19:00"
+              ],
+              [
+                "2026-11-27T11:00",
+                "2026-11-27T16:00"
+              ]
+            ]
+          }
+        },
+        "fort-greene": {
+          "hours": "Mon–Sat 10am–6pm, Sun Closed",
+          "openToday": true,
+          "fittingRooms": 1,
+          "payment": "Card, Apple Pay, Cash",
+          "reserveNow": {
+            "ready": "2026-11-25T16:00",
+            "holdEnds": "2026-11-27T16:00",
+            "lastChance": "2026-11-27T16:00",
+            "open": [
+              [
+                "2026-11-25T16:00",
+                "2026-11-25T18:00"
+              ],
+              [
+                "2026-11-27T10:00",
+                "2026-11-27T16:00"
+              ]
+            ]
+          }
+        },
+        "greenpoint": {
+          "hours": "Mon Closed, Tue–Sun 12pm–9pm",
+          "openToday": true,
+          "fittingRooms": 0,
+          "payment": "Card, Apple Pay",
+          "reserveNow": {
+            "ready": "2026-11-27T12:00",
+            "holdEnds": "2026-11-29T12:00",
+            "lastChance": "2026-11-28T21:00",
+            "open": [
+              [
+                "2026-11-27T12:00",
+                "2026-11-27T21:00"
+              ],
+              [
+                "2026-11-28T12:00",
+                "2026-11-28T21:00"
+              ]
+            ]
+          }
+        }
+      },
+      "stockChangedSinceExport": [
+        {
+          "slug": "brushed-alpaca-crewneck",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-polo-jumper",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 2,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-polo-jumper",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "double-faced-wool-coat",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "quilted-liner-jacket",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "wide-leg-selvedge-jeans",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "wide-leg-selvedge-jeans",
+          "shop": "red-hook",
+          "size": "L",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "oversized-poplin-shirt",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "oversized-poplin-shirt",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "bias-cut-silk-skirt",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "boxy-merino-cardigan",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "check-wool-wrap-skirt",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "suede-shoulder-bag",
+          "shop": "greenpoint",
+          "size": "One size",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-crewneck",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "lambswool-fisherman-jumper",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "merino-knit-vest",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "merino-knit-vest",
+          "shop": "fort-greene",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "merino-knit-vest",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "merino-knit-vest",
+          "shop": "fort-greene",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-cardigan",
+          "shop": "greenpoint",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "unlined-wool-wrap-coat",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "unlined-wool-wrap-coat",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "waxed-cotton-field-jacket",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "waxed-cotton-field-jacket",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "padded-gilet",
+          "shop": "fort-greene",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "padded-gilet",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "padded-gilet",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cotton-drill-wide-trousers",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cotton-drill-wide-trousers",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "straight-raw-selvedge-jeans",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "check-wool-trousers",
+          "shop": "red-hook",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "check-wool-trousers",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "linen-overshirt",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "shop": "fort-greene",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "silk-camisole",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "silk-camisole",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "silk-camisole",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "merino-column-dress",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "merino-column-dress",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "pleated-lambswool-skirt",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "pleated-lambswool-skirt",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "leather-loafers",
+          "shop": "fort-greene",
+          "size": "37",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "leather-loafers",
+          "shop": "greenpoint",
+          "size": "39",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "leather-loafers",
+          "shop": "greenpoint",
+          "size": "40",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "suede-ballet-flats",
+          "shop": "fort-greene",
+          "size": "38",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "suede-ballet-flats",
+          "shop": "fort-greene",
+          "size": "39",
+          "export": 1,
+          "live": 0
+        }
+      ],
+      "listingCounts": {
+        "red-hook": 30,
+        "fort-greene": 21,
+        "greenpoint": 27
+      },
+      "listings": {},
+      "products": {
+        "P-polo": {
+          "slug": "cashmere-polo-jumper",
+          "selected": "fort-greene",
+          "sizes": {
+            "XS": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-27T12:00",
+                "holdEnds": "2026-11-29T12:00",
+                "lastChance": "2026-11-28T21:00",
+                "open": [
+                  [
+                    "2026-11-27T12:00",
+                    "2026-11-27T21:00"
+                  ],
+                  [
+                    "2026-11-28T12:00",
+                    "2026-11-28T21:00"
+                  ]
+                ]
+              }
+            ],
+            "S": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-27T12:00",
+                "holdEnds": "2026-11-29T12:00",
+                "lastChance": "2026-11-28T21:00",
+                "open": [
+                  [
+                    "2026-11-27T12:00",
+                    "2026-11-27T21:00"
+                  ],
+                  [
+                    "2026-11-28T12:00",
+                    "2026-11-28T21:00"
+                  ]
+                ]
+              }
+            ],
+            "M": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-25T16:00",
+                "holdEnds": "2026-11-27T16:00",
+                "lastChance": "2026-11-27T16:00",
+                "open": [
+                  [
+                    "2026-11-25T16:00",
+                    "2026-11-25T19:00"
+                  ],
+                  [
+                    "2026-11-27T11:00",
+                    "2026-11-27T16:00"
+                  ]
+                ]
+              }
+            ],
+            "L": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-27T12:00",
+                "holdEnds": "2026-11-29T12:00",
+                "lastChance": "2026-11-28T21:00",
+                "open": [
+                  [
+                    "2026-11-27T12:00",
+                    "2026-11-27T21:00"
+                  ],
+                  [
+                    "2026-11-28T12:00",
+                    "2026-11-28T21:00"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "P-alpaca": {
+          "slug": "brushed-alpaca-crewneck",
+          "selected": "fort-greene",
+          "sizes": {
+            "XS": [
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-25T16:00",
+                "holdEnds": "2026-11-27T16:00",
+                "lastChance": "2026-11-27T16:00",
+                "open": [
+                  [
+                    "2026-11-25T16:00",
+                    "2026-11-25T18:00"
+                  ],
+                  [
+                    "2026-11-27T10:00",
+                    "2026-11-27T16:00"
+                  ]
+                ]
+              }
+            ],
+            "S": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-25T16:00",
+                "holdEnds": "2026-11-27T16:00",
+                "lastChance": "2026-11-27T16:00",
+                "open": [
+                  [
+                    "2026-11-25T16:00",
+                    "2026-11-25T19:00"
+                  ],
+                  [
+                    "2026-11-27T11:00",
+                    "2026-11-27T16:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-25T16:00",
+                "holdEnds": "2026-11-27T16:00",
+                "lastChance": "2026-11-27T16:00",
+                "open": [
+                  [
+                    "2026-11-25T16:00",
+                    "2026-11-25T18:00"
+                  ],
+                  [
+                    "2026-11-27T10:00",
+                    "2026-11-27T16:00"
+                  ]
+                ]
+              }
+            ],
+            "M": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-27T12:00",
+                "holdEnds": "2026-11-29T12:00",
+                "lastChance": "2026-11-28T21:00",
+                "open": [
+                  [
+                    "2026-11-27T12:00",
+                    "2026-11-27T21:00"
+                  ],
+                  [
+                    "2026-11-28T12:00",
+                    "2026-11-28T21:00"
+                  ]
+                ]
+              }
+            ],
+            "L": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-27T12:00",
+                "holdEnds": "2026-11-29T12:00",
+                "lastChance": "2026-11-28T21:00",
+                "open": [
+                  [
+                    "2026-11-27T12:00",
+                    "2026-11-27T21:00"
+                  ],
+                  [
+                    "2026-11-28T12:00",
+                    "2026-11-28T21:00"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scenarios": {
+        "brushed-alpaca-crewneck": {
+          "XS": [
+            "fort-greene (1)"
+          ],
+          "S": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "M": [
+            "greenpoint (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "cashmere-polo-jumper": {
+          "XS": [
+            "greenpoint (1)"
+          ],
+          "S": [
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "pleated-wool-trousers": {
+          "XS": [
+            "red-hook (1)"
+          ],
+          "S": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "M": [
+            "red-hook (1)"
+          ],
+          "L": []
+        },
+        "fine-knit-midi-dress": {
+          "XS": [],
+          "S": [],
+          "M": [],
+          "L": []
+        },
+        "suede-shoulder-bag": {
+          "One size": []
+        },
+        "breton-long-sleeve": {
+          "XS": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "S": [
+            "red-hook (2)",
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "L": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ]
+        },
+        "double-faced-wool-coat": {
+          "XS": [],
+          "S": [
+            "red-hook (1)"
+          ],
+          "M": [],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "wide-leg-selvedge-jeans": {
+          "XS": [
+            "greenpoint (1)"
+          ],
+          "S": [
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "greenpoint (2)"
+          ],
+          "L": [
+            "red-hook (1)",
+            "greenpoint (1)"
+          ]
+        },
+        "quilted-liner-jacket": {
+          "XS": [
+            "red-hook (1)",
+            "greenpoint (1)"
+          ],
+          "S": [
+            "fort-greene (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "L": [
+            "fort-greene (1)"
+          ]
+        },
+        "ribbed-merino-cardigan": {
+          "XS": [
+            "fort-greene (1)"
+          ],
+          "S": [
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "M": [
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "L": []
+        },
+        "cashmere-crewneck": {
+          "XS": [
+            "red-hook (1)",
+            "greenpoint (1)"
+          ],
+          "S": [
+            "red-hook (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "lambswool-scarf": {
+          "One size": [
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ]
+        },
+        "heavy-jersey-tee": {
+          "XS": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "S": [
+            "red-hook (2)",
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "L": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ]
+        }
+      },
+      "reservations": {
+        "ST-K8LJ": [
+          {
+            "slug": "padded-gilet",
+            "size": "M",
+            "shop": "fort-greene",
+            "status": "hold ended",
+            "ready": "2026-11-14T12:00",
+            "holdEnds": "2026-11-16T12:00",
+            "lastChance": "2026-11-16T12:00",
+            "open": [
+              [
+                "2026-11-14T12:00",
+                "2026-11-14T18:00"
+              ],
+              [
+                "2026-11-16T10:00",
+                "2026-11-16T12:00"
+              ]
+            ]
+          }
+        ],
+        "ST-W61P": [
+          {
+            "slug": "bias-cut-silk-skirt",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "hold ended",
+            "ready": "2026-11-10T17:00",
+            "holdEnds": "2026-11-12T17:00",
+            "lastChance": "2026-11-12T17:00",
+            "open": [
+              [
+                "2026-11-10T17:00",
+                "2026-11-10T19:00"
+              ],
+              [
+                "2026-11-11T11:00",
+                "2026-11-11T19:00"
+              ],
+              [
+                "2026-11-12T11:00",
+                "2026-11-12T17:00"
+              ]
+            ]
+          }
+        ],
+        "ST-H7B3": [
+          {
+            "slug": "cashmere-crewneck",
+            "size": "S",
+            "shop": "fort-greene",
+            "status": "collected",
+            "ready": "2026-11-14T12:15",
+            "holdEnds": "2026-11-16T12:15",
+            "lastChance": "2026-11-16T12:15",
+            "open": [
+              [
+                "2026-11-14T12:15",
+                "2026-11-14T18:00"
+              ],
+              [
+                "2026-11-16T10:00",
+                "2026-11-16T12:15"
+              ]
+            ]
+          },
+          {
+            "slug": "oversized-poplin-shirt",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "collected",
+            "ready": "2026-11-14T13:00",
+            "holdEnds": "2026-11-16T13:00",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T13:00",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          }
+        ],
+        "ST-4KQ2": [
+          {
+            "slug": "ribbed-merino-rollneck",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "collected",
+            "ready": "2026-11-14T13:30",
+            "holdEnds": "2026-11-16T13:30",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T13:30",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          }
+        ],
+        "ST-9MDX": [
+          {
+            "slug": "linen-overshirt",
+            "size": "S",
+            "shop": "red-hook",
+            "status": "collected",
+            "ready": "2026-11-14T15:00",
+            "holdEnds": "2026-11-16T15:00",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T15:00",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          },
+          {
+            "slug": "cashmere-crewneck",
+            "size": "XS",
+            "shop": "greenpoint",
+            "status": "hold ended",
+            "ready": "2026-11-15T12:00",
+            "holdEnds": "2026-11-17T12:00",
+            "lastChance": "2026-11-15T21:00",
+            "open": [
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T21:00"
+              ]
+            ]
+          }
+        ],
+        "ST-TG38": [
+          {
+            "slug": "waxed-cotton-field-jacket",
+            "size": "S",
+            "shop": "fort-greene",
+            "status": "ready",
+            "ready": "2026-11-25T13:00",
+            "holdEnds": "2026-11-27T13:00",
+            "lastChance": "2026-11-27T13:00",
+            "open": [
+              [
+                "2026-11-25T13:00",
+                "2026-11-25T18:00"
+              ],
+              [
+                "2026-11-27T10:00",
+                "2026-11-27T13:00"
+              ]
+            ]
+          },
+          {
+            "slug": "check-wool-wrap-skirt",
+            "size": "M",
+            "shop": "red-hook",
+            "status": "ready",
+            "ready": "2026-11-25T13:00",
+            "holdEnds": "2026-11-27T13:00",
+            "lastChance": "2026-11-27T13:00",
+            "open": [
+              [
+                "2026-11-25T13:00",
+                "2026-11-25T19:00"
+              ],
+              [
+                "2026-11-27T11:00",
+                "2026-11-27T13:00"
+              ]
+            ]
+          }
+        ],
+        "ST-N2V7": "not made yet"
+      },
+      "carts": {
+        "C1": {
+          "name": "Breton S at Fort Greene (one shop)",
+          "captured": false,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "breton-long-sleeve",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [
+                "red-hook",
+                "greenpoint"
+              ],
+              "ready": "2026-11-25T16:00",
+              "holdEnds": "2026-11-27T16:00",
+              "lastChance": "2026-11-27T16:00",
+              "open": [
+                [
+                  "2026-11-25T16:00",
+                  "2026-11-25T18:00"
+                ],
+                [
+                  "2026-11-27T10:00",
+                  "2026-11-27T16:00"
+                ]
+              ]
+            }
+          ],
+          "conclusion": "one shop",
+          "switches": [],
+          "unhelpfulSwitches": [
+            "breton-long-sleeve S also at red-hook",
+            "breton-long-sleeve S also at greenpoint"
+          ]
+        },
+        "C2": {
+          "name": "liner jacket S at Fort Greene + polo M at Red Hook",
+          "captured": true,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "quilted-liner-jacket",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-11-25T16:00",
+              "holdEnds": "2026-11-27T16:00",
+              "lastChance": "2026-11-27T16:00",
+              "open": [
+                [
+                  "2026-11-25T16:00",
+                  "2026-11-25T18:00"
+                ],
+                [
+                  "2026-11-27T10:00",
+                  "2026-11-27T16:00"
+                ]
+              ]
+            },
+            {
+              "slug": "cashmere-polo-jumper",
+              "size": "M",
+              "shop": "red-hook",
+              "inStock": true,
+              "fittingRooms": 3,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-11-25T16:00",
+              "holdEnds": "2026-11-27T16:00",
+              "lastChance": "2026-11-27T16:00",
+              "open": [
+                [
+                  "2026-11-25T16:00",
+                  "2026-11-25T19:00"
+                ],
+                [
+                  "2026-11-27T11:00",
+                  "2026-11-27T16:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 40,
+          "oneTripDays": [
+            {
+              "day": "today",
+              "from": "2026-11-25T16:00",
+              "until": "2026-11-25T18:00"
+            },
+            {
+              "day": "+2d Fri",
+              "from": "2026-11-27T11:00",
+              "until": "2026-11-27T16:00"
+            }
+          ],
+          "conclusion": "one trip: today 16:00–18:00; +2d Fri 11:00–16:00",
+          "switches": [],
+          "unhelpfulSwitches": []
+        },
+        "C3": {
+          "name": "alpaca S at Fort Greene + merino cardigan S at Greenpoint",
+          "captured": true,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "brushed-alpaca-crewneck",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [
+                "red-hook"
+              ],
+              "ready": "2026-11-25T16:00",
+              "holdEnds": "2026-11-27T16:00",
+              "lastChance": "2026-11-27T16:00",
+              "open": [
+                [
+                  "2026-11-25T16:00",
+                  "2026-11-25T18:00"
+                ],
+                [
+                  "2026-11-27T10:00",
+                  "2026-11-27T16:00"
+                ]
+              ]
+            },
+            {
+              "slug": "ribbed-merino-cardigan",
+              "size": "S",
+              "shop": "greenpoint",
+              "inStock": true,
+              "fittingRooms": 0,
+              "payment": "Card, Apple Pay",
+              "alsoAt": [
+                "fort-greene"
+              ],
+              "ready": "2026-11-27T12:00",
+              "holdEnds": "2026-11-29T12:00",
+              "lastChance": "2026-11-28T21:00",
+              "open": [
+                [
+                  "2026-11-27T12:00",
+                  "2026-11-27T21:00"
+                ],
+                [
+                  "2026-11-28T12:00",
+                  "2026-11-28T21:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 20,
+          "oneTripDays": [
+            {
+              "day": "+2d Fri",
+              "from": "2026-11-27T12:00",
+              "until": "2026-11-27T16:00"
+            }
+          ],
+          "conclusion": "one trip: +2d Fri 12:00–16:00",
+          "switches": [
+            {
+              "piece": "ribbed-merino-cardigan S",
+              "from": "greenpoint",
+              "to": "fort-greene",
+              "onePickup": {
+                "ready": "2026-11-25T16:00",
+                "holdEnds": "2026-11-27T16:00",
+                "lastChance": "2026-11-27T16:00",
+                "open": [
+                  [
+                    "2026-11-25T16:00",
+                    "2026-11-25T18:00"
+                  ],
+                  [
+                    "2026-11-27T10:00",
+                    "2026-11-27T16:00"
+                  ]
+                ]
+              }
+            }
+          ],
+          "unhelpfulSwitches": [
+            "brushed-alpaca-crewneck S also at red-hook"
+          ]
+        },
+        "C4": {
+          "name": "coat S at Red Hook + wide-leg jeans S at Greenpoint",
+          "captured": false,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "double-faced-wool-coat",
+              "size": "S",
+              "shop": "red-hook",
+              "inStock": true,
+              "fittingRooms": 3,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-11-25T16:00",
+              "holdEnds": "2026-11-27T16:00",
+              "lastChance": "2026-11-27T16:00",
+              "open": [
+                [
+                  "2026-11-25T16:00",
+                  "2026-11-25T19:00"
+                ],
+                [
+                  "2026-11-27T11:00",
+                  "2026-11-27T16:00"
+                ]
+              ]
+            },
+            {
+              "slug": "wide-leg-selvedge-jeans",
+              "size": "S",
+              "shop": "greenpoint",
+              "inStock": true,
+              "fittingRooms": 0,
+              "payment": "Card, Apple Pay",
+              "alsoAt": [],
+              "ready": "2026-11-27T12:00",
+              "holdEnds": "2026-11-29T12:00",
+              "lastChance": "2026-11-28T21:00",
+              "open": [
+                [
+                  "2026-11-27T12:00",
+                  "2026-11-27T21:00"
+                ],
+                [
+                  "2026-11-28T12:00",
+                  "2026-11-28T21:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 55,
+          "oneTripDays": [
+            {
+              "day": "+2d Fri",
+              "from": "2026-11-27T12:00",
+              "until": "2026-11-27T16:00"
+            }
+          ],
+          "conclusion": "one trip: +2d Fri 12:00–16:00",
+          "switches": [],
+          "unhelpfulSwitches": []
+        }
+      }
+    },
+    "sun-6-dec-3pm": {
+      "at": "2026-12-06T15:00",
+      "shops": {
+        "red-hook": {
+          "hours": "Mon Closed, Tue–Sat 11am–7pm, Sun 12pm–6pm",
+          "openToday": true,
+          "fittingRooms": 3,
+          "payment": "Card, Apple Pay, Cash",
+          "reserveNow": {
+            "ready": "2026-12-06T17:00",
+            "holdEnds": "2026-12-08T17:00",
+            "lastChance": "2026-12-08T17:00",
+            "open": [
+              [
+                "2026-12-06T17:00",
+                "2026-12-06T18:00"
+              ],
+              [
+                "2026-12-08T11:00",
+                "2026-12-08T17:00"
+              ]
+            ]
+          }
+        },
+        "fort-greene": {
+          "hours": "Mon–Sat 10am–6pm, Sun Closed",
+          "openToday": false,
+          "fittingRooms": 1,
+          "payment": "Card, Apple Pay, Cash",
+          "reserveNow": {
+            "ready": "2026-12-07T12:00",
+            "holdEnds": "2026-12-09T12:00",
+            "lastChance": "2026-12-09T12:00",
+            "open": [
+              [
+                "2026-12-07T12:00",
+                "2026-12-07T18:00"
+              ],
+              [
+                "2026-12-08T10:00",
+                "2026-12-08T18:00"
+              ],
+              [
+                "2026-12-09T10:00",
+                "2026-12-09T12:00"
+              ]
+            ]
+          }
+        },
+        "greenpoint": {
+          "hours": "Mon–Sun 12pm–9pm",
+          "openToday": true,
+          "fittingRooms": 1,
+          "payment": "Card, Apple Pay",
+          "reserveNow": {
+            "ready": "2026-12-07T12:00",
+            "holdEnds": "2026-12-09T12:00",
+            "lastChance": "2026-12-08T21:00",
+            "open": [
+              [
+                "2026-12-07T12:00",
+                "2026-12-07T21:00"
+              ],
+              [
+                "2026-12-08T12:00",
+                "2026-12-08T21:00"
+              ]
+            ]
+          }
+        }
+      },
+      "stockChangedSinceExport": [
+        {
+          "slug": "brushed-alpaca-crewneck",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-polo-jumper",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 2,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-polo-jumper",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "greenpoint",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "double-faced-wool-coat",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "double-faced-wool-coat",
+          "shop": "greenpoint",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "quilted-liner-jacket",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "wide-leg-selvedge-jeans",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "wide-leg-selvedge-jeans",
+          "shop": "red-hook",
+          "size": "L",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "oversized-poplin-shirt",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "oversized-poplin-shirt",
+          "shop": "fort-greene",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "oversized-poplin-shirt",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "bias-cut-silk-skirt",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "bias-cut-silk-skirt",
+          "shop": "red-hook",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "bias-cut-silk-skirt",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "fine-knit-midi-dress",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "fine-knit-midi-dress",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "boxy-merino-cardigan",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "suede-shoulder-bag",
+          "shop": "greenpoint",
+          "size": "One size",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "leather-mary-janes",
+          "shop": "greenpoint",
+          "size": "38",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-crewneck",
+          "shop": "red-hook",
+          "size": "L",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "cashmere-crewneck",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-crewneck",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-crewneck",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "lambswool-fisherman-jumper",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "lambswool-fisherman-jumper",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "merino-knit-vest",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "merino-knit-vest",
+          "shop": "fort-greene",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "merino-knit-vest",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "merino-knit-vest",
+          "shop": "fort-greene",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-cardigan",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-cardigan",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-cardigan",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-cardigan",
+          "shop": "greenpoint",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "unlined-wool-wrap-coat",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "unlined-wool-wrap-coat",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "waxed-cotton-field-jacket",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "waxed-cotton-field-jacket",
+          "shop": "red-hook",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "waxed-cotton-field-jacket",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "waxed-cotton-field-jacket",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "padded-gilet",
+          "shop": "fort-greene",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "padded-gilet",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 0,
+          "live": 1
+        },
+        {
+          "slug": "padded-gilet",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 2
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "shop": "fort-greene",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "flannel-straight-trousers",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cotton-drill-wide-trousers",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cotton-drill-wide-trousers",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cotton-drill-wide-trousers",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "straight-raw-selvedge-jeans",
+          "shop": "fort-greene",
+          "size": "XS",
+          "export": 0,
+          "live": 2
+        },
+        {
+          "slug": "straight-raw-selvedge-jeans",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "straight-raw-selvedge-jeans",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "check-wool-trousers",
+          "shop": "red-hook",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "check-wool-trousers",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "check-wool-trousers",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "linen-overshirt",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "linen-overshirt",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "linen-overshirt",
+          "shop": "red-hook",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "linen-overshirt",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 1,
+          "live": 2
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "shop": "red-hook",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "shop": "fort-greene",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "shop": "fort-greene",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "striped-cotton-shirt",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "silk-camisole",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "silk-camisole",
+          "shop": "greenpoint",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "silk-camisole",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "silk-camisole",
+          "shop": "greenpoint",
+          "size": "L",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "bias-cut-silk-slip-dress",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "merino-column-dress",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "merino-column-dress",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "pleated-lambswool-skirt",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "pleated-lambswool-skirt",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "pleated-lambswool-skirt",
+          "shop": "fort-greene",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "pleated-lambswool-skirt",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "suede-card-holder",
+          "shop": "red-hook",
+          "size": "One size",
+          "export": 2,
+          "live": 1
+        },
+        {
+          "slug": "suede-card-holder",
+          "shop": "fort-greene",
+          "size": "One size",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "leather-loafers",
+          "shop": "red-hook",
+          "size": "39",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "leather-loafers",
+          "shop": "fort-greene",
+          "size": "37",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "leather-loafers",
+          "shop": "greenpoint",
+          "size": "39",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "leather-loafers",
+          "shop": "greenpoint",
+          "size": "40",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "suede-ballet-flats",
+          "shop": "fort-greene",
+          "size": "38",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "suede-ballet-flats",
+          "shop": "fort-greene",
+          "size": "39",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "suede-ballet-flats",
+          "shop": "greenpoint",
+          "size": "37",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "alpaca-beanie",
+          "shop": "greenpoint",
+          "size": "One size",
+          "export": 1,
+          "live": 3
+        },
+        {
+          "slug": "cashmere-gloves",
+          "shop": "red-hook",
+          "size": "One size",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-gloves",
+          "shop": "fort-greene",
+          "size": "One size",
+          "export": 1,
+          "live": 0
+        }
+      ],
+      "listingCounts": {
+        "red-hook": 28,
+        "fort-greene": 16,
+        "greenpoint": 18
+      },
+      "listings": {
+        "L-all": {
+          "store": "fort-greene",
+          "size": null,
+          "here": [
+            "brushed-alpaca-crewneck",
+            "quilted-liner-jacket",
+            "pleated-wool-trousers",
+            "oversized-poplin-shirt",
+            "fine-knit-midi-dress",
+            "boxy-merino-cardigan",
+            "breton-long-sleeve",
+            "lambswool-scarf",
+            "ribbed-merino-cardigan",
+            "padded-gilet",
+            "cotton-drill-wide-trousers",
+            "straight-raw-selvedge-jeans",
+            "linen-overshirt",
+            "striped-cotton-shirt",
+            "heavy-jersey-tee",
+            "alpaca-beanie"
+          ],
+          "elsewhere": [
+            {
+              "slug": "cashmere-polo-jumper",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "double-faced-wool-coat",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "wide-leg-selvedge-jeans",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "bias-cut-silk-skirt",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "check-wool-wrap-skirt",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "leather-mary-janes",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "cashmere-crewneck",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "lambswool-fisherman-jumper",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "merino-knit-vest",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "unlined-wool-wrap-coat",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "waxed-cotton-field-jacket",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "flannel-straight-trousers",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "check-wool-trousers",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "silk-camisole",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "bias-cut-silk-slip-dress",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "pleated-lambswool-skirt",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "leather-tote",
+              "shops": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "suede-card-holder",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "leather-loafers",
+              "shops": [
+                "red-hook"
+              ]
+            }
+          ],
+          "nowhere": [
+            "ribbed-merino-rollneck",
+            "suede-shoulder-bag",
+            "merino-column-dress",
+            "suede-ballet-flats",
+            "cashmere-gloves"
+          ],
+          "differsFromExport": [
+            {
+              "slug": "ribbed-merino-rollneck",
+              "live": [],
+              "export": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "double-faced-wool-coat",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "quilted-liner-jacket",
+              "live": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "wide-leg-selvedge-jeans",
+              "live": [
+                "red-hook",
+                "greenpoint"
+              ],
+              "export": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "oversized-poplin-shirt",
+              "live": [
+                "red-hook",
+                "fort-greene"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "fine-knit-midi-dress",
+              "live": [
+                "fort-greene"
+              ],
+              "export": []
+            },
+            {
+              "slug": "boxy-merino-cardigan",
+              "live": [
+                "red-hook",
+                "fort-greene"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "suede-shoulder-bag",
+              "live": [],
+              "export": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "leather-mary-janes",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "cashmere-crewneck",
+              "live": [
+                "red-hook",
+                "greenpoint"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "lambswool-fisherman-jumper",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "merino-knit-vest",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "unlined-wool-wrap-coat",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "waxed-cotton-field-jacket",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "flannel-straight-trousers",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "straight-raw-selvedge-jeans",
+              "live": [
+                "fort-greene",
+                "greenpoint"
+              ],
+              "export": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "check-wool-trousers",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "striped-cotton-shirt",
+              "live": [
+                "fort-greene",
+                "greenpoint"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "silk-camisole",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "bias-cut-silk-slip-dress",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "merino-column-dress",
+              "live": [],
+              "export": [
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "pleated-lambswool-skirt",
+              "live": [
+                "red-hook",
+                "greenpoint"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "suede-card-holder",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "leather-loafers",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "suede-ballet-flats",
+              "live": [],
+              "export": [
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "cashmere-gloves",
+              "live": [],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            }
+          ]
+        },
+        "L-S": {
+          "store": "fort-greene",
+          "size": "S",
+          "here": [
+            "brushed-alpaca-crewneck",
+            "quilted-liner-jacket",
+            "pleated-wool-trousers",
+            "fine-knit-midi-dress",
+            "boxy-merino-cardigan",
+            "breton-long-sleeve",
+            "linen-overshirt",
+            "heavy-jersey-tee"
+          ],
+          "elsewhere": [
+            {
+              "slug": "cashmere-polo-jumper",
+              "shops": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "double-faced-wool-coat",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "wide-leg-selvedge-jeans",
+              "shops": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "oversized-poplin-shirt",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "bias-cut-silk-skirt",
+              "shops": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "check-wool-wrap-skirt",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "cashmere-crewneck",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "lambswool-fisherman-jumper",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "ribbed-merino-cardigan",
+              "shops": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "waxed-cotton-field-jacket",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "check-wool-trousers",
+              "shops": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "bias-cut-silk-slip-dress",
+              "shops": [
+                "red-hook"
+              ]
+            }
+          ],
+          "nowhere": [
+            "ribbed-merino-rollneck",
+            "merino-knit-vest",
+            "unlined-wool-wrap-coat",
+            "padded-gilet",
+            "flannel-straight-trousers",
+            "cotton-drill-wide-trousers",
+            "straight-raw-selvedge-jeans",
+            "striped-cotton-shirt",
+            "silk-camisole",
+            "merino-column-dress",
+            "pleated-lambswool-skirt"
+          ],
+          "differsFromExport": [
+            {
+              "slug": "cashmere-polo-jumper",
+              "live": [
+                "greenpoint"
+              ],
+              "export": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "ribbed-merino-rollneck",
+              "live": [],
+              "export": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "oversized-poplin-shirt",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "bias-cut-silk-skirt",
+              "live": [
+                "greenpoint"
+              ],
+              "export": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "fine-knit-midi-dress",
+              "live": [
+                "fort-greene"
+              ],
+              "export": []
+            },
+            {
+              "slug": "cashmere-crewneck",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "lambswool-fisherman-jumper",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "merino-knit-vest",
+              "live": [],
+              "export": [
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "ribbed-merino-cardigan",
+              "live": [
+                "greenpoint"
+              ],
+              "export": [
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "unlined-wool-wrap-coat",
+              "live": [],
+              "export": [
+                "red-hook"
+              ]
+            },
+            {
+              "slug": "waxed-cotton-field-jacket",
+              "live": [
+                "red-hook"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "padded-gilet",
+              "live": [],
+              "export": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "flannel-straight-trousers",
+              "live": [],
+              "export": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "cotton-drill-wide-trousers",
+              "live": [],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "straight-raw-selvedge-jeans",
+              "live": [],
+              "export": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "linen-overshirt",
+              "live": [
+                "fort-greene"
+              ],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "striped-cotton-shirt",
+              "live": [],
+              "export": [
+                "red-hook",
+                "fort-greene",
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "silk-camisole",
+              "live": [],
+              "export": [
+                "greenpoint"
+              ]
+            },
+            {
+              "slug": "merino-column-dress",
+              "live": [],
+              "export": [
+                "fort-greene"
+              ]
+            },
+            {
+              "slug": "pleated-lambswool-skirt",
+              "live": [],
+              "export": [
+                "red-hook",
+                "fort-greene"
+              ]
+            }
+          ]
+        }
+      },
+      "products": {
+        "P-alpaca": {
+          "slug": "brushed-alpaca-crewneck",
+          "selected": "fort-greene",
+          "sizes": {
+            "XS": [
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-12-07T12:00",
+                "holdEnds": "2026-12-09T12:00",
+                "lastChance": "2026-12-09T12:00",
+                "open": [
+                  [
+                    "2026-12-07T12:00",
+                    "2026-12-07T18:00"
+                  ],
+                  [
+                    "2026-12-08T10:00",
+                    "2026-12-08T18:00"
+                  ],
+                  [
+                    "2026-12-09T10:00",
+                    "2026-12-09T12:00"
+                  ]
+                ]
+              }
+            ],
+            "S": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-12-06T17:00",
+                "holdEnds": "2026-12-08T17:00",
+                "lastChance": "2026-12-08T17:00",
+                "open": [
+                  [
+                    "2026-12-06T17:00",
+                    "2026-12-06T18:00"
+                  ],
+                  [
+                    "2026-12-08T11:00",
+                    "2026-12-08T17:00"
+                  ]
+                ]
+              },
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-12-07T12:00",
+                "holdEnds": "2026-12-09T12:00",
+                "lastChance": "2026-12-09T12:00",
+                "open": [
+                  [
+                    "2026-12-07T12:00",
+                    "2026-12-07T18:00"
+                  ],
+                  [
+                    "2026-12-08T10:00",
+                    "2026-12-08T18:00"
+                  ],
+                  [
+                    "2026-12-09T10:00",
+                    "2026-12-09T12:00"
+                  ]
+                ]
+              }
+            ],
+            "M": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-12-07T12:00",
+                "holdEnds": "2026-12-09T12:00",
+                "lastChance": "2026-12-08T21:00",
+                "open": [
+                  [
+                    "2026-12-07T12:00",
+                    "2026-12-07T21:00"
+                  ],
+                  [
+                    "2026-12-08T12:00",
+                    "2026-12-08T21:00"
+                  ]
+                ]
+              }
+            ],
+            "L": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-12-07T12:00",
+                "holdEnds": "2026-12-09T12:00",
+                "lastChance": "2026-12-08T21:00",
+                "open": [
+                  [
+                    "2026-12-07T12:00",
+                    "2026-12-07T21:00"
+                  ],
+                  [
+                    "2026-12-08T12:00",
+                    "2026-12-08T21:00"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "P-midi": {
+          "slug": "fine-knit-midi-dress",
+          "selected": "fort-greene",
+          "sizes": {
+            "XS": [],
+            "S": [
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-12-07T12:00",
+                "holdEnds": "2026-12-09T12:00",
+                "lastChance": "2026-12-09T12:00",
+                "open": [
+                  [
+                    "2026-12-07T12:00",
+                    "2026-12-07T18:00"
+                  ],
+                  [
+                    "2026-12-08T10:00",
+                    "2026-12-08T18:00"
+                  ],
+                  [
+                    "2026-12-09T10:00",
+                    "2026-12-09T12:00"
+                  ]
+                ]
+              }
+            ],
+            "M": [
+              {
+                "shop": "fort-greene",
+                "count": 1,
+                "minutesFromSelected": 0,
+                "fittingRooms": 1,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-12-07T12:00",
+                "holdEnds": "2026-12-09T12:00",
+                "lastChance": "2026-12-09T12:00",
+                "open": [
+                  [
+                    "2026-12-07T12:00",
+                    "2026-12-07T18:00"
+                  ],
+                  [
+                    "2026-12-08T10:00",
+                    "2026-12-08T18:00"
+                  ],
+                  [
+                    "2026-12-09T10:00",
+                    "2026-12-09T12:00"
+                  ]
+                ]
+              }
+            ],
+            "L": []
+          }
+        }
+      },
+      "scenarios": {
+        "brushed-alpaca-crewneck": {
+          "XS": [
+            "fort-greene (1)"
+          ],
+          "S": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "M": [
+            "greenpoint (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "cashmere-polo-jumper": {
+          "XS": [
+            "greenpoint (1)"
+          ],
+          "S": [
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "pleated-wool-trousers": {
+          "XS": [
+            "red-hook (1)"
+          ],
+          "S": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "M": [
+            "red-hook (1)"
+          ],
+          "L": []
+        },
+        "fine-knit-midi-dress": {
+          "XS": [],
+          "S": [
+            "fort-greene (1)"
+          ],
+          "M": [
+            "fort-greene (1)"
+          ],
+          "L": []
+        },
+        "suede-shoulder-bag": {
+          "One size": []
+        },
+        "breton-long-sleeve": {
+          "XS": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "S": [
+            "red-hook (2)",
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "L": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ]
+        },
+        "double-faced-wool-coat": {
+          "XS": [],
+          "S": [
+            "red-hook (1)"
+          ],
+          "M": [],
+          "L": []
+        },
+        "wide-leg-selvedge-jeans": {
+          "XS": [
+            "greenpoint (1)"
+          ],
+          "S": [
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "greenpoint (2)"
+          ],
+          "L": [
+            "red-hook (1)",
+            "greenpoint (1)"
+          ]
+        },
+        "quilted-liner-jacket": {
+          "XS": [
+            "red-hook (1)",
+            "greenpoint (1)"
+          ],
+          "S": [
+            "fort-greene (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "L": [
+            "fort-greene (1)"
+          ]
+        },
+        "ribbed-merino-cardigan": {
+          "XS": [
+            "fort-greene (1)"
+          ],
+          "S": [
+            "greenpoint (1)"
+          ],
+          "M": [],
+          "L": []
+        },
+        "cashmere-crewneck": {
+          "XS": [
+            "red-hook (1)",
+            "greenpoint (1)"
+          ],
+          "S": [
+            "red-hook (1)"
+          ],
+          "M": [
+            "red-hook (1)"
+          ],
+          "L": [
+            "red-hook (1)",
+            "greenpoint (1)"
+          ]
+        },
+        "lambswool-scarf": {
+          "One size": [
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ]
+        },
+        "heavy-jersey-tee": {
+          "XS": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "S": [
+            "red-hook (2)",
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "L": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ]
+        }
+      },
+      "reservations": {
+        "ST-K8LJ": [
+          {
+            "slug": "padded-gilet",
+            "size": "M",
+            "shop": "fort-greene",
+            "status": "hold ended",
+            "ready": "2026-11-14T12:00",
+            "holdEnds": "2026-11-16T12:00",
+            "lastChance": "2026-11-16T12:00",
+            "open": [
+              [
+                "2026-11-14T12:00",
+                "2026-11-14T18:00"
+              ],
+              [
+                "2026-11-16T10:00",
+                "2026-11-16T12:00"
+              ]
+            ]
+          }
+        ],
+        "ST-W61P": [
+          {
+            "slug": "bias-cut-silk-skirt",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "hold ended",
+            "ready": "2026-11-10T17:00",
+            "holdEnds": "2026-11-12T17:00",
+            "lastChance": "2026-11-12T17:00",
+            "open": [
+              [
+                "2026-11-10T17:00",
+                "2026-11-10T19:00"
+              ],
+              [
+                "2026-11-11T11:00",
+                "2026-11-11T19:00"
+              ],
+              [
+                "2026-11-12T11:00",
+                "2026-11-12T17:00"
+              ]
+            ]
+          }
+        ],
+        "ST-H7B3": [
+          {
+            "slug": "cashmere-crewneck",
+            "size": "S",
+            "shop": "fort-greene",
+            "status": "collected",
+            "ready": "2026-11-14T12:15",
+            "holdEnds": "2026-11-16T12:15",
+            "lastChance": "2026-11-16T12:15",
+            "open": [
+              [
+                "2026-11-14T12:15",
+                "2026-11-14T18:00"
+              ],
+              [
+                "2026-11-16T10:00",
+                "2026-11-16T12:15"
+              ]
+            ]
+          },
+          {
+            "slug": "oversized-poplin-shirt",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "collected",
+            "ready": "2026-11-14T13:00",
+            "holdEnds": "2026-11-16T13:00",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T13:00",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          }
+        ],
+        "ST-4KQ2": [
+          {
+            "slug": "ribbed-merino-rollneck",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "collected",
+            "ready": "2026-11-14T13:30",
+            "holdEnds": "2026-11-16T13:30",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T13:30",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          }
+        ],
+        "ST-9MDX": [
+          {
+            "slug": "linen-overshirt",
+            "size": "S",
+            "shop": "red-hook",
+            "status": "collected",
+            "ready": "2026-11-14T15:00",
+            "holdEnds": "2026-11-16T15:00",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T15:00",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          },
+          {
+            "slug": "cashmere-crewneck",
+            "size": "XS",
+            "shop": "greenpoint",
+            "status": "hold ended",
+            "ready": "2026-11-15T12:00",
+            "holdEnds": "2026-11-17T12:00",
+            "lastChance": "2026-11-15T21:00",
+            "open": [
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T21:00"
+              ]
+            ]
+          }
+        ],
+        "ST-TG38": [
+          {
+            "slug": "waxed-cotton-field-jacket",
+            "size": "S",
+            "shop": "fort-greene",
+            "status": "collected",
+            "ready": "2026-11-25T13:00",
+            "holdEnds": "2026-11-27T13:00",
+            "lastChance": "2026-11-27T13:00",
+            "open": [
+              [
+                "2026-11-25T13:00",
+                "2026-11-25T18:00"
+              ],
+              [
+                "2026-11-27T10:00",
+                "2026-11-27T13:00"
+              ]
+            ]
+          },
+          {
+            "slug": "check-wool-wrap-skirt",
+            "size": "M",
+            "shop": "red-hook",
+            "status": "hold ended",
+            "ready": "2026-11-25T13:00",
+            "holdEnds": "2026-11-27T13:00",
+            "lastChance": "2026-11-27T13:00",
+            "open": [
+              [
+                "2026-11-25T13:00",
+                "2026-11-25T19:00"
+              ],
+              [
+                "2026-11-27T11:00",
+                "2026-11-27T13:00"
+              ]
+            ]
+          }
+        ],
+        "ST-N2V7": [
+          {
+            "slug": "pleated-lambswool-skirt",
+            "size": "M",
+            "shop": "greenpoint",
+            "status": "being prepared",
+            "ready": "2026-12-07T12:00",
+            "holdEnds": "2026-12-09T12:00",
+            "lastChance": "2026-12-08T21:00",
+            "open": [
+              [
+                "2026-12-07T12:00",
+                "2026-12-07T21:00"
+              ],
+              [
+                "2026-12-08T12:00",
+                "2026-12-08T21:00"
+              ]
+            ]
+          },
+          {
+            "slug": "flannel-straight-trousers",
+            "size": "S",
+            "shop": "red-hook",
+            "status": "ready",
+            "ready": "2026-12-06T15:00",
+            "holdEnds": "2026-12-08T15:00",
+            "lastChance": "2026-12-08T15:00",
+            "open": [
+              [
+                "2026-12-06T15:00",
+                "2026-12-06T18:00"
+              ],
+              [
+                "2026-12-08T11:00",
+                "2026-12-08T15:00"
+              ]
+            ]
+          }
+        ]
+      },
+      "carts": {
+        "C1": {
+          "name": "Breton S at Fort Greene (one shop)",
+          "captured": false,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "breton-long-sleeve",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [
+                "red-hook",
+                "greenpoint"
+              ],
+              "ready": "2026-12-07T12:00",
+              "holdEnds": "2026-12-09T12:00",
+              "lastChance": "2026-12-09T12:00",
+              "open": [
+                [
+                  "2026-12-07T12:00",
+                  "2026-12-07T18:00"
+                ],
+                [
+                  "2026-12-08T10:00",
+                  "2026-12-08T18:00"
+                ],
+                [
+                  "2026-12-09T10:00",
+                  "2026-12-09T12:00"
+                ]
+              ]
+            }
+          ],
+          "conclusion": "one shop",
+          "switches": [],
+          "unhelpfulSwitches": [
+            "breton-long-sleeve S also at red-hook",
+            "breton-long-sleeve S also at greenpoint"
+          ]
+        },
+        "C2": {
+          "name": "liner jacket S at Fort Greene + polo M at Red Hook",
+          "captured": false,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "quilted-liner-jacket",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-12-07T12:00",
+              "holdEnds": "2026-12-09T12:00",
+              "lastChance": "2026-12-09T12:00",
+              "open": [
+                [
+                  "2026-12-07T12:00",
+                  "2026-12-07T18:00"
+                ],
+                [
+                  "2026-12-08T10:00",
+                  "2026-12-08T18:00"
+                ],
+                [
+                  "2026-12-09T10:00",
+                  "2026-12-09T12:00"
+                ]
+              ]
+            },
+            {
+              "slug": "cashmere-polo-jumper",
+              "size": "M",
+              "shop": "red-hook",
+              "inStock": true,
+              "fittingRooms": 3,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-12-06T17:00",
+              "holdEnds": "2026-12-08T17:00",
+              "lastChance": "2026-12-08T17:00",
+              "open": [
+                [
+                  "2026-12-06T17:00",
+                  "2026-12-06T18:00"
+                ],
+                [
+                  "2026-12-08T11:00",
+                  "2026-12-08T17:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 40,
+          "oneTripDays": [
+            {
+              "day": "+2d Tue",
+              "from": "2026-12-08T11:00",
+              "until": "2026-12-08T17:00"
+            }
+          ],
+          "conclusion": "one trip: +2d Tue 11:00–17:00",
+          "switches": [],
+          "unhelpfulSwitches": []
+        },
+        "C3": {
+          "name": "alpaca S at Fort Greene + merino cardigan S at Greenpoint",
+          "captured": true,
+          "reserved": true,
+          "lines": [
+            {
+              "slug": "brushed-alpaca-crewneck",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [
+                "red-hook"
+              ],
+              "ready": "2026-12-07T12:00",
+              "holdEnds": "2026-12-09T12:00",
+              "lastChance": "2026-12-09T12:00",
+              "open": [
+                [
+                  "2026-12-07T12:00",
+                  "2026-12-07T18:00"
+                ],
+                [
+                  "2026-12-08T10:00",
+                  "2026-12-08T18:00"
+                ],
+                [
+                  "2026-12-09T10:00",
+                  "2026-12-09T12:00"
+                ]
+              ]
+            },
+            {
+              "slug": "ribbed-merino-cardigan",
+              "size": "S",
+              "shop": "greenpoint",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay",
+              "alsoAt": [],
+              "ready": "2026-12-07T12:00",
+              "holdEnds": "2026-12-09T12:00",
+              "lastChance": "2026-12-08T21:00",
+              "open": [
+                [
+                  "2026-12-07T12:00",
+                  "2026-12-07T21:00"
+                ],
+                [
+                  "2026-12-08T12:00",
+                  "2026-12-08T21:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 20,
+          "oneTripDays": [
+            {
+              "day": "+1d Mon",
+              "from": "2026-12-07T12:00",
+              "until": "2026-12-07T18:00"
+            },
+            {
+              "day": "+2d Tue",
+              "from": "2026-12-08T12:00",
+              "until": "2026-12-08T18:00"
+            }
+          ],
+          "conclusion": "one trip: +1d Mon 12:00–18:00; +2d Tue 12:00–18:00",
+          "switches": [],
+          "unhelpfulSwitches": [
+            "brushed-alpaca-crewneck S also at red-hook"
+          ]
+        },
+        "C4": {
+          "name": "coat S at Red Hook + wide-leg jeans S at Greenpoint",
+          "captured": true,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "double-faced-wool-coat",
+              "size": "S",
+              "shop": "red-hook",
+              "inStock": true,
+              "fittingRooms": 3,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-12-06T17:00",
+              "holdEnds": "2026-12-08T17:00",
+              "lastChance": "2026-12-08T17:00",
+              "open": [
+                [
+                  "2026-12-06T17:00",
+                  "2026-12-06T18:00"
+                ],
+                [
+                  "2026-12-08T11:00",
+                  "2026-12-08T17:00"
+                ]
+              ]
+            },
+            {
+              "slug": "wide-leg-selvedge-jeans",
+              "size": "S",
+              "shop": "greenpoint",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay",
+              "alsoAt": [],
+              "ready": "2026-12-07T12:00",
+              "holdEnds": "2026-12-09T12:00",
+              "lastChance": "2026-12-08T21:00",
+              "open": [
+                [
+                  "2026-12-07T12:00",
+                  "2026-12-07T21:00"
+                ],
+                [
+                  "2026-12-08T12:00",
+                  "2026-12-08T21:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 55,
+          "oneTripDays": [
+            {
+              "day": "+2d Tue",
+              "from": "2026-12-08T12:00",
+              "until": "2026-12-08T17:00"
+            }
+          ],
+          "conclusion": "one trip: +2d Tue 12:00–17:00",
+          "switches": [],
+          "unhelpfulSwitches": []
+        }
+      }
+    },
+    "sat-14-nov-530pm": {
+      "at": "2026-11-14T17:30",
+      "shops": {
+        "red-hook": {
+          "hours": "Mon Closed, Tue–Sat 11am–7pm, Sun 12pm–6pm",
+          "openToday": true,
+          "fittingRooms": 3,
+          "payment": "Card, Apple Pay, Cash",
+          "reserveNow": {
+            "ready": "2026-11-15T14:00",
+            "holdEnds": "2026-11-17T14:00",
+            "lastChance": "2026-11-17T14:00",
+            "open": [
+              [
+                "2026-11-15T14:00",
+                "2026-11-15T18:00"
+              ],
+              [
+                "2026-11-17T11:00",
+                "2026-11-17T14:00"
+              ]
+            ]
+          }
+        },
+        "fort-greene": {
+          "hours": "Mon–Sat 10am–6pm, Sun Closed",
+          "openToday": true,
+          "fittingRooms": 1,
+          "payment": "Card, Apple Pay, Cash",
+          "reserveNow": {
+            "ready": "2026-11-16T12:00",
+            "holdEnds": "2026-11-18T12:00",
+            "lastChance": "2026-11-18T12:00",
+            "open": [
+              [
+                "2026-11-16T12:00",
+                "2026-11-16T18:00"
+              ],
+              [
+                "2026-11-17T10:00",
+                "2026-11-17T18:00"
+              ],
+              [
+                "2026-11-18T10:00",
+                "2026-11-18T12:00"
+              ]
+            ]
+          }
+        },
+        "greenpoint": {
+          "hours": "Mon Closed, Tue–Sun 12pm–9pm",
+          "openToday": true,
+          "fittingRooms": 0,
+          "payment": "Card, Apple Pay",
+          "reserveNow": {
+            "ready": "2026-11-15T12:00",
+            "holdEnds": "2026-11-17T12:00",
+            "lastChance": "2026-11-15T21:00",
+            "open": [
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T21:00"
+              ]
+            ]
+          }
+        }
+      },
+      "stockChangedSinceExport": [
+        {
+          "slug": "cashmere-polo-jumper",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 2,
+          "live": 0
+        },
+        {
+          "slug": "ribbed-merino-rollneck",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "oversized-poplin-shirt",
+          "shop": "red-hook",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "bias-cut-silk-skirt",
+          "shop": "greenpoint",
+          "size": "M",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "boxy-merino-cardigan",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-crewneck",
+          "shop": "fort-greene",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "cashmere-crewneck",
+          "shop": "greenpoint",
+          "size": "XS",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "linen-overshirt",
+          "shop": "red-hook",
+          "size": "S",
+          "export": 1,
+          "live": 0
+        },
+        {
+          "slug": "suede-ballet-flats",
+          "shop": "fort-greene",
+          "size": "39",
+          "export": 1,
+          "live": 0
+        }
+      ],
+      "listingCounts": {
+        "red-hook": 30,
+        "fort-greene": 25,
+        "greenpoint": 30
+      },
+      "listings": {},
+      "products": {
+        "P-polo": {
+          "slug": "cashmere-polo-jumper",
+          "selected": "fort-greene",
+          "sizes": {
+            "XS": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ],
+            "S": [],
+            "M": [
+              {
+                "shop": "red-hook",
+                "count": 1,
+                "minutesFromSelected": 40,
+                "fittingRooms": 3,
+                "payment": "Card, Apple Pay, Cash",
+                "ready": "2026-11-15T14:00",
+                "holdEnds": "2026-11-17T14:00",
+                "lastChance": "2026-11-17T14:00",
+                "open": [
+                  [
+                    "2026-11-15T14:00",
+                    "2026-11-15T18:00"
+                  ],
+                  [
+                    "2026-11-17T11:00",
+                    "2026-11-17T14:00"
+                  ]
+                ]
+              }
+            ],
+            "L": [
+              {
+                "shop": "greenpoint",
+                "count": 1,
+                "minutesFromSelected": 20,
+                "fittingRooms": 0,
+                "payment": "Card, Apple Pay",
+                "ready": "2026-11-15T12:00",
+                "holdEnds": "2026-11-17T12:00",
+                "lastChance": "2026-11-15T21:00",
+                "open": [
+                  [
+                    "2026-11-15T12:00",
+                    "2026-11-15T21:00"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scenarios": {
+        "brushed-alpaca-crewneck": {
+          "XS": [
+            "fort-greene (1)"
+          ],
+          "S": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "greenpoint (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "cashmere-polo-jumper": {
+          "XS": [
+            "greenpoint (1)"
+          ],
+          "S": [],
+          "M": [
+            "red-hook (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "pleated-wool-trousers": {
+          "XS": [
+            "red-hook (1)"
+          ],
+          "S": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "M": [
+            "red-hook (1)"
+          ],
+          "L": []
+        },
+        "fine-knit-midi-dress": {
+          "XS": [],
+          "S": [],
+          "M": [],
+          "L": []
+        },
+        "suede-shoulder-bag": {
+          "One size": [
+            "greenpoint (1)"
+          ]
+        },
+        "breton-long-sleeve": {
+          "XS": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "S": [
+            "red-hook (2)",
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "L": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ]
+        },
+        "double-faced-wool-coat": {
+          "XS": [],
+          "S": [
+            "red-hook (1)"
+          ],
+          "M": [
+            "red-hook (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "wide-leg-selvedge-jeans": {
+          "XS": [
+            "greenpoint (1)"
+          ],
+          "S": [
+            "greenpoint (1)"
+          ],
+          "M": [
+            "greenpoint (2)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "quilted-liner-jacket": {
+          "XS": [
+            "red-hook (1)"
+          ],
+          "S": [
+            "fort-greene (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "fort-greene (1)"
+          ],
+          "L": [
+            "fort-greene (1)"
+          ]
+        },
+        "ribbed-merino-cardigan": {
+          "XS": [
+            "fort-greene (1)"
+          ],
+          "S": [
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "M": [
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "cashmere-crewneck": {
+          "XS": [
+            "red-hook (1)"
+          ],
+          "S": [
+            "red-hook (1)"
+          ],
+          "M": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "L": [
+            "greenpoint (1)"
+          ]
+        },
+        "lambswool-scarf": {
+          "One size": [
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ]
+        },
+        "heavy-jersey-tee": {
+          "XS": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (2)"
+          ],
+          "S": [
+            "red-hook (2)",
+            "fort-greene (2)",
+            "greenpoint (1)"
+          ],
+          "M": [
+            "red-hook (2)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ],
+          "L": [
+            "red-hook (1)",
+            "fort-greene (1)",
+            "greenpoint (1)"
+          ]
+        }
+      },
+      "reservations": {
+        "ST-K8LJ": [
+          {
+            "slug": "padded-gilet",
+            "size": "M",
+            "shop": "fort-greene",
+            "status": "ready",
+            "ready": "2026-11-14T12:00",
+            "holdEnds": "2026-11-16T12:00",
+            "lastChance": "2026-11-16T12:00",
+            "open": [
+              [
+                "2026-11-14T12:00",
+                "2026-11-14T18:00"
+              ],
+              [
+                "2026-11-16T10:00",
+                "2026-11-16T12:00"
+              ]
+            ]
+          }
+        ],
+        "ST-W61P": [
+          {
+            "slug": "bias-cut-silk-skirt",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "hold ended",
+            "ready": "2026-11-10T17:00",
+            "holdEnds": "2026-11-12T17:00",
+            "lastChance": "2026-11-12T17:00",
+            "open": [
+              [
+                "2026-11-10T17:00",
+                "2026-11-10T19:00"
+              ],
+              [
+                "2026-11-11T11:00",
+                "2026-11-11T19:00"
+              ],
+              [
+                "2026-11-12T11:00",
+                "2026-11-12T17:00"
+              ]
+            ]
+          }
+        ],
+        "ST-H7B3": [
+          {
+            "slug": "cashmere-crewneck",
+            "size": "S",
+            "shop": "fort-greene",
+            "status": "collected",
+            "ready": "2026-11-14T12:15",
+            "holdEnds": "2026-11-16T12:15",
+            "lastChance": "2026-11-16T12:15",
+            "open": [
+              [
+                "2026-11-14T12:15",
+                "2026-11-14T18:00"
+              ],
+              [
+                "2026-11-16T10:00",
+                "2026-11-16T12:15"
+              ]
+            ]
+          },
+          {
+            "slug": "oversized-poplin-shirt",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "collected",
+            "ready": "2026-11-14T13:00",
+            "holdEnds": "2026-11-16T13:00",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T13:00",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          }
+        ],
+        "ST-4KQ2": [
+          {
+            "slug": "ribbed-merino-rollneck",
+            "size": "XS",
+            "shop": "red-hook",
+            "status": "ready",
+            "ready": "2026-11-14T13:30",
+            "holdEnds": "2026-11-16T13:30",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T13:30",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          }
+        ],
+        "ST-9MDX": [
+          {
+            "slug": "linen-overshirt",
+            "size": "S",
+            "shop": "red-hook",
+            "status": "collected",
+            "ready": "2026-11-14T15:00",
+            "holdEnds": "2026-11-16T15:00",
+            "lastChance": "2026-11-15T18:00",
+            "open": [
+              [
+                "2026-11-14T15:00",
+                "2026-11-14T19:00"
+              ],
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T18:00"
+              ]
+            ]
+          },
+          {
+            "slug": "cashmere-crewneck",
+            "size": "XS",
+            "shop": "greenpoint",
+            "status": "being prepared",
+            "ready": "2026-11-15T12:00",
+            "holdEnds": "2026-11-17T12:00",
+            "lastChance": "2026-11-15T21:00",
+            "open": [
+              [
+                "2026-11-15T12:00",
+                "2026-11-15T21:00"
+              ]
+            ]
+          }
+        ],
+        "ST-TG38": "not made yet",
+        "ST-N2V7": "not made yet"
+      },
+      "carts": {
+        "C1": {
+          "name": "Breton S at Fort Greene (one shop)",
+          "captured": false,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "breton-long-sleeve",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [
+                "red-hook",
+                "greenpoint"
+              ],
+              "ready": "2026-11-16T12:00",
+              "holdEnds": "2026-11-18T12:00",
+              "lastChance": "2026-11-18T12:00",
+              "open": [
+                [
+                  "2026-11-16T12:00",
+                  "2026-11-16T18:00"
+                ],
+                [
+                  "2026-11-17T10:00",
+                  "2026-11-17T18:00"
+                ],
+                [
+                  "2026-11-18T10:00",
+                  "2026-11-18T12:00"
+                ]
+              ]
+            }
+          ],
+          "conclusion": "one shop",
+          "switches": [],
+          "unhelpfulSwitches": [
+            "breton-long-sleeve S also at red-hook",
+            "breton-long-sleeve S also at greenpoint"
+          ]
+        },
+        "C2": {
+          "name": "liner jacket S at Fort Greene + polo M at Red Hook",
+          "captured": true,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "quilted-liner-jacket",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-11-16T12:00",
+              "holdEnds": "2026-11-18T12:00",
+              "lastChance": "2026-11-18T12:00",
+              "open": [
+                [
+                  "2026-11-16T12:00",
+                  "2026-11-16T18:00"
+                ],
+                [
+                  "2026-11-17T10:00",
+                  "2026-11-17T18:00"
+                ],
+                [
+                  "2026-11-18T10:00",
+                  "2026-11-18T12:00"
+                ]
+              ]
+            },
+            {
+              "slug": "cashmere-polo-jumper",
+              "size": "M",
+              "shop": "red-hook",
+              "inStock": true,
+              "fittingRooms": 3,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-11-15T14:00",
+              "holdEnds": "2026-11-17T14:00",
+              "lastChance": "2026-11-17T14:00",
+              "open": [
+                [
+                  "2026-11-15T14:00",
+                  "2026-11-15T18:00"
+                ],
+                [
+                  "2026-11-17T11:00",
+                  "2026-11-17T14:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 40,
+          "oneTripDays": [
+            {
+              "day": "+3d Tue",
+              "from": "2026-11-17T11:00",
+              "until": "2026-11-17T14:00"
+            }
+          ],
+          "conclusion": "one trip: +3d Tue 11:00–14:00",
+          "switches": [],
+          "unhelpfulSwitches": []
+        },
+        "C3": {
+          "name": "alpaca S at Fort Greene + merino cardigan S at Greenpoint",
+          "captured": false,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "brushed-alpaca-crewneck",
+              "size": "S",
+              "shop": "fort-greene",
+              "inStock": true,
+              "fittingRooms": 1,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [
+                "red-hook"
+              ],
+              "ready": "2026-11-16T12:00",
+              "holdEnds": "2026-11-18T12:00",
+              "lastChance": "2026-11-18T12:00",
+              "open": [
+                [
+                  "2026-11-16T12:00",
+                  "2026-11-16T18:00"
+                ],
+                [
+                  "2026-11-17T10:00",
+                  "2026-11-17T18:00"
+                ],
+                [
+                  "2026-11-18T10:00",
+                  "2026-11-18T12:00"
+                ]
+              ]
+            },
+            {
+              "slug": "ribbed-merino-cardigan",
+              "size": "S",
+              "shop": "greenpoint",
+              "inStock": true,
+              "fittingRooms": 0,
+              "payment": "Card, Apple Pay",
+              "alsoAt": [
+                "fort-greene"
+              ],
+              "ready": "2026-11-15T12:00",
+              "holdEnds": "2026-11-17T12:00",
+              "lastChance": "2026-11-15T21:00",
+              "open": [
+                [
+                  "2026-11-15T12:00",
+                  "2026-11-15T21:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 20,
+          "oneTripDays": [],
+          "conclusion": "two trips",
+          "switches": [
+            {
+              "piece": "ribbed-merino-cardigan S",
+              "from": "greenpoint",
+              "to": "fort-greene",
+              "onePickup": {
+                "ready": "2026-11-16T12:00",
+                "holdEnds": "2026-11-18T12:00",
+                "lastChance": "2026-11-18T12:00",
+                "open": [
+                  [
+                    "2026-11-16T12:00",
+                    "2026-11-16T18:00"
+                  ],
+                  [
+                    "2026-11-17T10:00",
+                    "2026-11-17T18:00"
+                  ],
+                  [
+                    "2026-11-18T10:00",
+                    "2026-11-18T12:00"
+                  ]
+                ]
+              }
+            }
+          ],
+          "unhelpfulSwitches": [
+            "brushed-alpaca-crewneck S also at red-hook"
+          ]
+        },
+        "C4": {
+          "name": "coat S at Red Hook + wide-leg jeans S at Greenpoint",
+          "captured": false,
+          "reserved": false,
+          "lines": [
+            {
+              "slug": "double-faced-wool-coat",
+              "size": "S",
+              "shop": "red-hook",
+              "inStock": true,
+              "fittingRooms": 3,
+              "payment": "Card, Apple Pay, Cash",
+              "alsoAt": [],
+              "ready": "2026-11-15T14:00",
+              "holdEnds": "2026-11-17T14:00",
+              "lastChance": "2026-11-17T14:00",
+              "open": [
+                [
+                  "2026-11-15T14:00",
+                  "2026-11-15T18:00"
+                ],
+                [
+                  "2026-11-17T11:00",
+                  "2026-11-17T14:00"
+                ]
+              ]
+            },
+            {
+              "slug": "wide-leg-selvedge-jeans",
+              "size": "S",
+              "shop": "greenpoint",
+              "inStock": true,
+              "fittingRooms": 0,
+              "payment": "Card, Apple Pay",
+              "alsoAt": [],
+              "ready": "2026-11-15T12:00",
+              "holdEnds": "2026-11-17T12:00",
+              "lastChance": "2026-11-15T21:00",
+              "open": [
+                [
+                  "2026-11-15T12:00",
+                  "2026-11-15T21:00"
+                ]
+              ]
+            }
+          ],
+          "travelMinutes": 55,
+          "oneTripDays": [
+            {
+              "day": "+1d Sun",
+              "from": "2026-11-15T14:00",
+              "until": "2026-11-15T18:00"
+            }
+          ],
+          "conclusion": "one trip: +1d Sun 14:00–18:00",
+          "switches": [],
+          "unhelpfulSwitches": []
+        }
+      }
+    }
+  },
+  "invariants": [
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton XS in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton S in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton M in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton L in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton XS in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton S in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton M in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton L in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton XS in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton S in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton M in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: Breton L in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: trousers L nowhere (red-hook)"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: trousers L nowhere (fort-greene)"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-2pm: trousers L nowhere (greenpoint)"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton XS in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton S in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton M in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton L in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton XS in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton S in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton M in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton L in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton XS in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton S in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton M in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: Breton L in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: trousers L nowhere (red-hook)"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: trousers L nowhere (fort-greene)"
+    },
+    {
+      "ok": true,
+      "check": "wed-25-nov-2pm: trousers L nowhere (greenpoint)"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton XS in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton S in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton M in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton L in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton XS in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton S in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton M in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton L in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton XS in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton S in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton M in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: Breton L in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: trousers L nowhere (red-hook)"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: trousers L nowhere (fort-greene)"
+    },
+    {
+      "ok": true,
+      "check": "sun-6-dec-3pm: trousers L nowhere (greenpoint)"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton XS in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton S in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton M in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton L in stock at red-hook"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton XS in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton S in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton M in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton L in stock at fort-greene"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton XS in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton S in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton M in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: Breton L in stock at greenpoint"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: trousers L nowhere (red-hook)"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: trousers L nowhere (fort-greene)"
+    },
+    {
+      "ok": true,
+      "check": "sat-14-nov-530pm: trousers L nowhere (greenpoint)"
+    },
+    {
+      "ok": true,
+      "check": "polo S at Red Hook: 2 in the export, sold out by Sat 2pm"
+    },
+    {
+      "ok": true,
+      "check": "polo S back at Greenpoint by Wed 25 Nov"
+    },
+    {
+      "ok": true,
+      "check": "alpaca M at Red Hook and Greenpoint on Sat 14 Nov (the trade-off)"
+    },
+    {
+      "ok": true,
+      "check": "alpaca M gone from Red Hook by Wed 25 Nov"
+    },
+    {
+      "ok": true,
+      "check": "liner XS at Greenpoint: 0 in the export, delivered 18 Nov"
+    },
+    {
+      "ok": true,
+      "check": "midi dress sold out everywhere on Sat 14 Nov"
+    },
+    {
+      "ok": true,
+      "check": "midi dress sold out everywhere on Wed 25 Nov"
+    },
+    {
+      "ok": true,
+      "check": "midi dress back at Fort Greene by Sun 6 Dec"
+    },
+    {
+      "ok": true,
+      "check": "bag sold out everywhere by Wed 25 Nov"
+    },
+    {
+      "ok": true,
+      "check": "Greenpoint opens Mondays from 1 Dec only"
+    },
+    {
+      "ok": true,
+      "check": "Greenpoint fitting room from 1 Dec only"
+    },
+    {
+      "ok": true,
+      "check": "Greenpoint, reserved Sun 6 Dec 3pm: ready Monday"
+    },
+    {
+      "ok": true,
+      "check": "Fort Greene closed on Sun 6 Dec (the selected shop is closed today)"
+    },
+    {
+      "ok": true,
+      "check": "pickupWindow treats Christmas Day as closed"
+    },
+    {
+      "ok": true,
+      "check": "release of ST-K8LJ padded-gilet at its hold end"
+    },
+    {
+      "ok": true,
+      "check": "release of ST-9MDX cashmere-crewneck at its hold end"
+    },
+    {
+      "ok": true,
+      "check": "release of ST-TG38 check-wool-wrap-skirt at its hold end"
+    },
+    {
+      "ok": true,
+      "check": "the two decoy shop records are never open"
+    },
+    {
+      "ok": true,
+      "check": "C1 at sat-14-nov-2pm: every line in stock, so the capture can build it"
+    },
+    {
+      "ok": true,
+      "check": "C1 at sat-14-nov-2pm: no switch makes one pickup"
+    },
+    {
+      "ok": true,
+      "check": "C2 at sat-14-nov-2pm: every line in stock, so the capture can build it"
+    },
+    {
+      "ok": true,
+      "check": "C2 at sat-14-nov-2pm: no switch makes one pickup"
+    },
+    {
+      "ok": true,
+      "check": "C2 at wed-25-nov-2pm: every line in stock, so the capture can build it"
+    },
+    {
+      "ok": true,
+      "check": "C2 at wed-25-nov-2pm: no switch makes one pickup"
+    },
+    {
+      "ok": true,
+      "check": "C2 at sat-14-nov-530pm: every line in stock, so the capture can build it"
+    },
+    {
+      "ok": true,
+      "check": "C2 at sat-14-nov-530pm: no switch makes one pickup"
+    },
+    {
+      "ok": true,
+      "check": "C3 at sat-14-nov-2pm: every line in stock, so the capture can build it"
+    },
+    {
+      "ok": true,
+      "check": "C3 at sat-14-nov-2pm: a switch makes one pickup"
+    },
+    {
+      "ok": true,
+      "check": "C3 at wed-25-nov-2pm: every line in stock, so the capture can build it"
+    },
+    {
+      "ok": true,
+      "check": "C3 at wed-25-nov-2pm: a switch makes one pickup"
+    },
+    {
+      "ok": true,
+      "check": "C3 at sun-6-dec-3pm: every line in stock, so the capture can build it"
+    },
+    {
+      "ok": true,
+      "check": "C3 at sun-6-dec-3pm: no switch makes one pickup"
+    },
+    {
+      "ok": true,
+      "check": "C4 at sat-14-nov-2pm: every line in stock, so the capture can build it"
+    },
+    {
+      "ok": true,
+      "check": "C4 at sat-14-nov-2pm: no switch makes one pickup"
+    },
+    {
+      "ok": true,
+      "check": "C4 at sun-6-dec-3pm: every line in stock, so the capture can build it"
+    },
+    {
+      "ok": true,
+      "check": "C4 at sun-6-dec-3pm: no switch makes one pickup"
+    },
+    {
+      "ok": true,
+      "check": "C3 at A: two trips as reserved, and a switch makes one pickup"
+    },
+    {
+      "ok": true,
+      "check": "C2 at D: one trip, Tuesday 17 Nov 11am–2pm only"
+    },
+    {
+      "ok": true,
+      "check": "C2 at D: the trip ends when Red Hook's hold ends (Tue 2pm), with the shop still open"
+    },
+    {
+      "ok": true,
+      "check": "polo M at D: only at Red Hook, ready Sunday 15 Nov at 2pm"
+    },
+    {
+      "ok": true,
+      "check": "rule 5: polo M at Red Hook has different collection days at A and D"
+    },
+    {
+      "ok": true,
+      "check": "C2 at wed-25-nov-2pm: the last one-trip day ends at a hold end (2026-11-27T16:00), before the shop closes"
+    },
+    {
+      "ok": true,
+      "check": "C3 at wed-25-nov-2pm: the last one-trip day ends at a hold end (2026-11-27T16:00), before the shop closes"
+    },
+    {
+      "ok": true,
+      "check": "C4 at sun-6-dec-3pm: the last one-trip day ends at a hold end (2026-12-08T17:00), before the shop closes"
+    },
+    {
+      "ok": true,
+      "check": "ST-9MDX exists at sat-14-nov-2pm"
+    },
+    {
+      "ok": true,
+      "check": "ST-9MDX exists at wed-25-nov-2pm"
+    },
+    {
+      "ok": true,
+      "check": "ST-N2V7 exists at sun-6-dec-3pm"
+    },
+    {
+      "ok": true,
+      "check": "ST-4KQ2 exists at sat-14-nov-2pm"
+    },
+    {
+      "ok": true,
+      "check": "ST-9MDX exists at sat-14-nov-2pm (messages)"
+    },
+    {
+      "ok": true,
+      "check": "ST-N2V7 exists at sun-6-dec-3pm (messages)"
+    },
+    {
+      "ok": true,
+      "check": "ST-4KQ2 exists at sat-14-nov-2pm (messages)"
+    },
+    {
+      "ok": true,
+      "check": "ST-N2V7 on Sun 6 Dec: one part ready, the other being prepared"
+    },
+    {
+      "ok": true,
+      "check": "rule 5: C2 conclusion differs across sat-14-nov-2pm, wed-25-nov-2pm, sat-14-nov-530pm"
+    },
+    {
+      "ok": true,
+      "check": "rule 5: C3 conclusion differs across sat-14-nov-2pm, wed-25-nov-2pm, sun-6-dec-3pm"
+    },
+    {
+      "ok": true,
+      "check": "rule 5: C4 conclusion differs across sat-14-nov-2pm, sun-6-dec-3pm"
+    },
+    {
+      "ok": true,
+      "check": "rule 5: C3 switch offered at some clocks and not others"
+    },
+    {
+      "ok": true,
+      "check": "rule 5: P-polo sizes by shop differ across sat-14-nov-2pm, wed-25-nov-2pm, sat-14-nov-530pm"
+    },
+    {
+      "ok": true,
+      "check": "rule 5: P-alpaca sizes by shop differ across sat-14-nov-2pm, wed-25-nov-2pm, sun-6-dec-3pm"
+    },
+    {
+      "ok": true,
+      "check": "rule 5: P-midi sizes by shop differ across sat-14-nov-2pm, sun-6-dec-3pm"
+    },
+    {
+      "ok": true,
+      "check": "rule 5: L-all listing differs across sat-14-nov-2pm, sun-6-dec-3pm"
+    },
+    {
+      "ok": true,
+      "check": "rule 5: L-S listing differs across sat-14-nov-2pm, sun-6-dec-3pm"
+    },
+    {
+      "ok": true,
+      "check": "rule 5: ST-9MDX statuses differ across sat-14-nov-2pm, wed-25-nov-2pm"
+    }
+  ]
+}
