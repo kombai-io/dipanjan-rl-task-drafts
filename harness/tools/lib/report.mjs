@@ -151,7 +151,32 @@ function platformSection(state) {
     const again = restarted ? ` ${s.restartSeconds !== undefined ? `ready in ${s.restartSeconds}s; clock ${clockText(s.restartClockCheck).replace(/ \(.*\)$/, '')}` : 'no'} |` : '';
     out.push(`| ${k} | ${s.clock} | ${(s.ports ?? []).join(', ')} | ${s.readySeconds ?? '?'}s | ${clockText(s.clockCheck)} |${again}`);
   }
-  out.push('', 'Logs: eval/stack/<clock>.log.', '');
+  out.push('');
+  out.push(...restartLines(state), 'Logs: eval/stack/<clock>.log.', '');
+  return out;
+}
+
+/** The stacks started again during the capture (pilot.mjs restart, or stage), and any started by hand. */
+export function stackRestarts(state) {
+  const made = (state.stackRestarts ?? []).flatMap((r) => r.stacks.map((x) => ({ ...x, at: r.at, by: r.by, why: r.why, redone: r.redone })));
+  const byHand = Object.entries(state.stacks ?? {}).filter(([, s]) => s.restartedByHand).map(([letter, s]) => ({ letter, ...s.restartedByHand, by: 'hand' }));
+  return { made, byHand, letters: [...new Set([...made, ...byHand].map((x) => x.letter))].sort() };
+}
+
+function restartLines(state) {
+  const { made, byHand } = stackRestarts(state);
+  if (!made.length && !byHand.length) return [];
+  const clockText = (c) => (!c || c.ok === null ? 'not probed' : c.ok ? 'agrees' : `**disagrees**: ${c.got}, expected ${c.expected}`);
+  const out = ['**Started again during the capture**, each with the same env (its ports, clock and data folder) and nothing wiped:', ''];
+  for (const r of state.stackRestarts ?? []) {
+    const what = r.stacks.map((x) => `${x.letter} (${x.found}; ${x.ok ? `ready in ${x.readySeconds}s, server clock ${clockText(x.clockCheck)}` : `**didn't start again**: ${String(x.error ?? '').split('\n')[0]}`})`).join('; ');
+    const redo = !r.redone ? '' : r.redone.parts.length
+      ? ` Capture part${r.redone.parts.length === 1 ? '' : 's'} ${r.redone.parts.join(', ')} went out again for ${r.redone.parts.length === 1 ? 'its' : 'their'} views at ${r.redone.clocks.length === 1 ? 'that clock' : `clocks ${r.redone.clocks.join(', ')}`}.`
+      : ' No capture agent\'s part had views at that clock.';
+    out.push(`- ${r.at}, by \`pilot.mjs ${r.by}\`${r.why ? ` (${r.why})` : ''}: ${what}.${redo}`);
+  }
+  for (const x of byHand) out.push(`- ${x.at ?? 'time not recorded'}: ${x.letter} by hand, outside the harness${x.why ? ` (${x.why})` : ''}.`);
+  out.push('');
   return out;
 }
 
@@ -203,6 +228,10 @@ export function runMd(state, { score, warnings = [], gate = null }) {
   if (state.harnessCommit) out.push(`- Harness: ${state.harnessCommit}`);
   if (state.devPortBusy) {
     out.push(`- Dev port: ${state.devPortBusy} was already in use when the run started, so the run's dev server was not where the site's README says`);
+  }
+  const restarted = stackRestarts(state);
+  if (restarted.letters.length) {
+    out.push(`- Stacks: **${restarted.letters.join(', ')} started again during the capture** (the same env, ports, clock and data; nothing wiped). "The platform" says when and why`);
   }
   out.push('');
   const effortTrouble = effortProblems(state);
@@ -408,19 +437,34 @@ export function rejudgmentsSection(original, list, { originalJudge = null } = {}
  * runs/<group>-SUMMARY.md, from each run's eval/run.json and eval/score.json.
  * `sites` is harness.json's, for runs recorded before runs named their site.
  */
-export function summaryMd(group, runs, { sites = {} } = {}) {
+/**
+ * A group's SUMMARY.md, or (`combined`: { how, groups }) one over runs started apart, in separate sessions
+ * or groups: the same figures, with the runs it combines and how they were chosen.
+ */
+export function summaryMd(group, runs, { sites = {}, combined = null } = {}) {
   const first = runs[0].meta;
   const scored = runs.filter((r) => r.meta.status === 'scored' && typeof r.score?.total === 'number');
   const dropped = runs.filter((r) => !scored.includes(r));
   const totals = scored.map((r) => r.score.total);
   const efforts = groupEfforts(runs, scored);
+  const distinct = (key) => [...new Set(runs.map((r) => key(r.meta)).filter(Boolean))];
   const out = [];
-  out.push(`# ${first.task}${first.variant} · ${first.model} · ${runs.length} runs`);
+  out.push(`# ${first.task}${first.variant ?? ''} · ${first.model} · ${runs.length} runs`);
   out.push('');
-  out.push(`- Group: ${group}`);
+  if (combined) {
+    out.push(`- Summary: ${group}, combining ${runs.length} runs started apart (${combined.groups.length} group${combined.groups.length === 1 ? '' : 's'}): ${combined.how}`);
+    out.push(`- Runs: ${runs.map((r) => r.meta.run).join(', ')}`);
+  } else {
+    out.push(`- Group: ${group}`);
+  }
   out.push(`- Site: ${[...new Set(runs.map((r) => siteText(r.meta, sites)))].join('; ')}`);
-  out.push(`- Task file: ${first.taskFile}, last modified ${first.taskFileMtime}`);
-  out.push(`- Source commit: ${first.commit} (${first.tag})`);
+  if (first.taskPath) {
+    out.push(`- Task: \`${first.taskPath}\`, revision ${distinct((m) => m.taskRevision).join(', ') || 'none'}, tree ${distinct((m) => m.taskTree && m.taskTree.slice(0, 7)).join(', ') || 'not recorded'}`);
+    out.push(`- Base: ${first.tag}${first.baseCommit ? ` (${first.baseCommit.slice(0, 7)}${first.baseTree ? `, tree ${first.baseTree.slice(0, 7)}` : ''})` : ''}; repo commit${distinct((m) => m.repoCommit).length === 1 ? '' : 's'} at prepare ${distinct((m) => m.repoCommit && m.repoCommit.slice(0, 7)).join(', ') || 'not recorded'}`);
+  } else {
+    out.push(`- Task file: ${first.taskFile}, last modified ${first.taskFileMtime}`);
+    out.push(`- Source commit: ${first.commit} (${first.tag})`);
+  }
   out.push(`- Model: ${first.model} → ${[...new Set(runs.flatMap((r) => r.meta.runnerModels ?? []))].join(', ') || 'unresolved'}`);
   out.push(`- Effort: task-runner ${efforts.runner.text} · capture ${efforts.capture.text} · judge ${efforts.judge.text}`);
   out.push('');
@@ -449,6 +493,27 @@ export function summaryMd(group, runs, { sites = {} } = {}) {
     out.push('No run was scored.');
   }
   out.push('');
+  const v3 = runs.some((r) => r.score?.format === 'v3');
+  if (v3) {
+    // A folder-format task's score: the share of positive checks passed, the guards that fired, items unanswered.
+    out.push('| Run | Effort | Total | Positive checks passed | Guards fired | Gates failed | Unanswered | Judgings |', '| --- | --- | --- | --- | --- | --- | --- | --- |');
+    for (const r of runs) {
+      const link = `[${r.meta.run}](${r.meta.run}/RUN.md)`;
+      const ran = efforts.runner.labelOf(r);
+      const effort = r.meta.effort && r.meta.runnerEfforts?.length && ran !== r.meta.effort ? `${ran} (asked ${r.meta.effort})` : ran;
+      const s = r.score;
+      if (!scored.includes(r)) {
+        out.push(`| ${link} | ${effort} | ${r.meta.status === 'scored' ? 'no score yet' : 'dropped'} | | | | ${(s?.unjudged ?? []).join(', ')} | |`);
+        continue;
+      }
+      const share = typeof s.share_passed === 'number' ? `${Math.round(s.share_passed * 1000) / 10}% (${s.checks_met} of ${s.checks})` : '–';
+      const guards = (s.guards_fired ?? []).map((g) => `${g.id} (${num(g.points)})`).join(', ') || 'none';
+      const gates = (s.gates ?? []).filter((g) => g.pass === false).map((g) => g.id).join(', ') || '–';
+      const judgings = [num(s.total), ...r.rejudged.map((x) => (typeof x?.total === 'number' ? num(x.total) : 'no score'))].join(' · ');
+      out.push(`| ${link} | ${effort} | ${num(s.total)} | ${share} | ${guards} | ${gates} | ${(s.unjudged ?? []).join(', ') || '–'} | ${judgings} |`);
+    }
+    out.push('', 'Judgings: the first judgment, then each rejudgment, in order. The total is the first.', '');
+  } else {
   out.push('| Run | Effort | Total | Items | Judged | Gates failed | Deductions | Couldn\'t judge |', '| --- | --- | --- | --- | --- | --- | --- | --- |');
   for (const r of runs) {
     const link = `[${r.meta.run}](${r.meta.run}/RUN.md)`;
@@ -469,9 +534,10 @@ export function summaryMd(group, runs, { sites = {} } = {}) {
     out.push(`| ${link} | ${effort} | ${num(s.total)} | ${itemsOf(s)} | ${num(s.max_judged)} | ${failed} | ${s.deductions_total ? `−${num(s.deductions_total)}` : '–'} | ${cant} |`);
   }
   out.push('');
+  }
 
   out.push('## Dropped runs', '');
-  if (dropped.length) for (const r of dropped) out.push(`- ${r.meta.run}: ${r.meta.dropReason ?? r.meta.status}`);
+  if (dropped.length) for (const r of dropped) out.push(`- ${r.meta.run}: ${r.meta.status === 'scored' ? `no score yet (${(r.score?.unjudged ?? []).length} items without a valid answer); rejudge it` : r.meta.dropReason ?? r.meta.status}`);
   else out.push('None.');
   out.push('');
 
@@ -494,18 +560,29 @@ export function summaryMd(group, runs, { sites = {} } = {}) {
         if (!items.some((i) => i.id === item.id)) items.push({ id: item.id, title: item.title ?? '', max: item.max });
       }
     }
-    const short = scored.map((r) => (r.meta.k ? `#${r.meta.k}` : r.meta.run));
+    // Each run's column: its number in the group, or, for runs from several groups, its place here.
+    const numbered = combined || scored.some((r) => !r.meta.k) || new Set(scored.map((r) => r.meta.group)).size > 1;
+    const short = scored.map((r, i) => (numbered ? `#${i + 1}` : `#${r.meta.k}`));
     out.push('## Per item', '');
+    if (numbered) out.push(`Columns: ${scored.map((r, i) => `#${i + 1} ${r.meta.run}`).join(' · ')}.`, '');
     out.push("Points per run. `cj` means the judge couldn't judge the item from the screenshots.", '');
-    out.push(`| Item | | Max | ${short.join(' | ')} | Mean | Full / half / zero |`);
+    // A v3 score says met / not met (and a level for a 3-level check), so it is counted by points.
+    const tally = v3 ? 'Full / part / none' : 'Full / half / zero';
+    out.push(`| Item | | Max | ${short.join(' | ')} | Mean | ${tally} |`);
     out.push(`| --- | --- | --- | ${short.map(() => '---').join(' | ')} | --- | --- |`);
+    const cantJudge = (c) => c && (c.verdict === 'cant_judge' || c.verdict === 'cannot_verify');
     for (const item of items) {
       const cells = scored.map((r) => r.score.items.find((i) => i.id === item.id));
-      const judged = cells.filter((c) => c && c.verdict !== 'cant_judge');
+      const judged = cells.filter((c) => c && !cantJudge(c));
       const mean = judged.length ? num(judged.reduce((sum, c) => sum + c.points, 0) / judged.length) : '–';
       const count = (v) => cells.filter((c) => c?.verdict === v).length;
+      const byPoints = () => {
+        const full = judged.filter((c) => c.points >= c.max && c.max > 0).length;
+        const none = judged.filter((c) => !(c.points > 0)).length;
+        return `${full} / ${judged.length - full - none} / ${none}`;
+      };
       out.push(
-        `| ${item.id} | ${item.title} | ${num(item.max)} | ${cells.map((c) => (!c ? '' : c.verdict === 'cant_judge' ? 'cj' : num(c.points))).join(' | ')} | ${mean} | ${count('full')} / ${count('half')} / ${count('zero')} |`,
+        `| ${item.id} | ${item.title} | ${num(item.max)} | ${cells.map((c) => (!c ? '' : cantJudge(c) ? 'cj' : num(c.points))).join(' | ')} | ${mean} | ${v3 ? byPoints() : `${count('full')} / ${count('half')} / ${count('zero')}`} |`,
       );
     }
     out.push('');

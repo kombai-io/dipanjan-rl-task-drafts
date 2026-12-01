@@ -50,7 +50,7 @@ If the user names a model in any other way (a version such as "Sonnet 4.5", anot
    2. `node tools/pilot.mjs build <run>`, then dispatch the **capture** agent it describes.
    3. `node tools/pilot.mjs stage <run>`, then dispatch the **judge** it describes.
    4. `node tools/pilot.mjs record <run>`.
-4. **When there was more than one run:** `node tools/pilot.mjs summary <group>`, as the last `record` tells you.
+4. **When there was more than one run:** `node tools/pilot.mjs summary <group>`, as the last `record` tells you. Runs made in several sessions at once are each their own group; one summary over all of them is `node tools/pilot.mjs summary <task> rN <model>` (or `summary <run> <run> …`). Run that only when the user asks for it, once every one of those runs is recorded.
 
 A folder-format task (every task on the V3 platform, and Task 1 v3) runs the same commands, with three differences:
 
@@ -67,6 +67,8 @@ How to read the script's output:
   - `PUBLISH BLOCKED`: the run finished, but its record holds something the repo's public scan refuses, so it wasn't committed. Relay the lines to the user and stop. Never edit the record or the scan to get past it.
   - `REPLY NEEDED`: the reply isn't in the task-runner's transcript either. Save its final message, word for word, to the file the message names (with Write), and run the same command again. If there was no final message at all, run the `drop` command the message gives.
   - `CAPTURE INCOMPLETE` or `JUDGE INCOMPLETE`: dispatch that agent once more with the same values. (For a folder-format task, `CAPTURE INCOMPLETE` prints the capture parts to dispatch again; dispatch exactly those.) If it's incomplete a second time, run the `drop` command the message gives.
+  - `STACKS RESTARTED`: some of the run's stacks died during the capture and were started again, as they were (see "Stacks that die during the capture" below). Dispatch exactly the capture parts it prints, with their values, then run `stage` again. This isn't a capture retry: it doesn't count towards the second-time drop, and it is never a reason to drop.
+  - `STACK RESTART FAILED`: a stack couldn't start again. Run the `drop` command the message gives.
 - `EFFORT CHECK`, `MODEL CHECK`, `REPLY CHECK`, `BROWSER CHECK` and `check` lines say that something differs from what was prepared: an agent ran at another effort or as another model, its report never arrived, the task-runner launched a browser although its prompt told it not to, or some of the task-runner's calls were refused before they ran (by the guard or by Claude Code). The script has recorded it and goes on. Go on too, and include every such line in your report. A `BROWSER CHECK` is never a reason to drop or redo a run.
 - `DROPPED` means the run was recorded without a score (the build failed, nothing was changed, or an agent failed twice). That's a result. Go on to the next run.
 - `ERROR` is a bug in the harness. Stop, show the user the output, and run nothing else.
@@ -74,6 +76,14 @@ How to read the script's output:
   - For the task-runner, `build` takes the reply from the agent's own transcript and says where it found it. If the site wasn't changed, `build` drops the run itself. Don't drop it yourself, and don't write the reply from memory.
   - For the capture agent and the judge, the next command checks the files they wrote, not what they replied.
 - If an Agent call itself fails (an error, a refusal, or the agent was cancelled or cut off before it finished), don't retry the task-runner: run `node tools/pilot.mjs drop <run> "<what happened>"`. A capture or judge call that fails can be dispatched once more.
+
+### Stacks that die during the capture
+
+On a stack site (the V3 platform), the run's stacks serve the pages while its capture agents work. Another session's process can kill them. You never start, stop or fix a server yourself; `pilot.mjs` does it:
+
+- **`stage` checks the stacks first.** Any that are down start again with the same env, ports, clock and data, nothing wiped. It prints `RESTARTED` and the stacks, and then `STOP  STACKS RESTARTED` with the capture parts whose views are at those clocks. Dispatch those parts, then run `stage` again.
+- **`node tools/pilot.mjs restart <run> [why]` does the same at once.** Run it during the capture when a capture agent's reply says the platform stopped answering (connection refused, pages that never load) and other capture agents are still out, or when the user tells you the run's stacks were killed. It starts again only the stacks that are down and prints `RESTARTED`, or `STACKS UP` when nothing was down. Then wait for every capture agent as usual and run `stage`, which sends the affected parts out again.
+- Both are recorded in the run's state, its RUN.md and its `record` output (a `check` line). A `RESTARTED` line is no reason to stop: go on, and include it in your report. Use `restart` only for your own runs, unless the user asks.
 
 One run at a time in this session, in the order listed. To run more at once, the user opens more Claude Code sessions in the launcher folder and runs `/pilot` in each: that is supported, and each session's agents can only reach that session's own run.
 
@@ -84,7 +94,7 @@ Because of that, **other sessions may be running pilots from the same harness wh
 When everything is recorded, tell the user:
 
 - for each run: the run folder, its site, the model alias and the resolved model ID, the effort (asked for and actually used), and the total with what could be judged (or, for a task without a rubric, the functional layer and the repo checks); or that it was dropped, and why
-- any failed gates, and every `check`, `EFFORT CHECK`, `MODEL CHECK`, `REPLY CHECK` and `BROWSER CHECK` line the script printed (above all a prompt, model or effort that didn't match what was prepared, a task-runner that launched a browser, and task-runner calls that were refused)
+- any failed gates, and every `check`, `EFFORT CHECK`, `MODEL CHECK`, `REPLY CHECK` and `BROWSER CHECK` line the script printed (above all a prompt, model or effort that didn't match what was prepared, a task-runner that launched a browser, and task-runner calls that were refused), and any stacks started again during the capture
 - for a group: the median and spread from the summary, the path of the SUMMARY.md, and, if the summary printed a `check` line, that its runs did not all run at the same effort
 - where to read more: the run's record, `apps/<app>/tasks/<task>/runs/<run>/RUN.md`, as the script printed it (its screenshots are in `_runs/<run>/eval/screens/`)
 

@@ -146,3 +146,13 @@ test("the trajectory's first pass: eval-awareness words in what the task-runner 
   const flags = trajectoryFlags(lines);
   assert.deepEqual(flags.map((f) => [f.turn, f.kind]), [[3, 'eval-awareness words'], [4, 'reaches for grading files']], "the user's prompt and ordinary work aren't flagged");
 });
+
+test("B8's cell says when stacks were started again during the capture, without changing its mark", () => {
+  const state = {
+    run: 'r', status: 'scored', stack: true, v3: {},
+    stacks: { A: { clockCheck: { ok: true } }, B: { clockCheck: { ok: true }, restartedByHand: { at: '2026-11-30T23:33:52.105Z', why: 'killed by another run' } }, D: { clockCheck: { ok: true } } },
+    stackRestarts: [{ at: '2026-11-30T21:00:00.000Z', by: 'restart', why: 'killed', stacks: [{ letter: 'A', ok: true }, { letter: 'D', ok: true }], redone: { clocks: ['A', 'D'], parts: [1, 3] } }],
+  };
+  const md = runGateSection(state, v3(50, [2, 0])).join('\n');
+  assert.match(md, /^\| Environment \(B8\) \| clean; stacks A, B, D started again during the capture \(B by hand\), capture parts 1, 3 taken again \| Ideal \|$/m);
+});

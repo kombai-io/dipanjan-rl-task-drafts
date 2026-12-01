@@ -7,10 +7,14 @@
 //                                          check everything and plan the runs
 //   start <run>                            clone the site, print the task prompt
 //   build <run>                            after the task-runner: build and serve
-//   stage <run>                            after capture: set up the blind judging folder
+//   stage <run>                            after capture: set up the blind judging folder (a stack
+//                                          site's stacks found down start again first)
+//   restart <run> [why]                    during capture: start again, as they were, the stacks that are down
 //   record <run>                           after the judge: check the score, write RUN.md, commit
 //   drop <run> <reason>                    give up on a run and record why
 //   summary <group>                        the group's SUMMARY.md, for n > 1
+//   summary <run> <run> … [--name <name>]  one SUMMARY.md over runs started apart (several sessions)
+//   summary <task> rN <model> [effort]     the same over every finished run of that revision and model
 //   rejudge <run folder>                   set up a second judgment of a finished run
 //   rejudge-record <run folder>            after that judge: record and compare
 //   status                                 what's in flight, in every session
@@ -68,7 +72,7 @@ import { beatKey, ownBeat } from './lib/heartbeat.mjs';
 import { wordsFor } from './lib/wording.mjs';
 import { captureBrief, judgeBrief, rubricFile, stateExamples } from './lib/briefs.mjs';
 import { checkScore, g1Failed } from './lib/score.mjs';
-import { runMd, summaryMd, scoreSummary, rejudgmentsSection } from './lib/report.mjs';
+import { runMd, summaryMd, scoreSummary, rejudgmentsSection, stackRestarts } from './lib/report.mjs';
 import { configEfforts, effortProblem, effortProblems, groupEfforts } from './lib/effort.mjs';
 import { repoLine, taskPrompt, checkPrompt } from './lib/prompt.mjs';
 import { browserUse, browserText, browserProblem } from './lib/browser.mjs';
@@ -76,12 +80,12 @@ import { refusalsOf, refusalsText, refusalsProblem } from './lib/refusals.mjs';
 import { isDirTask, readTaskDir, writeSnapshot, describeTask } from './lib/v3/task.mjs';
 import { diffGuard } from './lib/v3/diffguard.mjs';
 import { captureBriefV3 } from './lib/v3/briefs.mjs';
-import { runScripted, checkScripted, leftViews, leftParts, mergeCaptureLogs, scriptedSummary, unopenedAccordions, keepScriptSaves, restoreScriptSaves, lastKitShots, writeRetryNote } from './lib/v3/scripted.mjs';
+import { runScripted, checkScripted, leftViews, leftParts, mergeCaptureLogs, scriptedSummary, unopenedAccordions, keepScriptSaves, restoreScriptSaves, lastKitShots, writeRetryNote, writeRestartNote } from './lib/v3/scripted.mjs';
 import { planCalls, stageCalls, criticalCall, settleAnswers, callDirs, pendingDir } from './lib/v3/judging.mjs';
 import { v3ScoreLines, headline, hasScorer, snapshotScorer, loadTaskScorer } from './lib/v3/scorer.mjs';
 import {
   hasStack, stackOf, runClocks, claimPorts, releasePorts, stackEnv, stackOrigins, startStack, waitReady,
-  probeClock, stopStack, packageCommit, exportBase, installStack, buildStack, restoreFromBase, runChecks, checksText, PORTS,
+  probeClock, stopStack, packageCommit, exportBase, installStack, buildStack, restoreFromBase, runChecks, checksText, PORTS, processAlive, freeStackPorts,
 } from './lib/stack.mjs';
 import { compareSpecs, baselineKey, renderPages, readBaseline, writeBaseline, comparePages, BASELINES } from './lib/compare.mjs';
 import { readStackTaskDir, describeStackTask } from './lib/atscale/task.mjs';
@@ -305,7 +309,9 @@ function runMeta(state) {
         oracle: !!state.oracle,
         // Staged with no capture agent (stage --without-agents): the parts the script left, not captured.
         captureWithoutAgents: state.captureWithoutAgents ?? null,
-        stacks: Object.fromEntries(Object.entries(state.stacks ?? {}).map(([k, s]) => [k, { ports: s.ports, readySeconds: s.readySeconds ?? null, clockCheck: s.clockCheck ?? null }])),
+        stacks: Object.fromEntries(Object.entries(state.stacks ?? {}).map(([k, s]) => [k, { ports: s.ports, readySeconds: s.readySeconds ?? null, clockCheck: s.clockCheck ?? null, ...(s.restartedByHand ? { restartedByHand: s.restartedByHand } : {}) }])),
+        // Stacks started again during the capture (restart, or stage), each with the same env and no wipe.
+        stackRestarts: state.stackRestarts ?? [],
         restoreTouched: state.v3?.restore?.touched ?? null,
       }
       : {}),
@@ -418,7 +424,9 @@ function finish(state, score, warnings = []) {
     if (score.functional) say(`  functional ${score.functional}`);
     if (score.checks) say(`  checks     ${score.checks.map((c) => `${c.id} ${c.ok ? 'passed' : 'FAILED'}`).join(' · ')}`);
   } else if (score && typeof score.total === 'number') say(...scoreSummary(score).map((line) => `  ${line}`));
-  const checks = [...effortProblems(state), browserProblem(state.runner?.browser), refusalsProblem(state.runner?.refusals), ...warnings].filter(Boolean);
+  const restarted = stackRestarts(state).letters;
+  const restartProblem = restarted.length ? `stack${restarted.length === 1 ? '' : 's'} ${restarted.join(', ')} ${restarted.length === 1 ? 'was' : 'were'} started again during the capture (the same env, ports, clock and data; nothing wiped); RUN.md says when and why` : null;
+  const checks = [...effortProblems(state), browserProblem(state.runner?.browser), refusalsProblem(state.runner?.refusals), restartProblem, ...warnings].filter(Boolean);
   for (const check of checks) say(`  check      ${check}`);
   say(`  written    ${repoRel(recordDirOf(state))}/RUN.md and eval/ (no screenshots), committed as ${sha} ("Run ${state.run}")`);
   say(`  workspace  ${repoRel(state.runDir)}/ (screenshots in eval/screens/, not committed)`);
@@ -1018,9 +1026,93 @@ function mergeBeforeDrop(state) {
 
 // ----------------------------------------------------------------- summary
 
-async function summary([arg]) {
-  if (!arg) throw new Stop('Which group? Give the name the runs share, e.g. 20261109-101500-T1b-opus.');
-  const group = path.basename(arg).replace(/-SUMMARY\.md$/, '');
+/** A run's files for a summary: in its workspace, or (a workspace since cleared away) in its committed record. */
+function summaryRun(name, evalDir) {
+  const meta =
+    readJson(path.join(evalDir, 'run.json'), null) ??
+    { ...runMeta(readJson(stateFile(name), { run: name })), run: name, status: 'not finished', dropReason: 'the run never finished' };
+  const rejudged = fs.existsSync(evalDir)
+    ? fs.readdirSync(evalDir).filter((n) => /^rejudge-\d+$/.test(n)).sort((a, b) => Number(a.split('-')[1]) - Number(b.split('-')[1])).map((n) => readJson(path.join(evalDir, n, 'score.json'), null)).filter(Boolean)
+    : [];
+  const types = typesFromFile(path.join(evalDir, 'task', 'task', 'tests', 'rubric.json'));
+  return { meta, score: readJson(path.join(evalDir, 'score.json'), null), evalDir, rejudged, types };
+}
+
+/** The record folders a finished run may be in: as its state says, then each task's runs/ in harness.json. */
+function recordCandidates(name, config) {
+  const out = [];
+  const state = readJson(stateFile(name), null);
+  if (state) out.push(recordDirOf(state));
+  for (const [id, task] of Object.entries(config?.tasks ?? {})) {
+    try {
+      out.push(recordDirFor(taskHome(taskSite(config, id), task), name));
+    } catch {
+      // a task whose site isn't configured here: its runs aren't either
+    }
+  }
+  out.push(path.join(RECORDS_ELSEWHERE, name));
+  return [...new Set(out)];
+}
+
+/** A finished run's eval/ folder, workspace first, else its record's; null when it has no run.json anywhere. */
+function finishedEval(name, config) {
+  const work = path.join(RUNS, name, 'eval');
+  if (fs.existsSync(path.join(work, 'run.json'))) return work;
+  const record = recordCandidates(name, config).find((dir) => fs.existsSync(path.join(dir, 'eval', 'run.json')));
+  return record ? path.join(record, 'eval') : null;
+}
+
+const REVISION = /^r\d+$/;
+const EFFORT_WORDS = ['low', 'medium', 'high', 'xhigh', 'max'];
+const revisionOf = (meta) => (meta.taskRevision ? String(meta.taskRevision).split('/').pop() : null);
+
+/**
+ * Which runs a summary combines, from its arguments:
+ *   <group>                        the runs of one group (one `/pilot … n` in one session)
+ *   <task> rN <model> [effort]     every finished run of that task revision and model, from any session
+ *   <run> <run> … [--name <name>]  the runs named, from any session
+ * The last two need runs of one task, one revision and one model; the summary is named
+ * <task>-<rN>-<model>[-<effort>] (or --name) and says which runs it combines and how they were chosen.
+ */
+function summarySelection(argv, config) {
+  const named = argv.indexOf('--name');
+  const nameGiven = named >= 0 ? argv[named + 1] : null;
+  if (named >= 0 && (!nameGiven || nameGiven.startsWith('--'))) throw new Stop('--name needs a name for the summary, e.g. --name three-shops-r4-opus.');
+  if (nameGiven && !/^[a-z0-9][a-z0-9-]*$/.test(nameGiven)) throw new Stop(`--name ${nameGiven}: a summary's name is kebab-case (lowercase letters, digits and hyphens).`);
+  const args = argv.filter((a, i) => !(named >= 0 && (i === named || i === named + 1))).map((a) => path.basename(a.replace(/\/+$/, '')).replace(/-SUMMARY\.md$/, ''));
+  const tasks = Object.keys(config?.tasks ?? {});
+  const models = config?.models ?? [];
+  // <task> rN <model> [effort], in any order.
+  const task = args.find((a) => tasks.includes(a));
+  const revision = args.find((a) => REVISION.test(a));
+  if (task && revision) {
+    const model = args.find((a) => models.includes(a));
+    const effort = args.find((a) => EFFORT_WORDS.includes(a)) ?? null;
+    const rest = args.filter((a) => ![task, revision, model, effort].includes(a));
+    if (!model || rest.length) throw new Stop(`summary ${args.join(' ')}: give a task, a revision and a model (${models.join(', ')}), and an effort if you want one, e.g. summary ${task} ${revision} opus.${rest.length ? ` Not understood: ${rest.join(', ')}.` : ''}`);
+    let home;
+    try {
+      home = path.dirname(recordDirFor(taskHome(taskSite(config, task), config.tasks[task]), 'x'));
+    } catch (error) {
+      throw new Stop(`summary: ${error.message}`);
+    }
+    const names = fs.existsSync(home)
+      ? fs.readdirSync(home).filter((n) => fs.existsSync(path.join(home, n, 'eval', 'run.json'))).sort()
+      : [];
+    const picked = names.filter((n) => {
+      const meta = readJson(path.join(finishedEval(n, config) ?? path.join(home, n, 'eval'), 'run.json'), {});
+      return meta.task === task && revisionOf(meta) === revision && meta.model === model && (!effort || meta.effort === effort);
+    });
+    const how = `every finished run of ${task} at revision ${revision} on ${model}${effort ? ` at ${effort} effort` : ''}`;
+    return { kind: 'combined', name: nameGiven ?? [task, revision, model, effort].filter(Boolean).join('-'), names: picked, how };
+  }
+  if (args.length === 1 && !nameGiven) return { kind: 'group', name: args[0] };
+  if (args.length < 2) throw new Stop('Which runs? Give a group (summary <group>), two or more runs (summary <run> <run> …), or a task, revision and model (summary <task> rN <model>).');
+  return { kind: 'combined', name: nameGiven, names: [...new Set(args)], how: 'the runs named' };
+}
+
+/** The runs of one group: as its group.json lists them and as each run says its group is. */
+function groupRunNames(group) {
   // Names alone can't tell a group's run 2 from a single run that got "-2" because its name was taken,
   // so go by what each run says its group is.
   const listed = readJson(path.join(STATE, 'groups', group, 'group.json'), null)?.runs ?? [];
@@ -1028,33 +1120,73 @@ async function summary([arg]) {
   const found = fs.existsSync(RUNS)
     ? fs.readdirSync(RUNS).filter((name) => pattern.test(name) && readJson(path.join(RUNS, name, 'eval', 'run.json'), null)?.group === group)
     : [];
-  // A run's files: in its workspace, or (a workspace since cleared away) in its committed record.
   const recordOfName = (name) => recordDirOf(readJson(stateFile(name), null) ?? { run: name });
-  const evalOf = (name) => (fs.existsSync(path.join(RUNS, name, 'eval', 'run.json')) ? path.join(RUNS, name, 'eval') : path.join(recordOfName(name), 'eval'));
-  const names = [...new Set([...listed, ...found])].filter((name) => fs.existsSync(path.join(RUNS, name)) || fs.existsSync(recordOfName(name)));
-  const runs = names.map((name) => {
-    const meta =
-      readJson(path.join(evalOf(name), 'run.json'), null) ??
-      { ...runMeta(readJson(stateFile(name), { run: name })), run: name, status: 'not finished', dropReason: 'the run never finished' };
-    const rejudged = fs.existsSync(evalOf(name))
-      ? fs.readdirSync(evalOf(name)).filter((n) => /^rejudge-\d+$/.test(n)).map((n) => readJson(path.join(evalOf(name), n, 'score.json'), null)).filter(Boolean)
-      : [];
-    const types = typesFromFile(path.join(evalOf(name), 'task', 'task', 'tests', 'rubric.json'));
-    return { meta, score: readJson(path.join(evalOf(name), 'score.json'), null), evalDir: evalOf(name), rejudged, types };
-  });
-  // The summary sits next to its runs' records: <task>/runs/<group>-SUMMARY.md.
-  const file = path.join(path.dirname(recordOfName(names[0] ?? group)), `${group}-SUMMARY.md`);
-  let sites = {};
+  return [...new Set([...listed, ...found])].filter((name) => fs.existsSync(path.join(RUNS, name)) || fs.existsSync(recordOfName(name)));
+}
+
+/** Runs that can't go in one combined summary: not found, not finished, or not one task, revision and model. */
+function checkCombined(selection, runs) {
+  const by = (key) => [...new Set(runs.map((r) => key(r.meta) ?? 'none'))];
+  const problems = [];
+  const tasks = by((m) => m.task);
+  const revisions = by(revisionOf);
+  const models = by((m) => m.model);
+  if (tasks.length > 1) problems.push(`they are runs of ${tasks.join(', ')}`);
+  if (revisions.length > 1 || revisions[0] === 'none') problems.push(`their task revisions are ${runs.map((r) => `${r.meta.run}: ${revisionOf(r.meta) ?? 'none'}`).join(', ')}; we only compare runs within one revision`);
+  if (models.length > 1) problems.push(`their models are ${models.join(', ')}`);
+  const floors = runs.filter((r) => r.meta.floor || r.meta.oracle || ['floor', 'oracle'].includes(r.meta.model));
+  if (floors.length) problems.push(`${floors.map((r) => r.meta.run).join(', ')} ${floors.length === 1 ? 'is a floor or oracle run' : 'are floor or oracle runs'}`);
+  if (problems.length) throw new Stop(`These runs can't be summarised together: ${problems.join('; ')}.`);
+  return { task: tasks[0], revision: revisions[0], model: models[0] };
+}
+
+async function summary(argv) {
+  if (!argv.length) throw new Stop('Which runs? Give a group (summary <group>), two or more runs (summary <run> <run> …), or a task, revision and model (summary <task> rN <model>), e.g. summary 20261109-101500-T1b-opus.');
+  let config = null;
   try {
-    sites = loadConfig().sites;
+    config = loadConfig();
   } catch {
-    // Only runs recorded before sites existed need it, for their site's name and repo.
+    // Only runs recorded before sites existed need it, for their site's name and repo, and the combined forms.
   }
+  const selection = summarySelection(argv, config);
+  let names;
+  let evalOf;
+  let combined = null;
+  if (selection.kind === 'group') {
+    names = groupRunNames(selection.name);
+    if (!names.length) throw new Stop(`No runs found for the group ${selection.name}. To combine runs from several sessions, name them (summary <run> <run> …) or give a task, revision and model (summary <task> rN <model>).`);
+    // A run's files: in its workspace, or (a workspace since cleared away) in its committed record.
+    const recordOfName = (name) => recordDirOf(readJson(stateFile(name), null) ?? { run: name });
+    evalOf = (name) => (fs.existsSync(path.join(RUNS, name, 'eval', 'run.json')) ? path.join(RUNS, name, 'eval') : path.join(recordOfName(name), 'eval'));
+  } else {
+    names = selection.names;
+    if (names.length < 2) {
+      throw new Stop(`A combined summary needs two or more finished runs; ${selection.how} ${names.length ? `gives one: ${names[0]}` : 'gives none'}.`);
+    }
+    const missing = names.filter((n) => !finishedEval(n, config));
+    if (missing.length) throw new Stop(`${missing.join(', ')} ${missing.length === 1 ? "hasn't" : "haven't"} finished, or ${missing.length === 1 ? "isn't" : "aren't"} a run here: no run.json in ${missing.length === 1 ? 'its' : 'their'} workspace or record. Summarise once every run is recorded.`);
+    evalOf = (name) => finishedEval(name, config);
+  }
+  const runs = names.map((name) => summaryRun(name, evalOf(name)));
+  let name = selection.name;
+  if (selection.kind === 'combined') {
+    const same = checkCombined(selection, runs);
+    name ??= [same.task, same.revision, same.model].join('-');
+    combined = { how: selection.how, groups: [...new Set(runs.map((r) => r.meta.group).filter(Boolean))] };
+  }
+  // The summary sits next to its runs' records: <task>/runs/<name>-SUMMARY.md.
+  const recordHome = (run) => {
+    const meta = runs.find((r) => r.meta.run === run)?.meta;
+    return meta?.record ? path.resolve(REPO, meta.record) : recordDirOf(readJson(stateFile(run), null) ?? { run });
+  };
+  const file = path.join(path.dirname(recordHome(names[0] ?? name)), `${name}-SUMMARY.md`);
+  const sites = config?.sites ?? {};
   // Every group's SUMMARY.md ends with B1–B4, B7 and B8, and the reads to do (QUALITY.md).
-  const gate = groupGateSection(runs, { link: (run) => path.relative(path.dirname(file), path.join(recordOfName(run), 'RUN.md')).split(path.sep).join('/') });
-  writeText(file, scrubText(`${summaryMd(group, runs, { sites }).trimEnd()}\n\n${gate.join('\n')}`));
-  const { sha } = publishFile(file, `Summary ${group}`);
-  say(`SUMMARY  ${repoRel(file)}, committed as ${sha}`);
+  const gate = groupGateSection(runs, { link: (run) => path.relative(path.dirname(file), path.join(recordHome(run), 'RUN.md')).split(path.sep).join('/') });
+  writeText(file, scrubText(`${summaryMd(name, runs, { sites, combined }).trimEnd()}\n\n${gate.join('\n')}`));
+  const { sha } = publishFile(file, `Summary ${name}`);
+  say(`SUMMARY  ${repoRel(file)}, ${sha && sha !== 'nothing new' ? `committed as ${sha}` : 'unchanged, so nothing was committed'}`);
+  if (combined) say(`  combined  ${runs.length} runs from ${combined.groups.length} group${combined.groups.length === 1 ? '' : 's'}: ${runs.map((r) => r.meta.run).join(', ')}`);
   // A median over runs at different efforts compares unlike runs. Say so here as well as in the file.
   const scored = runs.filter((r) => r.meta.status === 'scored' && typeof r.score?.total === 'number');
   for (const problem of groupEfforts(runs, scored).problems) say(`  check    ${problem}. The summary's figures mix them; tell the user.`);
@@ -2236,6 +2368,141 @@ function stopStacks(state) {
   if (state.run) releasePorts(state.run);
 }
 
+// ------------------------------------------------- stacks started again during the capture
+//
+// A stack can die while its run captures: on 2026-11-30 another run's task-runner ran `pkill -f
+// "scripts/dev.mjs start"` and took four stacks down mid-capture. `restart <run>` starts again every
+// stack of the run that is down, and `stage` does the same before anything else. A stack starts again
+// as it was: the same env (its ports, its clock, its data folders), the same log, and no wipe, so what
+// the capture has done so far stays. Each restart is recorded in the run's state (stackRestarts) and
+// RUN.md, and the capture parts with views at those clocks go out again, once, with a note.
+
+/** Whether a stack answers: its process group's leader is there, and every app in "ready" answers within 20 seconds. */
+async function stackAnswers(stack, s) {
+  if (!s.pid) return { up: false, why: 'it has no process' };
+  if (!processAlive(s.pid)) return { up: false, why: `its process (${s.pid}) is gone` };
+  try {
+    // Generous: a stack under load (three runs at once) is slow, and one that answers must not be killed.
+    await waitReady({ stack, origins: s.origins, pid: null, logFile: s.log, timeoutSec: 20 });
+    return { up: true };
+  } catch (error) {
+    return { up: false, why: `it doesn't answer (${String(error.message ?? error).split('\n')[0]})` };
+  }
+}
+
+/**
+ * Starts again every stack of the run that is down. Returns the restart it recorded, or null when every
+ * stack answers. Stops (recording what happened) when a stack's ports are held by something else, or a
+ * stack doesn't start again.
+ */
+async function reviveStacks(state, { site, stack, taskConfig, by, why = null, session = null }) {
+  const down = [];
+  for (const [letter, s] of Object.entries(state.stacks ?? {})) {
+    // No pid: the harness stopped it on purpose (stopStacks, cleanup), and gave its ports back. Not a death.
+    if (!s.pid) continue;
+    const check = await stackAnswers(stack, s);
+    if (!check.up) down.push({ letter, found: check.why });
+  }
+  if (!down.length) return null;
+  const at = new Date().toISOString();
+  const restart = { at, by, why, session, stacks: [], redone: null };
+  state.stackRestarts = [...(state.stackRestarts ?? []), restart];
+  const results = await Promise.all(down.map(async ({ letter, found }) => {
+    const s = state.stacks[letter];
+    const entry = { letter, found, oldPid: s.pid ?? null, ports: s.ports };
+    try {
+      // Whatever is left of it: its process group, and anything on its ports from inside its working copy.
+      const held = freeStackPorts({ pid: s.pid, ports: s.ports ?? [], site: state.site });
+      if (held.length) throw new Error(`port${held.length === 1 ? '' : 's'} ${held.join(', ')} ${held.length === 1 ? 'is' : 'are'} held by another process, so it can't start on the same ports`);
+      s.env ??= stackEnv(stack, { ports: s.ports, clock: s.clock, dataDir: s.dataDir, extra: taskConfig.stackEnv ?? {} });
+      s.origins ??= stackOrigins(stack, s.env);
+      fs.appendFileSync(s.log, `\n----- ${at}: started again by pilot.mjs ${by} (${found}): the same env, ports, clock and data folder, no wipe -----\n`);
+      s.pid = startStack({ site: state.site, stack, env: s.env, logFile: s.log });
+      entry.pid = s.pid;
+      saveState(state);
+      entry.readySeconds = await waitReady({ stack, origins: s.origins, pid: s.pid, logFile: s.log });
+      entry.clockCheck = await probeClock({ stack, origins: s.origins, clock: s.clock, timeZone: site.capture?.timezone ?? null });
+      entry.ok = true;
+    } catch (error) {
+      entry.ok = false;
+      entry.error = String(error.message ?? error).slice(0, 2000);
+    }
+    return entry;
+  }));
+  restart.stacks = results;
+  saveState(state);
+  const failed = results.filter((r) => !r.ok);
+  if (failed.length) {
+    throw new Stop(
+      `STACK RESTART FAILED  ${failed.map((r) => `stack ${r.letter}: ${r.error.split('\n')[0]}`).join('; ')}. The run's state records it.\n` +
+        `The capture can't go on without ${failed.length === 1 ? 'it' : 'them'}:  node tools/pilot.mjs drop ${state.run} "stack ${failed.map((r) => r.letter).join(', ')} died during the capture and didn't start again"`,
+    );
+  }
+  return restart;
+}
+
+/** "agrees" or what the server's clock said instead. */
+const serverClockText = (c) => (!c || c.ok === null ? 'not probed' : c.ok ? 'agrees' : `DISAGREES (${c.got}, expected ${c.expected})`);
+
+/** The lines that say what a restart did. */
+function sayRestart(restart) {
+  for (const r of restart.stacks) {
+    say(`  stack ${r.letter}       ${r.found}; started again on ports ${(r.ports ?? []).join(', ')}, ready in ${r.readySeconds}s; server clock ${serverClockText(r.clockCheck)}`);
+  }
+  say("  same          env, ports, clock and data folder as before; nothing wiped. The run's state and RUN.md record it.");
+  if (restart.stacks.some((r) => r.clockCheck?.ok === false)) say('  CLOCK CHECK   a server is not at its capture clock. RUN.md says so; tell the user.');
+}
+
+/**
+ * Capture parts with views at clocks whose stacks were started again since the last time this ran:
+ * each gets a note at the top of its BRIEF.md (writeRestartNote). Marks those restarts as dealt with,
+ * so a part goes out again once per restart, and never counts as a capture retry. Returns the parts.
+ */
+function partsAfterRestart(state, task, candidates = state.captureParts ?? []) {
+  const pending = (state.stackRestarts ?? []).filter((r) => !r.redone && r.stacks.every((x) => x.ok));
+  if (!pending.length) return [];
+  const clocks = [...new Set(pending.flatMap((r) => r.stacks.map((x) => x.letter)))].sort();
+  const clocksOf = (view) => task.views.find((v) => v.id === view)?.clocks ?? [];
+  const hit = (view) => clocksOf(view).some((c) => clocks.includes(c));
+  const parts = candidates.filter((p) => p.views.some(hit));
+  for (const part of parts) {
+    if (!fs.existsSync(part.brief)) continue;
+    const views = part.views.filter(hit);
+    writeRestartNote(part.brief, { clocks: clocks.filter((c) => views.some((v) => clocksOf(v).includes(c))), views });
+  }
+  const redone = { at: new Date().toISOString(), clocks, parts: parts.map((p) => p.n) };
+  for (const r of pending) r.redone = redone;
+  saveState(state);
+  return parts;
+}
+
+/**
+ * `restart <run> [why]`: starts again, as they were, the run's stacks that are down, during its capture.
+ * Any session may run it (the coordinator's, after a stack was killed); the run's state records which.
+ */
+async function restart(argv) {
+  const session = sessionOf('restart', argv);
+  const state = loadState(argv[0]);
+  const why = argv.slice(1).join(' ').trim() || null;
+  if (!state.stack) throw new Stop(`${state.run} doesn't run on a stack site, so it has no stacks to start again.`);
+  expect(state, 'built', 'restart');
+  const config = loadConfig();
+  const site = runSite(config, state);
+  const stack = stackOf(site);
+  const taskConfig = config.tasks[state.task] ?? {};
+  const letters = Object.keys(state.stacks ?? {});
+  const made = await reviveStacks(state, { site, stack, taskConfig, by: 'restart', why, session });
+  if (!made) {
+    say(`STACKS UP  ${state.run}: every stack answers (${letters.join(', ')}). Nothing was started again.`);
+    return;
+  }
+  say(`RESTARTED  ${state.run}`);
+  sayRestart(made);
+  if (state.session && state.session !== session) say(`  note          this run belongs to another session (${shortSession(state.session)}); its dispatcher goes on as before.`);
+  say('', `THEN  when every capture agent of the run has returned (now, if none is out):  node tools/pilot.mjs stage ${state.run}`,
+    `      stage sends out again, once, the capture parts with views at clock${made.stacks.length === 1 ? '' : 's'} ${made.stacks.map((r) => r.letter).join(', ')}; that isn't a capture retry.`);
+}
+
 /** Every route the views open, on its own app's origin at the first clock, with ?now=: { path: status }. */
 async function checkStackRoutes(stackOrigins_, task, now) {
   const out = {};
@@ -2459,6 +2726,22 @@ async function stageStackRun(state, session, options = []) {
   const task = describeStackTask(files, { apps: stack.apps });
   const views = task.views.map((v) => v.id);
   const parts = state.captureParts ?? [];
+  // A stack that died during the capture starts again as it was (the same env, ports, clock and data, no
+  // wipe), and the parts with views at its clock go out again, once, with a note, before anything is merged.
+  // Without agents, no part ran, so none goes out.
+  const revived = await reviveStacks(state, { site, stack, taskConfig, by: 'stage', why: 'down when stage ran', session });
+  if (revived) {
+    say(`RESTARTED  ${state.run}: ${revived.stacks.length === 1 ? 'a stack was' : 'stacks were'} down when stage ran`);
+    sayRestart(revived);
+  }
+  const again = partsAfterRestart(state, task, withoutAgents ? [] : parts);
+  if (again.length) {
+    const clocks = state.stackRestarts.at(-1).redone.clocks;
+    say(`STOP  STACKS RESTARTED  the stack${clocks.length === 1 ? '' : 's'} at clock${clocks.length === 1 ? '' : 's'} ${clocks.join(', ')} ${clocks.length === 1 ? 'was' : 'were'} started again during the capture, so capture part${again.length === 1 ? '' : 's'} ${again.map((p) => p.n).join(', ')}, with views at ${clocks.length === 1 ? 'that clock' : 'those clocks'}, go${again.length === 1 ? 'es' : ''} out again, once. Each has a note at the top of its BRIEF.md. This isn't a capture retry.`);
+    dispatchCapture(state, again);
+    process.exitCode = 1;
+    return;
+  }
   const putBack = putBackScriptSaves(state, evalDir);
   const noLog = mergeCaptureLogs(evalDir, parts, views, { missing: missingSaves(snapshot, evalDir, kitEnv(evalDir)), proseAccepted: proseAcceptedAt(state) });
   const cap = captureStatus(evalDir, views);
@@ -2797,7 +3080,7 @@ async function republish([arg]) {
   say(`PUBLISHED  ${repoRel(recordDirOf(meta))}: ${files} files, committed as ${sha}`);
 }
 
-const commands = { prepare, start, build, stage, record, drop, summary, rejudge, 'rejudge-record': rejudgeRecord, publish: republish, status, cleanup };
+const commands = { prepare, start, build, stage, restart, record, drop, summary, rejudge, 'rejudge-record': rejudgeRecord, publish: republish, status, cleanup };
 const [name, ...rest] = process.argv.slice(2);
 if (!commands[name]) {
   console.error(`Usage: node tools/pilot.mjs <${Object.keys(commands).join('|')}> …`);

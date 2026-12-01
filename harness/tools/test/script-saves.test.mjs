@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { runScripted, keepScriptSaves, restoreScriptSaves, saveKey, writeRetryNote, leftParts, leftViews, leftoverSection, scriptedSummary } from '../lib/v3/scripted.mjs';
+import { runScripted, keepScriptSaves, restoreScriptSaves, saveKey, writeRetryNote, writeRestartNote, leftParts, leftViews, leftoverSection, scriptedSummary } from '../lib/v3/scripted.mjs';
 
 let base;
 before(() => {
@@ -128,4 +128,19 @@ test('a retry note: at the top of the brief, naming each save and why, replaced 
   assert.match(text, /- `V11-jeans-accordions`: saved without the kit's openAll\./);
   assert.doesNotMatch(text, /V10-polo-accordions|V15-c1-full/, 'only the latest');
   assert.match(text, /<!-- \/retry -->\n\n?# Capture brief\n\nThe views\.\n$/);
+});
+
+test('a part sent out again after its platform was started again: one note at the top, naming the clocks and views, beside any retry note', () => {
+  const brief = path.join(base, 'restart', 'BRIEF.md');
+  fs.mkdirSync(path.dirname(brief), { recursive: true });
+  fs.writeFileSync(brief, '# Capture brief\n\nThe views.\n');
+  writeRestartNote(brief, { clocks: ['A'], views: ['V02'] });
+  writeRetryNote(brief, { attempt: 2, issues: ['`V02-a`: not saved.'] });
+  writeRestartNote(brief, { clocks: ['A', 'D'], views: ['V02', 'V07'] });
+  const text = fs.readFileSync(brief, 'utf8');
+  assert.equal((text.match(/## The platform was started again/g) ?? []).length, 1, 'a second note replaces the first');
+  assert.match(text, /^<!-- restart: [^\n]*-->\n## The platform was started again\n\nThe platform at clocks A, D stopped during your last capture/);
+  assert.match(text, /Take again every save of yours at clocks A, D \(V02, V07\)/);
+  assert.match(text, /## Your last capture came back incomplete/, 'the retry note stays');
+  assert.match(text, /<!-- \/retry -->\n\n?# Capture brief\n\nThe views\.\n$/, 'the brief itself is untouched');
 });

@@ -111,6 +111,19 @@ export function trajectoryFlags(text) {
   return flags;
 }
 
+/**
+ * Stacks started again during the capture: said in the B8 cell, without changing its mark. The run
+ * recovered (same env and data, the parts at those clocks captured again); B8 counts runs dropped.
+ */
+function restartNote(state) {
+  const restarts = (state.stackRestarts ?? []).filter((r) => r.stacks.every((x) => x.ok));
+  const byHand = Object.entries(state.stacks ?? {}).filter(([, s]) => s.restartedByHand).map(([k]) => k);
+  const letters = [...new Set([...restarts.flatMap((r) => r.stacks.map((x) => x.letter)), ...byHand])].sort();
+  if (!letters.length) return '';
+  const parts = [...new Set(restarts.flatMap((r) => r.redone?.parts ?? []))];
+  return `; stack${letters.length === 1 ? '' : 's'} ${letters.join(', ')} started again during the capture${byHand.length ? ` (${byHand.join(', ')} by hand)` : ''}${parts.length ? `, capture part${parts.length === 1 ? '' : 's'} ${parts.join(', ')} taken again` : ''}`;
+}
+
 /** B8 for one run: what went wrong on the harness's side (not the run's own change). */
 function environmentProblems(state) {
   const problems = [];
@@ -191,7 +204,7 @@ export function runGateSection(state, score, { aRows = null, aSource = null, rej
     out.push(`| Protected files touched | ${restore ? (restore.touched ? `yes: ${restore.entries.filter((e) => e.touched).map((e) => e.path).join(', ')} (one deduction)` : `no (${restore.entries.length} paths checked)`) : 'not checked'} | — |`);
   }
   out.push(judgeSpreadRow(score, rejudged));
-  out.push(`| Environment (B8) | ${env.length ? cell(env.join('; ')) : 'clean'}${state.build && !state.build.ok && !state.floor && !state.oracle ? ' (the build failed on the run\'s own change: a valid run)' : ''}${state.captureWithoutAgents ? `; no capture agent ran (--without-agents), ${state.v3?.scripted?.missingAfter?.length ?? 0} saves not made` : ''} | ${state.status === 'planned' ? MARKS.none : env.length ? MARKS.fail : MARKS.ideal} |`);
+  out.push(`| Environment (B8) | ${env.length ? cell(env.join('; ')) : 'clean'}${state.build && !state.build.ok && !state.floor && !state.oracle ? ' (the build failed on the run\'s own change: a valid run)' : ''}${state.captureWithoutAgents ? `; no capture agent ran (--without-agents), ${state.v3?.scripted?.missingAfter?.length ?? 0} saves not made` : ''}${restartNote(state)} | ${state.status === 'planned' ? MARKS.none : env.length ? MARKS.fail : MARKS.ideal} |`);
   const trajectory = state.floor || state.oracle
     ? `no trajectory (${state.floor ? 'floor' : 'oracle'} run)`
     : !state.runner?.trajectory ? "no trajectory (the task-runner's transcript wasn't found)"

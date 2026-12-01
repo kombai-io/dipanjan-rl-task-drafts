@@ -11,10 +11,14 @@ It keeps each agent inside the files it is meant to see:
                 Edit paths must be inside it, and every shell command must start
                 there (`cd <site>`) and mention nothing else under the home
                 directory, this project, the repo it is in, or the checkout root
-                (where other runs' copies are).
+                (where other runs' copies are). It may stop only processes it
+                started: by pid or by port, and only when every process named
+                runs from inside its site; never by name or pattern (pkill,
+                killall, kill fed by pgrep or ps). See kill_blocked().
   capture       only its run's site/ (to read) and eval/ (to write), and the
                 capture kit. Same shell rule, and its commands may not name a
                 temporary folder (/tmp, $TMPDIR, mktemp): its files go in eval/.
+                The same rule for stopping processes, inside site/ and eval/.
   judge         only its own judging/<id>/ folder. Shell is limited to `ls` and
                 `find` there.
   check-judge   the same as judge, for folder-format tasks, whose judging is
@@ -73,6 +77,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import tempfile
 import sys
 import time
@@ -665,6 +670,185 @@ def shell_blocked(command, cwd, zones, allowed_files, hidden, protected, hint):
     return None
 
 
+# ------------------------------------------------------- stopping processes
+#
+# Several runs go at once, each with its own servers: other task-runners' dev servers and other
+# runs' capture stacks. A command that stops processes by name or pattern (`pkill -f "dev.mjs
+# start"`, `killall node`, `pgrep -f vite | xargs kill`) reaches all of them, and once killed
+# another run's capture stacks mid-capture. So an agent may stop only processes it started:
+# by pid (`kill 4242`, `kill $!`) or by the port it started a server on (`lsof -ti :5173 |
+# xargs kill`), and only when every process that pid or port names runs from inside its own
+# folder (the working copy, for a task-runner). The harness tells processes apart the same way
+# when it stops what a task-runner left running (lib/site.mjs stopServers).
+
+KILL_MESSAGE = (
+    MESSAGE + " Stop only the servers you started: by their pid (`kill <pid>`), or by the port you"
+    " started them on. Processes can't be stopped by name or pattern here."
+)
+# Words a command can be wrapped in before the program that runs.
+WRAPPERS = {"sudo", "env", "command", "builtin", "exec", "nohup", "time", "nice", "if", "elif", "while", "until", "then", "do", "else", "!", "{"}
+# xargs options that take a value as the next word (-n 1, -I {}).
+XARGS_VALUE = set("nILPsEd")
+# A ps whose output goes on to another program: a list of processes to pick pids from by pattern.
+PS_PIPED = re.compile(r"(?:^|[;&|(\n]|\$\()\s*(?:sudo\s+)?(?:\S*/)?ps\b[^;&|\n]*\|(?!\|)")
+PORT_NUMBER = re.compile(r"(?<![\w.])(\d{4,5})(?![\w.])")
+
+
+def programs(text):
+    """Each simple command's program and its arguments, [(program, [args])]: environment
+    assignments and wrappers (sudo, env, nohup, ...) taken off, and for `xargs prog` both xargs
+    and the program it runs. Backticks count as a command substitution."""
+    out = []
+    for words in words_with_spans(text.replace("`", " ( ")):
+        names = [w for _, _, w in words]
+        k = 0
+        while k < len(names):
+            word = names[k]
+            if re.match(r"^[A-Za-z_]\w*=", word) or word in WRAPPERS or word == "$":
+                k += 1
+                continue
+            program = os.path.basename(word)
+            out.append((program, names[k + 1:]))
+            if program != "xargs":
+                break
+            k += 1  # what xargs runs: after its options
+            while k < len(names) and names[k].startswith("-"):
+                flag = names[k]
+                k += 2 if (len(flag) == 2 and flag[1] in XARGS_VALUE) else 1
+    return out
+
+
+def flag_letters(args):
+    """The letters of every short-option cluster (-ti:5173 gives t, i)."""
+    letters = set()
+    for arg in args:
+        if arg.startswith("-") and not arg.startswith("--"):
+            letters |= set(re.match(r"-([A-Za-z]*)", arg).group(1))
+    return letters
+
+
+def kill_pids(args):
+    """The literal pids a `kill` names, or None for `kill -l`. The signal comes first (-9, -TERM,
+    -s TERM); after it, or after `--`, a negative number is a process group (-1: every process)."""
+    pids, signal, options, i = [], False, True, 0
+    while i < len(args):
+        arg = args[i]
+        first = options and not signal and not pids
+        if options and arg == "--":
+            options = False
+        elif options and arg in ("-l", "-L"):
+            return None
+        elif first and arg in ("-s", "-n"):
+            signal = True
+            i += 1  # the signal's name or number
+        elif first and re.match(r"^-(?:\d+|[A-Za-z][A-Za-z0-9+]*)$", arg):
+            signal = True
+        elif re.match(r"^-?\d+$", arg):
+            pids.append(int(arg))
+        i += 1
+    return pids
+
+
+def process_cwds(pids):
+    """{pid: its working folder, resolved}, for the pids that exist; None where it can't be read."""
+    found = {}
+    alive = []
+    for pid in pids:
+        try:
+            os.kill(pid, 0)
+            alive.append(pid)
+        except ProcessLookupError:
+            continue  # gone: stopping it does nothing
+        except PermissionError:
+            found[pid] = None  # another user's: not this agent's
+    for pid in alive:
+        try:
+            found[pid] = os.path.realpath(os.readlink("/proc/%d/cwd" % pid))
+        except OSError:
+            found[pid] = None
+    unread = [pid for pid in alive if found.get(pid) is None]
+    if unread:
+        try:
+            listing = subprocess.run(
+                ["lsof", "-a", "-p", ",".join(str(p) for p in unread), "-d", "cwd", "-Fpn"],
+                capture_output=True, text=True, timeout=15,
+            ).stdout
+        except (OSError, subprocess.SubprocessError):
+            listing = ""
+        pid = None
+        for line in listing.splitlines():
+            if line.startswith("p"):
+                pid = int(line[1:]) if line[1:].isdigit() else None
+            elif line.startswith("n") and pid in found:
+                found[pid] = os.path.realpath(line[1:])
+    return found
+
+
+def port_holders(ports):
+    """The pids with a socket on any of these ports (what `lsof -ti :<port>` lists), or None when
+    lsof can't say."""
+    command = ["lsof", "-nP", "-t"]
+    for port in ports:
+        command += ["-i", ":%d" % port]
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if result.returncode not in (0, 1):
+        return None
+    return sorted({int(line) for line in result.stdout.split() if line.isdigit() and int(line) != os.getpid()})
+
+
+def kill_blocked(command, own):
+    """Why this command may not run, or None: it stops processes by name or pattern, or by a
+    pid or port that a process from outside `own` (the agent's own folders) holds."""
+    if not isinstance(command, str):
+        return None
+    text = "\n".join(t for kind, t, target in pieces(command) if kind == "shell" or target is None)
+    progs = programs(text)
+    names = [p for p, _ in progs]
+    stops = [
+        (p, args) for p, args in progs
+        if p in ("kill", "pkill", "killall", "kill-port")
+        or (p == "fuser" and "k" in flag_letters(args))
+        or (p == "npx" and "kill-port" in args)
+    ]
+    if not stops:
+        return None
+    if "pkill" in names or "killall" in names:
+        return KILL_MESSAGE
+    by_pattern = "pgrep" in names or PS_PIPED.search(text) or any(p == "lsof" and "c" in flag_letters(a) for p, a in progs)
+    if by_pattern:
+        return KILL_MESSAGE
+    pids = []
+    for program, args in progs:
+        if program == "kill":
+            listed = kill_pids(args)
+            if listed is None:
+                continue
+            if any(abs(pid) <= 1 for pid in listed):
+                return KILL_MESSAGE  # every process (-1), or the shell's own group (0)
+            pids += [abs(pid) for pid in listed]
+    by_port = (
+        any(p == "lsof" and "i" in flag_letters(a) for p, a in progs)
+        or any(p in ("fuser", "kill-port") for p in names)
+        or any(p == "npx" and "kill-port" in a for p, a in progs)
+    )
+    if by_port:
+        ports = sorted({int(n) for n in PORT_NUMBER.findall(text) if 1024 <= int(n) <= 65535})
+        if not ports:
+            return KILL_MESSAGE  # a port it doesn't name can't be checked
+        holders = port_holders(ports)
+        if holders is None:
+            return KILL_MESSAGE
+        pids += holders
+    if pids:
+        for pid, cwd in process_cwds(sorted(set(pids))).items():
+            if cwd is None or not inside({cwd}, own):
+                return KILL_MESSAGE
+    return None
+
+
 # ------------------------------------------------------------------ per agent
 
 def file_path_of(tool_input):
@@ -682,7 +866,7 @@ def check_task_runner(tool, tool_input, cwd, config, session_id):
         return shell_blocked(
             tool_input.get("command"), cwd, sites, [],
             hidden_patterns(config) + EVAL_PATTERNS, protected_roots(config) + checkout_roots(sites), hint,
-        )
+        ) or kill_blocked(tool_input.get("command"), sites)
     if tool in ("Read", "Write", "Edit"):
         value = file_path_of(tool_input)
         if value and inside(forms(value, cwd), sites):
@@ -720,7 +904,7 @@ def check_capture(tool, tool_input, cwd, config, session_id):
         return shell_blocked(
             tool_input.get("command"), cwd, readable, kit, hidden,
             protected_roots(config) + checkout_roots(paths_of(runs, "site")) + TEMP_ROOTS, hint,
-        )
+        ) or kill_blocked(tool_input.get("command"), readable)
     value = file_path_of(tool_input)
     if not value:
         return MESSAGE
