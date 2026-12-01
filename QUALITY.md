@@ -15,6 +15,7 @@ Each check says where its bar comes from: **Owner** is the repo owner's bar, **L
 
 - **Run:** one Opus 5.5 rollout at xhigh effort, scored.
 - **Group:** 3-5 runs of one task revision.
+- **Tier:** how hard a task is meant to be, set by its group's mean score in B1. Each task names its target tier in its design notes.
 - **Check:** any scored item in the rubric. There are four types, and we count and report each one separately:
   - **binary:** pass or fail, so 0 or 1 times its weight. In a rubric item, one bullet;
   - **3-level:** a judged check scored 0, ½ or 1, only where A4 allows it;
@@ -106,9 +107,12 @@ We measure these in the pilot harness for each revision, then again on Harbor. T
 
 ### B1. Score (Owner, Lab)
 
-- Mean score of the group <60%. Target 45-55%.
-- The share of positive checks passed is also <60% on the mean.
-- Report every run's score. One run above 60% doesn't fail the task.
+The bar depends on the task's tier:
+- **Tier 1:** mean score of the group <60%. Target 45-55%.
+- **Tier 2:** mean score of the group <40%.
+- The share of positive checks passed is also under the tier's bar, on the mean.
+- Report every run's score. One run above the bar doesn't fail the task.
+- Tiers are set against Opus 5.5 at xhigh. When a new model arrives, we look at them again.
 
 ### B2. Never scored (Owner)
 
