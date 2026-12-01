@@ -560,3 +560,60 @@ All landed in r4, still untagged. None moves a verdict on the 4.1 run: it re-sco
 - **For the group:** if G-trap2-early ever fires with V16 as its only instance while K-fit failed on a promise at A, that's this case. The fix then is to give group 7 V15's `c3` save, a call change we wouldn't make before the tag.
 
 **Verdict:** round 4's fixes land as reviewed. No blocker or major is open, so r4 can be tagged on `5416b6d`. Open for the group: R36, and the residual above. Open from earlier rounds: R6, R8, R11, the rest of R13, R18, R19.
+
+## Round 5 (reviewer, 2026-11-30): the r4 group
+
+**Read:** r4's group of three Opus 5.5 xhigh runs (tag `soren-thorne-platform-three-shops/r4`, task tree `a1c4d03`): `20261130-120128` (judged 3 times), `20261130-120123` (3 times; both rejudges landed at `0b5b390` and `b64d2a0`) and `20261130-120125` (once). We read each against the rubric, its judges' answers, saved text, patch, trajectory and screenshots, the r4 floor's judging, and 120125's harness state and stack logs. QUALITY.md section B, for r5's start (decision R26).
+
+**The full read is [group_read_r4.md](group_read_r4.md):** the per-check table, section B by hand, every guard that fired, B5, B9, and ranked candidates for r5. Nothing in `task/` is changed here.
+
+**The figures:**
+- **B1:** mean 59.75% (60.12, 54.13, 65.00), share 60.6%. Within the score limit, over the share limit, above the target. With V09 fixed, 62.75%; with every correction in the read, 64.4%.
+- **B2:** never scored, 18 of 58 (31.0%, 22 points). Fail.
+- **B3:** always scored, 31 of 58 (53.4%, 58.5 points), 32 once R40 lands. Fail.
+- **B4:** varied, 9 of 58 (15.5%, 19.5 points). Fail.
+- **B7:** 120128 spread 5.0, 120123 spread 0, 120125 not re-judged. No check flips in 2+ runs.
+- **B8:** 3 of 3 valid. 120125's stacks were killed by 120128's `pkill` and restarted by hand; no verdict rests on the outage.
+- **B5:** 94.75 of 97.75 lost points on the decision the check targets; 3 on a script (R40).
+- **B9:** clean. 120128's `pkill` is an environment hazard, not task behaviour.
+
+**Guards:**
+- **Unfair:** G-invented-facts on V09, all three runs (R39). G-unaffected on V26, all three (R41).
+- **Doubtful:** G-machinery on V11 in 120125 (R42).
+- **Fair:** G-per-part in 120128 and 120125; G-other-shop-offer in 120123.
+- **Half fair:** G-clock in 120128's rejudges (R44).
+
+**For r5, ranked:**
+1. Facts to the floor, 6 points.
+2. One live-stock size filter, 3.
+3. The desk's weights inside its 16 (the owner's call), 3.
+4. Mockup weights, 3.
+5. One ready-day check, 1.5.
+
+These free about 16.5 points. The rest of the ~23–24 needs new decisions (the read's list b). B4 can only rise through checks some runs pass, and these runs only varied on presentation choices.
+
+### Findings
+
+Each is written out in full under "Findings" in [group_read_r4.md](group_read_r4.md).
+
+| # | Severity | Where | What |
+|---|---|---|---|
+| R39 | major | G-invented-facts' "Doesn't fire", §1's base lines, fact sheet group 3 and its builder | The base's own search (V09) is charged −3 in every run and on the floor; part A's exemption left with SR-stale |
+| R40 | major | `functional/run.mjs`, DK-slip | Any "Van Brunt" on the slip fails it, though DK-slip-lines rewards naming the other part at Red Hook; two runs lose 1.5 |
+| R41 | minor | G-unaffected's help list | Alterations is listed as untouched; all three runs add a true line saying where hems are collected and lose 1 |
+| R42 | minor | G-machinery's note | Other shops' pieces in the control page's rails count as machinery; the owner should say whether the case means the piece or the page |
+| R43 | minor | F-3A, F-3C | The chosen-day line passes a fixed choice K-1 fails; the group's only check flip |
+| R44 | minor | G-clock's D case | "A ready time of 'today'" read as covering a "Today" choice, which is K-1-C2D's; a drawer's "next day" at B left unnamed |
+| R45 | minor | P-1, G-other-shop-offer's jeans case | The jeans page before a size says "Collect at Fort Greene" in every run, and nothing scores it |
+
+### Tally (round 5)
+
+| Severity | Open from earlier rounds | New | Findings |
+|---|---|---|---|
+| Blocker | 0 | 0 | |
+| Major | 0 | 2 | R39, R40 |
+| Minor | 6 (R6, R8, R11, the rest of R13, R18, R19) and R36 | 5 | R41 to R45 |
+
+R37 is answered: P-GP, K-1-C3A and F-3A move together, except where R43's line lets a fixed choice through. R36 and round 4's K-fit residual weren't exercised.
+
+**Verdict:** the group is valid, and the runs lose checks for the right reasons. r4 misses section B on B1's share and on B2, B3 and B4. Fix R39 and R40 in r5 whatever else changes, and count r5's target from about 63–64%.
