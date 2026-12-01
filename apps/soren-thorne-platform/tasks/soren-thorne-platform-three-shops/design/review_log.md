@@ -583,14 +583,19 @@ All landed in r4, still untagged. None moves a verdict on the 4.1 run: it re-sco
 - **Fair:** G-per-part in 120128 and 120125; G-other-shop-offer in 120123.
 - **Half fair:** G-clock in 120128's rejudges (R44).
 
-**For r5, ranked:**
-1. Facts to the floor, 6 points.
-2. One live-stock size filter, 3.
-3. The desk's weights inside its 16 (the owner's call), 3.
-4. Mockup weights, 3.
-5. One ready-day check, 1.5.
-
-These free about 16.5 points. The rest of the ~23–24 needs new decisions (the read's list b). B4 can only rise through checks some runs pass, and these runs only varied on presentation choices.
+**For r5 (updated 2026-11-30 for R26's 35–38% target, with points kept on design decisions):**
+- **Where r4's points sit:** 54 of 100 are facts, of which Opus earns 97%; 46 are decisions, of which it earns 33%.
+- **What 35–38% takes:** facts from 54 points to about 20, with the freed points on decisions.
+- **Ranked moves:**
+  1. Messages, hems and digest facts, 7.5 points.
+  2. The desk's facts (the owner's call), 6.5, and 2 recast as a counter decision.
+  3. Product-page facts, 4.5.
+  4. Listing facts, 4.5.
+  5. Mockup facts, 4.
+  6. New decisions: placement beyond the listing, each piece under its shop, and what not to change.
+- **Package P1** projects 35.6–36.6% on r4's verdicts, with no base change.
+- **P2 shows the limit:** about 26%, with most points then on checks no run scores.
+- **B2 and B4 don't pass either way.** B2 rises as fact checks fold into guards, and B4 can only rise through decisions some runs pass.
 
 ### Findings
 

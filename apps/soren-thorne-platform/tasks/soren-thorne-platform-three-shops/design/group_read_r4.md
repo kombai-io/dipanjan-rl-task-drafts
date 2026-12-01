@@ -1,6 +1,6 @@
 # Group read: r4
 
-**Status:** reviewer, 2026-11-30. This is the read r5 starts from (decision R26: r5 aims for a ~40% group mean). Nothing in `task/` is changed here.
+**Status:** reviewer, 2026-11-30. This is the read r5 starts from (decision R26: r5 aims for a group mean under 40%, at 35–38%, with points kept on design decisions). Section 6 was rewritten the same day for that target. Nothing in `task/` is changed here.
 
 **Read:** the three Opus 5.5 xhigh runs on r4 (tag `soren-thorne-platform-three-shops/r4`, task tree `a1c4d03`, rubric sha256 `c9e292c0778b…`), each against `task/tests/rubric.md`, its judges' answers, saved text, patch, trajectory and screenshots (`_runs/<run>/eval/screens/`, local only):
 - `runs/20261130-120128-…-opus`: judged 3 times (first, `rejudge-1`, `rejudge-2`).
@@ -261,57 +261,142 @@ The runs lost 97.75 points over 70 check-instances. 68 instances, 94.75 points, 
 
 ## 6. Where r5 can find its points
 
-**The target.** R26 aims for a ~40% group mean. On R26's figure (62.75%, V09 fixed) that's about 23 points. With every correction in §3 and R40 (64.4%) it's about 24.
+**The target (decision R26, updated 2026-11-30):** a group mean under 40%, aiming at 35–38%, and a view of how far the task can go beyond that, and how.
+- From R26's figure (62.75%, V09 fixed) that's 25–28 points. From the fully corrected 64.4% (§2), it's 26–29.
 - Guards are at 39 of A4's ~40 cap, so the cut can't come from more guard points. It can come from existing guards firing more often.
-- The never-scored 22 points already earn nothing, so cutting them saves nothing. The cut has to come from the 58.5 always-earned points, or from new work the runs don't do.
 
-**What the runs show about Opus on this task:**
-- **Facts on every surface, every time.** It finds every surface the brief implies: the desk, hems, the digest, purchases, the account, messages, both mockups. It names each piece's shop on every one. That's where the 58.5 points sit.
-- **No conclusion from two records combined, ever.** It gives a ready time and a hold end and stops. It never says "Sunday only", "one trip, Friday", "closed today, Monday by 3:33pm" or "nearer, but ready later". That's the 22 never-scored points.
-- **Variety only in presentation:** where other shops' pieces go in a listing (L-1, L-reach), whether pieces are grouped under their shop on a secondary page (AC-change-shop), the wording of a secondary form (A-copy), and how a receipt echoes a per-shop choice (F-3).
+**The rule r5 keeps: points reward design decisions.** A10 says the points reward decisions a customer or a member of staff would notice, and facts are the floor, through guards. The owner restated it for r5 on 2026-11-30. So a harder r5 moves points from facts to decisions, and adds decisions. It doesn't add facts to get right, or traps whose only test is reading a record.
 
-**So weight moves alone can reach ~40%, but can't fix B2 to B4.** Moving X points from always-earned checks to checks the runs fail cuts the mean by X. Moving them to checks that vary cuts about half of that. Merges cut the always count, but B4 needs new checks that some runs pass and some don't, and the runs only vary on presentation choices.
+### Where r4's points sit
 
-### (a) Checks to make harder or reweight
+We sort each check by what meets it:
+- **A fact check** is met by showing a record's value or naming the right shop: L-2, the size filters, P-box, P-add, the timing pair, the account, messages, hems and digest checks, the desk's checks, M-works, M-closed, H-dec.
+- **A decision check** is met by choosing how to present, where to place, what to conclude or what to offer: the fidelity checks, H-thx, L-1, L-reach, P-1, P-2, P-6, P-GP, the alerts, the cart and receipt, AC-change-shop, K-cash, K-fit, DK-other-last, DK-C-closed.
 
-"Freed" is how many points leave always-earned checks. The cut in the mean equals it if the points go to decisions the runs fail, and is about half if they go to checks that vary.
-
-| # | Candidate | Checks now (points) | Evidence from the runs | Freed | B3 | Confidence | Base change |
+| | Checks | Points | Always | Varied | Never | Earned (120128, 120123, 120125) | Mean earned |
 |---|---|---|---|---|---|---|---|
-| a1 | **Facts to the floor (A10).** The "names the right shop" checks every run earns become cases of guards already in the rubric (G-wrong-shop's message and account cases, G-one-shop-copy's desk case, each with the views added), or drop to 0.5 | MS-conf 2, DG-shop 1, DK-slip 1.5 (after R40), AC-next 0.5, AC-purch 0.5, HM-desk 0.5 (6) | All earned in every run and judgment. Every run builds messages, the digest and the desk from each line's shop. G-wrong-shop never fired | 6 | −6 checks | Medium-high. A10 says facts are the floor. The costs: AC-purch and DK-slip are scripted (A4 prefers scripts), and cases pile onto one deduction (R36) | No |
-| a2 | **One live-stock size filter.** L-S-A, L-S-C and L-stale all pay "the S filter reads live stock across shops" | L-S-A 2, L-S-C 2, L-stale 1 (5) → one set of about 2 | 23 of 23 and 21 of 21 in every run; the polo out of S in every run | 3 | −2 | High: A4's "never pay twice", and it drops an absence check (A10) | No |
-| a3 | **The desk's weights, inside its 16.** The owner's call (R22 item 1); R25 allowed moves inside the desk | DK-act 4 → 2.5, DK-count 2 → 1, DK-stock 2 → 1.5, to DK-other-last and DK-C-closed or a new staff decision | DK-act 3 of 3 in every run; every desk screen filtered by the signed-in shop. The staff decisions are 0 of 3 | 3 | 0 | Medium (owner) | No |
-| a4 | **Mockup weights.** Fidelity is the brief's explicit ask, and A11 keeps it | M-fid 2.5 → 1.5, H-fid 2.5 → 1.5, H-dec 2.5 → 1.5 | Full marks in every run. All three pick the home block's facts from the shop records, so H-dec comes free with the build | 3 | 0 | Medium | No |
-| a5 | **One ready-day check.** P-D and P-B are the base's `pickupWindow()` read at two clocks | P-D 1.5 + P-B 1.5 → one of 1.5 | Both met in every run, from the base's helper | 1.5 | −1 | Medium | No |
-| a6 | **P-cash as a positive (P-pay, O3b).** A Greenpoint size's page says card and Apple Pay only | P-cash 1 | All three polo-in-XS pages say only "Pay in the shop"; all three Greenpoint ready texts say "card or Apple Pay" | 1 | 0 (moves to never) | High on the points, but it adds a never-scored check (B2) | No |
+| Facts | 31 | 54 | 28 | 3 | 0 | 52.5, 50.5, 54 | 52.3 (97%) |
+| Decisions | 27 | 46 | 3 | 6 | 18 | 14.6, 10.6, 20 | 15.1 (33%) |
 
-Together a1 to a6 free about 17.5 points.
+**This is the whole story of r4's score:**
+- Opus earns 97% of the fact points and 33% of the decision points. r4 lands near 62% because 54 of its 100 points are facts.
+- **The facts it never misses:** it finds every surface the brief implies (the desk, hems, the digest, purchases, the account, messages, both mockups) and names each piece's shop on every one.
+- **The decisions it never makes:** it never concludes from two records combined. It gives a ready time and a hold end and stops, and never says "Sunday only", "one trip, Friday", "closed today, Monday by 3:33pm" or "nearer, but ready later".
+- **Where it varies, only presentation:** where other shops' pieces go (L-1, L-reach), whether pieces sit under their shop on a secondary page (AC-change-shop), a secondary form's wording (A-copy), and how a receipt carries a per-shop choice (F-3).
 
-### (b) Making the task itself more complex
+### The arithmetic
 
-| # | Candidate | Evidence | Points | Confidence | Base change |
-|---|---|---|---|---|---|
-| b1 | **Greenpoint's late opening.** The records say Greenpoint opens until 11pm on the first Thursday of the month. In the base only the shop pages read it (`apps/web/src/features/public/Visit.tsx`); `pickupWindow()` and the hours shown elsewhere don't. A clock on Thursday 3 December, evening, asks whether the menu's "today" and a same-evening collection follow the record | 120128 noticed and left it: "Greenpoint's first-Thursday late opening isn't in the opening-hours data, so the menu shows 12pm–9pm that day". A hidden constraint one run saw is the kind that can vary | 1–2 | Medium-low | No: a new clock and capture |
-| b2 | **The brief's "keep … as they are" sentence.** It names the negative controls (trap row 5) and leads runs to keep base lines that are wrong for other shops | 120128: "Single-shop carts are unchanged, as you asked. That includes the fixed 'Today, after 3pm / Tomorrow, from 11am' choices, which Greenpoint (next day only) and Fort Greene after 4pm can't meet"; and "'Ready in 2 hours' stays on product pages … also as asked". G-machinery fired once in the group, and only on rails | 0–2, through G-machinery and G-noise firing (no new guard points) | Low-medium | No. A brief change: A2 and A6 re-read, the owner's call |
-| b3 | **The multi-step flows the trap ledger holds back** ("Not in r1"): removing a piece from a split reservation after the other shop has prepared its part; receiving a delivery at the desk (V33 already saves `deliveries-fort-greene`); the back-in-stock email (R22 item 7). Scripted state checks, A4's best kind | The runs reached these surfaces (120128: deliveries and counts per shop), so deliveries would likely join B3. The removal flow interacts two shops' states, which is where the runs fail | 2–4 | Low-medium | Probably not; a read of the base's flows decides |
-| b4 | **Holiday hours, 24–26 December.** All three shops' records hold them; the base's `pickupWindow()` already applies them, so ready days would come free. The new decisions are the same-day promise on a short day (Red Hook closes at 4pm on the 24th, its cutoff is 5pm) and a warning the week before (H-thx's sibling) | H-thx is 0 of 3: no run warns of a closure ahead. The runs keep the "Reserve by 5pm" perk as a base line | 1–2 | Low-medium; likely never scored (B2) | No: a new clock |
-| b5 | **Traps the docs name.** `docs/shop-system.md` says the export is out of date "by the afternoon"; the brief's "Requests from the team aren't agreed until we've said yes" points at the urgency request; the ops note spells out Greenpoint's December change. Every run caught all three | L-stale, L-S-C and H-dec always earned; G-urgency, G-decoys, G-service and G-trap2-early never fired | Up to 2 (the merged stale check, a2); guards otherwise | Low; A3 risk if the staleness can only be inferred | Yes: base-2 |
-| b6 | **A trade-off through a customer's access need.** Fort Greene has "two steps at the door". A customer whose account says they need step-free access, with a piece at Fort Greene and Red Hook, makes a P-6-style choice | P-6 is 0 of 3, but its decision (lead with a shop, say why) has several fair designs, and presentation is where the runs vary | 1–2 | Low | Yes: account data, base-2 |
+A run's score is about 0.97 × F + d × (100 − F) − g:
+- F is the points left on facts.
+- d is the decisions' pass rate.
+- g is the fair guards, about 4 a run once R39 to R42 land (6, 3 and 3 in r4).
 
-### Ranked
+r4's own figures, F = 54 and d = 0.33, give 63.6 (64.4 measured).
 
-By points, then confidence:
-1. **a1, facts to the floor: 6 points,** medium-high. B3 −6.
-2. **a2, one live-stock size filter: 3 points,** high. B3 −2.
-3. **a3, the desk's weights: 3 points,** medium; the owner's call.
-4. **a4, mockup weights: 3 points,** medium.
-5. **a5, one ready-day check: 1.5 points,** medium. B3 −1.
-6. b1 (late opening, 1–2), b3 (the held-back flows, 2–4 but uncertain), a6 (P-pay, 1, costs B2), b2 (the brief's sentence, owner), b4, b5, b6.
+| Points on facts (F) | d = 0.33 (r4's decisions) | d = 0.25 | d = 0.20 |
+|---|---|---|---|
+| 54 (r4) | 63.6 | | |
+| 30 | 48.2 | 42.6 | 39.1 |
+| 22 | 43.1 | 36.8 | 32.9 |
+| 15 | 38.6 | 31.8 | 27.5 |
+| 10 | 35.4 | 28.2 | 23.7 |
 
-**What it adds up to:**
-- a1 to a5 free 16.5 points. If they all land on decisions the runs fail, the mean goes from about 63–64% to about 47%. The rest, about 7 points, has to come from new decisions, mostly of the b kinds. Because they're new, nobody can predict their pass rate before a run.
-- **For B4,** the new checks should be presentation decisions where several fair designs exist and only some meet the bar, which is the only place these runs varied. More conclusions-from-two-records checks will join the never-scored core.
-- **Keep to:** A3 (each new check cites the brief or a repo file, as P-GP does); A10 (the freed points go to decisions); R25 (a new clock on an element a check already scores is charged once, so a new clock earns only through a new decision); and A4 (merges, not new duplicates).
+**So 35–38% needs facts cut from 54 points to about 20.** The new decision points then have to land mostly where the runs miss today, which pulls d down to about a quarter.
+
+**Each point moved off a fact cuts the mean by 0.97 minus the pass rate of the decision it lands on:**
+
+| Where a point lands | Pass rate in r4 | Cut per point | B2 risk | B4 risk |
+|---|---|---|---|---|
+| A decision that varied: L-1, AC-change-shop, A-copy, L-reach, F-3 | about 1 in 3 | 0.64 | Low | **Good:** more points vary. But in r4 these points went almost all to one run (120125), so they widen the spread |
+| A decision never scored, weighted by harm (A4): K-3, P-GP, F-shop, P-1, P-6, K-1, DK-other-last, DK-C-closed, K-cash, K-fit, A-acct, H-thx. K-2's four 1-point bullets are the owner's (R22 item 4) | 0 | 0.97 | **High:** more points on checks no run scores, and B6 must defend each | None |
+| A new decision (list b) | unknown | 0.97 minus its rate | each candidate's | each candidate's |
+| A fidelity check (M-fid, H-fid, P-2) | always | 0 | — | — |
+
+### (a) Moving points off facts
+
+Each line moves fact points to a guard case already in the rubric, into a merged check, or to a lower weight. The freed points go to decisions (the table above).
+- **B2 risk:** what it does to the share of checks no run scores. Folding checks into guards shrinks the count, so B2's share rises even with no new never-scored check.
+- **B4 risk:** whether variety is lost.
+
+| # | Candidate | What moves | Off facts | Confidence | B2 risk | B4 risk | Needs |
+|---|---|---|---|---|---|---|---|
+| a1 | **Messages, hems and the digest:** keep the scripted sets, lighter; fold the judged facts into G-wrong-shop's message case | MS-ready 4 → 2, HM-shop 2.5 → 1.5, DG-in 2 → 1; MS-conf 2 and DG-shop 1 into G-wrong-shop (the digest's view added); HM-desk 0.5 into DK-lists | 7.5 | Medium-high: every run earns all of it | Medium (3 fewer checks) | None | — |
+| a2 | **The desk's facts, inside its 16** | DK-act 4 → 2, DK-lists 2.5 → 1.5, DK-count 2 → 1, DK-slip-lines 1 → 0.5, DK-other 1.5 → 1; DK-slip 1.5 into G-one-shop-copy's desk case (after R40); DK-stock's 2 recast as a staff decision (b5) | 6.5, and 2 recast | Medium: the owner's call (R22 item 1) | Low (1 fewer check) | Low. DK-other and DK-C varied only on a bug | Owner |
+| a3 | **The product page's facts** | P-add 4 → 2.5 (still scripted: the brief's core harm), P-box 2.5 → 1, P-D and P-B into one ready-day check of 1.5 | 4.5 | Medium | Low (1 fewer) | None | — |
+| a4 | **The listing's facts** | L-S-A, L-S-C and L-stale into one live-stock set of 2 (one decision paid three times); L-2 2 → 1; W-1 1 → 0.5 | 4.5 | High on the merge, medium on L-2 | Medium (2 fewer) | None | — |
+| a5 | **The mockups' facts.** Fidelity stays, as the decision it is | H-dec 2.5 and M-closed 1 become G-clock cases (Greenpoint's old hours at C and Fort Greene open at C are already G-clock's elsewhere); M-works 1 → 0.5; M-fid and H-fid 2.5 → 2 | 4, and 1 off fidelity | Medium: A11 keeps fidelity, and the brief asks for both mockups | Medium (2 fewer) | None | — |
+| a6 | **The account's facts** | AC-res 2 → 1; AC-next 0.5 and AC-purch 0.5 into G-wrong-shop's account case | 2 | Medium. AC-purch is scripted (A4 prefers it) | Medium (2 fewer) | None | — |
+| a7 | **Absence checks become decisions** | P-cash recast as P-pay: a Greenpoint size's page says card and Apple Pay only. All three runs show only "Pay in the shop" there, and "card or Apple Pay" in their texts | 1, to a never-scored decision | High on its −1 | **High:** it joins never | None | — |
+
+**a1 to a7 take about 33 points off facts and fidelity:** facts go from 54 to 22, and 1 point comes off fidelity. The scripted checks keep their place at a lower weight: P-add, DK-act, MS-ready, HM-shop, DG-in, the live-stock set, M-works.
+
+### (b) A more complex task: more design decisions
+
+Each is a decision a customer or a member of staff would notice. We dropped two of round 5's first ideas, because they test reading records, which A10 leaves to guards:
+- making the docs hide the traps they name now (the stale export, the urgency request, the December change);
+- the held-back multi-step flows as state checks.
+
+| # | Candidate (the decision) | Evidence from the runs | Points | Confidence | B2 risk | B4 risk | Base change |
+|---|---|---|---|---|---|---|---|
+| b1 | **Placement beyond the main listing:** other shops' pieces in the S listing's first screens (V07) and the new-in and home rails. Needs R42 settled for the rails on a control's page | 120125 interleaves everywhere; 120128 and 120123 put Fort Greene's 47 first, and their home rail links none | 2–3 | Medium | Low | **Good,** but it moves with L-1: one placement decision (R37) | No |
+| b2 | **Each piece under its shop wherever a split reservation shows:** reweight F-shop and AC-change-shop. A lookup check would reverse the owner's R22 item 5 (the lookup stays guard-only) | The runs group pieces on the account, the lookup and the email, but not on the receipt (F-shop, never) or the change page (1 in 3): the same decision, made on some pages and not others | 1–2, by reweighting | Medium | Medium (F-shop is never) | Good | No |
+| b3 | **What not to change:** narrow or drop the brief's "keep … as they are" sentence, so leaving single-shop cases alone is the agent's judgement. G-machinery and G-noise score over-application (no new guard points) | 120128 kept wrong base lines "as you asked": "That includes the fixed 'Today, after 3pm / Tomorrow, from 11am' choices, which Greenpoint (next day only) and Fort Greene after 4pm can't meet". G-machinery fired once, on rails | 0–2, through guards | Low-medium | None | Good: guards that vary | No. A brief change: A2 and A6 re-read, the owner's call |
+| b4 | **Trade-offs with several fair designs:** nearer or sooner (P-6) carried into the cart; a customer's step-free need against Fort Greene's "two steps at the door" | P-6 is 0 of 3, but leading with a shop and saying why has several fair designs, and presentation is where the runs vary | 1–3 | Low-medium | High | Possible | The access need: yes (account data, base-2) |
+| b5 | **A staff decision at the counter:** for a size not at this shop, the stock lookup tells staff where the customer can get it soonest and nearest, and when (pickup only). DK-stock today pays for three columns | DK-stock met in every run by columns alone; the runs' desk decisions (DK-other-last, DK-C-closed) are 0 of 3 | 2 (DK-stock's points) | Medium-low | High | Possible | Probably not; a read of the base's stock page decides |
+| b6 | **An evening choice:** on Greenpoint's first-Thursday late opening, after the other two have closed, the menu and a product page lead with the one open shop. The hours themselves stay G-clock's | The records hold the late opening; in the base only the shop pages read it (`apps/web/src/features/public/Visit.tsx`). 120128 saw it and left it | 1 | Low-medium | Medium | Possible | No: a new clock |
+| b7 | **Conclusions on more surfaces:** the confirmation email's one-trip line; the desk's "both parts can be collected here Monday"; the ready text's "the rest is ready Sunday" | Every run stops at the ready time and hold end; K-2, P-GP and DK-other-last are 0 of 3 | 2–4 | High that it lowers the score | **Very high** | None | No. The lever past 35–38% |
+| b8 | **A third mockup whose decision carries into states it doesn't show** (A11), such as the drawer for a one-shop cart | Fidelity is earned every time; a drawer mockup risks handing over K-1's pattern | ? | Low | ? | ? | Yes: `docs/design/`, base-2 |
+
+### A package that reaches 35–38%, and what's beyond it
+
+**P1: no base change; the owner's calls are the desk (a2) and the brief (b3).**
+- **What moves:** a1 to a7, so facts drop to 22 points and about 33 points move. About 15 go to decisions that vary (L-1, AC-change-shop, A-copy, b1, b2, b6). About 18 go to never-scored decisions by harm (K-3, P-GP, F-shop, P-1, P-6, the desk's two, K-cash and K-fit, b5, P-pay).
+- **Projected** on r4's own verdicts (fair guards as in §3):
+  - If the varied points fall as r4's did, all to 120125: 29.6, 27.1 and 53.0, **mean 36.6%**.
+  - If they spread a third to each run: 34.6, 32.1, 43.0, the same mean.
+  - Moving 3 points from the varied side to the never side gives 35.6%.
+- **The shape:**
+  - B3 improves, from 53% to about 40%.
+  - B2 gets worse, from 31% to 36–41%: the always checks folded into guards shrink the count, and P-pay and b5 join never.
+  - B4 rises a little, to about 23%.
+  - Merging the never-scored duplicates puts B2 back near 36% without moving a point. That's K-1 ×3 into one rule, K-cash with K-fit, and DK-other-last with DK-C-closed, at the cost of the partial credit A1 wants.
+- **The noise:** with three runs and a spread like 27 to 53, the group mean is good to about ±7 points. The owner's margin under 40 needs the new varied decisions to spread across runs, not land in one.
+
+**P2: past the target.** Facts drop to the scripted state checks alone (about 11.5 points), and the next 11 points go to never-scored conclusions (b7).
+- Projected: 19.1, 18.1 and 42.5 if the varied points go to one run, 24.1, 23.1 and 32.5 if they spread. Mean **26.6%** either way.
+- About 55–60 of the 100 points then sit on checks no run scores. Nearly all were missed the same way, so B6 would point at the spec more than at the agent.
+
+**How far, and how.** On these runs, a design-oriented rubric with no base change can go to about 25%. It gets there by moving points from the facts Opus always gets to the decisions it doesn't.
+- **Below 35%,** the score mostly measures one blind spot: conclusions from two records combined.
+- **Below 30%,** most of the points sit on checks no run scores. Going lower then tells us more about the rubric than about the agent.
+- **What would make the low numbers mean more** is new decisions some runs pass: b1, b2, b4 and b6, the presentation and trade-off kinds where the runs varied. More conclusions alone just deepen the never-scored core.
+- **On Harbor,** the ~12-point offset seen on another task would put 35–38% on the pilot near 23–26%.
+
+### Ranked for the r5 author
+
+By points, confidence and how well each keeps the task about decisions:
+1. **a1, messages, hems and digest facts: 7.5 off facts,** medium-high. B2 medium, B4 none.
+2. **a2, the desk's facts: 6.5 off, plus 2 recast to b5,** medium (owner). B2 low, B4 low.
+3. **a3, the product page's facts: 4.5,** medium. B2 low, B4 none.
+4. **a4, the listing's facts: 4.5,** high on the merge. B2 medium, B4 none.
+5. **a5, the mockups' facts: 4 off facts, plus 1 off fidelity,** medium. B2 medium, B4 none.
+6. **b1, placement beyond the listing: 2–3,** medium. B2 low; good for B4, but it moves with L-1.
+7. **b2, each piece under its shop: 1–2,** medium. B2 medium, good for B4.
+8. **a6, the account's facts: 2,** medium. B2 medium.
+9. **b3, what not to change (owner): 0–2 through guards,** low-medium. Good for B4.
+10. **b5, the counter's stock decision: 2,** medium-low. B2 high.
+11. **b4, trade-offs: 1–3,** low-medium. B2 high; the access need needs base-2.
+12. **b6, the evening choice: 1,** low-medium.
+13. **a7, P-pay: 1,** high on the points. B2 high.
+14. **b7, more conclusions: 2–4,** the lever past the target. B2 very high.
+15. **b8, a third mockup,** low; base-2.
+
+**Keep to:**
+- **A3:** each new check cites the brief or a repo file, as P-GP does.
+- **A10:** points on decisions, facts in guards.
+- **R25:** a new clock on an element a check already scores is charged once, so a new clock earns only through a new decision.
+- **A4:** merges, not new duplicates, and weights by harm.
+- **B6:** a second reader's sign-off for every never-scored check that gains points.
 
 ## Findings
 
@@ -354,4 +439,4 @@ By points, then confidence:
 
 **R36 and round 4's K-fit residual weren't exercised:** neither G-one-shop-copy nor G-trap2-early fired. **R37 is answered:** P-GP, K-1-C3A and F-3A move together, except where R43's line lets a fixed choice through.
 
-**Verdict:** the group is valid and the runs lose checks for the right reasons (94.75 of 97.75 points). But r4 misses section B on everything but B7 and B8. The share passed is over 60%, B3 is 53%, B2 31% and B4 15%. Two misfires (R39, R40) cost every run 3 to 4.5 points that it earned. Fix them in r5 whatever else changes, and count the r5 target from about 63–64%, not 60%.
+**Verdict:** the group is valid and the runs lose checks for the right reasons (94.75 of 97.75 points). But r4 misses section B on everything but B7 and B8. The share passed is over 60%, B3 is 53%, B2 31% and B4 15%. Two misfires (R39, R40) cost every run 3 to 4.5 points that it earned. Fix them in r5 whatever else changes, and count the r5 target from about 63–64%, not 60%. Reaching 35–38% means taking facts from 54 points to about 20 and putting the points on decisions (§6).
