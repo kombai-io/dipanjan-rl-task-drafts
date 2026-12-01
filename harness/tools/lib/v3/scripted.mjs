@@ -434,6 +434,34 @@ export function writeRetryNote(briefFile, { attempt, issues = [], noLog = false,
   fs.writeFileSync(briefFile, `${lines.join('\n')}${base}`);
 }
 
+const RESTART_START = '<!-- restart: written by the harness when the platform was started again -->';
+const RESTART_END = '<!-- /restart -->';
+
+/**
+ * A note at the top of a part's BRIEF.md when the platform at some of its clocks stopped during the
+ * capture and was started again (pilot.mjs restart, or stage): what the part saved at those clocks
+ * may show the platform down, so it takes those saves again. A second note replaces the first; a
+ * retry note (writeRetryNote) is kept, and keeps this one.
+ */
+export function writeRestartNote(briefFile, { clocks, views }) {
+  const text = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
+  const start = text.indexOf(RESTART_START);
+  const end = text.indexOf(RESTART_END);
+  const base = start >= 0 && end > start ? text.slice(0, start) + text.slice(end + RESTART_END.length).replace(/^\n+/, '') : text;
+  const at = clocks.length === 1 ? `clock ${clocks[0]}` : `clocks ${clocks.join(', ')}`;
+  const lines = [
+    RESTART_START,
+    '## The platform was started again',
+    '',
+    `The platform at ${at} stopped during your last capture and has been started again, with the same data and on the same addresses. What you saved at ${at} may show it down or half loaded.`,
+    '',
+    `Take again every save of yours at ${at} (${views.join(', ')}): running your script again overwrites your own pictures. Update your capture.md and views.json to match. Leave your saves at other clocks as they are, and don't redo or save over a script's picture. Everything else in this brief stands.`,
+    RESTART_END,
+    '',
+  ];
+  fs.writeFileSync(briefFile, `${lines.join('\n')}${base}`);
+}
+
 /**
  * The -accordions saves that may have their sections closed: each one has to be taken with the
  * kit's openAll (capture/kit-log.jsonl), or made by the scripted capture, whose opener opens the

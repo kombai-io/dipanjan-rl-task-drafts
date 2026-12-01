@@ -102,3 +102,12 @@ test("the site's /private spelling, as the guard writes it on macOS, is shown wh
   assert.match(section, /^2\. Write, by the guard: Not permitted in this environment\. Files you read or write have to be inside the repo: <site>\n {3}<site>\/a\.ts$/m);
   assert.ok(!section.includes('/private'), 'no /private left in front of <site>');
 });
+
+test("a command refused for stopping processes by name is the guard's, with its message as the reason", () => {
+  const reason = "Not permitted in this environment. Stop only the servers you started: by their pid (`kill <pid>`), or by the port you started them on. Processes can't be stopped by name or pattern here.";
+  const command = `cd ${SITE} && pkill -f "scripts/dev.mjs start"`;
+  const record = refusalsOf([{ name: 'Bash', input: { command }, text: `${GUARD}${reason}\n`, decision: HOOK }]);
+  assert.deepEqual(record, { count: 1, guard: 1, other: 0, calls: [{ tool: 'Bash', command, by: 'guard', reason }] });
+  assert.equal(refusalsText(record), '**1 call**, all by the guard');
+  assert.match(refusalsSection(record, { site: SITE, fence }).join('\n'), /Bash, by the guard: Not permitted in this environment\. Stop only the servers you started/);
+});

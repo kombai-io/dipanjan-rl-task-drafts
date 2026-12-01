@@ -5,7 +5,7 @@
 // stack-kit.test.mjs.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -13,7 +13,7 @@ import path from 'node:path';
 import { loadConfig, Stop, REPO } from '../lib/util.mjs';
 import { siteById, taskSite, captureSettings, taskRoot } from '../lib/sites.mjs';
 import {
-  hasStack, stackOf, runClocks, stackEnv, stackOrigins, claimPorts, releasePorts, restoreFromBase, packageCommit, exportBase, instantOf,
+  hasStack, stackOf, runClocks, stackEnv, stackOrigins, claimPorts, releasePorts, restoreFromBase, packageCommit, exportBase, instantOf, freeStackPorts,
 } from '../lib/stack.mjs';
 import { readStackTaskDir, describeStackTask, appForPath } from '../lib/atscale/task.mjs';
 import { runFunctional, functionalProblems, functionalSummary, functionalLines } from '../lib/atscale/functional.mjs';
@@ -316,4 +316,31 @@ test("apps by path prefix; the capture brief names each clock's origins and the 
   assert.match(brief, /`"offered": true` means the design offers it and you couldn't capture it/);
   assert.match(brief, /every save you didn't make is in its view's `unsaved`, with a reason, and with evidence where it isn't offered/);
   for (const word of ['rubric', 'points', 'scor', 'judge']) assert.doesNotMatch(brief.toLowerCase(), new RegExp(word));
+});
+
+test("a dead stack's ports are freed for a restart: its own leftovers killed, a process from elsewhere left alone", async () => {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'free-ports-')));
+  const site = path.join(dir, 'site', 'apps', 'web');
+  const elsewhere = path.join(dir, 'elsewhere');
+  fs.mkdirSync(site, { recursive: true });
+  fs.mkdirSync(elsewhere, { recursive: true });
+  const serve = (cwd) => new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ['-e', "const s=require('net').createServer().listen(0,'127.0.0.1',()=>console.log(s.address().port))"], { cwd, stdio: ['ignore', 'pipe', 'inherit'] });
+    child.once('error', reject);
+    child.stdout.once('data', (chunk) => resolve({ child, port: Number(String(chunk).trim()) }));
+  });
+  // A service the start script left behind (its folder inside the working copy), and another program on a port.
+  const leftover = await serve(site);
+  const other = await serve(elsewhere);
+  try {
+    const exited = new Promise((resolve) => leftover.child.once('exit', resolve));
+    const held = freeStackPorts({ pid: null, ports: [leftover.port, other.port], site: path.join(dir, 'site'), timeoutSec: 5 });
+    assert.deepEqual(held, [other.port], "the other program's port is still held, and said so");
+    await exited;
+    assert.doesNotThrow(() => process.kill(other.child.pid, 0), 'the other program still runs');
+  } finally {
+    leftover.child.kill();
+    other.child.kill();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

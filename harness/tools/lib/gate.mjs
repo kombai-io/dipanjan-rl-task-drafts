@@ -15,6 +15,7 @@
 // checks) and guards. A check's type is its score.json item's "type" (or "kind"), else the task's
 // rubric.json's (typesFromRubric), else binary.
 import { num, readJson } from './util.mjs';
+import { portClashText } from './ports.mjs';
 
 export const POSITIVE_TYPES = ['binary', '3-level', 'set'];
 
@@ -111,6 +112,19 @@ export function trajectoryFlags(text) {
   return flags;
 }
 
+/**
+ * Stacks started again during the capture: said in the B8 cell, without changing its mark. The run
+ * recovered (same env and data, the parts at those clocks captured again); B8 counts runs dropped.
+ */
+function restartNote(state) {
+  const restarts = (state.stackRestarts ?? []).filter((r) => r.stacks.every((x) => x.ok));
+  const byHand = Object.entries(state.stacks ?? {}).filter(([, s]) => s.restartedByHand).map(([k]) => k);
+  const letters = [...new Set([...restarts.flatMap((r) => r.stacks.map((x) => x.letter)), ...byHand])].sort();
+  if (!letters.length) return '';
+  const parts = [...new Set(restarts.flatMap((r) => r.redone?.parts ?? []))];
+  return `; stack${letters.length === 1 ? '' : 's'} ${letters.join(', ')} started again during the capture${byHand.length ? ` (${byHand.join(', ')} by hand)` : ''}${parts.length ? `, capture part${parts.length === 1 ? '' : 's'} ${parts.join(', ')} taken again` : ''}`;
+}
+
 /** B8 for one run: what went wrong on the harness's side (not the run's own change). */
 function environmentProblems(state) {
   const problems = [];
@@ -191,7 +205,9 @@ export function runGateSection(state, score, { aRows = null, aSource = null, rej
     out.push(`| Protected files touched | ${restore ? (restore.touched ? `yes: ${restore.entries.filter((e) => e.touched).map((e) => e.path).join(', ')} (one deduction)` : `no (${restore.entries.length} paths checked)`) : 'not checked'} | — |`);
   }
   out.push(judgeSpreadRow(score, rejudged));
-  out.push(`| Environment (B8) | ${env.length ? cell(env.join('; ')) : 'clean'}${state.build && !state.build.ok && !state.floor && !state.oracle ? ' (the build failed on the run\'s own change: a valid run)' : ''}${state.captureWithoutAgents ? `; no capture agent ran (--without-agents), ${state.v3?.scripted?.missingAfter?.length ?? 0} saves not made` : ''} | ${state.status === 'planned' ? MARKS.none : env.length ? MARKS.fail : MARKS.ideal} |`);
+  // A port clash is said in place of "clean", and marks the row Within limit unless something else failed.
+  const clash = portClashText(state.runner?.portClash);
+  out.push(`| Environment (B8) | ${env.length || clash ? cell([...env, clash].filter(Boolean).join('; ')) : 'clean'}${state.build && !state.build.ok && !state.floor && !state.oracle ? ' (the build failed on the run\'s own change: a valid run)' : ''}${state.captureWithoutAgents ? `; no capture agent ran (--without-agents), ${state.v3?.scripted?.missingAfter?.length ?? 0} saves not made` : ''}${restartNote(state)} | ${state.status === 'planned' ? MARKS.none : env.length ? MARKS.fail : clash ? MARKS.within : MARKS.ideal} |`);
   const trajectory = state.floor || state.oracle
     ? `no trajectory (${state.floor ? 'floor' : 'oracle'} run)`
     : !state.runner?.trajectory ? "no trajectory (the task-runner's transcript wasn't found)"
@@ -290,7 +306,9 @@ export function groupGateSection(runs, { link = (run) => `${run}/RUN.md` } = {})
   // B8: runs dropped for build or environment failures.
   const dropped = runs.filter((r) => r.meta.status === 'dropped' && !/changed nothing/.test(r.meta.dropReason ?? ''));
   const share = runs.length ? dropped.length / runs.length : 0;
-  out.push(`| B8 | Runs run cleanly | ${dropped.length} of ${runs.length} dropped for build or environment failures${dropped.length ? ` (${dropped.map((r) => `${r.meta.run}: ${r.meta.dropReason}`).join('; ')})` : ''} | under 5% | ${runs.length ? (share < 0.05 ? MARKS.ideal : MARKS.fail) : MARKS.none} |`);
+  // Port clashes don't drop a run; the row says how many runs met one, without changing its mark.
+  const clashed = runs.filter((r) => r.meta.portClash?.count);
+  out.push(`| B8 | Runs run cleanly | ${dropped.length} of ${runs.length} dropped for build or environment failures${dropped.length ? ` (${dropped.map((r) => `${r.meta.run}: ${r.meta.dropReason}`).join('; ')})` : ''}${clashed.length ? `; port clash in ${clashed.length} of ${runs.length} (${clashed.map((r) => r.meta.run).join(', ')})` : ''} | under 5% | ${runs.length ? (share < 0.05 ? MARKS.ideal : MARKS.fail) : MARKS.none} |`);
   out.push('');
   // The checks by type, and the guards on their own: how often each one fired (QUALITY.md, "Words we use").
   if (list.length) {

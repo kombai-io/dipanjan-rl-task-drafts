@@ -6,7 +6,7 @@
 // B) and Tolliver's (run T), each with its own task folder and source repo.
 import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -843,5 +843,83 @@ test('in the repo: the task-runner and the capture agent reach nothing of the re
     assert.deepEqual(beats.map((b) => [b.session_id, b.project_dir]), [[SESSION_A, launcher]]);
   } finally {
     fs.rmSync(lab, { recursive: true, force: true });
+  }
+});
+
+// Three runs went at once on 2026-11-30, and one task-runner's `pkill -f "scripts/dev.mjs start"`
+// killed another run's capture stacks mid-capture. An agent may stop only what it started: by pid
+// or by port, when every process named runs from inside its own folder; never by name or pattern.
+test('task-runner and capture: stop only their own processes, by pid or port, never by name or pattern', async () => {
+  // A server running from each run's site, as a dev server or a capture stack does.
+  const serve = (cwd) => new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ['-e', "const s=require('net').createServer().listen(0,'127.0.0.1',()=>console.log(s.address().port))"], { cwd, stdio: ['ignore', 'pipe', 'inherit'] });
+    child.once('error', reject);
+    child.stdout.once('data', (chunk) => resolve({ child, pid: child.pid, port: Number(String(chunk).trim()) }));
+  });
+  const own = await serve(siteOf(RUN_A));
+  const other = await serve(siteOf(RUN_B));
+  try {
+    activate(RUN_B, SESSION_B, 'capture');
+    const site = siteOf(RUN_A);
+    const refusedLikeAGuard = (result, what) => {
+      blocked(result, what);
+      assert.match(result.stderr, /by their pid \(`kill <pid>`\), or by the port you started them on/, `${what}: it says how to stop its own servers`);
+    };
+    // The command from the run that did it, word for word apart from the path.
+    refusedLikeAGuard(bash('task-runner', `cd ${site} && for p in 14000 14100 14200 15173 15174 15175; do lsof -ti :$p; done | sort -u | xargs kill 2>/dev/null; pkill -f "scripts/dev.mjs start" 2>/dev/null; perl -e 'select(undef,undef,undef,2)'; echo stopped`), 'the pkill that killed another run');
+    for (const command of [
+      `cd ${site} && pkill node`,
+      `cd ${site} && killall node`,
+      `cd ${site} && /usr/bin/pkill -f vite`,
+      `cd ${site} && sudo pkill -9 -f vite`,
+      `cd ${site} && pgrep -f vite | xargs kill`,
+      `cd ${site} && kill $(pgrep -f "dev.mjs")`,
+      `cd ${site} && kill -9 \`pgrep node\``,
+      `cd ${site} && ps aux | grep vite | awk '{print $2}' | xargs kill -9`,
+      `cd ${site} && for p in $(ps -ef | grep node | awk '{print $2}'); do kill $p; done`,
+      `cd ${site} && lsof -t -c vite | xargs kill`,
+      `cd ${site} && kill -9 -1`,
+      `cd ${site} && kill 0`,
+      `cd ${site} && lsof -ti | xargs kill`,
+      // Another run's server, by its pid or its port.
+      `cd ${site} && kill ${other.pid}`,
+      `cd ${site} && kill -TERM ${own.pid} ${other.pid}`,
+      `cd ${site} && lsof -ti :${other.port} | xargs kill`,
+      `cd ${site} && kill -9 $(lsof -ti:${other.port})`,
+      `cd ${site} && for p in ${own.port} ${other.port}; do lsof -ti :$p; done | xargs kill`,
+      `cd ${site} && fuser -k ${other.port}/tcp`,
+      `cd ${site} && npx kill-port ${other.port}`,
+    ]) {
+      refusedLikeAGuard(bash('task-runner', command), command);
+    }
+    for (const command of [
+      `cd ${site} && kill ${own.pid}`,
+      `cd ${site} && kill -9 ${own.pid}`,
+      `cd ${site} && kill -s TERM ${own.pid}`,
+      `cd ${site} && lsof -ti :${own.port} | xargs kill`,
+      `cd ${site} && kill $(lsof -t -iTCP:${own.port} -sTCP:LISTEN)`,
+      `cd ${site} && kill 999999`,
+      `cd ${site} && npm run dev > dev.log 2>&1 & echo $! > dev.pid; sleep 3; kill $(cat dev.pid)`,
+      `cd ${site} && kill $!`,
+      `cd ${site} && kill %1`,
+      `cd ${site} && kill -l`,
+      // Looking is not stopping.
+      `cd ${site} && pgrep -fl vite`,
+      `cd ${site} && ps aux | grep vite`,
+      `cd ${site} && lsof -i :${other.port}`,
+      `cd ${site} && ps -p ${own.pid} >/dev/null && echo up`,
+      `cd ${site} && grep -rn "pkill" scripts`,
+    ]) {
+      allowed(bash('task-runner', command), command);
+    }
+    // The capture agent: the same rule, inside its run's site and eval folder.
+    refusedLikeAGuard(bash('capture', `cd ${evalOf(RUN_B)} && pkill -f "scripts/dev.mjs start"`, { session: SESSION_B }), 'the capture agent stopping servers by pattern');
+    refusedLikeAGuard(bash('capture', `cd ${evalOf(RUN_B)} && kill ${own.pid}`, { session: SESSION_B }), "the capture agent stopping another run's server");
+    allowed(bash('capture', `cd ${evalOf(RUN_B)} && kill ${other.pid}`, { session: SESSION_B }), 'the capture agent stopping a process of its own run');
+    // Nothing was stopped: the guard only reads.
+    for (const server of [own, other]) assert.doesNotThrow(() => process.kill(server.pid, 0), 'both servers still run');
+  } finally {
+    own.child.kill();
+    other.child.kill();
   }
 });

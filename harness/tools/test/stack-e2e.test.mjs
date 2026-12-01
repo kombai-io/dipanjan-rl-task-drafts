@@ -632,6 +632,88 @@ test('a run with no judge, staged where no capture agent can run: --without-agen
   ok('drop', other, 'only the refusal was tested');
 });
 
+test('stacks killed mid-capture start again through pilot.mjs as they were: restart and stage record it, and the parts at those clocks go out again once', async () => {
+  const left = { ...env, LEAVE_FOR_AGENT: 'V02' };
+  const run = (...args) => spawnSync(process.execPath, ['tools/pilot.mjs', ...args], { cwd: path.join(root, 'harness'), env: left, encoding: 'utf8', timeout: 180000 });
+  const closed = async (port) => { for (let i = 0; i < 80 && (await listening(port)); i += 1) await new Promise((r) => setTimeout(r, 250)); };
+  const planned = run('prepare', 'P0', 'floor');
+  assert.equal(planned.status, 0, planned.stderr);
+  const id = runOf(planned.stdout);
+  assert.equal(run('start', id).status, 0);
+  left.ST_DATA_PROBE = path.join(stateOf(id).site, '.data', 'harness');
+  const built = run('build', id);
+  assert.equal(built.status, 0, built.stderr);
+  assert.match(built.stdout, /DISPATCH/, 'the script left V02 (clock A) for a capture agent');
+  const before = stateOf(id);
+
+  // Nothing is down: restart says so and starts nothing.
+  const none = run('restart', id);
+  assert.equal(none.status, 0, none.stdout + none.stderr);
+  assert.match(none.stdout, /STACKS UP {2}\S+: every stack answers \(A, B\)\. Nothing was started again\./);
+
+  // What the capture left in A's data folder, which a restart keeps. Then another run's pkill takes A down.
+  const kept = path.join(before.stacks.A.dataDir, 'db', 'kept-by-the-capture');
+  fs.writeFileSync(kept, 'x');
+  process.kill(-before.stacks.A.pid, 'SIGKILL');
+  await closed(before.stacks.A.ports[0]);
+  const restarted = run('restart', id, "killed by another run's pkill");
+  assert.equal(restarted.status, 0, restarted.stdout + restarted.stderr);
+  assert.match(restarted.stdout, /^RESTARTED {2}/m);
+  assert.match(restarted.stdout, new RegExp(`stack A {7}its process \\(${before.stacks.A.pid}\\) is gone; started again on ports ${before.stacks.A.ports.join(', ')}, ready in [\\d.]+s; server clock agrees`));
+  assert.match(restarted.stdout, /THEN {2}when every capture agent of the run has returned \(now, if none is out\): {2}node tools\/pilot\.mjs stage /);
+  const after = stateOf(id);
+  assert.notEqual(after.stacks.A.pid, before.stacks.A.pid);
+  assert.equal(after.stacks.B.pid, before.stacks.B.pid, 'B answered, so it was left alone');
+  assert.deepEqual(after.stacks.A.ports, before.stacks.A.ports, 'the same ports');
+  assert.deepEqual(after.stacks.A.env, before.stacks.A.env, 'the same env: its ports, clock and data folders');
+  assert.ok(fs.existsSync(kept), 'nothing wiped');
+  assert.ok(await listening(after.stacks.A.ports[0]), 'A answers again');
+  assert.match(fs.readFileSync(after.stacks.A.log, 'utf8'), /----- \S+: started again by pilot\.mjs restart \(its process \(\d+\) is gone\): the same env, ports, clock and data folder, no wipe -----/);
+  assert.deepEqual(after.stackRestarts.map((r) => [r.by, r.why, r.stacks.map((x) => [x.letter, x.ok, x.clockCheck.ok]), r.redone]), [['restart', "killed by another run's pkill", [['A', true, true]], null]]);
+
+  // stage sends the part with views at clock A out again, once, with a note. It isn't a capture retry.
+  const again = run('stage', id);
+  assert.equal(again.status, 1, again.stdout + again.stderr);
+  assert.match(again.stdout, /STOP {2}STACKS RESTARTED {2}the stack at clock A was started again during the capture, so capture part \d+, with views at that clock, goes out again, once\./);
+  assert.match(again.stdout, /prompt: Read \S+BRIEF\.md and follow it\./);
+  const part = stateOf(id).captureParts[0];
+  assert.match(fs.readFileSync(part.brief, 'utf8'), /^<!-- restart: [^\n]*-->\n## The platform was started again\n\nThe platform at clock A stopped during your last capture/);
+  assert.equal(stateOf(id).captureAttempt ?? 1, 1, 'not counted as a capture retry');
+
+  // B goes down while something else holds one of its ports: it can't start on the same ports, and says so.
+  const b = stateOf(id).stacks.B;
+  process.kill(-b.pid, 'SIGKILL');
+  await closed(b.ports[0]);
+  const squatter = net.createServer().listen(b.ports[0], '127.0.0.1');
+  await new Promise((r) => squatter.once('listening', r));
+  const refused = run('restart', id);
+  squatter.close();
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, new RegExp(`STOP {2}STACK RESTART FAILED {2}stack B: port ${b.ports[0]} is held by another process, so it can't start on the same ports\\. The run's state records it\\.`));
+  assert.match(refused.stderr, /node tools\/pilot\.mjs drop \S+ "stack B died during the capture and didn't start again"/);
+  await closed(b.ports[0]);
+
+  // Once the port is free, stage starts B again itself. No agent's part has views at B, so nothing goes out for it.
+  const staged = run('stage', id, '--without-agents');
+  assert.equal(staged.status, 0, staged.stdout + staged.stderr);
+  assert.match(staged.stdout, /^RESTARTED {2}\S+: a stack was down when stage ran$/m);
+  assert.match(staged.stdout, /stack B {7}its process \(\d+\) is gone; started again on ports/);
+  assert.match(staged.stdout, /check {6}stacks A, B were started again during the capture \(the same env, ports, clock and data; nothing wiped\); RUN\.md says when and why/);
+  const md = fs.readFileSync(path.join(record(id), 'RUN.md'), 'utf8');
+  assert.match(md, /^- Stacks: \*\*A, B started again during the capture\*\* \(the same env, ports, clock and data; nothing wiped\)/m);
+  assert.match(md, /^- \S+, by `pilot\.mjs restart` \(killed by another run's pkill\): A \(its process \(\d+\) is gone; ready in [\d.]+s, server clock agrees\)\. Capture part \d+ went out again for its views at that clock\.$/m);
+  assert.match(md, /^- \S+, by `pilot\.mjs restart`: B \(its process \(\d+\) is gone; \*\*didn't start again\*\*: port \d+ is held by another process, so it can't start on the same ports\)\.$/m);
+  assert.match(md, /^- \S+, by `pilot\.mjs stage` \(down when stage ran\): B \(its process \(\d+\) is gone; ready in [\d.]+s, server clock agrees\)\. No capture agent's part had views at that clock\.$/m);
+  assert.match(md, /^\| Environment \(B8\) \| clean; no capture agent ran \(--without-agents\), 1 saves not made; stacks A, B started again during the capture, capture part \d+ taken again \| Ideal \|$/m);
+  assert.deepEqual(readJson(path.join(record(id), 'eval', 'run.json')).stackRestarts.map((r) => [r.by, r.stacks.map((x) => `${x.letter}:${x.ok}`).join()]), [['restart', 'A:true'], ['restart', 'B:false'], ['stage', 'B:true']]);
+  for (const s of Object.values(stateOf(id).stacks)) assert.equal(await listening(s.ports[0]), false, 'the stacks are stopped at the end');
+
+  // Outside the capture, restart doesn't apply.
+  const late = run('restart', id);
+  assert.equal(late.status, 1);
+  assert.match(late.stderr, /is "recorded", so `restart` doesn't apply \(it needs "built"\)/);
+});
+
 test("an oracle run applies the task's reference solution and records it as the run's change", () => {
   const plan = ok('prepare', 'P0', 'oracle');
   assert.match(plan, /PLAN {2}P0 oracle \(the reference solution applied, no task-runner\), 1 run/);

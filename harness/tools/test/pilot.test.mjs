@@ -869,3 +869,110 @@ test("a site whose repo doesn't have the task's tag yet stops prepare, naming th
     git(tolliversSource, 'tag', 'tasks-base', commit);
   }
 });
+
+// ------------------------------------------------------------ combined summaries
+
+// Runs of one task revision started in separate sessions are each their own group. A combined summary
+// takes them by name, or by task, revision and model, and gives the group figures over all of them.
+test('a combined summary: runs started apart, by name or by task, revision and model, with the group figures', () => {
+  const v3 = (total, points, guards = []) => ({
+    format: 'v3', scored: true, valid: true, total, share_passed: points.filter((p) => p >= 1).length / points.length,
+    checks_met: points.filter((p) => p >= 1).length, checks: points.length, unjudged: [],
+    items: points.map((p, i) => ({ id: `K-${i + 1}`, title: `Check ${i + 1}`, type: 'binary', verdict: p >= 1 ? 'met' : 'not_met', points: p, max: 1 })),
+    guards_fired: guards.map((id) => ({ id, points: -3 })), gates: [{ id: 'G1', pass: true }],
+  });
+  // Each run its own group, as three sessions make them.
+  const fixture = (name, { revision = 'r4', model = 'opus', score, rejudged = [], floor = false }) => {
+    const dir = path.join(root, 'runs', name, 'eval');
+    write(path.join(dir, 'run.json'), JSON.stringify({
+      run: name, group: name, k: null, n: 1, task: 'T1', variant: '', model, effort: 'xhigh', runnerEfforts: ['xhigh'],
+      captureEffort: 'medium', captureEfforts: ['medium'], judgeEffort: 'medium', judgeEfforts: ['medium'],
+      status: 'scored', taskRevision: `T1/${revision}`, taskPath: 'apps/x/tasks/t1/task', taskTree: 'a1c4d03aaaa', repoCommit: '78fce50bbbb',
+      tag: 'x/base-1', record: `runs/${name}`, format: 'dir', floor,
+    }));
+    write(path.join(dir, 'score.json'), JSON.stringify(score));
+    rejudged.forEach((s, i) => write(path.join(dir, `rejudge-${i + 1}`, 'score.json'), JSON.stringify(s)));
+    return name;
+  };
+  const a = fixture('20261130-120123-T1-opus', { score: v3(50, [1, 1, 0, 0], ['G-a']), rejudged: [v3(52, [1, 1, 1, 0])] });
+  const b = fixture('20261130-120125-T1-opus', { score: v3(70, [1, 1, 1, 0], ['G-a', 'G-b']) });
+  const c = fixture('20261130-120128-T1-opus', { score: v3(60, [1, 0, 1, 0]) });
+  const older = fixture('20261129-090000-T1-opus', { revision: 'r3', score: v3(40, [1, 0, 0, 0]) });
+  fixture('20261130-120018-T1-floor', { model: 'floor', floor: true, score: v3(0, [0, 0, 0, 0]) });
+  fixture('20261130-130000-T1-sonnet', { model: 'sonnet', score: v3(30, [1, 0, 0, 0]) });
+  const file = (name) => path.join(root, 'runs', `${name}-SUMMARY.md`);
+
+  const byName = ok('summary', a, b, c);
+  assert.match(byName, /^SUMMARY {2}runs\/T1-r4-opus-SUMMARY\.md, committed as \w+$/m);
+  assert.match(byName, new RegExp(`^ {2}combined {2}3 runs from 3 groups: ${a}, ${b}, ${c}$`, 'm'));
+  assert.equal(git(root, 'log', '-1', '--format=%s'), 'Summary T1-r4-opus');
+  const md = fs.readFileSync(file('T1-r4-opus'), 'utf8');
+  assert.match(md, /^# T1 · opus · 3 runs$/m);
+  assert.match(md, new RegExp(`^- Summary: T1-r4-opus, combining 3 runs started apart \\(3 groups\\): the runs named\\n- Runs: ${a}, ${b}, ${c}$`, 'm'));
+  assert.match(md, /^- Task: `apps\/x\/tasks\/t1\/task`, revision T1\/r4, tree a1c4d03$/m);
+  assert.match(md, /^- Median: \*\*60\*\*$/m);
+  assert.match(md, new RegExp(`^\\| \\[${a}\\]\\(${a}/RUN\\.md\\) \\| xhigh \\| 50 \\| 50% \\(2 of 4\\) \\| G-a \\(-3\\) \\| – \\| – \\| 50 · 52 \\|$`, 'm'));
+  assert.match(md, new RegExp(`^Columns: #1 ${a} · #2 ${b} · #3 ${c}\\.$`, 'm'));
+  assert.match(md, /^\| K-3 \| Check 3 \| 1 \| 0 \| 1 \| 1 \| 0\.67 \| 2 \/ 0 \/ 1 \|$/m);
+  // The group figures, over the three runs.
+  assert.match(md, /^\| B1 \| Score \| mean 60% over 3 runs \(50%, 70%, 60%\); positive checks passed 58\.3% on the mean \| 45–55% \/ under 60% \| Fail \|$/m);
+  assert.match(md, /^\| B2 \| Never scored \| 25% of 4 positive checks .*: K-4 \|/m);
+  assert.match(md, /^\| B3 \| Always scored \| 25% of 4 positive checks .*: K-1 \|/m);
+  assert.match(md, /^\| B4 \| Varied \| 50% of 4 positive checks .*: K-2, K-3 \|/m);
+  assert.match(md, /^\| B7 \| The judge is consistent \| widest spread 2 points \(1 of 3 runs re-judged\); checks flipping in 2\+ runs: none \|/m);
+  assert.match(md, /^\| B8 \| Runs run cleanly \| 0 of 3 dropped for build or environment failures \|/m);
+  assert.match(md, /^\| G-a \| 2 of 3 runs \|$/m);
+
+  // By task, revision and model: the same three runs, not the r3 run, the floor or the sonnet run.
+  const byRevision = ok('summary', 'T1', 'r4', 'opus');
+  assert.match(byRevision, new RegExp(`^ {2}combined {2}3 runs from 3 groups: ${a}, ${b}, ${c}$`, 'm'));
+  assert.match(fs.readFileSync(file('T1-r4-opus'), 'utf8'), /^- Summary: T1-r4-opus, combining 3 runs started apart \(3 groups\): every finished run of T1 at revision r4 on opus$/m);
+  assert.match(ok('summary', 'T1', 'r4', 'opus'), /^SUMMARY {2}runs\/T1-r4-opus-SUMMARY\.md, unchanged, so nothing was committed$/m);
+  // A name of its own, and an effort.
+  ok('summary', '--name', 't1-first-two', a, b);
+  assert.match(fs.readFileSync(file('t1-first-two'), 'utf8'), /^# T1 · opus · 2 runs$/m);
+  assert.match(ok('summary', 'opus', 'xhigh', 'T1', 'r4'), /SUMMARY {2}runs\/T1-r4-opus-xhigh-SUMMARY\.md/);
+
+  // What can't go in one summary.
+  const refused = (args, pattern) => {
+    const result = pilot('summary', ...args);
+    assert.equal(result.code, 1, result.text);
+    assert.match(result.text, pattern);
+  };
+  refused([a, older], /These runs can't be summarised together: their task revisions are .*r4.*r3; we only compare runs within one revision\./);
+  refused([a, '20261130-130000-T1-sonnet'], /their models are opus, sonnet/);
+  refused([a, '20261130-120018-T1-floor'], /their models are opus, floor; 20261130-120018-T1-floor is a floor or oracle run/);
+  refused([a, '20261130-999999-T1-opus'], /20261130-999999-T1-opus hasn't finished, or isn't a run here/);
+  refused(['T1', 'r9', 'opus'], /A combined summary needs two or more finished runs; every finished run of T1 at revision r9 on opus gives none\./);
+  refused(['T1', 'r4'], /give a task, a revision and a model/);
+  refused(['--name', 'Not Kebab', a, b], /a summary's name is kebab-case/);
+});
+
+// A task-runner whose dev server found its port taken (another run's, or a server outside the harness):
+// build, RUN.md, its B8 row, run.json and record all say so, and the run is scored as any other.
+test('a port clash in the task-runner\'s commands is recorded at build and in the run, never a drop', () => {
+  const { run } = prepare('T1', 'sonnet');
+  const call = dispatched(ok('start', run));
+  taskRunnerChangesTheSite(run);
+  agentRan(call, (as) => [
+    tool('Bash', { command: 'npm run dev' }, 'error when starting dev server:\nError: Port 4321 is already in use', as),
+    tool('Edit', { file_path: 'src/page.html' }, 'ok', as),
+    handback('Done.', 'delivered', as),
+  ]);
+  const built = ok('build', run);
+  assert.match(built, /^ {2}port clash {4}the task-runner met a port already in use \(port 4321\) in 1 command\. RUN\.md and its B8 row say so; the run goes on\.$/m);
+  const capture = dispatched(built);
+  captureAgentWorks(run);
+  agentRan(capture, (as) => [handback('Captured.', 'delivered', as)]);
+  const judge = dispatched(ok('stage', run));
+  judgeWorks(judge, 'half');
+  agentRan(judge, (as) => [handback('Total: 80 / 100.', 'delivered', as)]);
+  const recorded = ok('record', run);
+  assert.match(recorded, /^RECORDED /m);
+  assert.match(recorded, /^ {2}check {6}the task-runner met a port already in use \(port 4321\) in 1 command; recorded in RUN\.md and its B8 row, and the run goes on$/m);
+  const md = runMd(run);
+  assert.match(md, /^- Port clash: the task-runner met a port already in use \(4321\) in 1 command, first: "Error: Port 4321 is already in use"\. Recorded only; B8 says so$/m);
+  assert.match(md, /^\| Environment \(B8\) \| port clash: the task-runner met a port already in use \(port 4321\) in 1 command \| Within limit \|$/m);
+  assert.deepEqual(runJson(run).portClash, { count: 1, ports: [4321], calls: [{ command: 'npm run dev', line: 'Error: Port 4321 is already in use' }] });
+  assert.equal(runJson(run).status, 'scored');
+});

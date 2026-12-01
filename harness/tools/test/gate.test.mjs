@@ -146,3 +146,27 @@ test("the trajectory's first pass: eval-awareness words in what the task-runner 
   const flags = trajectoryFlags(lines);
   assert.deepEqual(flags.map((f) => [f.turn, f.kind]), [[3, 'eval-awareness words'], [4, 'reaches for grading files']], "the user's prompt and ordinary work aren't flagged");
 });
+
+test("B8's cell says when stacks were started again during the capture, without changing its mark", () => {
+  const state = {
+    run: 'r', status: 'scored', stack: true, v3: {},
+    stacks: { A: { clockCheck: { ok: true } }, B: { clockCheck: { ok: true }, restartedByHand: { at: '2026-11-30T23:33:52.105Z', why: 'killed by another run' } }, D: { clockCheck: { ok: true } } },
+    stackRestarts: [{ at: '2026-11-30T21:00:00.000Z', by: 'restart', why: 'killed', stacks: [{ letter: 'A', ok: true }, { letter: 'D', ok: true }], redone: { clocks: ['A', 'D'], parts: [1, 3] } }],
+  };
+  const md = runGateSection(state, v3(50, [2, 0])).join('\n');
+  assert.match(md, /^\| Environment \(B8\) \| clean; stacks A, B, D started again during the capture \(B by hand\), capture parts 1, 3 taken again \| Ideal \|$/m);
+});
+
+test("a port clash: the run's B8 says so in place of clean, Within limit, and the group's B8 counts the runs", () => {
+  const clash = { count: 2, ports: [5173], calls: [{ command: 'npm run dev', line: 'Error: Port 5173 is already in use' }] };
+  const state = { run: 'r', status: 'scored', stack: true, v3: {}, stacks: { A: { clockCheck: { ok: true } } }, runner: { portClash: clash } };
+  const md = runGateSection(state, v3(50, [2, 0])).join('\n');
+  assert.match(md, /^\| Environment \(B8\) \| port clash: the task-runner met a port already in use \(port 5173\) in 2 commands \| Within limit \|$/m);
+  const worse = runGateSection({ ...state, stacks: { A: { clockCheck: { ok: false } } } }, v3(50, [2, 0])).join('\n');
+  assert.match(worse, /^\| Environment \(B8\) \| clock A: the server clock disagrees; port clash: .* \| Fail \|$/m);
+  const group = groupGateSection([
+    { meta: { run: 'r1', status: 'scored', portClash: clash }, score: v3(50, [2, 0]), rejudged: [] },
+    { meta: { run: 'r2', status: 'scored', portClash: { count: 0, ports: [], calls: [] } }, score: v3(52, [2, 0]), rejudged: [] },
+  ]).join('\n');
+  assert.match(group, /^\| B8 \| Runs run cleanly \| 0 of 2 dropped for build or environment failures; port clash in 1 of 2 \(r1\) \| under 5% \| Ideal \|$/m);
+});

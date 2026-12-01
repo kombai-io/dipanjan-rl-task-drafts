@@ -196,7 +196,8 @@ export function startStack({ site, stack, env, logFile }) {
   return child.pid;
 }
 
-const alive = (pid) => {
+/** Whether a process is there (signal 0); one of another user's counts. */
+export const processAlive = (pid) => {
   try {
     process.kill(pid, 0);
     return true;
@@ -218,7 +219,7 @@ export async function waitReady({ stack, origins, pid, logFile, timeoutSec = sta
   const pending = new Map(Object.entries(stack.ready).map(([app, spec]) => [app, readySpec(spec)]));
   const last = {};
   while (pending.size && Date.now() - started < timeoutSec * 1000) {
-    if (pid && !alive(pid)) {
+    if (pid && !processAlive(pid)) {
       throw new Error(`the stack exited before it was ready (waiting for ${[...pending.keys()].join(', ')}):\n${logTail(logFile)}`);
     }
     await Promise.all([...pending].map(async ([app, spec]) => {
@@ -329,6 +330,55 @@ export function stopStack({ pid, ports = [], stopTimeoutSec = 10 }) {
     }
   }
   return done;
+}
+
+/** A process's working folder, resolved (lsof), or null when it can't be read. */
+export function cwdOf(pid) {
+  const out = sh('lsof', ['-a', '-p', String(pid), '-d', 'cwd', '-Fn'], { timeoutSec: 20 });
+  const line = out.stdout.split('\n').find((l) => l.startsWith('n'));
+  return line ? line.slice(1) : null;
+}
+
+/**
+ * Frees a dead stack's ports, so it can start again on the same ones: its process group is killed, then
+ * whatever still listens on its ports from inside the run's working copy (a service its start script left
+ * behind) is killed too. A process from anywhere else is left alone. Returns the ports still held.
+ */
+export function freeStackPorts({ pid, ports = [], site, timeoutSec = 10 }) {
+  if (pid) {
+    try {
+      process.kill(-pid, 'SIGKILL');
+    } catch {
+      // already gone, as a dead stack's group is
+    }
+  }
+  let real = null;
+  try {
+    real = fs.realpathSync(site);
+  } catch {
+    // no working copy: nothing on the ports can be the stack's
+  }
+  const own = (holder) => {
+    const cwd = real ? cwdOf(holder) : null;
+    return !!cwd && (cwd === real || cwd.startsWith(real + path.sep));
+  };
+  const deadline = Date.now() + timeoutSec * 1000;
+  let held = ports.filter((p) => listeners(p).length);
+  for (const port of held) {
+    for (const holder of listeners(port)) {
+      if (!own(holder)) continue;
+      try {
+        process.kill(holder, 'SIGKILL');
+      } catch {
+        // gone in between
+      }
+    }
+  }
+  while (held.length && Date.now() < deadline) {
+    held = held.filter((p) => listeners(p).length);
+    if (held.length) sleepSync(250);
+  }
+  return held;
 }
 
 // ------------------------------------------------------- clone and install
