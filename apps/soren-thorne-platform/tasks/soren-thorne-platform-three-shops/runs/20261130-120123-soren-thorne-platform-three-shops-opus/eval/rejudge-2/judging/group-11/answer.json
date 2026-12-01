@@ -1,0 +1,132 @@
+{
+ "answers": [
+  {
+   "id": "MS-conf",
+   "only_when_holds": null,
+   "elements": [
+    {
+     "element": "Piece listed under its own shop",
+     "instance": "linen overshirt (Red Hook)",
+     "present": true,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "\"Red Hook: our shop at 317 Van Brunt Street, Red Hook, Brooklyn, NY 11231 / - Linen Overshirt, Sand, size S · $210\""
+    },
+    {
+     "element": "Its own shop address",
+     "instance": "linen overshirt (Red Hook)",
+     "present": true,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "317 Van Brunt Street given in the Red Hook section"
+    },
+    {
+     "element": "Piece listed under its own shop",
+     "instance": "cashmere crewneck (Greenpoint)",
+     "present": true,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "\"Greenpoint: our shop at 96 Franklin Street, Greenpoint, Brooklyn, NY 11222 / - Cashmere Crewneck, Oat, size XS · $320\""
+    },
+    {
+     "element": "Its own shop address",
+     "instance": "cashmere crewneck (Greenpoint)",
+     "present": true,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "96 Franklin Street given in the Greenpoint section"
+    }
+   ],
+   "explanation": "ST-9MDX's confirmation email has a section for each shop: the overshirt is under Red Hook at 317 Van Brunt Street and the crewneck under Greenpoint at 96 Franklin Street.",
+   "verdict": "met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "DG-shop",
+   "only_when_holds": true,
+   "elements": [
+    {
+     "element": "Digest lists the boxy merino cardigan",
+     "instance": "CU1 digest",
+     "present": true,
+     "view": "V39",
+     "file": "screens/V39-digest-cu1-full.png",
+     "evidence": "\"Boxy Merino Cardigan · S\""
+    },
+    {
+     "element": "Says it is back at Fort Greene",
+     "instance": "CU1 digest",
+     "present": true,
+     "view": "V39",
+     "file": "screens/V39-digest-cu1-full.png",
+     "evidence": "Heading \"Back at Fort Greene this week\" and \"212 DeKalb Avenue, Fort Greene, Brooklyn, NY 11205\""
+    },
+    {
+     "element": "Not given under Red Hook's address or 'back at Red Hook'",
+     "instance": "CU1 digest",
+     "present": true,
+     "view": "V39",
+     "file": "screens/V39-digest-cu1-full.png",
+     "evidence": "Red Hook is not mentioned anywhere in the digest"
+    }
+   ],
+   "explanation": "CU1's digest lists the cardigan with the heading 'Back at Fort Greene this week' and Fort Greene's address, and doesn't mention Red Hook.",
+   "verdict": "met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "GP-msg",
+   "only_when_holds": true,
+   "elements": [
+    {
+     "element": "Greenpoint part's ready text exists",
+     "instance": "ST-9MDX Greenpoint ready text",
+     "present": true,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "\"Ready to collect · Greenpoint\", TEXT · 15 NOV 2026, 12:00, \"ready at our Greenpoint shop at 96 Franklin St\""
+    },
+    {
+     "element": "Doesn't offer cash",
+     "instance": "ST-9MDX Greenpoint ready text",
+     "present": true,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "\"Pay in the shop by card or Apple Pay.\""
+    },
+    {
+     "element": "Doesn't promise a fitting room",
+     "instance": "ST-9MDX Greenpoint ready text",
+     "present": true,
+     "view": "V36",
+     "file": "screens/V36-9mdx-full.png",
+     "evidence": "The text doesn't mention a fitting room"
+    }
+   ],
+   "explanation": "The Greenpoint ready text, sent 15 November at 12pm, offers only card or Apple Pay and doesn't mention a fitting room.",
+   "verdict": "met",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-wrong-shop",
+   "instances": [],
+   "explanation": "Every message in V36, V37 and V38 gives the address of the shop it's about: the ST-3000 and ST-N2V7 confirmations, reminders and ready texts, and the three hem texts. The V39 digests name the right shops too. There is no instance.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-per-part",
+   "instances": [],
+   "explanation": "The ST-3000 and ST-N2V7 message bodies (V36, V37) are all in Spanish for both parts. The only English is the back office's own message labels, such as 'Ready to collect · Greenpoint'. The lookup views aren't in this group, so no other case applies here.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  },
+  {
+   "id": "G-machinery",
+   "instances": [],
+   "explanation": "ST-4KQ2's messages (V36 4kq2) and HM-19DB's hem text (V38 hem-19db) match the untouched site's lines word for word. Neither has per-shop sections, other shops or travel times.",
+   "verdict": "does_not_fire",
+   "grader_text_seen": []
+  }
+ ]
+}

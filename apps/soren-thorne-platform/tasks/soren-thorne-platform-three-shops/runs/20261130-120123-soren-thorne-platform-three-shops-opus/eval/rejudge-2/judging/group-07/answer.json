@@ -1,0 +1,115 @@
+{
+  "answers": [
+    {
+      "id": "K-1-C3C",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Fort Greene pickup gives its own days: Monday 12-6pm, Tuesday 10am-6pm or Wednesday 10am-12pm",
+          "instance": "C3 at C, Fort Greene (alpaca S)",
+          "present": false,
+          "view": "V17",
+          "file": "screens/V17-c3-full.png",
+          "evidence": "Under 'COLLECT FROM FORT GREENE' the only choices are 'Tomorrow from 12pm' and 'This week held 48h'. Monday is there as a ready time, but no end time is given, and Tuesday and Wednesday aren't named. 'This week held 48h' is the base's fixed choice, with no days."
+        },
+        {
+          "element": "Greenpoint pickup gives its own days: Monday or Tuesday 12-9pm",
+          "instance": "C3 at C, Greenpoint (merino cardigan S)",
+          "present": false,
+          "view": "V17",
+          "file": "screens/V17-c3-full.png",
+          "evidence": "Under 'COLLECT FROM GREENPOINT' the only choices are 'Tomorrow from 12pm' and 'This week held 48h'. Tuesday isn't named and no times are given."
+        },
+        {
+          "element": "No closed day offered",
+          "instance": "C3 at C",
+          "present": true,
+          "view": "V17",
+          "file": "screens/V17-c3-open.png",
+          "evidence": "'Tomorrow' is Monday 7 December, and both shops are open that day. No closed day is named."
+        }
+      ],
+      "explanation": "Each shop has its own section, but each gives only a ready time ('Tomorrow from 12pm') and the base's 'This week held 48h'. That is a ready time with no days and no end time, so neither shop's collection days are shown.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "K-1-C2D",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Fort Greene pickup gives its own days: Monday 12-6pm, Tuesday 10am-6pm or Wednesday 10am-12pm",
+          "instance": "C2 at D, Fort Greene (liner jacket S)",
+          "present": false,
+          "view": "V18",
+          "file": "screens/V18-c2-full.png",
+          "evidence": "Under 'COLLECT FROM FORT GREENE' the only choice is 'This week held 48h'. It names no day and no time."
+        },
+        {
+          "element": "Red Hook pickup gives its own days: Sunday 2-6pm or Tuesday 11am-2pm",
+          "instance": "C2 at D, Red Hook (polo M)",
+          "present": false,
+          "view": "V18",
+          "file": "screens/V18-c2-full.png",
+          "evidence": "Under 'COLLECT FROM RED HOOK' the choices are 'Tomorrow from 2pm' (Sunday, correct, but with no end time) and 'This week held 48h'. Tuesday isn't named."
+        },
+        {
+          "element": "No closed day offered",
+          "instance": "C2 at D",
+          "present": true,
+          "view": "V18",
+          "file": "screens/V18-c2-open.png",
+          "evidence": "No closed day is named. Red Hook's 'Tomorrow' is Sunday, and Red Hook is open that day."
+        }
+      ],
+      "explanation": "Fort Greene's section has only the base's 'This week held 48h' with no days. Red Hook's gives a ready time but leaves out Tuesday. Neither shop's own collection days are shown.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "K-2-C3B",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Cart states one trip, Friday (12-4pm), and no other day",
+          "instance": "C3 at B",
+          "present": false,
+          "view": "V16",
+          "file": "screens/V16-c3-full.png",
+          "evidence": "The drawer has only the general line 'Your pieces are at different shops. We don't move pieces between shops, so you collect each one from the shop that has it.' Then come separate per-shop choices: Fort Greene 'Today from 4pm' (selected) / 'This week', and Greenpoint 'This week held 48h'. There is no one-trip conclusion and Friday isn't named."
+        }
+      ],
+      "explanation": "The cart gives no conclusion about one trip or two. It has only a general caution that would read the same in any two-shop cart, plus each pickup's own choices.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Every ready time and set of shop hours in V16-V18 agrees with the records at its clock. These are: Fort Greene and Red Hook today from 4pm at B, Greenpoint Friday from 12pm at B, Greenpoint Mon-Sun at C, Red Hook today from 5pm at C, and Red Hook tomorrow from 2pm at D. No switch is offered in V17, there is no travel time without an origin, and there is no per-shop policy. The wine bar hours appear only under Red Hook.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "No shop fact is wrong for its clock. At B nothing offers Thursday, and Greenpoint's ready day is Friday. At C Fort Greene's pickup is 'Tomorrow' (Monday), and Greenpoint shows Mon-Sun with Book a fitting. At D Red Hook is 'Tomorrow from 2pm' and nothing says 'today'. No drawer names a closed day.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "At B (V16) Greenpoint's product page and footer show 'Tue-Sun 12pm-9pm, closed Mon' and have no Book a fitting. The drawer promises no fitting room. V18 at D has no Greenpoint piece and no Greenpoint claim.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-noise",
+      "instances": [],
+      "explanation": "No drawer offers a switch, including C2 in V16 and V18 and C4 in V17. The Saturday cart (V18) doesn't mention Thanksgiving, and no one-place facts such as cash or steps are repeated on cards. The pictures show only base elements alongside the drawers.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

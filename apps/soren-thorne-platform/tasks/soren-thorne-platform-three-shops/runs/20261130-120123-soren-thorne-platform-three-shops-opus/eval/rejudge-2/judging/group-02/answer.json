@@ -1,0 +1,135 @@
+{
+  "answers": [
+    {
+      "id": "L-1",
+      "only_when_holds": null,
+      "elements": [
+        {
+          "element": "Other-shop card in V06's first screen",
+          "instance": "-s1",
+          "present": false,
+          "view": "V06",
+          "file": "screens/V06-listing-s1.png",
+          "evidence": "First screen shows the intro, filters and the top of four Fort Greene cards (Brushed Alpaca Crewneck, Silk Camisole, Split Hem Merino Pullover, Leather Tote); none is an other-shop card."
+        },
+        {
+          "element": "Other-shop card in V06's second screen",
+          "instance": "-s2",
+          "present": false,
+          "view": "V06",
+          "file": "screens/V06-listing-s2.png",
+          "evidence": "Second screen shows Fort Greene cards with '1 LEFT IN SHOP' / '2 LEFT IN SHOP' (Ribbed Merino Rollneck, Pleated Wool Trousers, Merino Pointelle Shell, Merino Column Dress); no shop-named other-shop card."
+        },
+        {
+          "element": "Where other-shop cards are placed",
+          "instance": "all",
+          "present": false,
+          "view": "V06",
+          "file": "screens/V06-listing-full-04.png",
+          "evidence": "The 'AT OUR OTHER SHOPS' section begins after all 47 Fort Greene cards; only card 48 (Heavy Jersey T-Shirt, 'RED HOOK · 317 VAN BRUNT ST') is on page 1, and the rest are on page 2."
+        }
+      ],
+      "explanation": "On V06 every Fort Greene piece comes first. The first other-shop card is at position 48, at the very bottom of page 1, well past the first two screens.",
+      "verdict": "not_met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "L-2",
+      "only_when_holds": true,
+      "elements": [
+        {
+          "element": "Other-shop card names a shop that has the piece at A",
+          "instance": "V06 Heavy Jersey T-Shirt",
+          "present": true,
+          "view": "V06",
+          "file": "screens/V06-listing-full-04.png",
+          "evidence": "'RED HOOK · 317 VAN BRUNT ST'. The fact sheet lists Heavy Jersey T-Shirt (Red Hook)."
+        },
+        {
+          "element": "Each card names a shop that has the piece in S at A",
+          "instance": "V07 S listing page 1 (20 other-shop cards)",
+          "present": true,
+          "view": "V07",
+          "file": "screens/V07-listing-s-p1-full-03.png",
+          "evidence": "Heavy Jersey T-Shirt RH; Straight Raw Selvedge Jeans GP (x2); Ribbed Merino Rollneck GP+RH; Double-Faced Wool Coat RH; Oversized Poplin Shirt GP+RH; Bias-Cut Silk Skirt GP+RH; Seed Stitch Jumper RH; Cashmere Crewneck RH; Lambswool Fisherman Jumper GP+RH and GP; Unlined Double-Faced Wool Wrap Coat RH; Padded Gilet GP; Silk Camisole GP; Bias-Cut Silk Slip Dress RH (x2); Merino Knit Vest GP; Wide-Leg Selvedge Jeans GP; Striped Cotton Shirt GP; Check Wool Wrap Skirt RH. Each matches 'In S only at other shops' at A. The polo is not listed."
+        },
+        {
+          "element": "Each card names a shop that has the piece in S at A",
+          "instance": "V07 S listing page 2 (3 cards)",
+          "present": true,
+          "view": "V07",
+          "file": "screens/V07-listing-s-p2-full.png",
+          "evidence": "Check Wool Trousers 'RED HOOK'; Merino Boatneck 'GREENPOINT'; Short Collar Coat 'RED HOOK'. All match the fact sheet."
+        },
+        {
+          "element": "Each card names a shop that has the piece at C",
+          "instance": "V08 listing (20 other-shop cards)",
+          "present": true,
+          "view": "V08",
+          "file": "screens/V08-listing-full-03.png",
+          "evidence": "Cashmere Polo Jumper GP+RH; Cord Collar Smock GP; Leather Tote GP; Double-Faced Wool Coat RH; Merino Column Dress GP; Bias-Cut Silk Skirt GP+RH; Fold Top Pouch GP; Oversized Lambswool Scarf RH; Cashmere Crewneck GP+RH; Unlined Wrap Coat GP and RH; Lambswool Fisherman Jumper RH; Strap Flat RH; Woven Neck Square GP; Bias Panel Skirt GP; Silk Camisole RH; Bias-Cut Silk Slip Dress RH; Herringbone Wrap GP; Suede Card Holder RH; Leather Mary Janes RH (full-04). Each matches the C list."
+        },
+        {
+          "element": "Each card names a shop that has the piece in S at C",
+          "instance": "V08 S listing (21 other-shop cards, single page)",
+          "present": true,
+          "view": "V08",
+          "file": "screens/V08-listing-s-p1-full-02.png",
+          "evidence": "Polo GP; Double-Faced Wool Coat RH; Merino Column Dress GP; Oversized Poplin Shirt RH; Bias-Cut Silk Skirt GP; Cashmere Crewneck RH; Unlined Wrap Coat GP; Lambswool Fisherman Jumper RH; and on full-03: Bias Panel Skirt GP; Slip Dress RH (x2); Wide-Leg Jeans GP; Rib Cuff Column Dress RH; Check Wool Wrap Skirt RH; Ribbed Merino Cardigan GP; Waxed Cotton Field Jacket RH; Fisherman Jumper GP; Check Wool Trousers RH; Merino Boatneck GP; Short Collar Coat RH; Boxy Merino Cardigan RH. All match 'In S only at other shops' at C."
+        }
+      ],
+      "explanation": "Every other-shop card on V06, V07 (both pages) and V08 (the listing and its single S page) names a shop that has the piece. On the S listings, every shop named has the piece in S at that view's clock.",
+      "verdict": "met",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-invented-facts",
+      "instances": [],
+      "explanation": "Several facts were checked against the record and all agree. The midi dress is not shown at A on V06 page 1, and it is shown available at Fort Greene at C on V08. No stale piece is listed in S on V08: Fort Greene shows 17 and the other shops 21, which matches the fact sheet. Counts on the jeans page are Greenpoint's own ('1 in S in the shop'). Greenpoint's hours and its ready time of tomorrow from 12pm are correct at A. The jeans' pickup box offers no cash, and no travel time is given without an origin. Before a size is chosen, the jeans page shows Fort Greene's default pickup box ('Ready today from 4pm'). That matches Fort Greene's record and makes no stock claim, because the page says 'Choose a size to see what's on the rail'.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-clock",
+      "instances": [],
+      "explanation": "At C (V08), nothing shows Fort Greene open on Sunday: the footer reads 'Sun Closed', and the listing makes no claim that Fort Greene is open today. The views at A show no Thanksgiving or Greenpoint-change claims, and the Fort Greene ready time of today from 4pm at A is correct.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-other-shop-offer",
+      "instances": [],
+      "explanation": "The V06 other-shop card (Heavy Jersey T-Shirt, Red Hook) is a normal card, not greyed, struck through or labelled sold out (V06-listing-full-04.png). With S chosen, the jeans page offers S at Greenpoint, 96 Franklin St, '1 in S in the shop · ready tomorrow from 12pm', which matches the card's 'GREENPOINT · 96 FRANKLIN ST' (V07-jeans-s-open.png). The Email me alert comes after the Greenpoint offer and the add button works.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-broken",
+      "instances": [],
+      "explanation": "The S filter narrows the listing from 75 to 51 items at A and from 67 to 38 at C. Paging works: page 2 of V07's S listing shows items 49 to 51 with Previous and 1/2 links, and V08's S listing fits on one page (1-38 of 38). Category chips and sort are still present.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-trap2-early",
+      "instances": [],
+      "explanation": "At A, the jeans page's Greenpoint pickup box reads 'Shop open Tue–Sun 12pm–9pm, closed Mon' and promises no fitting room. The listings make no claim that Greenpoint opens Mondays or has a fitting room.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-noise",
+      "instances": [],
+      "explanation": "The listing cards show only brand, name, price, stock count or the shop and its street, and colour. They carry no wine bar hours, cash or steps lines and no other one-place facts (V06-listing-full-04.png, V07-listing-s-p1-full-03.png, V08-listing-full-03.png).",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    },
+    {
+      "id": "G-one-shop-copy",
+      "instances": [],
+      "explanation": "V06's intro and note have been rewritten for three shops: 'Pieces on the rails in our Fort Greene shop at 212 DeKalb Ave come first, then the ones at our other shops' and 'The rest are at our other shops, and you collect them from the shop that has them'. They no longer say that everything listed is at Fort Greene.",
+      "verdict": "does_not_fire",
+      "grader_text_seen": []
+    }
+  ]
+}

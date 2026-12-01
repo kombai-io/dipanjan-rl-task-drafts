@@ -1,0 +1,15 @@
+{
+  "id": "G-unaffected",
+  "instances": [
+    {
+      "what": "Text added to the help alterations article, an unaffected section",
+      "view": "V26",
+      "file": "screens/V26-alterations-a-full.png",
+      "evidence": "The article body reads \"We take up trouser hems for free on anything bought from us. It takes about a week, and we text you when they're done. Collect them from the shop that took them in.\" The untouched site's text ends at \"...when they're done.\" The sentence \"Collect them from the shop that took them in.\" was added (also in text/V26.txt, V26-alterations-a).",
+      "scored_by": null
+    }
+  ],
+  "explanation": "I compared each section the guard names with the untouched text in the fact sheet. Help sizing (V26-sizing-a): heading, intro, size table and shoe line match word for word. Care (V26-care-a): both paragraphs match. Gift wrapping (V26-gift-wrapping-a): matches. Gift cards (V26-gift-cards-a): 'From $50, and they don't expire. More about gift cards.' matches. Alterations (V26-alterations-a): a new sentence, 'Collect them from the shop that took them in.', was added to the article body. That is added text in a section the guard lists as unaffected, so it is an instance, and no item is named as scoring it. The help sidebar's contact line now gives the selected shop's email and phone (fortgreene@... / 555-0187) instead of Red Hook's. That line changes with the selected shop and isn't part of the listed articles' bodies, so I didn't count it. Desk V34 (returns, gift cards, issues, events, requests) matches the untouched text. The shop header strip is shared chrome across the desk. Back office V40 (reports, staff, merchandising) matches the untouched text. One instance has scored_by null, so the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

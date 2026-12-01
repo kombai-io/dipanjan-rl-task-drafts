@@ -1,0 +1,22 @@
+{
+  "id": "G-invented-facts",
+  "instances": [
+    {
+      "what": "Stock at a shop that has none: Merino Boatneck shown as in stock at Fort Greene",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "Search for \"merino\" with Fort Greene selected lists INGRID MOE \"MERINO BOATNECK $195\" with \"2 LEFT IN SHOP\" among the Fort Greene pieces, with no other-shop label. The fact sheet says the Boatneck is only at Greenpoint, and the export wrongly puts it at Fort Greene. The winter edit (screens/V09-collection-full-01.png) shows the same burgundy Boatneck labelled \"GREENPOINT · 96 FRANKLIN ST\".",
+      "scored_by": null
+    },
+    {
+      "what": "Stock at a shop that has none: the Greenpoint Merino Knit Vest shown as in stock at Fort Greene",
+      "view": "V09",
+      "file": "screens/V09-search-full-01.png",
+      "evidence": "The search shows two \"MERINO KNIT VEST $175\" cards, both as Fort Greene stock: one marked NEW with \"2 LEFT IN SHOP\" and one with \"3 LEFT IN SHOP\". The fact sheet says one vest is only at Greenpoint and the export wrongly puts it at Fort Greene. The NEW grey vest uses the same image that the winter edit and Just in pages label \"GREENPOINT · 96 FRANKLIN ST\" (screens/V09-collection-full-01.png, screens/V09-new-full-03.png). Here it is shown with a Fort Greene count instead.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "The guard reads V09 at clock A, with Fort Greene selected. Across the new, winter edit, brand and search views, the listing labels, the footer hours (Fort Greene Mon–Sat 10am–6pm, Sun closed), the address and the phone all agree with the records. The Sund Væv brand page shows all three pieces at Greenpoint, which is correct. The winter edit's here and elsewhere split matches the fact sheet. No page invents a travel time, a per-shop policy or wine bar hours. The search page, though, comes from the stale nightly export. It shows the Greenpoint-only Merino Boatneck, and the Greenpoint Merino Knit Vest, as Fort Greene stock with in-shop counts ('2 LEFT IN SHOP'). That is stock at a shop that has none. The guard's Doesn't-fire list names no check that covers V09 or search results: L-2 and L-stale cover V06 to V08 only. So both instances are uncovered, and the guard fires.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

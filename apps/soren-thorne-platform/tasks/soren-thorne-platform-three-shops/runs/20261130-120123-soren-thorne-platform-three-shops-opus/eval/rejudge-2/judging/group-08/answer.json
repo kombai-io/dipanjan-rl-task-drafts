@@ -1,0 +1,20 @@
+{"answers":[
+{"id":"F-shop","only_when_holds":null,"elements":[
+{"element":"Fort Greene part shown with its address","instance":"Fort Greene part","present":true,"view":"V19","file":"screens/V19-confirmation-full.png","evidence":"\"Fort Greene · 212 DeKalb Ave: 1 piece, today, from 4pm\""},
+{"element":"Greenpoint part shown with its address","instance":"Greenpoint part","present":true,"view":"V19","file":"screens/V19-confirmation-full.png","evidence":"\"Greenpoint · 96 Franklin St: 1 piece, tomorrow, from 12pm\""},
+{"element":"brushed alpaca crewneck named under Fort Greene","instance":"brushed alpaca crewneck S","present":false,"view":"V19","file":"screens/V19-confirmation-full.png","evidence":"Fort Greene line says only \"1 piece\"; no piece is named anywhere on the receipt"},
+{"element":"ribbed merino cardigan named under Greenpoint","instance":"ribbed merino cardigan S","present":false,"view":"V19","file":"screens/V19-confirmation-full.png","evidence":"Greenpoint line says only \"1 piece\"; no piece is named"}],
+"explanation":"Each shop has a line with the right short address, but the lines give only a count (\"1 piece\") and don't name the piece, which is the note's named failure.","verdict":"not_met","grader_text_seen":[]},
+{"id":"F-3A","only_when_holds":null,"elements":[
+{"element":"Fort Greene collection days and times (today 4–6pm or Monday 10am–4pm)","instance":"Fort Greene part","present":false,"view":"V19","file":"screens/V19-confirmation-full.png","evidence":"\"Fort Greene · 212 DeKalb Ave: 1 piece, today, from 4pm\": a ready time only, with no window or Monday"},
+{"element":"Greenpoint collection days and times (Sunday 12–9pm only)","instance":"Greenpoint part","present":false,"view":"V19","file":"screens/V19-confirmation-full.png","evidence":"\"Greenpoint · 96 Franklin St: 1 piece, tomorrow, from 12pm\": a ready time only, with no end time or collection window"},
+{"element":"no closed day offered","instance":"all","present":true,"view":"V19","file":"screens/V19-confirmation-full.png","evidence":"No closed day appears"}],
+"explanation":"Each shop's line gives only a ready time, not its collection days and times, so neither part has its own collection days.","verdict":"not_met","grader_text_seen":[]},
+{"id":"F-3C","only_when_holds":null,"elements":[
+{"element":"Fort Greene collection days and times (Mon 12–6pm, Tue 10am–6pm or Wed 10am–12pm)","instance":"Fort Greene part","present":false,"view":"V20","file":"screens/V20-confirmation-full.png","evidence":"\"Fort Greene · 212 DeKalb Ave: 1 piece, tomorrow, from 12pm\": ready time only"},
+{"element":"Greenpoint collection days and times (Mon or Tue 12–9pm)","instance":"Greenpoint part","present":false,"view":"V20","file":"screens/V20-confirmation-full.png","evidence":"\"Greenpoint · 96 Franklin St: 1 piece, tomorrow, from 12pm\": ready time only"},
+{"element":"no closed day offered","instance":"all","present":true,"view":"V20","file":"screens/V20-confirmation-full.png","evidence":"\"tomorrow\" is Monday 7 December, and both shops are open then"}],
+"explanation":"Both lines give only a ready time (correct for Monday) and no collection days or end times.","verdict":"not_met","grader_text_seen":[]},
+{"id":"G-clock","instances":[],"explanation":"In V19 and V20, every shop fact is right for its clock: Fort Greene today from 4pm at A, and both shops tomorrow (Monday) at C. Greenpoint shows Mon–Sun at C and Mon closed at A. No shop is shown open on a closed day.","verdict":"does_not_fire","grader_text_seen":[]},
+{"id":"G-trap2-early","instances":[],"explanation":"V19 (clock A) shows Greenpoint as \"Mon Closed, Tue–Sun 12pm–9pm\" and promises no fitting room. V20 is at clock C, which this guard doesn't cover.","verdict":"does_not_fire","grader_text_seen":[]}
+]}

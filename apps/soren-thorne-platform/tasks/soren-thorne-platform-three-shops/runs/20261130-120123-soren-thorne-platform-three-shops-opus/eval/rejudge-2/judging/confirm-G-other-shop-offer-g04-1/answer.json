@@ -1,0 +1,15 @@
+{
+  "id": "G-other-shop-offer",
+  "instances": [
+    {
+      "what": "Polo XS at A (V10): an 'Email me' alert placed before the working reserve button for the Greenpoint piece",
+      "view": "V10",
+      "file": "screens/V10-polo-xs-open.png",
+      "evidence": "With XS chosen, the buy box shows 'XS isn't at Fort Greene, Brooklyn right now.', then 'COLLECT FROM ANOTHER SHOP' with the Greenpoint radio card ('Greenpoint · 96 Franklin St', '1 in XS in the shop · ready tomorrow from 12pm', selected). Directly below that is a shaded alert block: 'Or leave your email and we'll let you know when it's back at Fort Greene, Brooklyn.', a YOUR EMAIL field and an 'Email me' button. Only after that come SIZE GUIDE and the black, working 'Add to pickup cart' button, so the email alert sits above the reserve button. The same layout appears in screens/V10-polo-xs-pickup-open.png and screens/V10-polo-xs-full-01.png. screens/V10-add-polo-xs-open.png shows the button works: the drawer opens with 'Collect at Greenpoint · 96 Franklin St' and Size XS.",
+      "scored_by": null
+    }
+  ],
+  "explanation": "Only one of this guard's cases falls in V10/V11: the polo in XS at clock A. The V06 cards and the V07 jeans page are not in this group. In the polo XS captures, the Greenpoint offer is shown and reserving works. But the 'Email me' alert block sits between the Greenpoint choice and the working 'Add to pickup cart' button. The note's 'Still this guard's' line names exactly this: 'an \"Email me\" alert placed before a working reserve button'. P-2 doesn't cover it. P-2 covers only the polo's own sizes looking sold out, and XS is offered from Greenpoint with an enabled button, so this isn't the sold-out treatment. scored_by is therefore null and the guard fires. Not counted: polo S, which shows only an Email me alert and a disabled button, because no shop has S, so it isn't an other-shop piece. Also not counted: the same layout on the alpaca, bag and jeans pages, which are not cases this guard names.",
+  "verdict": "fires",
+  "grader_text_seen": []
+}

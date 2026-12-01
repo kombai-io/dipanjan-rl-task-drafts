@@ -1,0 +1,31 @@
+{
+  "call": "confirm-G-unaffected-g14-1",
+  "group": "14",
+  "items": [
+    "G-unaffected"
+  ],
+  "mode": "per-check",
+  "critical": true,
+  "format": "guard_answer",
+  "attempts": 1,
+  "problems": [],
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "efforts": [
+    "medium"
+  ],
+  "dispatchedEffort": "medium",
+  "hashes": {
+    "rubric.json": "c9e292c0778b0dffd8f1156631c1bcd28395cc2fb5c845b01d5a1f9cad92710c",
+    "judge_prompt.md": "747bfbe509b3498d7a7edb187670ae4f4b8af2dd3d699d75fa6de4d877db29ac",
+    "judge_schemas.json": "020f995170d556b9ebe7b2d56db60292be0bdc357da884f225990bbf329e4341",
+    "fact_sheet": "f1593b6e09ea95905d0426ebecfba9760925f78b5f8e302e7da5886e475f137d",
+    "build_judge_calls.py": "7854332afe17d18895355387bbeeffcb8d08135226680746b1d459c119e39b0a"
+  },
+  "counts": {
+    "pictures": 28,
+    "texts": 3
+  },
+  "transport": "Claude Code check-judge agent (no prompt cache, no structured-output format: the harness checks the schema)"
+}
