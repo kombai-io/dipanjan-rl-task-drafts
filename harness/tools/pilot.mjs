@@ -77,6 +77,7 @@ import { configEfforts, effortProblem, effortProblems, groupEfforts } from './li
 import { repoLine, taskPrompt, checkPrompt } from './lib/prompt.mjs';
 import { browserUse, browserText, browserProblem } from './lib/browser.mjs';
 import { refusalsOf, refusalsText, refusalsProblem } from './lib/refusals.mjs';
+import { portClashes, portClashText, portClashProblem } from './lib/ports.mjs';
 import { isDirTask, readTaskDir, writeSnapshot, describeTask } from './lib/v3/task.mjs';
 import { diffGuard } from './lib/v3/diffguard.mjs';
 import { captureBriefV3 } from './lib/v3/briefs.mjs';
@@ -288,6 +289,8 @@ function runMeta(state) {
     browser: state.runner?.browser ?? null,
     // The task-runner's calls that were refused before they ran; null when its transcript wasn't read.
     refusals: state.runner?.refusals ?? null,
+    // Ports the task-runner's servers found taken; null when its transcript wasn't read.
+    portClash: state.runner?.portClash ?? null,
     harnessCommit: state.harnessCommit,
     // Where it came from in this repo: the commit HEAD was at when it was prepared, the task folder
     // (repo-relative), whether that folder had uncommitted changes, and where the record is kept.
@@ -426,7 +429,7 @@ function finish(state, score, warnings = []) {
   } else if (score && typeof score.total === 'number') say(...scoreSummary(score).map((line) => `  ${line}`));
   const restarted = stackRestarts(state).letters;
   const restartProblem = restarted.length ? `stack${restarted.length === 1 ? '' : 's'} ${restarted.join(', ')} ${restarted.length === 1 ? 'was' : 'were'} started again during the capture (the same env, ports, clock and data; nothing wiped); RUN.md says when and why` : null;
-  const checks = [...effortProblems(state), browserProblem(state.runner?.browser), refusalsProblem(state.runner?.refusals), restartProblem, ...warnings].filter(Boolean);
+  const checks = [...effortProblems(state), browserProblem(state.runner?.browser), refusalsProblem(state.runner?.refusals), portClashProblem(state.runner?.portClash), restartProblem, ...warnings].filter(Boolean);
   for (const check of checks) say(`  check      ${check}`);
   say(`  written    ${repoRel(recordDirOf(state))}/RUN.md and eval/ (no screenshots), committed as ${sha} ("Run ${state.run}")`);
   say(`  workspace  ${repoRel(state.runDir)}/ (screenshots in eval/screens/, not committed)`);
@@ -769,6 +772,8 @@ async function build(argv) {
   runner.browser = { instructed: prompt.told, ...browserUse(transcript?.tools, { site: state.site }) };
   // Every call that was refused before it ran, by whom, and what it was told.
   runner.refusals = transcript ? refusalsOf(transcript.refusals) : null;
+  // A port its servers found taken. Recorded, never a reason to drop the run.
+  runner.portClash = transcript ? portClashes(transcript.shell, { site: state.site }) : null;
   // The transcript itself, as the trajectory the record keeps.
   runner.trajectory = saveTrajectory(state, transcript);
   if (transcript?.reply) {
@@ -838,6 +843,7 @@ async function build(argv) {
   say(`  browser       ${browserText(runner.browser).replaceAll('**', '')}`);
   if (runner.browser.launched) say(`  BROWSER CHECK ${browserProblem(runner.browser)}. The run goes on and is scored; RUN.md records it; tell the user.`);
   say(`  refused       ${refusalsText(runner.refusals).replaceAll('**', '')}${runner.refusals?.count ? '. RUN.md lists them; tell the user.' : ''}`);
+  if (runner.portClash?.count) say(`  port clash    ${portClashText(runner.portClash).replace(/^port clash: /, '')}. RUN.md and its B8 row say so; the run goes on.`);
   if (runner.alias && runner.alias !== state.model) say(`  MODEL CHECK   dispatched as "${runner.alias}", not "${state.model}". RUN.md will say so; tell the user.`);
   say(`  changed       ${changes.files.length} files`);
   say(`  build         passed in ${built.seconds}s; serving at ${state.preview.url}`);
@@ -1443,6 +1449,8 @@ function runnerOf(state) {
   }
   runner.browser = { instructed: prompt.told, ...browserUse(transcript?.tools, { site: state.site }) };
   runner.refusals = transcript ? refusalsOf(transcript.refusals) : null;
+  // A port its servers found taken (another run's, or a server outside the harness): recorded, never a drop.
+  runner.portClash = transcript ? portClashes(transcript.shell, { site: state.site }) : null;
   runner.trajectory = saveTrajectory(state, transcript);
   if (transcript?.reply) Object.assign(runner, { reply: transcript.reply, replyFrom: transcript.replyFrom, handback: transcript.handback, replySource: replySource(transcript) });
   else if (fs.existsSync(replyFile)) Object.assign(runner, { reply: fs.readFileSync(replyFile, 'utf8').replace(/\n+$/, ''), replyFrom: 'dispatcher', replySource: 'saved by the dispatcher' });
@@ -1557,6 +1565,7 @@ async function buildDir(state, session, config) {
     say(`  browser       ${browserText(state.runner.browser).replaceAll('**', '')}`);
     if (state.runner.browser?.launched) say(`  BROWSER CHECK ${browserProblem(state.runner.browser)}. The run goes on and is scored; RUN.md records it; tell the user.`);
     say(`  refused       ${refusalsText(state.runner.refusals).replaceAll('**', '')}`);
+    if (state.runner.portClash?.count) say(`  port clash    ${portClashText(state.runner.portClash).replace(/^port clash: /, '')}. RUN.md and its B8 row say so; the run goes on.`);
   }
   say(`  changed       ${changes.files.length} files`);
   say(`  diff guard    ${Object.keys(diff.fired).length ? Object.entries(diff.fired).map(([id, f]) => `${id} fires (${f.files.length} file${f.files.length === 1 ? '' : 's'})`).join(', ') : 'nothing fires'}` +
@@ -2683,6 +2692,7 @@ async function buildStackRun(state, session, config) {
     say(`  browser       ${browserText(state.runner.browser).replaceAll('**', '')}`);
     if (state.runner.browser?.launched) say(`  BROWSER CHECK ${browserProblem(state.runner.browser)}. The run goes on and is scored; RUN.md records it; tell the user.`);
     say(`  refused       ${refusalsText(state.runner.refusals).replaceAll('**', '')}`);
+    if (state.runner.portClash?.count) say(`  port clash    ${portClashText(state.runner.portClash).replace(/^port clash: /, '')}. RUN.md and its B8 row say so; the run goes on.`);
   }
   say(`  changed       ${changes.files.length} files`);
   say(`  diff guard    ${Object.keys(diff.fired).length ? Object.entries(diff.fired).map(([id, f]) => `${id} fires (${f.files.length} file${f.files.length === 1 ? '' : 's'})`).join(', ') : 'nothing fires'}`);

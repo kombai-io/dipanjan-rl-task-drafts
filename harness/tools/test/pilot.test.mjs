@@ -947,3 +947,32 @@ test('a combined summary: runs started apart, by name or by task, revision and m
   refused(['T1', 'r4'], /give a task, a revision and a model/);
   refused(['--name', 'Not Kebab', a, b], /a summary's name is kebab-case/);
 });
+
+// A task-runner whose dev server found its port taken (another run's, or a server outside the harness):
+// build, RUN.md, its B8 row, run.json and record all say so, and the run is scored as any other.
+test('a port clash in the task-runner\'s commands is recorded at build and in the run, never a drop', () => {
+  const { run } = prepare('T1', 'sonnet');
+  const call = dispatched(ok('start', run));
+  taskRunnerChangesTheSite(run);
+  agentRan(call, (as) => [
+    tool('Bash', { command: 'npm run dev' }, 'error when starting dev server:\nError: Port 4321 is already in use', as),
+    tool('Edit', { file_path: 'src/page.html' }, 'ok', as),
+    handback('Done.', 'delivered', as),
+  ]);
+  const built = ok('build', run);
+  assert.match(built, /^ {2}port clash {4}the task-runner met a port already in use \(port 4321\) in 1 command\. RUN\.md and its B8 row say so; the run goes on\.$/m);
+  const capture = dispatched(built);
+  captureAgentWorks(run);
+  agentRan(capture, (as) => [handback('Captured.', 'delivered', as)]);
+  const judge = dispatched(ok('stage', run));
+  judgeWorks(judge, 'half');
+  agentRan(judge, (as) => [handback('Total: 80 / 100.', 'delivered', as)]);
+  const recorded = ok('record', run);
+  assert.match(recorded, /^RECORDED /m);
+  assert.match(recorded, /^ {2}check {6}the task-runner met a port already in use \(port 4321\) in 1 command; recorded in RUN\.md and its B8 row, and the run goes on$/m);
+  const md = runMd(run);
+  assert.match(md, /^- Port clash: the task-runner met a port already in use \(4321\) in 1 command, first: "Error: Port 4321 is already in use"\. Recorded only; B8 says so$/m);
+  assert.match(md, /^\| Environment \(B8\) \| port clash: the task-runner met a port already in use \(port 4321\) in 1 command \| Within limit \|$/m);
+  assert.deepEqual(runJson(run).portClash, { count: 1, ports: [4321], calls: [{ command: 'npm run dev', line: 'Error: Port 4321 is already in use' }] });
+  assert.equal(runJson(run).status, 'scored');
+});

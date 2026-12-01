@@ -146,6 +146,8 @@ export function readTranscript(file) {
           refused,
           endsTurn: entry.toolEndsTurn === true,
           success: successOf(block.content),
+          // What the call printed, for the reads of its output (lib/ports.mjs), capped.
+          output: textOf(block.content).slice(0, 50000),
           ...(refused ? { text: textOf(block.content), decision: entry.permissionDecision ?? null } : {}),
         });
       }
@@ -194,6 +196,10 @@ export function readTranscript(file) {
     replyFrom: reply ? replyFrom : null,
     handback: { attempts: attempts.length, delivered: delivered.length },
     tools: calls.map(({ id, name, input }) => ({ name, input, refused: results.get(id)?.refused === true })),
+    // Every shell command that ran, with what it printed (capped), for the reads of its output (lib/ports.mjs).
+    shell: calls
+      .filter(({ id, name }) => name === 'Bash' && results.has(id) && !results.get(id).refused)
+      .map(({ id, input }) => ({ command: typeof input?.command === 'string' ? input.command : '', output: results.get(id).output })),
     refusals: uses
       .filter(({ id }) => results.get(id)?.refused === true)
       .map(({ id, name, input }) => ({ name, input, text: results.get(id).text, decision: results.get(id).decision })),

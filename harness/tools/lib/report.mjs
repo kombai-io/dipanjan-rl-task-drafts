@@ -229,6 +229,10 @@ export function runMd(state, { score, warnings = [], gate = null }) {
   if (state.devPortBusy) {
     out.push(`- Dev port: ${state.devPortBusy} was already in use when the run started, so the run's dev server was not where the site's README says`);
   }
+  if (state.runner?.portClash?.count) {
+    const clash = state.runner.portClash;
+    out.push(`- Port clash: the task-runner met a port already in use${clash.ports.length ? ` (${clash.ports.join(', ')})` : ''} in ${clash.count} command${clash.count === 1 ? '' : 's'}, first: "${clash.calls[0]?.line ?? ''}". Recorded only; B8 says so`);
+  }
   const restarted = stackRestarts(state);
   if (restarted.letters.length) {
     out.push(`- Stacks: **${restarted.letters.join(', ')} started again during the capture** (the same env, ports, clock and data; nothing wiped). "The platform" says when and why`);

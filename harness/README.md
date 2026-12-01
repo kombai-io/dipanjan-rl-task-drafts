@@ -266,6 +266,16 @@ A call the task-runner makes can be refused before it runs: by the guard, by ano
 
 `null` means the transcript wasn't found, so nothing is claimed. Runs built before this have no `refusals` and say "not recorded".
 
+### Port clashes
+
+Runs go side by side, and every task-runner is pointed at the site README's dev ports, so its server can find one taken: by another run's task-runner, or by a server outside the harness. `build` reads the output of the task-runner's shell commands in its transcript for that ([tools/lib/ports.mjs](tools/lib/ports.mjs)): `EADDRINUSE`, "address already in use", or a port number said to be in use, busy, taken or occupied (Vite's "Port 5173 is already in use", or the agent's own check). A clash is recorded only, never a reason to drop the run:
+
+- `build` prints a `port clash` line and `record` a `check` line;
+- RUN.md has a `Port clash:` line in its header, next to the `Dev port` line, and its B8 row reads "port clash: …" in place of "clean", marked Within limit unless something else failed;
+- `eval/run.json` has it under `portClash` (`count`, `ports`, and the first commands with the line that said so); a group's B8 row says how many runs met one, without changing its mark.
+
+It's read from what the commands printed, so the count is a floor: a clash nothing printed is missed.
+
 The final reply comes from the same transcript. A background agent returns its report by calling `SubagentHandback`, and that report is what RUN.md records. If no hand-back was delivered, RUN.md records the first attempt and says the dispatcher never received it; an agent with no hand-back tool is recorded by its closing text. So a task-runner that finishes but whose reply doesn't reach the dispatcher is still built and scored: `build` is run either way, and drops the run itself when nothing was changed.
 
 The capture agent gets the rubric's Setup paragraph and state table but not the scored items. It works with [tools/capture-kit.mjs](tools/capture-kit.mjs), which applies the window size, the site's frozen clock, time zone and locale, and the file names.
@@ -314,7 +324,7 @@ What still leaks:
 
 - **Claude Code's own context for the agents.** Every subagent is told the session's working directory and scratchpad, and its own model. With the session in the launcher these name the home folder's user and `~/_code/workspace`, nothing of this repo; a session opened anywhere else (or started from another session) tells more, which is why runs come from the launcher.
 - **`/tmp/code` as a working directory.** [.claude/settings.json](.claude/settings.json) adds the checkout root to the session's working directories (`permissions.additionalDirectories`), so the task-runner's file edits there need no extra permission. The agents may see it listed; it names nothing of the run.
-- **Dev-server ports.** The site's README names its ports, and every task-runner is pointed at the same ones; another run's task-runner, or a server outside the harness, may hold them (every r4 run found 5173 taken). The run notes it when the README's dev port is taken at `start`. The guard keeps one agent from stopping another's servers, but two task-runners can still meet on a port. The harness's own stacks use ports claimed from 59700, so they never meet an agent's.
+- **Dev-server ports.** The site's README names its ports, and every task-runner is pointed at the same ones; another run's task-runner, or a server outside the harness, may hold them (every r4 run found 5173 taken). The run notes it when the README's dev port is taken at `start`, and records a clash its task-runner met ([Port clashes](#port-clashes)). The guard keeps one agent from stopping another's servers, but two task-runners can still meet on a port. Giving each run its own ports would change what the agent sees (the README's ports, or the repo's code), so it isn't done. The harness's own stacks use ports claimed from 59700, so they never meet an agent's.
 - **Plugin hooks** also fire inside the agents. Check after installing a plugin.
 
 Set `GUARD_LOG=<file>` before starting Claude Code to log every hook input the guard sees.
@@ -332,7 +342,7 @@ cd tools && npm test
 - `guard.test.mjs` pipes sample hook inputs through the guard: what each agent may and may not touch, the hand-back, two sessions at once, two sites, the harness inside the repo (the base, the tasks, the base notes, other runs' workspaces and working copies, and machine-wide searches refused; the base's own names allowed), and stopping processes (a server running from each of two runs' copies: by pid or port only its own, never by name or pattern, starting with the `pkill` that killed a run's stacks).
 - `judging.test.mjs`: asking again. It replays a recorded group call whose first answer failed on one guard, with the run's own scorer: the other answers are kept and only that guard is asked again, and the merge is valid. Also the whole call asked again for an answer we can't use and for a single-item call, an ask alone that fails again until the asks run out, and RUN.md's judging line.
 - `gate.test.mjs`: RUN.md's gate table, the B7 row, SUMMARY.md's B rows and marks, check types (a steady ½ or set share is always scored; any change of a 3-level check's level is a flip; guards counted on their own), and the trajectory's flags.
-- `pilot.test.mjs` takes task-file runs from `prepare` to `record`, `rejudge` and `summary` in a throwaway project, playing the dispatcher and the agents: dispatches, efforts, prompts, browser use, refused calls, records and summaries, including one summary over runs started apart (by name, or by task, revision and model; runs of another revision or model, and floor runs, refused). `effort`, `transcripts`, `browser`, `refusals`, `parsers`, `briefs`, `sites`, `kit`, `scripted`, `v3` and `concurrency` cover the pieces underneath.
+- `pilot.test.mjs` takes task-file runs from `prepare` to `record`, `rejudge` and `summary` in a throwaway project, playing the dispatcher and the agents: dispatches, efforts, prompts, browser use, refused calls, records and summaries, including one summary over runs started apart (by name, or by task, revision and model; runs of another revision or model, and floor runs, refused). `effort`, `transcripts`, `browser`, `refusals`, `ports`, `parsers`, `briefs`, `sites`, `kit`, `scripted`, `v3` and `concurrency` cover the pieces underneath.
 
 ## Layout
 
